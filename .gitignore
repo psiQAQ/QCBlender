@@ -1,6 +1,7 @@
 /outputs/
 /.tmp/
 /.local/
+/.vscode/
 /modules/build-site/
 /modules/science/
 /modules/wheels/
@@ -9,6 +10,7 @@
 /modules/backend-wheel.json
 /modules/licenses/retired-profiles/
 /modules/licenses/retired-archives/
+/modules/VESTA-win64/
 __pycache__/
 .agents/skills/
 docs/GPT-Web-Chat/
@@ -19,6 +21,7 @@ submodules/Multiwfn/
 submodules/AICD/reference-public-20261023/
 submodules/GaussianView/
 submodules/VMD/
+submodules/Ester-Studio-v1.0.2-source-code/
 submodules/MolecularNodes/reference-docs/
 /.worktrees/
 
@@ -43,3 +46,6 @@ submodules/MolecularNodes/reference-docs/
 # Versioned tutorial data is restored from its checked sample package.
 # The current manifest is explicitly tracked when the complete package is frozen.
 /validation/shared/data/public/gaussian-v1/
+
+# Author-hosted research originals; retained locally with provenance.
+/submodules/ASAP/reference-paper-2021/
