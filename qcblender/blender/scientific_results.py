@@ -297,6 +297,8 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
                 layout.prop(self, name)
         if self.kind in ('ALIE', 'RDG'):
             layout.prop(self, 'density_floor' if self.kind == 'ALIE' else 'rdg_maxrho')
+            threshold = self.density_floor if self.kind == 'ALIE' else self.rdg_maxrho
+            layout.label(text=iface('Density threshold: {value} electron/bohr^3', value=f'{threshold:.6g}'))
         layout.label(text='Source atom order and calculation association must match the selected static view')
     def begin(self, context):
         from .static_reference import capture_reference
@@ -410,7 +412,8 @@ class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
     def draw(self, context):
         layout = ui_layout(self.layout)
         for name in ('wavefunction_path', 'log_path', 'composition_path', 'receipt_path'):
-            layout.prop(self, name)
+            layout.label(text=self.bl_rna.properties[name].name)
+            layout.prop(self, name, text='')
         layout.label(text='Closed-shell canonical orbitals only; degenerate frontiers are unavailable')
         layout.label(text='Frozen orbitals, not relaxed N+/-1 Fukui calculations; eta=I-A')
     def begin(self, context):

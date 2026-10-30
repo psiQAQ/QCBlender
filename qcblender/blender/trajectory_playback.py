@@ -137,6 +137,9 @@ class QCBLENDER_OT_xyz_play(bpy.types.Operator):
             self._obj['qc_playback_message'] = reason
         except ReferenceError:
             pass
+        for window in self._wm.windows:
+            for area in window.screen.areas:
+                area.tag_redraw()
 
     def cancel(self, context):
         self.stop('Stopped; source frame preserved')

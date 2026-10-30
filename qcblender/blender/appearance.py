@@ -5,7 +5,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
 
 from ..appearance_presets import get_preset
-from ..i18n import error_text
+from ..i18n import error_text, iface
 from .node_identity import node_socket
 
 
@@ -198,7 +198,7 @@ class QCBLENDER_PT_appearance(bpy.types.Panel):
         if obj.get('qc_view_kind') in ('atoms', 'field', 'slice'):
             layout.operator('qcblender.appearance_preset')
         if obj.get('qc_color_source'):
-            layout.label(text='Color mode: ' + obj.get('qc_color_range_mode', 'FREE'))
+            layout.label(text=iface('Color mode: {mode}', mode=obj.get('qc_color_range_mode', 'FREE')))
             layout.operator('qcblender.zero_color_center')
             layout.operator('qcblender.free_color_center')
             layout.operator('qcblender.upgrade_zero_color_mapping')

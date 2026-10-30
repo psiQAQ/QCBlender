@@ -7,7 +7,7 @@ from mathutils import Matrix
 
 from ..data import load_dataset
 from ..geometry_comparison import display_path_dataset, keyframe_plan, rigid_fit
-from ..i18n import error_text, ui_layout
+from ..i18n import error_text, iface, ui_layout
 from .geometry import current_geometry
 
 
@@ -197,8 +197,8 @@ class QCBLENDER_PT_comparison(bpy.types.Panel):
         obj = context.object
         if obj.get('qc_display_alignment'):
             result = json.loads(obj['qc_display_alignment'])
-            layout.label(text=f"RMSD {result['rmsd_angstrom']:.6g} angstrom (display only)")
+            layout.label(text=iface('RMSD {value:.6g} angstrom (display only)', value=result['rmsd_angstrom']))
         if obj.get('qc_comparison_snapshot'):
             geometry = json.loads(obj['qc_comparison_snapshot'])
-            layout.label(text=f"Display copy: {geometry['kind']} {geometry['step']}")
+            layout.label(text=iface('Display copy: {kind} {step}', kind=geometry['kind'], step=geometry['step']))
             layout.label(text='No transferred static scientific properties')
