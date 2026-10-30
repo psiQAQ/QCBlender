@@ -32,8 +32,8 @@ def set_frame(obj, data, frame):
     attr = obj.data.attributes.get('qc_equilibrium_position')
     if attr is None or attr.domain != 'POINT' or attr.data_type != 'FLOAT_VECTOR' or len(attr.data) != len(positions):
         raise ValueError('XYZ equilibrium positions are missing or invalid')
-    if obj.data.users > 1:
-        raise ValueError('XYZ frame changes require an independent atom mesh')
+    from .geometry import writable_atom_mesh
+    writable_atom_mesh(obj)
     if obj.data.polygons:
         raise ValueError('XYZ atom mesh must contain only points and connections')
     bond_source = obj.data.attributes.get('qc_bond_source')

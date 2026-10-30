@@ -61,6 +61,7 @@ class QCScientificResults(bpy.types.PropertyGroup):
     maximum: FloatProperty(name='Maximum', precision=6)
     page: IntProperty(name='Page', default=1, min=1)
     selected: StringProperty()
+    show_details: BoolProperty(name='Source, parameters and quality')
 
 
 def attach_properties():
@@ -156,6 +157,7 @@ def locate_result(context, obj, table, row, pin=False):
     label = bpy.data.objects.new('QC result label', text)
     context.collection.objects.link(label)
     label.parent = marker
+    label['qc_result_label'] = True
     label.location = center + Vector((.12, .12, .12))
     if context.scene.camera:
         label.rotation_euler = (obj.matrix_world.inverted().to_quaternion() @ context.scene.camera.matrix_world.to_quaternion()).to_euler()
@@ -201,8 +203,10 @@ class QCBLENDER_OT_color_result(bpy.types.Operator):
         from .views import material
         try:
             obj = owner(context)
-            if obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms' or obj.data.users != 1:
+            if obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms':
                 raise ValueError('Select an independent QC atom mesh')
+            from .geometry import writable_atom_mesh
+            writable_atom_mesh(obj)
             read_metadata(obj)
             modifier = view_modifier(obj)
             socket = next(i for i in modifier.node_group.interface.items_tree if i.item_type == 'SOCKET' and i.in_out == 'INPUT' and socket_name(i) == 'Material')
@@ -330,7 +334,8 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
     bl_label = 'Export Scientific CSV / SVG'
     kind: EnumProperty(name='Export', items=[(s, label, '') for s, label in (
         ('table', 'Filtered table'), ('ir', 'IR spectrum'), ('raman', 'Raman spectrum'),
-        ('orbitals', 'Orbital energy levels'), ('irc', 'IRC energy'), ('mayer', 'Mayer path'), ('profile', 'Spatial profile'))])
+        ('orbitals', 'Orbital energy levels'), ('irc', 'IRC energy'), ('mayer', 'Mayer path'), ('profile', 'Spatial profile'),
+        ('citations', 'Project citation checklist / BibTeX / RIS'))])
     output_directory: StringProperty(name='Output directory', subtype='DIR_PATH')
     make_plot: BoolProperty(name='Also export SVG', default=False)
     x_key: EnumProperty(name='X column', items=column_choices)
@@ -364,6 +369,8 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
             if self.kind == 'raman':
                 layout.prop(self, 'laser_nm')
                 layout.prop(self, 'temperature_kelvin')
+        if self.kind == 'citations':
+            layout.label(text='All bound project sources; verified entries only in BibTeX/RIS')
     def begin(self, context):
         from .jobs import Job
         obj = owner(context)
@@ -382,9 +389,55 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
         elif self.kind in ('ir', 'raman'):
             request['parameters'] = dict(line_shape=self.line_shape, frequency_scale=self.frequency_scale,
                 fwhm_cm1=self.fwhm_cm1, laser_nm=self.laser_nm, temperature_kelvin=self.temperature_kelvin)
+        elif self.kind == 'citations':
+            bindings = {binding_key(item) for item in context.scene.objects if item.get('qc_dataset')}
+            request['datasets'] = [dict(dataset=path, dataset_sha256=digest) for path, digest in sorted(bindings)]
         return Job('export_results', **request)
     def accept(self, context, report):
         self.report({'INFO'}, 'Exported: ' + report['output_directory'])
+
+
+class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
+    bl_idname = 'qcblender.fmo_results'
+    bl_label = 'Frozen-Frontier Reactivity'
+    bl_options = {'REGISTER', 'UNDO'}
+    wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH')
+    log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH')
+    composition_path: StringProperty(name='Hirshfeld HOMO/LUMO log (optional)', subtype='FILE_PATH')
+    receipt_path: StringProperty(name='Multiwfn input/output receipt (run.json)', subtype='FILE_PATH')
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=650)
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        for name in ('wavefunction_path', 'log_path', 'composition_path', 'receipt_path'):
+            layout.prop(self, name)
+        layout.label(text='Closed-shell canonical orbitals only; degenerate frontiers are unavailable')
+        layout.label(text='Frozen orbitals, not relaxed N+/-1 Fukui calculations; eta=I-A')
+    def begin(self, context):
+        from .static_reference import capture_reference
+        from .jobs import Job
+        self._reference = capture_reference(owner(context))
+        paths = {}
+        for key, field in (('wavefunction_path', 'wavefunction_path'), ('companion_path', 'log_path'),
+                           ('source', 'composition_path'), ('receipt_path', 'receipt_path')):
+            value = getattr(self, field)
+            if value:
+                paths[key] = str(Path(bpy.path.abspath(value)).resolve(strict=True))
+        return Job('import_results', kind='fmo', reference_dataset=str(self._reference[0][2]),
+                   reference_sha256=self._reference[0][3], **paths)
+    def accept(self, context, report):
+        from .static_reference import validate_reference
+        from .views import bind
+        from ..data import load_dataset
+        obj = validate_reference(self._reference)
+        directory = self._job.directory / 'dataset'
+        data = load_dataset(directory)
+        bind(obj, directory, data)
+        refresh(obj)
+        obj.qc_results.table = data.metadata['result_sets'][-1]['id']
+        local = data.metadata['fmo']['local_status']
+        if local['status'] != 'available':
+            self.report({'WARNING'}, '; '.join(local['reasons']))
 
 
 class QCBLENDER_PT_scientific_results(bpy.types.Panel):
@@ -404,6 +457,7 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
         row.operator('qcblender.refresh_results', text='Refresh')
         row.operator('qcblender.import_results', text='Import analysis')
         layout.operator('qcblender.export_results')
+        layout.operator('qcblender.fmo_results')
         if not tables(obj):
             layout.label(text='Refresh to load source tables')
             return
@@ -413,6 +467,13 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
         if table is None:
             return
         layout.label(text=table['method'])
+        layout.prop(state, 'show_details')
+        if state.show_details:
+            import textwrap
+            details = dict(source=table['source'], parameters=table.get('parameters', {}), diagnostics=table.get('diagnostics', {}))
+            for key, value in details.items():
+                for line in textwrap.wrap(key + ': ' + json.dumps(value, ensure_ascii=False), width=58):
+                    layout.label(text=line)
         layout.prop(state, 'text')
         layout.prop(state, 'sort_by')
         layout.prop(state, 'descending')

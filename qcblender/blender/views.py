@@ -72,6 +72,9 @@ def bind(obj, directory, data):
     obj['qc_diagnostics'] = json.dumps(data.metadata.get('diagnostics', []))
     from .source_browser import cache_dataset
     cache_dataset(obj, data)
+    for child in obj.children:
+        if child.get('qc_view_kind') == 'vdw_shell' and child.data == obj.data:
+            bind(child, directory, data)
 
 
 def atom_view(directory):

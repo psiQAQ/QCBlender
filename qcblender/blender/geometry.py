@@ -6,6 +6,23 @@ from ..geometry import scientific_geometry
 from .source_browser import read_metadata
 
 
+def writable_atom_mesh(obj):
+    """Allow the owner's controlled vdW shell, but no other shared mesh users."""
+    if obj.data.users == 1:
+        return
+    users = [item for item in bpy.data.objects if item.type == 'MESH' and item.data == obj.data]
+    if obj.data.users != len(users) or obj not in users:
+        raise ValueError('Atom edits require an independent mesh or its controlled vdW shell')
+    for item in users:
+        if item == obj:
+            continue
+        if (item.parent != obj or item.get('qc_view_kind') != 'vdw_shell'
+                or item.get('qc_source_sha256') != obj.get('qc_source_sha256')
+                or len(item.modifiers) != 1 or item.modifiers[0].type != 'NODES'
+                or not item.modifiers[0].node_group or item.modifiers[0].node_group.get('qc_vdw_shell') != 1):
+            raise ValueError('Atom edits require an independent mesh or its controlled vdW shell')
+
+
 def current_geometry(obj, data=None):
     """Return (positions in source angstrom, provenance); never evaluated geometry."""
     if obj is None or obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms' or obj.mode != 'OBJECT':

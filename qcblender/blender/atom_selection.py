@@ -27,7 +27,9 @@ def _preflight(obj):
     _state(obj)  # Reject unknown display graphs before touching mesh or nodes.
     modifier = view_modifier(obj)
     tree = modifier.node_group
-    if tree.users != 1 or obj.data.users != 1 or tree.get('qc_atom_visibility') != 1:
+    from .geometry import writable_atom_mesh
+    writable_atom_mesh(obj)
+    if tree.users != 1 or tree.get('qc_atom_visibility') != 1:
         raise ValueError('Local selection needs an independent QC atom graph and hydrogen gate')
     groups = {}
     for key in ('qc.atom_selection.v1', 'qc.atom_style.v1'):

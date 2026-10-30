@@ -115,7 +115,7 @@ def citation_checklist(datasets):
                     note="Implemented convention is eta=I-A and S=1/eta; do not silently substitute a half-gap convention.")
                 add("electrophilicity1999", "Computed electrophilicity omega with an explicit convention", evidence)
                 add("koopmans1934", "Frozen-frontier energy approximation is explicitly computed", evidence,
-                    usage="verified" if meta.get("analysis", {}).get("global_status", {}).get("canonical_evidence", {}).get("method") == "RHF" else "candidate",
+                    usage="verified" if meta.get("fmo", meta.get("analysis", {})).get("global_status", {}).get("canonical_evidence", {}).get("method") == "RHF" else "candidate",
                     note="Koopmans removal-energy context; virtual affinities remain an explicit approximation, and Kohn-Sham extensions require separate verification.")
                 if kind == "fmo_local":
                     add("dual2005", "Computed Delta f=f+ minus f-", evidence,

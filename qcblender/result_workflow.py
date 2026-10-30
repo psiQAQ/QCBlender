@@ -20,7 +20,26 @@ def import_results(reference, request):
         return import_analysis_fields(reference, request['source'], request['companion_path'], kind,
             density_floor=parameters.get('density_floor', 1e-8), rdg_maxrho=parameters.get('rdg_maxrho', .05))
     data = Dataset(deepcopy(reference.metadata), dict(reference.arrays))
-    if kind == 'property_csv':
+    if kind == 'fmo':
+        from .reactivity import canonical_fchk_evidence, composition_run_evidence, fmo_analysis
+        fchk = request.get('wavefunction_path')
+        if not fchk:
+            asset = next((r for r in reference.metadata.get('evidence_assets', [])
+                          if r['sha256'] == reference.metadata['source']['sha256'] and r['filename'].lower().endswith(('.fchk', '.fch'))), None)
+            if asset and request.get('reference_dataset'):
+                fchk = str(Path(request['reference_dataset']) / asset['path'])
+        if not fchk:
+            raise ValueError('Select the original FCHK to verify canonical orbital provenance')
+        canonical = canonical_fchk_evidence(fchk, request.get('companion_path'))
+        compositions = [t for t in reference.metadata.get('result_sets', []) if t['kind'] == 'orbital_composition']
+        if request.get('source'):
+            compositions = parse_multiwfn(request['source'], 'orbital_composition', reference)
+        receipt = composition_run_evidence(request['receipt_path']) if request.get('receipt_path') else None
+        derived = fmo_analysis(reference, canonical_evidence=canonical, composition_sets=compositions, composition_receipt=receipt)
+        tables = derived.metadata['result_sets']
+        data.metadata['fmo'] = derived.metadata['analysis']
+        data.metadata['canonical_orbitals'] = canonical
+    elif kind == 'property_csv':
         tables = [parse_property_table(request['source'], reference, method=request['method'],
             property_name=parameters['property_name'], unit=parameters['unit'],
             target_kind=parameters.get('target_kind', 'atoms'), atom_index_base=parameters.get('atom_index_base', 1))]
@@ -30,6 +49,26 @@ def import_results(reference, request):
     else:
         tables = parse_multiwfn(request['source'], kind, reference, method=request.get('method'),
                                parameters=parameters, companion_path=request.get('companion_path'))
+    if kind == 'orbital_composition':
+        from .data import orbital_selection
+        for table in tables:
+            for row in table['rows']:
+                target = row.get('target', {})
+                if 'orbitals' not in reference.metadata:
+                    target.pop('orbital', None)
+                    table['diagnostics']['orbital_link'] = 'Unavailable: static reference has no orbital identity'
+                    continue
+                spin = row['spin']
+                info = reference.metadata['orbitals']
+                if (spin == 'restricted') != (info['kind'] == 'restricted' and 'mo_occs_aminusb' not in reference.arrays):
+                    raise ValueError('Native MO spin differs from reference orbitals')
+                orbital = orbital_selection(reference, 'alpha' if spin == 'restricted' else spin, 'EXPLICIT', row['orbital'])
+                occupation = float(reference.arrays['mo_occs'][row['orbital']-1]) if spin == 'restricted' else orbital['occupation']
+                if 'energy' in row and abs(row['energy'] - orbital['energy_hartree']) > 5.1e-7:
+                    raise ValueError('Native MO energy differs from reference orbitals')
+                if 'occupation' in row and abs(row['occupation'] - occupation) > 5.1e-7:
+                    raise ValueError('Native MO occupation differs from reference orbitals')
+            table['reference']['orbital_association'] = 'Source number, spin, printed energy and occupation cross-checked' if 'orbitals' in reference.metadata else 'Unavailable'
     previous = {table['id'] for table in data.metadata.get('result_sets', [])}
     if any(table['id'] in previous for table in tables):
         raise ValueError('This source result is already attached; choose a different result or source view')
@@ -65,7 +104,20 @@ def export_results(request):
     files = {}
     metadata = {'source': data.metadata['source'], 'dataset_manifest_sha256': digest, 'kind': kind}
     plot = None
-    if kind == 'table':
+    if kind == 'citations':
+        from .citations import citation_checklist, citation_bundle
+        datasets = [data]
+        for record in request.get('datasets', []):
+            path = Path(record['dataset'])
+            if path.resolve() == directory.resolve():
+                continue
+            if hashlib.sha256((path / 'manifest.json').read_bytes()).hexdigest() != record['dataset_sha256']:
+                raise ValueError('A project source changed before citation export')
+            datasets.append(load_dataset(path))
+        checklist = citation_checklist(datasets)
+        files.update(citation_bundle(checklist))
+        metadata['project_sources'] = [d.metadata['source'] for d in datasets]
+    elif kind == 'table':
         table = next((t for t in result_sets(data) if t['id'] == request['table_id']), None)
         if table is None:
             raise ValueError('Selected result table is no longer available')

@@ -76,3 +76,28 @@ class ResultWorkflowTests(unittest.TestCase):
         ET.parse(output / 'plot.svg')
         with self.assertRaisesRegex(ValueError, 'changed after'):
             export_results(dict(dataset=str(root / 'dataset'), dataset_sha256='bad', output_directory=str(root)))
+
+    def test_mo_link_rejects_a_different_calculation(self):
+        reference = read_source(PUBLIC / 'gaussian-v2/P03/water-dimer.fchk')
+        reference.arrays['mo_energies'] = reference.arrays['mo_energies'] + 1
+        with self.assertRaisesRegex(ValueError, 'MO energy differs'):
+            import_results(reference, dict(kind='orbital_composition', source=str(PUBLIC / 'analysis-v1/mo/stdout.log')))
+
+    def test_fmo_and_citations_keep_source_and_local_identity(self):
+        root = self.directory()
+        fchk = PUBLIC / 'gaussian-v2/P03/water-dimer.fchk'
+        mo = PUBLIC / 'analysis-v1/mo/stdout.log'
+        receipt = PUBLIC / 'analysis-v1/mo/run.json'
+        data = import_results(read_source(fchk), dict(kind='fmo', wavefunction_path=str(fchk),
+            companion_path=str(fchk.with_suffix('.log')), source=str(mo), receipt_path=str(receipt)))
+        self.assertEqual(data.metadata['fmo']['local_status']['status'], 'available')
+        self.assertEqual(len(data.metadata['result_sets'][-1]['rows']), 6)
+        self.assertIn('mo_coeffs', data.arrays)
+        preserve_evidence(data, [fchk, fchk.with_suffix('.log'), mo, receipt], root / 'dataset')
+        save_dataset(data, root / 'dataset')
+        digest = hashlib.sha256((root / 'dataset/manifest.json').read_bytes()).hexdigest()
+        exported = export_results(dict(dataset=str(root / 'dataset'), dataset_sha256=digest,
+            kind='citations', output_directory=str(root)))
+        checklist = json.loads((Path(exported['output_directory']) / 'citations-checklist.json').read_text(encoding='utf-8'))
+        self.assertEqual(next(e for e in checklist['entries'] if e['id']=='koopmans1934')['status'], 'verified')
+        self.assertTrue((Path(exported['output_directory']) / 'references.ris').is_file())

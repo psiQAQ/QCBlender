@@ -25,8 +25,8 @@ def set_step(obj, data, step):
     from .annotations import prepare_annotations, apply_annotations
     from .association import prepare_association_invalidation, apply_association_invalidation
     current_geometry(obj, data)
-    if obj.data.users > 1:
-        raise ValueError('Optimization step changes require an independent atom mesh; make Object Data single-user first')
+    from .geometry import writable_atom_mesh
+    writable_atom_mesh(obj)
     trajectory = data.metadata['optimization']
     if not 1 <= step <= len(trajectory['steps']):
         raise ValueError('Optimization step is outside the imported trajectory')

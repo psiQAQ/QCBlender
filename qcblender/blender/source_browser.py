@@ -87,6 +87,8 @@ def refresh_loaded_sources(_unused=None):
 
 
 def source_object(obj):
+    if obj.get('qc_view_kind') == 'vdw_shell' and obj.parent and obj.parent.get('qc_view_kind') == 'atoms':
+        return obj.parent
     if not obj.get('qc_dataset') and (obj.get('qc_view_kind') in ('spectrum', 'dipole') or 'qc_annotation' in obj):
         if obj.parent and obj.parent.get('qc_view_kind') == 'atoms':
             return obj.parent

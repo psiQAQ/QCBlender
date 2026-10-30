@@ -26,11 +26,17 @@ def sync_chart_children(obj):
         parts = (part for carrier in carriers for part in
                  (carrier, *(child for child in carrier.children if child.get('qc_contour_label'))))
     elif kind == 'atoms':
-        parts = (child for child in obj.children if child.get('qc_annotation'))
+        parts = [child for child in obj.children if child.get('qc_annotation')]
+        for marker in obj.children:
+            if marker.get('qc_result_focus') or marker.get('qc_result_pin'):
+                parts.extend([marker, *(child for child in marker.children if child.get('qc_result_label'))])
     elif kind == 'analysis':
-        markers = (child for child in obj.children if child.get('qc_result_focus'))
-        parts = (part for marker in markers for part in
-                 (marker, *(child for child in marker.children if child.get('qc_result_label'))))
+        if obj.get('qc_result_focus') or obj.get('qc_result_pin'):
+            parts = [child for child in obj.children if child.get('qc_result_label')]
+        else:
+            markers = (child for child in obj.children if child.get('qc_result_focus') or child.get('qc_result_pin'))
+            parts = (part for marker in markers for part in
+                     (marker, *(child for child in marker.children if child.get('qc_result_label'))))
     else:
         return
     for part in parts:
@@ -175,7 +181,7 @@ def copy_layer(source, collection):
     try:
         copy_annotations(source, obj, collection)
         for child in source.children:
-            if child.get('qc_result_focus') or child.get('qc_result_label'):
+            if child.get('qc_result_focus') or child.get('qc_result_pin') or child.get('qc_result_label'):
                 copied = copy_layer(child, collection)
                 copied.parent = obj
                 copied.hide_set(child.hide_get())
@@ -191,7 +197,7 @@ def copy_layer(source, collection):
 
 def cleanup_result_children(obj):
     for child in tuple(obj.children):
-        if not (child.get('qc_result_focus') or child.get('qc_result_label')):
+        if not (child.get('qc_result_focus') or child.get('qc_result_pin') or child.get('qc_result_label')):
             continue
         cleanup_result_children(child)
         for attached in tuple(child.children):

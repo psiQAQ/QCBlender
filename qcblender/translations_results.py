@@ -1,5 +1,18 @@
 """Scientific result and display workflows."""
 MESSAGES = {
+    'Arrange Labels for Current View Once': '按当前视角整理标签一次',
+    'Current viewport': '当前视口',
+    'Scene camera': '场景相机',
+    'Source, parameters and quality': '来源、参数与质量',
+    'Frozen-Frontier Reactivity': '冻结前线轨道反应性',
+    'Original FCHK (saved source used if empty)': '原始 FCHK（留空使用工程保存的原件）',
+    'Matching Gaussian SCF log': '同一次计算的 Gaussian SCF 日志',
+    'Hirshfeld HOMO/LUMO log (optional)': 'Hirshfeld HOMO/LUMO 组成日志（可选）',
+    'Multiwfn input/output receipt (run.json)': 'Multiwfn 输入输出身份记录（run.json）',
+    'Closed-shell canonical orbitals only; degenerate frontiers are unavailable': '仅支持闭壳层正则轨道；前线简并时不计算',
+    'Frozen orbitals, not relaxed N+/-1 Fukui calculations; eta=I-A': '冻结轨道近似；未进行 N±1 松弛计算；η=I−A',
+    'Project citation checklist / BibTeX / RIS': '工程文献核对单 / BibTeX / RIS',
+    'All bound project sources; verified entries only in BibTeX/RIS': '汇总工程绑定来源；BibTeX/RIS 仅包含已核对条目',
     'Import Gaussian / ORCA / Cube / XYZ': '导入 Gaussian / ORCA / Cube / XYZ',
     'HESS paired OUT (optional)': 'HESS 配套 OUT（可选）',
     'Choose Calculation': '选择计算段',
