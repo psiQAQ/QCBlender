@@ -136,12 +136,12 @@ def result_sets(data):
     result = list(meta.get('result_sets', []))
     ids = {table['id'] for table in result}
 
-    def add(id, kind, title, columns, rows, method=None, parameters=None):
+    def add(id, kind, title, columns, rows, method=None, parameters=None, source=None):
         if id in ids or not rows:
             return
         result.append(make_result_set(id=id, kind=kind, title=title,
             method=str(method or meta.get('method') or kind), columns=columns, rows=rows,
-            source=meta.get('source', {}), parameters=parameters))
+            source=source or meta.get('source', {}), parameters=parameters))
         ids.add(id)
 
     if 'orbitals' in meta and 'mo_occs' in arrays:
@@ -176,18 +176,30 @@ def result_sets(data):
             [dict(id=str(i+1), atom=i+1, value=float(v), target={'atoms':[i]}) for i,v in enumerate(values)], prop['method'])
     if 'mode_frequencies' in arrays:
         intensity = arrays.get('mode_ir_intensities')
+        numbers = meta.get('modes', {}).get('source_numbers', arrays.get('mode_source_numbers', range(1, len(arrays['mode_frequencies']) + 1)))
         add('native:modes', 'modes', 'Vibrational modes',
-            _columns(('mode','Mode','1-based'),('frequency','Frequency','cm^-1'),
+            _columns(('mode','Source mode','native numbering'),('frequency','Frequency','cm^-1'),
                      ('intensity','IR intensity',meta.get('modes',{}).get('ir_unit','unknown'))),
-            [dict(id=str(i+1), mode=i+1, frequency=float(v), intensity=None if intensity is None else float(intensity[i]))
+            [dict(id=str(numbers[i]), mode=int(numbers[i]), frequency=float(v), intensity=None if intensity is None else float(intensity[i]), target={'mode_index':i})
              for i,v in enumerate(arrays['mode_frequencies'])])
+    for index, native in enumerate(meta.get('orca_spectra', [])):
+        rows = []
+        numbers = list(meta.get('modes', {}).get('source_numbers', []))
+        columns = _columns(('source_number', 'Source mode', 'native numbering')) + [dict(c, label=c['key']) for c in native['columns']]
+        for raw in native['rows']:
+            row = dict(raw, id=str(raw['source_number']))
+            if raw['source_number'] in numbers:
+                row['target'] = {'mode_index': numbers.index(raw['source_number'])}
+            rows.append(row)
+        add(f'native:orca-spectrum:{index}', native['kind'], 'ORCA ' + native['kind'].upper() + ' raw values',
+            columns, rows, method='ORCA printed spectrum', parameters={k:v for k,v in native.items() if k not in ('rows','columns')}, source=native['source'])
     energies = meta.get('energies', [])
     if energies:
         add('native:energies', 'calculation', 'Energy records',
             _columns(('label','Quantity',''),('value','Energy','hartree'),('role','Role',''),('job','Job','')),
             [dict(id=str(row.get('id',i)), label=row.get('raw_label',row.get('kind','energy')),
                   value=row.get('value_hartree'), role=row.get('role',''), job=str(row.get('job_id','')))
-             for i,row in enumerate(energies)])
+             for i,row in enumerate(energies)], source=energies[0].get('source'))
     thermo = meta.get('thermochemistry', [])
     if thermo:
         rows = []
@@ -197,12 +209,12 @@ def result_sets(data):
                 if key in record:
                     rows.append(dict(id=f'{i}:{key}', quantity=key, value=record[key], unit=unit, job=str(record.get('job_id',''))))
         add('native:thermochemistry','calculation','Thermochemistry',
-            _columns(('quantity','Quantity',''),('value','Value','see unit'),('unit','Unit',''),('job','Job','')), rows)
+            _columns(('quantity','Quantity',''),('value','Value','see unit'),('unit','Unit',''),('job','Job','')), rows, source=thermo[0].get('source'))
     if 'dipole' in meta:
         values = arrays[meta['dipole']['array']]
         add('native:dipole','calculation','Dipole moment',
             _columns(('component','Component',''),('value','Dipole',meta['dipole']['unit'])),
-            [dict(id=str(i),component=c,value=float(v)) for i,(c,v) in enumerate(zip(('X','Y','Z','Magnitude'),[*values, np.linalg.norm(values)]))])
+            [dict(id=str(i),component=c,value=float(v)) for i,(c,v) in enumerate(zip(('X','Y','Z','Magnitude'),[*values, np.linalg.norm(values)]))], source=meta['dipole'].get('source'))
     analysis = meta.get('analysis', {})
     kind = analysis.get('kind')
     if kind in ('ESP','AIM'):

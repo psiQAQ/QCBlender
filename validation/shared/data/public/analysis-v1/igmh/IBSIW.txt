@@ -1,0 +1,20 @@
+ Sum of related IBSIW for each atom in fragment  1
+ Atom    2 :    2.134255
+ Atom    1 :    0.402079
+ Atom    3 :    0.073810
+
+ Sum of related IBSIW for each atom in fragment  2
+ Atom    4 :    1.858943
+ Atom    5 :    0.375602
+ Atom    6 :    0.375600
+
+ IBSIW index (zero terms are not shown)
+    2    4 :    1.532488
+    2    5 :    0.300884
+    2    6 :    0.300883
+    1    4 :    0.277455
+    1    5 :    0.062312
+    1    6 :    0.062312
+    3    4 :    0.049000
+    3    5 :    0.012405
+    3    6 :    0.012405

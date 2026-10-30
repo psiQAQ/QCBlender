@@ -297,12 +297,13 @@ class QCBLENDER_OT_check_runtime(AsyncOperation, bpy.types.Operator):
 
 class QCBLENDER_OT_import(AsyncOperation, bpy.types.Operator, ImportHelper):
     bl_idname = 'qcblender.import_calculation'
-    bl_label = 'Import Gaussian / Cube / XYZ'
+    bl_label = 'Import Gaussian / ORCA / Cube / XYZ'
     bl_description = 'Import Gaussian FCHK, Log or Out, Cube, or XYZ scientific data and create QC views; Gaussian logs require an explicit calculation selection'
     bl_options = {'REGISTER', 'UNDO'}
     filename_ext = '.fchk'
-    filter_glob: StringProperty(default='*.fchk;*.fch;*.cube;*.cub;*.log;*.out;*.xyz', options={'HIDDEN'})
-    job_number: IntProperty(name='Gaussian Log job number', default=1, min=1)
+    filter_glob: StringProperty(default='*.fchk;*.fch;*.cube;*.cub;*.log;*.out;*.hess;*.xyz', options={'HIDDEN'})
+    job_number: IntProperty(name='Calculation number', default=1, min=1)
+    companion_path: StringProperty(name='HESS paired OUT (optional)', subtype='FILE_PATH')
     source_sha256: StringProperty(options={'HIDDEN'})
 
     def invoke(self, context, event):
@@ -316,7 +317,8 @@ class QCBLENDER_OT_import(AsyncOperation, bpy.types.Operator, ImportHelper):
         self._inspecting = getattr(self, '_preview_gui', False) and Path(self.filepath).suffix.lower() in ('.log', '.out')
         return Job('inspect_source' if self._inspecting else 'import',
                    source=str(Path(self.filepath).resolve(strict=True)), job_index=self.job_number - 1,
-                   source_sha256=self.source_sha256)
+                   source_sha256=self.source_sha256,
+                   companion_path=bpy.path.abspath(self.companion_path) if self.companion_path else None)
 
     def accept(self, context, report):
         from .views import atom_view, field_view
@@ -357,7 +359,7 @@ def job_choices(self, context):
 
 class QCBLENDER_OT_choose_log_job(bpy.types.Operator):
     bl_idname = 'qcblender.choose_log_job'
-    bl_label = 'Choose Gaussian Calculation'
+    bl_label = 'Choose Calculation'
     bl_description = 'Import the selected Gaussian log calculation with its own status and recorded geometry; geometry is not inherited from another calculation'
     filepath: StringProperty(options={'HIDDEN'})
     summary: StringProperty(options={'HIDDEN'})

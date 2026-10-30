@@ -78,6 +78,8 @@ class QCBLENDER_OT_irc_step(bpy.types.Operator):
         from .mayer import prepare_update, apply_update
         root = context.object if context.object.get('qc_irc') else context.object.parent
         try:
+            if root.get('qc_display_only'):
+                raise ValueError('Static display snapshots cannot change path frames')
             data = load_dataset(bpy.path.abspath(root['qc_dataset']))
             current_geometry(root, data)
             if root.data.users > 1:

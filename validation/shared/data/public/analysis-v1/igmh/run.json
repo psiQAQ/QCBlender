@@ -1,0 +1,58 @@
+{
+  "executable_sha256": "64d9660cf859a94882a3df80d840cef8f80493e402b32993cc0cea068ca35421",
+  "input_sha256": "7fbebe3926aad70d68b1c6f3c8bd4a718cd99e7c708191d6424d25485acbd527",
+  "input_filename": "water-dimer.fchk",
+  "commands": [
+    "20",
+    "11",
+    "2",
+    "1-3",
+    "4-6",
+    "-10",
+    "6",
+    "1",
+    "6",
+    "2",
+    "n",
+    "0",
+    "0",
+    "q"
+  ],
+  "settings": {
+    "nthreads": "4",
+    "isilent": "1"
+  },
+  "pid": 21244,
+  "returncode": 0,
+  "seconds": 0.2848659999726806,
+  "outputs": {
+    "atmdg.txt": {
+      "sha256": "45feac093498382d0c30b69934814f41b5b853e16ae0df3ae8d260468a25f34d",
+      "bytes": 884
+    },
+    "IBSIW.txt": {
+      "sha256": "84b2e40520a8cff17398f527cce7d32c105dccd3fcb90e850e461e67091a5167",
+      "bytes": 539
+    },
+    "settings.ini": {
+      "sha256": "c519f1549a9d6b0230166233f4a1323fa8d6e3f8e6530d1b4d27b660f8224326",
+      "bytes": 21350
+    },
+    "stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stdin.txt": {
+      "sha256": "0ea4b7d66c95a1a9f624b8d2a451e118136fe49af6867f3ea0e4071d6bba21d6",
+      "bytes": 36
+    },
+    "stdout.log": {
+      "sha256": "5f99dced8a581a21d86189165a56ef6c57f7098777e45c4561a450ac7edd920e",
+      "bytes": 29556
+    },
+    "water-dimer.fchk": {
+      "sha256": "7fbebe3926aad70d68b1c6f3c8bd4a718cd99e7c708191d6424d25485acbd527",
+      "bytes": 136482
+    }
+  }
+}
