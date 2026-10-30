@@ -25,9 +25,12 @@ def select_mode(settings, context):
     if attr is None:
         attr = obj.data.attributes.new('qc_mode_displacement', 'FLOAT_VECTOR', 'POINT')
     attr.data.foreach_set('vector', displacement.ravel())
-    obj['qc_mode_source_number'] = index + 1
+    from ..geometry_comparison import mode_identity
+    identity = mode_identity(data, index)
+    obj['qc_mode_index'] = index
+    obj['qc_mode_source_number'] = identity['source_number']
     obj['qc_mode_frequency_cm-1'] = float(data.arrays['mode_frequencies'][index])
-    if 'mode_ir_intensities' in data.arrays:
+    if 'mode_ir_intensities' in data.arrays and data.metadata['modes'].get('ir_unit') == 'km/mol':
         obj['qc_mode_ir_km_mol'] = float(data.arrays['mode_ir_intensities'][index])
     elif 'qc_mode_ir_km_mol' in obj:
         del obj['qc_mode_ir_km_mol']
@@ -85,10 +88,11 @@ def setup_properties(obj, data):
     frequencies = data.arrays['mode_frequencies']
     ir = data.arrays.get('mode_ir_intensities')
     for index, frequency in enumerate(frequencies):
+        from ..geometry_comparison import mode_identity
         item = settings.modes.add()
-        item.label = f'{index+1}: {frequency:.4f} cm^-1'
+        item.label = f"{mode_identity(data, index)['source_number']}: {frequency:.4f} cm^-1"
         if ir is not None:
-            item.label += f' | IR {ir[index]:.4f} km/mol'
+            item.label += f" | IR {ir[index]:.4f} {data.metadata['modes'].get('ir_unit', 'unknown')}"
         if frequency < 0:
             item.label += ' (imaginary)'
     add_animation_nodes(obj)

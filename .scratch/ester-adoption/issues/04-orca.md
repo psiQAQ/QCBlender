@@ -1,7 +1,7 @@
 # ORCA OUT/HESS
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 ## Goal
@@ -28,7 +28,7 @@ Blocked by: none
 - Passed（错误边界）：缺矩阵/缺节、缺 IR 行、未知单位/版本、原子顺序/坐标/频率不匹配、无显式几何的后续作业、不完整/失败状态、Dataset 保存重读。
 - Not Run：现代 HESS 配对（缺真实输入）；GUI、候选安装、最终打包/冷重开由主 Agent 串行整合验收；独立人工科研验收未执行。
 
-任务保留 claimed，待共享接入与适用产品验证后由主 Agent 更新 resolved。
+主 Agent 更新公共接口后复跑16项测试通过；收据保全到主仓库 validation/agent/reports/2026-10-31/ester-adoption/orca/5/。本任务解析与真实来源范围 resolved；共享入口和GUI产品验收在07/10继续，现代HESS与人工科研状态不变。
 
 ## Comments
 

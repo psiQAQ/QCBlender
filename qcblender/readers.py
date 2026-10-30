@@ -121,7 +121,23 @@ def wavefunction(data):
                                        occs_aminusb=arrays.get('mo_occs_aminusb')))
 
 
-def read_source(path, job_index=0):
+def inspect_source(path, include_nbo=False):
+    path = Path(path)
+    if path.stat().st_size > 512 * 1024**2:
+        raise MemoryError('Source exceeds the current 512 MiB import limit')
+    with path.open('rb') as stream:
+        header = stream.read(131072).decode('utf-8', errors='replace')
+    if 'O   R   C   A' in header or re.search(r'Program Version\s+\d', header):
+        from .orca_results import inspect_out
+        report = inspect_out(path)
+        for job in report['jobs']:
+            job['route'] = 'ORCA ' + str(job.get('version') or 'version unknown')
+        return report
+    from .gaussian_log import inspect_log
+    return inspect_log(path, include_nbo=include_nbo)
+
+
+def read_source(path, job_index=0, companion_path=None):
     path = Path(path)
     if path.stat().st_size > 512 * 1024**2:
         raise MemoryError('Source exceeds the current 512 MiB import limit')
@@ -131,8 +147,21 @@ def read_source(path, job_index=0):
         from .cube import read_cube
         return read_cube(path)
     if path.suffix.lower() in ('.log', '.out'):
+        report = inspect_source(path)
+        if report['source']['format'] == 'orca-out':
+            from .orca_results import read_out
+            return read_out(path, job_index)
         from .gaussian_log import read_log
-        return read_log(path, job_index)
+        from .gaussian_raman import attach_gaussian_raman, raman_result_set
+        data = read_log(path, job_index)
+        if 'mode_frequencies' in data.arrays:
+            attach_gaussian_raman(data, path)
+            if data.metadata.get('modes', {}).get('raman_records'):
+                data.metadata.setdefault('result_sets', []).append(raman_result_set(data))
+        return data
+    if path.suffix.lower() == '.hess':
+        from .orca_results import read_hess
+        return read_hess(path, out_path=companion_path, job_index=job_index)
     if path.suffix.lower() == '.xyz':
         from .xyz import read_xyz
         return read_xyz(path)

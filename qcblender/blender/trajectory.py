@@ -24,6 +24,8 @@ def set_frame(obj, data, frame):
     from ..readers import infer_bonds
     from .geometry import current_geometry
     from .annotations import prepare_annotations, apply_annotations
+    if obj.get('qc_comparison_snapshot'):
+        raise ValueError('Keyframe display copies retain a fixed source frame; create another copy to choose a different frame')
     current_geometry(obj, data)
     positions, record = scientific_geometry(data, 'trajectory', frame)
     record['dataset_sha256'] = obj['qc_dataset_sha256']
