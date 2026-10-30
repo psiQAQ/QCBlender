@@ -113,6 +113,12 @@ class OrcaResults(unittest.TestCase):
         self.assertEqual(hess.metadata['source_coordinate_unit'], 'bohr')
         self.assertEqual(hess.metadata['paired_output']['sha256'], out.metadata['source']['sha256'])
         self.assertEqual(hess.metadata['charge'], -1)
+        out_sha = out.metadata['source']['sha256']
+        for record in hess.metadata['energies'] + hess.metadata['charges'] + hess.metadata['thermochemistry']:
+            self.assertEqual(record['source']['sha256'], out_sha)
+        self.assertEqual(hess.metadata['dipole']['source']['sha256'], out_sha)
+        self.assertEqual(hess.metadata['modes']['evidence']['source']['sha256'], hess.metadata['source']['sha256'])
+        self.assertEqual(hess.metadata['orca_spectra'][0]['source']['sha256'], hess.metadata['source']['sha256'])
         np.testing.assert_equal(hess.arrays['dipole'], [5.77764, .01102, -.08198])
         for d in [out, hess]:
             self.assertNotIn('mode_ir_intensities', d.arrays)

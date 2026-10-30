@@ -89,7 +89,11 @@ def inspect_out(path):
     lines = _lines(path)
     if not any('O   R   C   A' in s or re.search(r'Program Version\s+\d', s) for s in lines):
         raise ValueError('Not a recognized ORCA output')
-    return {'source': source_record(path, 'orca-out', PARSER), 'jobs': _jobs(lines)}
+    source, jobs = source_record(path, 'orca-out', PARSER), _jobs(lines)
+    for job in jobs:
+        for energy in job['energies']:
+            energy['source'] = source
+    return {'source': source, 'jobs': jobs}
 
 
 def _element(symbol):
@@ -224,6 +228,7 @@ def _out_spectra(data, lines, start_line):
             row.update(zip(keys, row.pop('values')))
         table = {'kind': kind, 'columns': [{'key': k, 'unit': u} for k, u in zip(keys, units)],
                  'rows': rows, 'header': joined, 'line_start': start_line + i,
+                 'source': data.metadata['source'],
                  'unit_note': 'unknown means the printed source does not declare this unit'}
         if unit_evidence:
             table['unit_evidence'] = unit_evidence
@@ -316,6 +321,12 @@ def read_out(path, job_index=0):
                 metadata['atomic_mass_unit'] = 'u'
     _properties(data, property_lines, property_start)
     _out_spectra(data, property_lines, property_start)
+    for record in metadata['energies'] + metadata['charges'] + metadata['thermochemistry']:
+        record['source'] = metadata['source']
+    if 'dipole' in metadata:
+        metadata['dipole']['source'] = metadata['source']
+    if 'modes' in metadata:
+        metadata['modes']['evidence']['source'] = metadata['source']
     data.validate()
     infer_bonds(data)
     return data
@@ -460,7 +471,7 @@ def read_hess(path, out_path=None, job_index=0):
                 'program': 'ORCA', 'program_version': None}
     data = Dataset(metadata, arrays)
     convention = 'ORCA native HESS normal coordinates; preserved without further mass weighting (paired 4.0.1.2 OUT convention verified)'
-    _set_modes(data, frequencies, native, ids, convention, {'section': '$normal_modes', 'line_start': sections['$normal_modes']['line_start']})
+    _set_modes(data, frequencies, native, ids, convention, {'section': '$normal_modes', 'line_start': sections['$normal_modes']['line_start'], 'source': metadata['source']})
     spectra = []
     for section, kind in [('$ir_spectrum', 'ir'), ('$raman_spectrum', 'raman')]:
         if section not in sections:
@@ -479,6 +490,7 @@ def read_hess(path, out_path=None, job_index=0):
             records.append(dict(zip(keys, values), source_number=number, raw_line=row))
         spectra.append({'kind': kind, 'columns': [{'key': k, 'unit': 'cm^-1' if k == 'frequency' else 'dimensionless' if k == 'depolarization' else 'unknown'} for k in keys],
                         'rows': records, 'section': section, 'line_start': sections[section]['line_start'],
+                        'source': metadata['source'],
                         'unit_note': 'legacy HESS supplies no explicit intensity/activity units'})
     metadata['orca_spectra'] = spectra
     _spectrum_arrays(data, spectra)
