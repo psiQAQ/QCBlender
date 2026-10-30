@@ -32,6 +32,8 @@ def copy_dataset(source, project_root):
         candidate.mkdir()
         assets = {a['path']: resolve_asset(source, a['path']) for a in manifest['arrays'].values()}
         assets.update({f.get('vdb', 'field.vdb'): volume_cache(source, f) for f in data.metadata.get('fields', [])})
+        from .evidence import evidence_assets
+        assets.update(evidence_assets(data, source))
         for name, original in assets.items():
             target = candidate / name
             if not target.resolve().is_relative_to(candidate.resolve()):
@@ -66,6 +68,7 @@ def archive_project(blend_path, archive_path):
             volume_cache(dataset, scalar)
         paths = ['manifest.json'] + [a['path'] for a in metadata['arrays'].values()]
         paths += [f.get('vdb', 'field.vdb') for f in metadata['metadata'].get('fields', [])]
+        paths += [r['path'] for r in metadata['metadata'].get('evidence_assets', [])]
         for name in paths:
             path = filesystem_path(resolve_asset(dataset, name))
             members[path] = data_root.name + '/' + path.relative_to(data_root).as_posix()
