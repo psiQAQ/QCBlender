@@ -1,5 +1,6 @@
 """Timer-driven original XYZ frames; runtime playback never resumes on reopen."""
 import bpy
+import time
 from bpy.app.handlers import persistent
 from bpy.props import BoolProperty, IntProperty
 
@@ -87,6 +88,7 @@ class QCBLENDER_OT_xyz_play(bpy.types.Operator):
             if self._obj['qc_trajectory_frame'] == self._count:
                 set_frame(self._obj, self._data, 1)
             self._timer = self._wm.event_timer_add(1 / self.fps, window=context.window)
+            self._next_tick = time.monotonic() + 1 / self.fps
             self._obj['qc_playback_fps'], self._obj['qc_playback_loop'] = self.fps, self.loop
             self._obj['qc_playback_status'] = 'playing'
             self._obj['qc_playback_message'] = 'Original frame order; display rate only, no physical time'
@@ -104,8 +106,11 @@ class QCBLENDER_OT_xyz_play(bpy.types.Operator):
         if event.type == 'ESC':
             self.stop('Stopped by Escape; source frame preserved')
             return {'CANCELLED'}
-        if event.type != 'TIMER' or event.timer != self._timer:
+        # Blender Event has no timer identity. Other modal timers may wake us;
+        # enforce this player's own cadence without skipping original frames.
+        if event.type != 'TIMER' or time.monotonic() < self._next_tick:
             return {'PASS_THROUGH'}
+        self._next_tick = time.monotonic() + 1 / self.fps
         try:
             if self._obj.mode != 'OBJECT' or self._obj.name not in context.scene.objects:
                 raise ValueError('Playback target left the scene or Object mode')

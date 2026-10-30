@@ -11,6 +11,7 @@ from unittest.mock import patch
 import uuid
 
 from qcblender.output_presets import output_plan
+from qcblender.geometry_comparison import next_raw_frame
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,6 +136,28 @@ class MediaExportTests(unittest.TestCase):
         namespace['reset_loaded_playback']()
         self.assertEqual(obj['qc_playback_status'], 'stopped')
         self.assertEqual(obj['qc_trajectory_frame'], 2)
+
+    def test_native_timer_events_need_no_identity_and_cannot_accelerate_playback(self):
+        tree = ast.parse((ROOT / 'qcblender/blender/trajectory_playback.py').read_text(encoding='utf-8'))
+        operator = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'QCBLENDER_OT_xyz_play')
+        modal = next(node for node in operator.body if isinstance(node, ast.FunctionDef) and node.name == 'modal')
+        clock = SimpleNamespace(now=0., monotonic=lambda: clock.now)
+        obj = Annotation(qc_trajectory_frame=1)
+        obj.name, obj.mode = 'XYZ', 'OBJECT'
+        player = SimpleNamespace(_timer=object(), _next_tick=.5, fps=2, _obj=obj, _data=None, _count=3, loop=False)
+        player.stop = lambda reason: setattr(player, '_timer', None)
+        namespace = dict(time=clock, next_raw_frame=next_raw_frame,
+                         set_frame=lambda obj, data, frame: obj.update(qc_trajectory_frame=frame))
+        exec(compile(ast.Module(body=[modal], type_ignores=[]), 'native_playback_modal', 'exec'), namespace)
+        context = SimpleNamespace(scene=SimpleNamespace(objects={'XYZ': obj}), screen=SimpleNamespace(areas=[]))
+        event = SimpleNamespace(type='TIMER')
+        for instant, expected in ((.1, 1), (.5, 2), (.6, 2), (1., 3)):
+            clock.now = instant
+            self.assertEqual(namespace['modal'](player, context, event), {'PASS_THROUGH'})
+            self.assertEqual(obj['qc_trajectory_frame'], expected)
+        clock.now = 1.5
+        self.assertEqual(namespace['modal'](player, context, event), {'FINISHED'})
+        self.assertIsNone(player._timer)
 
 
 if __name__ == '__main__':
