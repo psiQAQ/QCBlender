@@ -4,12 +4,15 @@ from io import StringIO
 
 
 def spectrum_plot(result):
-    """Use computed density plus source sticks; raw values stay in peak CSV."""
+    """Plot computed density; original values and mode flags stay in peak CSV."""
     raman = result['kind'] == 'raman'
     # The full dimensional formula and omitted prefactor remain in metadata;
     # a compact axis label keeps the exported figure readable.
     unit = 'relative weight / cm^-1' if raman else result['y_unit']
-    return {'title': 'Raman (non-resonant Stokes)' if raman else 'IR spectrum',
+    title = 'Raman (non-resonant Stokes)' if raman else 'IR spectrum'
+    if not raman and any(p['imaginary'] for p in result['peaks']):
+        title += ' (negative = imaginary modes)'
+    return {'title': title,
             'x_label': 'Raman shift' if raman else 'Wavenumber', 'x_unit': 'cm^-1',
             'y_label': 'Stokes density' if raman else 'IR density', 'y_unit': unit,
             'reverse_x': True, 'parameters': result['parameters'], 'series': [{'kind': 'line', 'label': result['parameters']['line_shape'] +
@@ -22,7 +25,7 @@ def spectrum_csv(result, *, peaks=False):
     stream = StringIO(newline='')
     writer = csv.writer(stream, lineterminator='\n')
     if peaks:
-        keys = ['id', 'source_number', 'mode_index', 'frequency_cm1', 'display_frequency_cm1',
+        keys = ['id', 'source_number', 'mode_index', 'frequency_cm1', 'display_frequency_cm1', 'imaginary',
                 'source_value', 'source_unit', 'strength', 'excluded_reason', 'depolarization_p', 'depolarization_u', 'depolarization']
         writer.writerow(keys + ['strength_unit'])
         for row in result['peaks']:
@@ -42,7 +45,7 @@ def result_set_plot(table, x_key, y_key, *, kind='line', categorical=False):
     """
     columns = {c['key']: c for c in table['columns']}
     xcol, ycol = columns[x_key], columns[y_key]
-    if not xcol.get('unit') or not ycol.get('unit'):
+    if (not categorical and not xcol.get('unit')) or not ycol.get('unit'):
         raise ValueError('Plot columns require explicit units')
     rows = table['rows']
     x = list(range(1, len(rows) + 1)) if categorical else [r.get(x_key) for r in rows]

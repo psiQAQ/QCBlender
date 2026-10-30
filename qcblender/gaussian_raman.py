@@ -16,7 +16,7 @@ def parse_raman(lines, start_line=1):
     A repeated analysis (mode numbering restarts) is rejected rather than
     associated with an arbitrary geometry. Printed mode numbers are retained.
     """
-    records, current = [], []
+    records, current, seen_fields = [], [], set()
     unit_declared = any('activities (A**4/AMU)' in line for line in lines)
     for index, line in enumerate(lines):
         if re.match(r'\s*Frequencies\s+--', line):
@@ -34,6 +34,7 @@ def parse_raman(lines, start_line=1):
                     or any(n in {r['source_number'] for r in records} for n in numbers)):
                 raise ValueError('Repeated/invalid Gaussian frequency analysis; select an unambiguous job')
             current = []
+            seen_fields = set()
             for number, token in zip(numbers, tokens):
                 record = {'id': f'mode:{number}', 'source_number': number,
                           'frequency_cm1': float(token.replace('D', 'E').replace('d', 'e')),
@@ -48,6 +49,9 @@ def parse_raman(lines, start_line=1):
                 continue
             if not current:
                 raise ValueError('Gaussian Raman row precedes mode frequencies')
+            if field in seen_fields:
+                raise ValueError('Repeated Gaussian Raman field requires explicit response selection')
+            seen_fields.add(field)
             tokens = line.split('--', 1)[1].split()
             if len(tokens) != len(current):
                 raise ValueError('Gaussian Raman row and printed mode counts disagree')
@@ -134,4 +138,6 @@ def raman_result_set(data):
             ('source_number', 'Source mode', 'dimensionless'), ('frequency_cm1', 'Frequency', 'cm^-1'),
             ('activity', 'Raman activity', 'angstrom^4/amu'), ('depolarization_p', 'Depolarization P', 'dimensionless'),
             ('depolarization_u', 'Depolarization U', 'dimensionless')]], rows=rows,
-        evidence={'records': [{'id': r['id'], 'lines': r['evidence']} for r in records]})
+        parameters={'response': modes.get('raman_response', 'unknown')},
+        evidence={'records': [{'id': r['id'], 'lines': r['evidence']} for r in records],
+                  'response': modes.get('raman_response_evidence', [])})

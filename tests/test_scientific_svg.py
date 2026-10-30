@@ -66,6 +66,19 @@ class ScientificSVGTests(unittest.TestCase):
             self.assertIsNone(plot['series'][0]['y'][1])
             self.assertIn('source denominator', render_svg(plot))
 
+    def test_categorical_labels_without_physical_units_are_accepted(self):
+        table = {'title': 'Atom contributions', 'method': 'Hirshfeld',
+                 'columns': [{'key': 'atom', 'label': 'Atom', 'unit': ''},
+                             {'key': 'value', 'label': 'Contribution', 'unit': '%'}],
+                 'rows': [{'id': 'a', 'atom': 'O1', 'value': 70}, {'id': 'b', 'atom': 'H2', 'value': 30}]}
+        plot = result_set_plot(table, 'atom', 'value', kind='bar', categorical=True)
+        self.assertIn('O1', render_svg(plot))
+        with self.assertRaises(ValueError):
+            result_set_plot(table, 'atom', 'value', categorical=False)
+        table['columns'][1]['unit'] = ''
+        with self.assertRaises(ValueError):
+            result_set_plot(table, 'atom', 'value', categorical=True)
+
     def test_existing_irc_mayer_profile_and_esp_adapters(self):
         data = Dataset({'analysis': {'area_bins': [{'center': -1, 'area': 3}, {'center': 2, 'area': 4}],
                                     'distribution_center_unit': 'kcal/mol', 'area_unit': 'angstrom^2'},

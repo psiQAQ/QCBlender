@@ -28,12 +28,24 @@ class SpectroscopyTests(unittest.TestCase):
 
     def test_ir_preserves_area_and_imaginary_identity(self):
         data = sample_data()
-        result = spectrum(data, 'ir', {'x_min_cm1': 0, 'x_max_cm1': 3000, 'points': 10001})
-        self.assertAlmostEqual(float(np.trapezoid(result['y'], result['x'])), 30., places=10)
+        result = spectrum(data, 'ir', {'points': 10001})
+        self.assertAlmostEqual(float(np.trapezoid(result['y'], result['x'])), 35., places=10)
         self.assertEqual(result['peaks'][0]['frequency_cm1'], -50)
-        self.assertIsNone(result['peaks'][0]['strength'])
+        self.assertEqual(result['peaks'][0]['strength'], 5.)
+        self.assertTrue(result['peaks'][0]['imaginary'])
+        self.assertLess(result['parameters']['x_min_cm1'], -50)
         self.assertEqual(result['strength_unit'], 'km/mol')
         json.dumps(result, allow_nan=False)
+
+    def test_zero_frequency_excluded_but_negative_ir_peak_broadened(self):
+        data = sample_data()
+        data.arrays['mode_frequencies'][1] = 0
+        result = spectrum(data, 'ir', {'points': 10001})
+        self.assertIsNone(result['peaks'][1]['strength'])
+        self.assertIn('Zero-frequency', result['peaks'][1]['excluded_reason'])
+        x = np.asarray(result['x'])
+        self.assertGreater(result['y'][int(np.argmin(abs(x + 50)))], .25)
+        self.assertEqual(result['diagnostics']['included_peaks'], 2)
 
     def test_stokes_formula_against_independent_scalar_expression(self):
         nu, activity, laser, temperature = 1000, 2, 532, 298.15

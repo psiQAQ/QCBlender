@@ -47,8 +47,9 @@ def stokes_weight(frequency_cm1, activity, laser_nm=532.0, temperature_kelvin=29
 def spectrum(data, kind, parameters=None):
     """Build JSON-ready raw peaks and a sampled spectrum, without normalization.
 
-    Missing/imaginary/non-Stokes peaks stay in ``peaks`` with reasons. Only
-    eligible peaks contribute. Sampling a finite range does not renormalize
+    Missing/zero/non-Stokes peaks stay in ``peaks`` with reasons. Signed IR
+    imaginary peaks contribute on the negative axis and carry a flag; Raman
+    imaginary modes do not undergo Stokes conversion. Sampling does not renormalize
     kernel tails. ``x_min_cm1`` and ``x_max_cm1`` override the default domain.
     """
     kind = str(kind).lower()
@@ -110,8 +111,10 @@ def spectrum(data, kind, parameters=None):
             reason = record.get('missing_reasons', {}).get('activity', 'Source intensity/activity unavailable')
         elif not math.isfinite(float(activity)) or float(activity) < 0:
             raise ValueError('Source intensity/activity must be finite and nonnegative')
-        elif frequency <= 0:
-            reason = 'Imaginary or zero-frequency mode: excluded from real-frequency broadening'
+        elif frequency == 0:
+            reason = 'Zero-frequency mode: excluded from spectral broadening'
+        elif kind == 'raman' and frequency < 0:
+            reason = 'Imaginary mode: non-resonant Stokes conversion is inapplicable'
         elif kind == 'raman' and frequency >= 1e7 / config['laser_nm']:
             reason = 'Mode wavenumber is at or above incident laser wavenumber'
         strength = None if reason else (float(activity) if kind == 'ir' else stokes_weight(
@@ -119,6 +122,7 @@ def spectrum(data, kind, parameters=None):
         peaks.append({'id': f'{kind}:mode:{record.get("source_number", index + 1)}',
                       'mode_index': index, 'source_number': record.get('source_number', index + 1),
                       'frequency_cm1': float(frequency), 'display_frequency_cm1': float(frequency * config['frequency_scale']),
+                      'imaginary': bool(frequency < 0),
                       'source_value': activity, 'source_unit': source_unit, 'strength': strength,
                       'excluded_reason': reason,
                       'depolarization_p': record.get('depolarization_p'),
@@ -129,7 +133,10 @@ def spectrum(data, kind, parameters=None):
         raise ValueError('No eligible peaks for the requested spectrum')
     centers = [p['display_frequency_cm1'] for p in eligible]
     margin = 10 * config['fwhm_cm1']
-    lower = float(config.get('x_min_cm1', max(0, min(centers) - margin)))
+    default_lower = min(centers) - margin
+    if min(centers) >= 0:
+        default_lower = max(0, default_lower)
+    lower = float(config.get('x_min_cm1', default_lower))
     upper = float(config.get('x_max_cm1', max(centers) + margin))
     if not math.isfinite(lower) or not math.isfinite(upper) or lower >= upper:
         raise ValueError('Spectrum domain requires finite x_min_cm1 < x_max_cm1')
@@ -142,7 +149,8 @@ def spectrum(data, kind, parameters=None):
         raise ValueError('Spectrum overflow; choose finite physically meaningful parameters')
     return {'kind': kind, 'x': x.tolist(), 'y': y.tolist(), 'peaks': peaks,
             'x_unit': 'cm^-1', 'strength_unit': strength_unit, 'y_unit': strength_unit + ' / (cm^-1)',
-            'parameters': config, 'model': RAMAN_MODEL if kind == 'raman' else 'IR integrated intensity; unit-area kernel',
+            'parameters': config, 'model': RAMAN_MODEL if kind == 'raman' else
+                'IR integrated intensity; unit-area kernel; negative frequencies mark imaginary modes',
             'model_reference': RAMAN_REFERENCE if kind == 'raman' else None,
             'diagnostics': {'included_peaks': len(eligible), 'excluded_peaks': len(peaks) - len(eligible),
                             'normalization': 'none; finite-domain tails are not renormalized'}}
@@ -154,7 +162,7 @@ def spectrum_result_set(data, result):
     rows = []
     for peak in result['peaks']:
         row = {key: peak[key] for key in ('id', 'source_number', 'frequency_cm1',
-               'display_frequency_cm1', 'source_value', 'strength')}
+               'display_frequency_cm1', 'imaginary', 'source_value', 'strength')}
         row['missing_reasons'] = {}
         for key in ('source_value', 'strength'):
             if row[key] is None:
@@ -167,6 +175,7 @@ def spectrum_result_set(data, result):
         columns=[{'key': k, 'label': label, 'unit': unit} for k, label, unit in [
             ('source_number', 'Source mode', 'dimensionless'), ('frequency_cm1', 'Source frequency', 'cm^-1'),
             ('display_frequency_cm1', 'Display frequency', 'cm^-1'),
+            ('imaginary', 'Imaginary mode', 'dimensionless'),
             ('source_value', 'Original intensity/activity', result['peaks'][0]['source_unit']),
             ('strength', 'Integrated model weight', result['strength_unit'])]], rows=rows,
         parameters=result['parameters'], diagnostics=result['diagnostics'])
