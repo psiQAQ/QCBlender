@@ -1,0 +1,22 @@
+ Atomic delta-g indices of fragment  1 and percentage contributions
+ Atom    2 :    0.099104  (  67.44 % )
+ Atom    1 :    0.038396  (  26.13 % )
+ Atom    3 :    0.009456  (   6.43 % )
+
+ Atomic delta-g indices of fragment  2 and percentage contributions
+ Atom    4 :    0.092436  (  62.90 % )
+ Atom    5 :    0.027260  (  18.55 % )
+ Atom    6 :    0.027260  (  18.55 % )
+
+ Atomic pair delta-g indices and percentage contributions (zero terms are not shown)
+    2    4 :    0.062357  (  42.43 % )
+    1    4 :    0.024383  (  16.59 % )
+    2    5 :    0.018373  (  12.50 % )
+    2    6 :    0.018373  (  12.50 % )
+    1    5 :    0.007007  (   4.77 % )
+    1    6 :    0.007007  (   4.77 % )
+    3    4 :    0.005696  (   3.88 % )
+    3    5 :    0.001880  (   1.28 % )
+    3    6 :    0.001880  (   1.28 % )
+
+ Sum of all atomic pair delta-g indices:    0.146956
