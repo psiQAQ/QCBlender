@@ -66,6 +66,9 @@ class OrcaResults(unittest.TestCase):
                 self.assertEqual(m['thermochemistry'][0]['temperature_kelvin'], 298.15)
                 self.assertEqual(m['thermochemistry'][0]['pressure_atm'], 1)
                 self.assertTrue(any(e['kind'] == 'gibbs_energy' for e in m['energies']))
+                for record in m['energies']:
+                    self.assertTrue(record['method'])
+                    self.assertTrue(record['role'])
                 self.assertEqual({q['method'] for q in m['charges']}, {'mulliken', 'loewdin'})
                 self.assertAlmostEqual(a['charge_mulliken'].sum(), 0, places=4)
                 self.assertFalse(m['modes']['mass_weighting_applied_by_reader'])

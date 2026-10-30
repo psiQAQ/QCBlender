@@ -384,6 +384,7 @@ def _properties(data, lines, start):
             match = re.match(r'\s*' + label + r'\s+(?:\.\.\.\s+)?(' + NUMBER + r')\s+Eh\b', line, re.I)
             if match:
                 metadata['energies'].append({'id': f'thermo:{start+i}', 'kind': kind, 'value_hartree': _number(match[1]),
+                                            'method': metadata.get('method') or 'ORCA printed thermochemistry',
                                             'role': 'thermochemistry', 'raw_unit': 'hartree', 'raw_line': line,
                                             'raw_label': label, 'line_start': start + i,
                                             'calculation_status': metadata['calculation_status']})
