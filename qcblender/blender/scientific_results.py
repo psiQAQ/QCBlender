@@ -411,8 +411,12 @@ class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
         return context.window_manager.invoke_props_dialog(self, width=650)
     def draw(self, context):
         layout = ui_layout(self.layout)
-        for name in ('wavefunction_path', 'log_path', 'composition_path', 'receipt_path'):
-            layout.label(text=self.bl_rna.properties[name].name)
+        for name, label in (
+                ('wavefunction_path', 'Original FCHK (saved source used if empty)'),
+                ('log_path', 'Matching Gaussian SCF log'),
+                ('composition_path', 'Hirshfeld HOMO/LUMO log (optional)'),
+                ('receipt_path', 'Multiwfn input/output receipt (run.json)')):
+            layout.label(text=label)
             layout.prop(self, name, text='')
         layout.label(text='Closed-shell canonical orbitals only; degenerate frontiers are unavailable')
         layout.label(text='Frozen orbitals, not relaxed N+/-1 Fukui calculations; eta=I-A')
