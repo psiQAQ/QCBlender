@@ -141,5 +141,7 @@ MESSAGES = {
     'Play Original XYZ Frames': '播放 XYZ 原始帧',
     'Stop XYZ Playback': '停止 XYZ 播放',
     'Loop original frames': '循环原始帧',
+    'Source status: {status}': '来源状态：{status}',
+    'Affected objects: {count}': '受影响对象：{count}',
     'Original frames; no interpolation or physical time': '按原始帧播放；不插值、不推断物理时间',
 }

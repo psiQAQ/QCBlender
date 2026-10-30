@@ -1,10 +1,11 @@
 """Grouped source health diagnostics using existing identity-preserving recovery."""
 import json
+import textwrap
 
 import bpy
 from bpy.props import StringProperty
 
-from ..i18n import ui_layout
+from ..i18n import iface, ui_layout
 
 
 class QCBLENDER_OT_check_project_sources(bpy.types.Operator):
@@ -64,13 +65,15 @@ class QCBLENDER_PT_source_recovery(bpy.types.Panel):
         layout = ui_layout(self.layout)
         layout.operator('qcblender.check_project_sources')
         records = json.loads(context.scene.get('qc_source_recovery', '[]'))
+        width = max(18, int(context.region.width / 8))
         for record in records:
             box = layout.box()
-            box.label(text=record['source'] + ': ' + record['status'])
-            box.label(text=str(len(record['objects'])) + ' affected objects')
+            box.label(text=iface('Source status: {status}', status=record['status']))
+            for line in textwrap.wrap(record['source'], width=width):
+                box.label(text=line)
+            box.label(text=iface('Affected objects: {count}', count=len(record['objects'])))
             if record['reason']:
-                import textwrap
-                for line in textwrap.wrap(record['reason'], width=52):
+                for line in textwrap.wrap(record['reason'], width=width):
                     box.label(text=line)
             button = box.operator('qcblender.recovery_target', text=', '.join(record['objects'][:3]))
             button.object_name = record['objects'][0]
