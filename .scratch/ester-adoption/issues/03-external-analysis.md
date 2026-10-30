@@ -1,7 +1,7 @@
 # 外部分析与真实Multiwfn样例
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 ## Goal
@@ -14,7 +14,7 @@ ESP/区域、IGMH积分贡献、电荷/静态键级/MO组成、Bader、ALIE/RDG�
 
 ## Answer
 
-科学模块与真实样例已完成，等待主 Agent 接入和适用产品验收；Status 保持 claimed。
+科学模块与真实样例已完成。主 Agent 更新公共接口后复跑12项原生分析测试通过（.tmp/runs/ester-external/interop/checks.json），本任务科学解析与样例范围 resolved；共享UI/worker接入及实际产品验收仍在07/10，不转写为已通过。
 
 - 实现：`qcblender/quantitative_analysis.py`，提供原生 Multiwfn 电荷、完整静态键矩阵、MO 组成、ESP 整体/原子/片段、IGMH、Bader、表面积分布、完整表面顶点和 ALIE/RDG 成对场导入，以及显式通用原子/键级 CSV 入口。结果集保留单位、静态参考、来源 SHA-256、原文证据、原始积分/归一化及缺值原因；不混入 charges 或 IRC-Mayer。
 - 生成与来源：`tools/generate_analysis_samples.py`；`validation/shared/data/public/analysis-v1/manifest.json` 和 README 是本子任务科学样例身份及质量的权威入口。公开 63 个必要原生输出/收据约 12.1 MB，输入引用 P03 FCHK，不重复保存；源数据与派生结果分开。原生程序 2026.9.20 启动及各运行 PID 已保留，未启动 Blender、未新增 Gaussian、未安装依赖。
