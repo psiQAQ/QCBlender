@@ -6,7 +6,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, PointerProperty, StringProperty
 from mathutils import Vector
 
-from ..i18n import error_text, ui_layout
+from ..i18n import error_text, iface, ui_layout
 from ..result_tables import format_cell, result_sets, select_rows
 from .source_browser import binding_key, source_object, read_metadata
 from .ui import AsyncOperation
@@ -488,7 +488,7 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
         except ValueError as error:
             layout.label(text=str(error), icon='ERROR')
             return
-        layout.label(text=f'{len(indexes)} / {len(table["rows"])} source rows')
+        layout.label(text=iface('{shown} / {total} source rows', shown=len(indexes), total=len(table['rows'])))
         layout.prop(state, 'page')
         start = min(state.page - 1, max(0, (len(indexes) - 1) // 8)) * 8
         layout.label(text=' | '.join(c['label'] + (' [' + c['unit'] + ']' if c['unit'] else '') for c in table['columns']))
@@ -503,6 +503,17 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
                 button = row.operator('qcblender.result_row', text=label)
                 button.row_id = state.selected
                 button.action = action
+            selected = next((record for record in table['rows'] if record['id'] == state.selected), None)
+            if selected is not None:
+                import textwrap
+                details = layout.box()
+                details.label(text='Selected source row')
+                width = max(24, int(context.region.width / 7) - 7)
+                for column in table['columns']:
+                    value = format_cell(selected[column['key']])
+                    text = column['label'] + ': ' + value + (' ' + column['unit'] if column['unit'] else '')
+                    for line in textwrap.wrap(text, width=width):
+                        details.label(text=line)
         row = layout.row(align=True)
         row.operator('qcblender.color_result', text='Color atoms')
         row.operator('qcblender.color_result', text='Element colors').restore = True
