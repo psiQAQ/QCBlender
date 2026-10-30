@@ -1,0 +1,22 @@
+[
+  {
+    "filename": "orca3-raman.hess",
+    "url": "https://raw.githubusercontent.com/bskinn/opan/0b1b21662df6abc971407a9386db21a8796fbfe5/opan/test/resource/orca/test_orca_v3.0.2.hess",
+    "commit": "0b1b21662df6abc971407a9386db21a8796fbfe5",
+    "sha256": "3d8749b9eac8182aeace5edf32f31e2e16d25dd5ea8e2a67f007a630c853cb3e",
+    "bytes": 17024,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "qualification": "legacy 3.0.2 HESS Raman layout only; no paired OUT; no modern-HESS claim"
+  },
+  {
+    "filename": "LICENSE-opan",
+    "url": "https://raw.githubusercontent.com/bskinn/opan/0b1b21662df6abc971407a9386db21a8796fbfe5/LICENSE.txt",
+    "commit": "0b1b21662df6abc971407a9386db21a8796fbfe5",
+    "sha256": "999bcecd116e8f4f187061d2faf351a22a519b15d412d3f0e1ab3b2896f20f6b",
+    "bytes": 1079,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "qualification": "legacy 3.0.2 HESS Raman layout only; no paired OUT; no modern-HESS claim"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "filename": "orca6-dvb-ir.out",
+    "url": "https://raw.githubusercontent.com/cclib/cclib/0c6e08e0a0d04b308201666793030ef3b77b2973/data/ORCA/basicORCA6.0/dvb_ir.out",
+    "commit": "0c6e08e0a0d04b308201666793030ef3b77b2973",
+    "sha256": "fe363d324d008cdba083402280ab9a2731665c8a14e1ea37540e7b4c4d996b08",
+    "bytes": 131391,
+    "retrieved": "2026-10-31",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "filename": "orca6-dvb-raman.out",
+    "url": "https://raw.githubusercontent.com/cclib/cclib/0c6e08e0a0d04b308201666793030ef3b77b2973/data/ORCA/basicORCA6.0/dvb_raman.out",
+    "commit": "0c6e08e0a0d04b308201666793030ef3b77b2973",
+    "sha256": "3fe60a75fc691c43cbfed85583d505597fc62505adceaefcc910f3f064ba1a04",
+    "bytes": 142698,
+    "retrieved": "2026-10-31",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "filename": "orca6-dvb-raman.inp",
+    "url": "https://raw.githubusercontent.com/cclib/cclib/0c6e08e0a0d04b308201666793030ef3b77b2973/data/ORCA/basicORCA6.0/dvb_raman.inp",
+    "commit": "0c6e08e0a0d04b308201666793030ef3b77b2973",
+    "sha256": "78c47211e459b0c137466f75098ae3895aec2d5b29f22fa11d5b7c3bdc34a97d",
+    "bytes": 1160,
+    "retrieved": "2026-10-31",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "filename": "orca5-dvb-raman.out",
+    "url": "https://raw.githubusercontent.com/cclib/cclib/0c6e08e0a0d04b308201666793030ef3b77b2973/data/ORCA/basicORCA5.0/dvb_raman.out",
+    "commit": "0c6e08e0a0d04b308201666793030ef3b77b2973",
+    "sha256": "956e9a7989c8fc917ef358f57423286d7228f59fff18f159e25c19e71e3181e8",
+    "bytes": 132927,
+    "retrieved": "2026-10-31",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "filename": "LICENSE-cclib",
+    "url": "https://raw.githubusercontent.com/cclib/cclib/0c6e08e0a0d04b308201666793030ef3b77b2973/LICENSE",
+    "commit": "0c6e08e0a0d04b308201666793030ef3b77b2973",
+    "sha256": "a9ed52f8c54cfefc4c9a02681e074eb7082fb29137db0b7977f40ca6ebf667a4",
+    "bytes": 1526,
+    "retrieved": "2026-10-31",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "filename": "orca4-ts.out",
+    "url": "https://raw.githubusercontent.com/ReactionMechanismGenerator/RMG-Py/91884b4ddb002ef59a77a7154aff86d6874a013d/arkane/data/orca/Orca_TS_test.log",
+    "commit": "91884b4ddb002ef59a77a7154aff86d6874a013d",
+    "sha256": "f327598c91e6df51475a6e4ee2cc12c30d24cdcda913fbcda6b66170cfe26c76",
+    "bytes": 244351,
+    "retrieved": "2026-10-31",
+    "license": "MIT"
+  },
+  {
+    "filename": "orca4-ts.hess",
+    "url": "https://raw.githubusercontent.com/ReactionMechanismGenerator/RMG-Py/91884b4ddb002ef59a77a7154aff86d6874a013d/arkane/data/orca/Orca_TS_test.hess",
+    "commit": "91884b4ddb002ef59a77a7154aff86d6874a013d",
+    "sha256": "2b42ffcdb58daa829b4f96d1893bf29591210095490bf4207cef9cc4e845e571",
+    "bytes": 17960,
+    "retrieved": "2026-10-31",
+    "license": "MIT"
+  },
+  {
+    "filename": "LICENSE-RMG-Py",
+    "url": "https://raw.githubusercontent.com/ReactionMechanismGenerator/RMG-Py/91884b4ddb002ef59a77a7154aff86d6874a013d/LICENSE.txt",
+    "commit": "91884b4ddb002ef59a77a7154aff86d6874a013d",
+    "sha256": "d219b1951d488d1f19a4b3c0895c4e8b8e93bd86189e82f008c3eca6c5192718",
+    "bytes": 1164,
+    "retrieved": "2026-10-31",
+    "license": "MIT"
+  }
+]
