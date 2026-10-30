@@ -18,6 +18,8 @@ def load_bound_dataset(obj):
 
 
 def set_step(obj, data, step):
+    if obj.get('qc_display_only'):
+        raise ValueError('Static display snapshots cannot change path frames')
     from ..geometry import scientific_geometry
     from .geometry import current_geometry
     from .annotations import prepare_annotations, apply_annotations
@@ -62,7 +64,7 @@ class QCBLENDER_OT_optimization_view(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         obj = context.object
-        return obj is not None and obj.get('qc_optimization_available', False) and not obj.get('qc_optimization_step')
+        return obj is not None and not obj.get('qc_display_only') and obj.get('qc_optimization_available', False) and not obj.get('qc_optimization_step')
 
     def execute(self, context):
         from ..data import Dataset

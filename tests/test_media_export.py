@@ -1,0 +1,130 @@
+"""Exercise render-state failure restoration without starting Blender."""
+import ast
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+import uuid
+
+from qcblender.output_presets import output_plan
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def functions(path, names, namespace):
+    tree = ast.parse(path.read_text(encoding='utf-8'))
+    chosen = [node for node in tree.body if isinstance(node, (ast.FunctionDef, ast.Assign))
+              and (getattr(node, 'name', None) in names or isinstance(node, ast.Assign)
+                   and any(isinstance(target, ast.Name) and target.id in names for target in node.targets))]
+    exec(compile(ast.Module(body=chosen, type_ignores=[]), str(path), 'exec'), namespace)
+
+
+class Annotation(dict):
+    hide_render = False
+
+
+def scene_fixture():
+    image = SimpleNamespace(file_format='OPEN_EXR', color_mode='RGBA', color_depth='16', color_management='FOLLOW_SCENE')
+    ffmpeg = SimpleNamespace(format='MATROSKA', codec='FFV1', audio_codec='FLAC',
+                             constant_rate_factor='HIGH', ffmpeg_preset='BEST')
+    render = SimpleNamespace(engine='CYCLES', resolution_x=800, resolution_y=600, resolution_percentage=50,
+        film_transparent=True, image_settings=image, ffmpeg=ffmpeg, filepath='original-output',
+        use_file_extension=False, fps=30, fps_base=1.001, use_sequencer=True,
+        use_stamp=True, use_stamp_note=False, stamp_note_text='original', use_stamp_date=True)
+    scene = SimpleNamespace(render=render, frame_start=11, frame_end=60, frame_step=2,
+        frame_current=23, frame_subframe=.25, camera=SimpleNamespace(type='CAMERA', name='Existing camera'),
+        name='Test scene', objects=[Annotation(qc_annotation='source record')])
+    def frame_set(frame, subframe=0.):
+        scene.frame_current, scene.frame_subframe = frame, subframe
+    scene.frame_set = frame_set
+    return scene
+
+
+class MediaExportTests(unittest.TestCase):
+    def setUp(self):
+        self.namespace = {'contextmanager': contextmanager, 'datetime': datetime, 'timezone': timezone,
+                          'Path': Path, 'json': json, 'output_plan': output_plan,
+                          '__package__': 'qcblender.blender'}
+        functions(ROOT / 'qcblender/blender/output_settings.py',
+                  {'_resolve', '_has', '_settings', '_write_settings'}, self.namespace)
+        functions(ROOT / 'qcblender/blender/media_export.py',
+                  {'MEDIA_PATHS', 'STAMP_FLAGS', 'temporary_media_settings', 'export_media'}, self.namespace)
+
+    def test_settings_frame_and_annotation_visibility_restore_after_failure(self):
+        scene = scene_fixture()
+        original = (scene.render.filepath, scene.render.image_settings.file_format,
+                    scene.render.ffmpeg.codec, scene.render.fps, scene.render.fps_base,
+                    scene.frame_current, scene.frame_subframe, scene.frame_start, scene.frame_end)
+        with self.assertRaisesRegex(RuntimeError, 'render failed'):
+            with self.namespace['temporary_media_settings'](scene):
+                scene.render.filepath = 'changed'
+                scene.render.image_settings.file_format = 'FFMPEG'
+                scene.render.ffmpeg.codec = 'H264'
+                scene.render.fps, scene.render.fps_base = 24, 1
+                scene.frame_start, scene.frame_end = 1, 48
+                scene.frame_set(48)
+                scene.objects[0].hide_render = True
+                raise RuntimeError('render failed')
+        after = (scene.render.filepath, scene.render.image_settings.file_format,
+                 scene.render.ffmpeg.codec, scene.render.fps, scene.render.fps_base,
+                 scene.frame_current, scene.frame_subframe, scene.frame_start, scene.frame_end)
+        self.assertEqual(after, original)
+        self.assertFalse(scene.objects[0].hide_render)
+
+    def test_export_failure_writes_failure_receipt_and_restores_output(self):
+        scene = scene_fixture()
+        def failed_render(**kwargs):
+            self.assertFalse(scene.render.use_sequencer)
+            self.assertTrue(scene.objects[0].hide_render)
+            raise RuntimeError('injected render failure')
+        self.namespace['bpy'] = SimpleNamespace(ops=SimpleNamespace(render=SimpleNamespace(render=failed_render)))
+        playback = SimpleNamespace(stop_all_playback=lambda reason: None)
+        destination = ROOT / '.tmp/runs/ester-animation/test-media' / uuid.uuid4().hex
+        with patch.dict('sys.modules', {'qcblender.blender.trajectory_playback': playback}):
+            with self.assertRaisesRegex(RuntimeError, 'injected render failure'):
+                self.namespace['export_media'](scene, destination, width=320, height=240,
+                                               transparent=False, include_annotations=False, caption='Test note')
+        self.assertEqual(scene.render.resolution_x, 800)
+        self.assertEqual(scene.render.image_settings.file_format, 'OPEN_EXR')
+        self.assertEqual(scene.render.stamp_note_text, 'original')
+        self.assertTrue(scene.render.use_stamp_date)
+        self.assertFalse(scene.objects[0].hide_render)
+        record = json.loads((destination / 'metadata.json').read_text(encoding='utf-8'))
+        self.assertEqual(record['status'], 'Failed')
+        self.assertIn('injected render failure', record['error'])
+
+    def test_mp4_transparency_and_odd_dimensions_fail_before_creating_files(self):
+        self.namespace['bpy'] = SimpleNamespace(app=SimpleNamespace(build_options=SimpleNamespace(codec_ffmpeg=True)))
+        for values in ({'transparent': True}, {'width': 319}):
+            destination = ROOT / '.tmp/runs/ester-animation/test-media' / uuid.uuid4().hex
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                self.namespace['export_media'](scene_fixture(), destination, kind='VIBRATION_MP4', **values)
+            self.assertFalse(destination.exists())
+
+    def test_save_and_reopen_stop_playback_without_changing_source_frame(self):
+        obj = {'qc_trajectory_frame': 2, 'qc_playback_status': 'playing'}
+        runtime = {}
+        class Playback:
+            def stop(self, reason):
+                runtime.pop('session')
+                obj['qc_playback_status'] = 'stopped'
+        runtime['session'] = Playback()
+        namespace = {'_running': runtime, 'persistent': lambda function: function,
+                     'bpy': SimpleNamespace(data=SimpleNamespace(objects=[obj]))}
+        functions(ROOT / 'qcblender/blender/trajectory_playback.py',
+                  {'stop_all_playback', 'stop_for_save_or_load', 'reset_loaded_playback'}, namespace)
+        namespace['stop_for_save_or_load']()
+        self.assertEqual(runtime, {})
+        self.assertEqual(obj['qc_trajectory_frame'], 2)
+        obj['qc_playback_status'] = 'playing'
+        namespace['reset_loaded_playback']()
+        self.assertEqual(obj['qc_playback_status'], 'stopped')
+        self.assertEqual(obj['qc_trajectory_frame'], 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

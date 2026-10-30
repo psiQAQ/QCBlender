@@ -105,7 +105,7 @@ def freeze_samples(runs, destination, reference_root=None, check_report=None):
     manifest = dict(schema=1, dataset="analysis-v1", date="2026-10-31", producer="Multiwfn 2026.9.20",
                     input=dict(path="../gaussian-v2/P03/water-dimer.fchk",
                                sha256="7fbebe3926aad70d68b1c6f3c8bd4a718cd99e7c708191d6424d25485acbd527",
-                               method="B3LYP/6-31G(d)", electron_count=20, atoms=6),
+                               method="RHF/6-31G(d)", electron_count=20, atoms=6),
                     license="CC-BY-4.0", attribution="QCBlender contributors", runs={}, files={})
     bader = []
     for name, (run_name, outputs) in mapping.items():
