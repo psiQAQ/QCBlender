@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-10-31：完成已选 Ester 参考功能的独立实现：统一科学结果表、IR/Raman 与 CSV/SVG、外部定量分析及 ALIE/RDG、闭壳层 FMO、来源文献导出、ORCA OUT/HESS、显示预设与叠合/关键帧/播放/动画输出。真实 Multiwfn 分析、许可明确的 ORCA 样例、定向数值检查、隔离候选安装、原生运行、GUI 与保存冷重开 Passed；新增四专题、17 张界面截图和 Raman SVG，补齐本地教程构建与打包。修复实际 GUI 发现的播放事件、跨场景标签及 FMO 对话框问题。场梯度法线和深度渐淡只交付限定评估，暂不接入产品。二维只提供 CSV/SVG，无新增依赖或 Gaussian 计算；未发布或替换日常安装，独立人工/科研与现代 HESS 仍 Not Run。当前候选与产物见 [ARTIFACTS](ARTIFACTS.md#ester-adoption-20261031)，验证边界见[本批验收](../validation/agent/acceptance/ester-adoption.md)。
+
 - 2026-10-27：Pages 去除重复文档准备，保留本地构建钩子；候选 CI 对明确无关的改动执行轻量检查，教程与未知路径仍完整验证，手动触发始终运行完整门禁。子命令新增耗时、失败记录和独立计时附件。网站结构校验同步教程附录重排，仍核对完整源码、98 步、79 图、7 个折叠块及 92 个附录小节。发布身份、公开附件与人工／许可门禁不变；运行结果见对应提交的 Actions。
 
 - 2026-10-26：发布 Windows x64 / Blender 5.1.1 的 `v0.1.0` Alpha Preview（prerelease，非 latest）。五个 CI 附件、正式索引安装、科学运行环境、工程冷读、网站部署及双语内置浏览器验收 Passed。原始输入、五组完整工程和证据已逐文件保全，更新当前安装包入口；日常 Blender 未替换，独立人工/科研仍 Not Run。保留与归档位置见 [ARTIFACTS](ARTIFACTS.md#windows-preview-20261026)。

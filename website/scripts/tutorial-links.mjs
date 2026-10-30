@@ -12,6 +12,12 @@ export const siteUrl = (route = '') => `${mapping.base}/${route.replace(/^\//, '
 export const routeFor = (page) => `${page.slug}/`;
 export const generatedPath = (page) => path.join(websiteRoot, 'src/content/docs', page.slug === 'docs' ? 'docs/index.md' : `${page.slug}.md`);
 
+// Reviewed source/conditions texts only; raw analysis inputs remain ZIP-allowlisted.
+export const tutorialSourceRecords = new Set([
+  'validation/shared/data/public/analysis-v1/README.md',
+  'validation/shared/data/public/orca-v1/sources.json',
+]);
+
 let trackedCache;
 export function trackedFiles() {
   trackedCache ??= new Set(execFileSync('git', ['ls-files', '-z'], { cwd: repositoryRoot, encoding: 'utf8' }).split('\0').filter(Boolean));
@@ -27,7 +33,7 @@ export function tutorialImageSource(url, source) {
   if (!url || /^(?:[a-z][a-z\d+.-]*:|\/)/i.test(url)) return null;
   const target = decodeURIComponent(url.split(/[?#]/, 1)[0]);
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(source), target));
-  return /^validation\/human\/(screenshots|renders)\/[^/]+\.(?:png|jpe?g|webp)$/i.test(resolved) ? resolved : null;
+  return /^validation\/human\/(screenshots|renders)\/[^/]+\.(?:png|jpe?g|webp|svg)$/i.test(resolved) ? resolved : null;
 }
 
 export function rewriteTutorialUrl(url, source, { tracked = trackedFiles(), members } = {}) {
@@ -45,6 +51,10 @@ export function rewriteTutorialUrl(url, source, { tracked = trackedFiles(), memb
   if (resolved.startsWith('validation/shared/install/')) return siteUrl('downloads/') + suffix;
   if (resolved === 'validation/agent/LOCAL-CASES.md' || resolved.startsWith('validation/shared/data/local/')) {
     return siteUrl('docs/#local-data');
+  }
+  if (tutorialSourceRecords.has(resolved)) {
+    if (!tracked.has(resolved)) throw new Error(`Untracked tutorial source record: ${resolved}`);
+    return siteUrl(`tutorial-assets/${resolved.slice('validation/'.length)}`) + suffix;
   }
   const publicPrefix = 'validation/shared/data/public/';
   if (resolved.startsWith(publicPrefix)) {

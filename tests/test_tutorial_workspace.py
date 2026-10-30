@@ -170,6 +170,16 @@ class TutorialWorkspace(unittest.TestCase):
         with self.assertRaisesRegex(FileNotFoundError, 'human/screenshots/view.png'):
             workspace.check_documents(self.materials, require_images=True)
 
+    def test_native_spectrum_svg_is_a_portable_tutorial_image(self):
+        sop = self.materials / 'human/SOP.md'
+        self.write('human/SOP.md', sop.read_text(encoding='utf-8')
+                   + '\n![Spectrum](renders/spectrum.svg)\n')
+        self.write('human/renders/spectrum.svg',
+                   '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>')
+        report = workspace.check_documents(self.materials)
+        self.assertIn({'path': 'human/renders/spectrum.svg', 'present': True},
+                      report['image_slots'])
+
     def test_work_reference_is_rejected_even_when_image_exists(self):
         self.write('work/human/P01/P01-mo.png', 'user render')
         self.write('human/SOP.md', '![Render](../work/human/P01/P01-mo.png)\n')
@@ -177,7 +187,7 @@ class TutorialWorkspace(unittest.TestCase):
             workspace.check_documents(self.materials)
 
     def test_image_must_use_a_supported_name_in_human_asset_directories(self):
-        for link in ('../shared/data/public/image.png', 'topics/image.png', 'renders/image.svg'):
+        for link in ('../shared/data/public/image.png', 'topics/image.png', 'renders/image.html'):
             with self.subTest(link=link):
                 self.write('human/SOP.md', f'![Image]({link})\n')
                 with self.assertRaisesRegex(ValueError, 'Unsupported tutorial image path'):

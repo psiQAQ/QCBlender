@@ -2,6 +2,8 @@
 
 当前安装候选由 [current-install.json](../current-install.json) 定位，执行步骤见 [Agent 校验](../README.md)，支持范围见 [VALIDATION](../../../docs/VALIDATION.md)。本目录记录具名候选的结果；各报告的 Passed / Failed / Not Run 只属于其源码、安装包和输入。
 
+本轮本地功能增强候选、真实分析、图文与归档状态由 [Ester 参考功能验收](ester-adoption.md)定位；公开旧安装入口不随本地候选变化。
+
 ## 持续使用的方法与登记
 
 当前专题：[AICD 张量与电流响应](aicd.md)、[表面距离投影](surface-projection.md)与[IRC Mayer 逐键着色](mayer.md)（2026-10-23）。此前的[自动观察方向与统一出图](auto-output.md)、[Sidebar 摘要与整数标注输入](sidebar.md)、[标注几何、材质与面板提示](annotations.md)和[双语实现](i18n.md)均保留原候选身份。
@@ -26,7 +28,7 @@
 
 ## 候选和专题记录
 
-当前候选：[IRC Mayer 逐键着色](mayer.md)、[当前身份](../current-install.json)。早期记录：[主干维护、色带与构型身份](upstream-20261011.md)、[机器索引](upstream-20261011.json)、[空场景按钮与编号范围](ui-bounds.md)、[空场景属性入口](empty-properties.md)。
+当前本地候选：[Ester 参考功能验收](ester-adoption.md)；已发布安装身份见 [current-install.json](../current-install.json)。此前专项：[IRC Mayer 逐键着色](mayer.md)。早期记录：[主干维护、色带与构型身份](upstream-20261011.md)、[机器索引](upstream-20261011.json)、[空场景按钮与编号范围](ui-bounds.md)、[空场景属性入口](empty-properties.md)。
 
 | 批次或主题 | 说明与机器记录 |
 | --- | --- |

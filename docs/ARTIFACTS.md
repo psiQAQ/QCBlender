@@ -1,8 +1,24 @@
 # 产物查找入口
 
-更新：2026-10-26。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-10-31。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
+
+<a id="ester-adoption-20261031"></a>
+### 本地功能增强候选（2026-10-31）
+
+当前新增功能使用 `outputs/candidates/ester-adoption/10/qcblender-0.1.0.zip`，精确源码、SHA-256、验证范围与限制统一见[本批验收](../validation/agent/acceptance/ester-adoption.md)。它与下方公开 Alpha 同为 0.1.0 文件名，但属于不同候选；公开 Release、远程索引、`current-install.json` 及日常 Blender 安装均保持原身份。
+
+- 教程：主线及 16 专题，共 112 个编号步骤、97 个展示图片引用；本轮新增 17 张真实界面截图及 1 张 Raman SVG。入口为 [SOP](../validation/human/SOP.md)和[工程索引](../validation/工程索引.md)；旧教程视频保留旧版适用范围。
+- 当前可编辑工程：`outputs/projects/ester-adoption/gui-8/tutorial.blend` 与同名 `.qcdata/`，含 P02、P03、P04、P06、ORCA 6 和 ORCA 4 六个场景。候选 10 冷重开核对 27 个科学对象及配套数据 Passed；原始数组、来源绑定与保存基线一致。
+- 新输入：`validation/shared/data/public/analysis-v1/`、`orca-v1/`，来源、条件、SHA-256 与许可在各自 manifest/sources 及许可文件中。P03 波函数复用 `gaussian-v2/P03/`，不新增 Gaussian 计算，不安装 ORCA。
+- 本地完整教程包：`outputs/candidates/ester-adoption/tutorial/qcblender-tutorial-0.1.0.zip`；包含当前图文及有许可的科学样例，不含扩展安装包。原公开教程和样本包保持原身份。
+- 原始报告、脚本、成功与失败日志、截图及迁移/清理收据：`validation/agent/reports/2026-10-31/ester-adoption/`。已保全工程与动画、效果对照留在 `outputs/projects/ester-adoption/`；旧工作路径通过 `preservation/copy-mapping.json` 定位，不改写历史收据。
+- 重建：按[开发流程](agents/development-workflow.md)使用已有锁定环境；输入重建见 analysis-v1 README；本地教程打包入口为 `tools/tutorial_bundle.py`。本批任务和归档分支由[实施规格](../.scratch/ester-adoption/spec.md)与验收记录定位。
+
+独立人工/科研验收、现代 ORCA HESS、日常安装和发布均未执行。场梯度法线及深度渐淡仅完成有限效果评估，本轮不作为正式显示功能。
+
+### 已公开 Alpha 与旧版证据
 
 正式版前证据核对（2026-10-27）：[本轮记录](../validation/agent/reports/2026-10-27/stable-evidence/README.md)保存当前 Alpha、输入、工程资源与操作证据的适用性核对，以及同一 CH4 MO8 Cube 的 VESTA/QCBlender 两方向实际对照；[任务 02](../.scratch/v1-acceptance/issues/02-human-acceptance.md)维护人工待办。对照输入、VESTA 配置、Blender 辅助工程及配套 `.qcdata` 成组保留于 `outputs/comparisons/stable-20261027/`，摘要和复现脚本见报告；辅助工程未冷重开，不替代教程工程。已有有效结果复用，独立人工与科研接受仍 Not Run。
 
@@ -21,7 +37,7 @@ AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-202
 
 开发流程工具已完成技术验收：[入口](agents/development-workflow.md)、[当前结果](../validation/agent/acceptance/dev-workflow.md)，日志与规则备份当前位置由本次迁移映射定位，正式记录在 `validation/agent/reports/2026-10-16/dev-workflow-20261016/legacy-outputs/`。真实 MCP、构建安装和原工程恢复 Passed；当前有效候选见下表。
 
-从 [validation](../validation/README.md) 查找当前教程、输入和校验材料；人工入口为 [SOP](../validation/human/SOP.md)。当前主线及 12 个按需专题共 98 步、79 个展示图片引用；2026-10-21 完成的 79 步和 27 张截图保留当时身份。Gaussian 换代及各批实际复验范围见对应验收。
+从 [validation](../validation/README.md) 查找当前教程、输入和校验材料；人工入口为 [SOP](../validation/human/SOP.md)。2026-10-24 批次的主线及 12 个按需专题共 98 步、79 个展示图片引用；2026-10-21 完成的 79 步和 27 张截图保留当时身份。Gaussian 换代及各批实际复验范围见对应验收。
 
 | 内容 | 当前入口 |
 | --- | --- |
@@ -30,8 +46,8 @@ AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-202
 | 教程与打包 | `validation/human/`；[材料打包](../validation/README.md#人工完成后的打包) |
 | 教程图片和人工工程 | `validation/human/screenshots/`、`validation/human/renders/` 随文档入库；当前工程在 `validation/work/human/`；[当前截图与工程](../validation/工程索引.md) |
 | 公开、本地及回归输入 | [shared/data](../validation/shared/data/README.md)；当前位置与旧路径由 `migration-map.json` 定位 |
-| 当前安装包 | `validation/shared/install/qcblender-0.1.0.zip`；50,999,095 字节，SHA-256 `020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642` |
-| 当前候选及验证 | `outputs/candidates/windows-preview-20261026/`；源码 `bec0877d`，完整 CI、ZIP/正式仓库安装、MCP/GUI、工程冷读及公开字节核验 Passed；[身份](../validation/agent/current-install.json)、[发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json)。日常 Blender 保持 2026-10-24 已验证安装 |
+| 已公开安装包 | `validation/shared/install/qcblender-0.1.0.zip`；50,999,095 字节，SHA-256 `020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642` |
+| 已公开候选及验证 | `outputs/candidates/windows-preview-20261026/`；源码 `bec0877d`，完整 CI、ZIP/正式仓库安装、MCP/GUI、工程冷读及公开字节核验 Passed；[身份](../validation/agent/current-install.json)、[发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json)。日常 Blender 保持 2026-10-24 已验证安装 |
 | 当前公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v4.zip`；270 个 Gaussian-v2 输入，含自有 P02、原生53帧路径（TS27）和同源P06；旧69帧/v3保留；[交付索引](../validation/agent/acceptance/tutorial-sample-delivery.json) |
 | 历史冻结公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v2.zip`；冻结清单 `validation/agent/v1-acceptance/tutorial-samples.json` 保持原身份，显式 `--dataset legacy-v2` 恢复 |
 | 校验流程与结果 | [Agent 流程](../validation/agent/README.md)、[当前与历史验证](../validation/agent/VALIDATION.md)；主干维护及历史结果见下文 |

@@ -87,6 +87,7 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
   const expectedSources = mapping.pages.filter((page) => page.source).map((page) => page.source).sort();
   require(JSON.stringify(report.pages.map((page) => page.source).sort()) === JSON.stringify(expectedSources), 'Prepared tutorial page inventory differs from mapping');
   const totals = { steps: 0, details: 0, images: 0, appendices: 0 };
+  const sourceTotals = { ...totals };
   for (const page of report.pages) {
     const source = await readFile(path.join(repositoryRoot, page.source));
     require(sha256(source) === page.sha256, `Source changed after prepare: ${page.source}`);
@@ -109,6 +110,7 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
     for (const key of Object.keys(totals)) {
       require(counts[key] === expected[key], `${page.slug}: ${key} ${counts[key]} != source ${expected[key]}`);
       totals[key] += counts[key];
+      sourceTotals[key] += expected[key];
     }
     for (const anchor of [page.originalTitleAnchor, ...expected.explicitAnchors]) {
       require(document.ids.has(anchor), `${page.slug}: lost source anchor ${anchor}`);
@@ -116,10 +118,11 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
     const h1Count = (document.content.match(/<h1(?:\s|>)/g) ?? []).length;
     require(h1Count === 1, `${page.slug}: expected one page H1, got ${h1Count}`);
   }
-  require(totals.steps === 98 && totals.images === 79 && totals.details === 7 && totals.appendices === 92,
-    `Tutorial inventory changed: ${JSON.stringify(totals)}`);
+  require(Object.keys(totals).every((key) => totals[key] === sourceTotals[key]),
+    `Tutorial inventory differs from current sources: ${JSON.stringify(totals)} != ${JSON.stringify(sourceTotals)}`);
 
-  const permittedAssets = new Map(report.images.map((entry) => [entry.path, entry.sha256]));
+  const permittedAssets = new Map([...report.images, ...report.sourceRecords]
+    .map((entry) => [entry.path, entry.sha256]));
   for (const sample of report.samples) permittedAssets.set(`tutorial-assets/shared/data/public/${sample.path}`, sample.sha256);
   for (const sample of report.supplemental) permittedAssets.set(`tutorial-assets/shared/data/public/${sample.path}`, sample.sha256);
   permittedAssets.set(`downloads/${publicSamples.download}`, publicSamples.sha256);

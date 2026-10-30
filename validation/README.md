@@ -2,6 +2,8 @@
 
 人工操作从 [SOP](human/SOP.md) 开始，适用 Windows x64、Blender 5.1.1。当前图文包含主线及 16 个专题；新增分析、CSV/SVG、显示比较与动画输出使用本次本地候选，安装范围见 [版本说明](human/SOP.md#version-scope)。候选未发布、未替换日常安装，公开旧包和远程安装入口保持原身份。
 
+本轮候选身份和验证范围见[交付记录](agent/acceptance/ester-adoption.md)；当前完整本地教程材料共 **112 个编号步骤、97 个展示图片引用**。
+
 2026-10-24 的旧 Gaussian 教程批次包含主线及 12 个专题，共 **98 个编号步骤、79 个展示图片引用**。按[工程索引](工程索引.md)查找步骤、图片与工程；该批 Gaussian 工程位于 `work/human/gaussian-v1/`，科学输入位于 `shared/data/public/gaussian-v2/`。21 份新工程均已保存并冷读通过，0 差异。首轮新增 44 张截图，原目标复查另补 4 张，并重拍 IRC 总览；当前共 48 张新增图及 27 张重拍图，均已转为 PNG。材料和独立公开副本检查通过，独立人工和科研验收 Not Run。详见[旧批次验收](agent/reports/2026-10-24/gaussian-sop/acceptance.md)。
 
 旧 `work/human/P01/` 等目录及其 36 份工程保留历史身份。2026-10-22 的迁移与旧副本清理见[迁移记录](agent/acceptance/delivery-consolidation.md)，当时检查点的生成与保存前验证见[补验记录](agent/acceptance/checkpoint-rebuild.md)；这些旧记录不代表当前 Gaussian 案例已完成验证。

@@ -41,6 +41,51 @@ def supplemental_files(root, *, require_complete=True):
     return files
 
 
+def candidate_tutorial_files(root):
+    """Add reviewed analysis/ORCA originals to the local current-candidate bundle.
+
+    Kept separate from supplemental_files: the old website/public-samples
+    allowlist and public download package do not acquire these new inputs.
+    """
+    root = Path(root).resolve()
+    prefix = 'validation/shared/data/public/'
+    analysis = prefix + 'analysis-v1/'
+    manifest = json.loads(checked_path(root, analysis + 'manifest.json').read_text(encoding='utf-8'))
+    if (manifest.get('schema') != 1 or manifest.get('dataset') != 'analysis-v1'
+            or manifest.get('license') != 'CC-BY-4.0' or not manifest.get('files')):
+        raise ValueError('Candidate analysis manifest or license is incomplete')
+    source = (root / analysis / manifest['input']['path']).resolve()
+    source.relative_to(root / prefix)
+    verify_file(checked_path(root, source.relative_to(root).as_posix()), manifest['input'])
+    files = {}
+    for name, entry in manifest['files'].items():
+        path = analysis + name
+        verify_file(checked_path(root, path), entry)
+        files[path] = dict(entry, license=manifest['license'])
+    for name in ('manifest.json', 'README.md', 'LICENSE'):
+        path = analysis + name
+        files[path] = file_record(checked_path(root, path), root)
+
+    orca = prefix + 'orca-v1/'
+    sources = json.loads(checked_path(root, orca + 'sources.json').read_text(encoding='utf-8'))
+    license_files = {'BSD-3-Clause': 'LICENSE-cclib', 'MIT': 'LICENSE-RMG-Py'}
+    if not isinstance(sources, list) or not sources:
+        raise ValueError('Candidate ORCA source records are missing')
+    names = {entry.get('filename') for entry in sources}
+    if len(names) != len(sources):
+        raise ValueError('Duplicate candidate ORCA source filename')
+    for entry in sources:
+        license_name = license_files.get(entry.get('license'))
+        if not license_name or license_name not in names:
+            raise ValueError('Candidate ORCA source license is incomplete')
+        path = orca + entry['filename']
+        verify_file(checked_path(root, path), entry)
+        files[path] = entry
+    path = orca + 'sources.json'
+    files[path] = file_record(checked_path(root, path), root)
+    return files
+
+
 def inventory(root=ROOT):
     root = Path(root).resolve()
     extra = supplemental_files(root)
@@ -50,8 +95,8 @@ def inventory(root=ROOT):
     tracked = subprocess.check_output(['git', 'ls-files', '-z', '--', 'validation/human'], cwd=root).decode('utf-8').split('\0')
     files = {path.removeprefix('validation/'): root / path for path in tracked if path and not path.endswith('/.gitkeep')}
     topics = {path for path in files if path.startswith('human/topics/')}
-    if len(topics) != 12 or 'human/SOP.md' not in files:
-        raise ValueError('Tutorial must include the SOP and all twelve topics')
+    if len(topics) != 16 or 'human/SOP.md' not in files:
+        raise ValueError('Tutorial must include the SOP and all sixteen topics')
     for name, entry in included_files(dataset, root).items():
         path = checked_path(public, name)
         verify_file(path, entry)
@@ -59,6 +104,8 @@ def inventory(root=ROOT):
     for name in ('LICENSE', 'NOTICE.md', 'README.md', dataset['dataset_id'] + '/tutorial-samples.json'):
         files['shared/data/public/' + name] = checked_path(public, name)
     for name in extra:
+        files[name.removeprefix('validation/')] = checked_path(root, name)
+    for name in candidate_tutorial_files(root):
         files[name.removeprefix('validation/')] = checked_path(root, name)
     verify_csv_inputs(public, dataset)
     for name, path in files.items():

@@ -19,6 +19,10 @@
     { "source": "validation/human/topics/10-surface-projection.md", "slug": "docs/topics/10-surface-projection", "title": "表面距离投影", "order": 10 },
     { "source": "validation/human/topics/11-aicd.md", "slug": "docs/topics/11-aicd", "title": "AICD 张量与电流响应", "order": 11 },
     { "source": "validation/human/topics/12-gaussian-log.md", "slug": "docs/topics/12-gaussian-log", "title": "Gaussian 日志、频率与 NBO", "order": 12 },
+    { "source": "validation/human/topics/13-spectra.md", "slug": "docs/topics/13-spectra", "title": "IR 与 Raman 光谱", "order": 13 },
+    { "source": "validation/human/topics/14-atomic-results.md", "slug": "docs/topics/14-atomic-results", "title": "原子电荷、静态键级与轨道组成", "order": 14 },
+    { "source": "validation/human/topics/15-fmo-reactivity.md", "slug": "docs/topics/15-fmo-reactivity", "title": "前线轨道近似下的反应性指标", "order": 15 },
+    { "source": "validation/human/topics/16-orca-results.md", "slug": "docs/topics/16-orca-results", "title": "ORCA OUT 与 HESS 结果", "order": 16 },
     { "source": "docs/USER_GUIDE.md", "slug": "docs/reference", "title": "操作入口索引", "order": 20 }
   ]
 }

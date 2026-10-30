@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, remarkTutorialLinks } from './tutorial-links.mjs';
+import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, remarkTutorialLinks, tutorialImageSource } from './tutorial-links.mjs';
 import { deploymentViolations, internalTarget } from './verify-site.mjs';
 import { sha256, sourceMetrics } from './prepare-docs.mjs';
 import { loadPublicSamples } from './public-samples.mjs';
@@ -13,6 +13,26 @@ import { loadPublicSamples } from './public-samples.mjs';
 test('tutorial steps and appendix explanations have separate inventories', () => {
   const metrics = sourceMetrics('### 1. Import\n### A1. Units\n### A2. Provenance\n<details>More</details>\n![figure](image.png)');
   assert.deepEqual(metrics, { steps: 1, details: 1, appendices: 2, images: 1, explicitAnchors: [] });
+});
+
+test('every current topic has a local tutorial route', async () => {
+  const sources = (await readdir(path.join(repositoryRoot, 'validation/human/topics')))
+    .filter((name) => name.endsWith('.md')).map((name) => `validation/human/topics/${name}`).sort();
+  assert.deepEqual(mapping.pages.filter((page) => page.source?.startsWith('validation/human/topics/'))
+    .map((page) => page.source).sort(), sources);
+  for (const source of sources) {
+    const name = path.basename(source, '.md');
+    assert.equal(rewriteTutorialUrl(`topics/${name}.md`, 'validation/human/SOP.md'),
+      `/QCBlender/docs/topics/${name}/`);
+  }
+});
+
+test('native spectrum SVG is a copied tutorial image', () => {
+  const source = 'validation/human/topics/13-spectra.md';
+  const asset = 'validation/human/renders/P02-raman-spectrum.svg';
+  assert.equal(tutorialImageSource('../renders/P02-raman-spectrum.svg', source), asset);
+  assert.equal(rewriteTutorialUrl('../renders/P02-raman-spectrum.svg', source, { tracked: new Set([asset]) }),
+    '/QCBlender/tutorial-assets/human/renders/P02-raman-spectrum.svg');
 });
 
 test('cross-directory links retain Chinese fragments and project base', () => {
@@ -30,6 +50,17 @@ test('AST rewrite changes links and definitions while preserving inline and fenc
   assert.equal((result.code.match(/href="\/QCBlender\/docs\/topics\/02-cube\/#overlay"/g) ?? []).length, 2);
   assert.match(result.code, /<code>topics\/02-cube\.md#overlay<\/code>/);
   assert.match(result.code, /\[代码\]\(topics\/02-cube\.md#overlay\)/);
+});
+
+test('candidate source records use local assets without publishing new raw inputs', () => {
+  for (const [group, name] of [['analysis-v1', 'README.md'], ['orca-v1', 'sources.json']]) {
+    const asset = `validation/shared/data/public/${group}/${name}`;
+    assert.equal(rewriteTutorialUrl(`../../shared/data/public/${group}/${name}`,
+      'validation/human/topics/16-orca-results.md', { tracked: new Set([asset]) }),
+      `/QCBlender/tutorial-assets/shared/data/public/${group}/${name}`);
+    assert.throws(() => rewriteTutorialUrl(`../../shared/data/public/${group}/raw.out`,
+      'validation/human/topics/16-orca-results.md', { tracked: new Set() }), /absent from licensed ZIP allowlist/);
+  }
 });
 
 test('local candidates route to explicit status and private data stays unavailable', () => {

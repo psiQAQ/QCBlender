@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from tools.local_inputs import checked_path, verify_file
 from tools.tutorial_dataset import included_files, load_dataset, verify_csv_inputs
 PUBLIC_PARTS = ('human', 'shared/data/public', 'shared/install')
-IMAGE_SUFFIXES = ('.png', '.jpg', '.jpeg', '.webp')
+IMAGE_SUFFIXES = ('.png', '.jpg', '.jpeg', '.webp', '.svg')
 HUMAN_DIRECTORIES = ('topics', 'screenshots', 'renders')
 LINK = re.compile(r'(!?)\[[^\]]*\]\((<[^>]*>|[^)\s]+)(?:\s+"[^"]*")?\)')
 # Hash fields and commands can be required scientific inputs, not acceptance work.

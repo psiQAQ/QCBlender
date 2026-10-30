@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { parse } from 'smol-toml';
-import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, routeFor, siteUrl, trackedFiles, tutorialImageSource, walk, websiteRoot } from './tutorial-links.mjs';
+import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, routeFor, siteUrl, trackedFiles, tutorialImageSource, tutorialSourceRecords, walk, websiteRoot } from './tutorial-links.mjs';
 import { loadPublicSamples } from './public-samples.mjs';
 import { loadPublishedRelease } from './published-release.mjs';
 
@@ -25,7 +25,7 @@ async function pruneGeneratedImages(allowed) {
     for (const entry of entries) {
       const relative = `tutorial-assets/human/${kind}/${entry.name}`;
       if (allowed.has(relative)) continue;
-      if (!entry.isFile() || !/\.(png|jpe?g|webp)$/i.test(entry.name)) {
+      if (!entry.isFile() || !/\.(png|jpe?g|webp|svg)$/i.test(entry.name)) {
         throw new Error(`Unexpected object in generated image directory: ${relative}`);
       }
       await unlink(path.join(directory, entry.name));
@@ -66,7 +66,16 @@ export async function prepareDocs() {
   await mkdir(path.dirname(download), { recursive: true });
   await copyFile(archive, download);
 
-  const manifest = { pages: [], images: [], samples, supplemental, archive: publicSamples };
+  const manifest = { pages: [], images: [], sourceRecords: [], samples, supplemental, archive: publicSamples };
+  for (const source of tutorialSourceRecords) {
+    if (!tracked.has(source)) throw new Error(`Untracked tutorial source record: ${source}`);
+    const relative = `tutorial-assets/${source.slice('validation/'.length)}`;
+    const target = path.join(websiteRoot, 'public', relative);
+    const bytes = await readFile(path.join(repositoryRoot, source));
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, bytes);
+    manifest.sourceRecords.push({ source, path: relative, sha256: sha256(bytes) });
+  }
   const copiedImages = new Set();
   for (const page of mapping.pages.filter((entry) => entry.source)) {
     const bytes = await readFile(path.join(repositoryRoot, page.source));
