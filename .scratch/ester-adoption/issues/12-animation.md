@@ -1,7 +1,7 @@
 # 构型比较、原始帧播放与图像动画输出
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## Goal
@@ -13,6 +13,10 @@ Blocked by: 01
 独占新增 geometry_comparison.py、blender/comparison.py、blender/media_export.py、blender/trajectory_playback.py 和相应测试；可修改 blender/properties.py 的振动/模式源编号部分、blender/trajectory.py（若需）。不修改颜色/材质/标注布局、worker/统一结果表/导出/注册入口。新类auto_load发现，需持久handler时向主Agent提供注册调用。Blender执行由主Agent负责。
 
 ## Answer
+
+当前整合与产品验收已完成，见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。下列独立开发阶段的范围和 Not Run 保留当时身份，最终结论以上述记录为准。
+
+### 独立开发阶段记录
 
 2026-10-31 implement_spectra 领取：独立实现科学刚体比较、带来源的关键帧显示副本、离散 XYZ 播放与独立媒体输出；不启动 Blender，由主 Agent 串行产品验证。
 
@@ -34,3 +38,5 @@ Not Run：真实 Blender 类注册、Geometry Nodes/静态副本/叠合、modal 
 ## Comments
 
 从05按可分离文件拆分；不扩大已批准范围。
+
+2026-10-31 主 Agent 最终验收：Passed：显示叠合/原始坐标保护、关键帧、XYZ 播放、三维 PNG 和振动 PNG/MP4 已接入；真实 P04/P06/P02、原设置恢复、GUI 和冷重开完成。MP4 完整解码 8 帧与抽帧画面复核通过。 证据统一见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。独立人工科研签署与发布未执行。

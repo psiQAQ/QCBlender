@@ -1,7 +1,7 @@
 # FMO与引用
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: 01, 03
 
 ## Goal
@@ -14,7 +14,7 @@ Blocked by: 01, 03
 
 ## Answer
 
-核心实现与定向验证已完成，等待主 Agent 审核接入；Status 保持 claimed，由主 Agent 按本卡范围验收后 resolved。共享 UI/worker/最终产品验收由 07/10 承接，不作为 06 内部实现依赖。
+Passed：全局/局部 FMO 与来源引用导出已接入结果浏览；真实 P03 与不适用输入定向验证、GUI FMO 对话框复验完成。候选/未知引用及冻结轨道近似边界保留。
 
 - `qcblender/reactivity.py`：`canonical_fchk_evidence(fchk_path, log_path=None)` 核对原生 SP 受限 SCF 路由、无轨道替换请求、同伴 Gaussian 正常终止和全部 SCF eigenvalue 列表；无同伴日志仅 candidate。证据绑定 FCHK SHA-256、原始能量和系数矩阵规范化 SHA-256；当前数组/电子占据不匹配时拒绝。
 - `assess_fmo(data, canonical_evidence=...)` 返回 available/unavailable 和具体理由；开壳层、非 2/0 占据、分数占据、缺完整前线、前线简并、非正能隙、电子数不闭合或源身份变化均不计算普通标量。简并阈值默认 `1e-5 hartree`，不会任取一个简并轨道。
@@ -30,3 +30,5 @@ Blocked by: 01, 03
 
 2026-10-31 01/03 已 resolved 后领取06。检查实际 P03 FCHK 时发现03样例 manifest 的方法曾误写 B3LYP，已立即交主 Agent 纠正03生成器/manifest；本任务始终使用实际 RHF 源身份。未改原始输入，未新 QM、未安装依赖、未启动 Blender，旧 external 失败日志和报告未清理。
 
+
+2026-10-31 主 Agent 最终验收：Passed：全局/局部 FMO 与来源引用导出已接入结果浏览；真实 P03 与不适用输入定向验证、GUI FMO 对话框复验完成。候选/未知引用及冻结轨道近似边界保留。 证据统一见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。独立人工科研签署与发布未执行。

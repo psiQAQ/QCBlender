@@ -1,7 +1,7 @@
 # 图文SOP与示例交付
 
 Triage: ready-for-agent
-Status: pending
+Status: resolved
 Blocked by: 07
 
 ## Goal
@@ -14,9 +14,11 @@ Blocked by: 07
 
 ## Answer
 
-尚未执行。
+Passed：主线及16专题、17张真实界面截图和1个Raman SVG完成；本地网站24页/2380内部链接资源检查通过，独立教程包489成员（含新增75个许可样例文件）逐字节核对通过；旧视频范围明确且未重制。
 
 ## Comments
 
 2026-10-31 用户已批准实施及本地分阶段并行提交/快进整合/归档；不新增依赖，不远端发布。
 
+
+2026-10-31 主 Agent 最终验收：Passed：主线及16专题、17张真实界面截图和1个Raman SVG完成；本地网站24页/2380内部链接资源检查通过，独立教程包489成员（含新增75个许可样例文件）逐字节核对通过；旧视频范围明确且未重制。 证据统一见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。独立人工科研签署与发布未执行。

@@ -1,7 +1,7 @@
 # 外观与零点色带
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: 01
 
 ## Goal
@@ -13,6 +13,10 @@ Blocked by: 01
 独占新增 appearance_presets.py、color_mapping.py、blender/appearance.py、blender/label_layout.py 及相应测试；可修改现有 blender/color_ranges.py、blender/scalars.py、blender/assets.py 的色带/图例实现以及 source_browser.py 的color_mapping检查部分。不要修改注册、共享表格、数据导出、worker或动画/叠合模块；新增UI class由auto_load发现。Blender执行由主Agent负责。
 
 ## Answer
+
+当前整合与产品验收已完成，见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。下列独立开发阶段的范围和 Not Run 保留当时身份，最终结论以上述记录为准。
+
+### 独立开发阶段记录
 
 独立实现及纯逻辑验证已完成，待主 Agent 串行 Blender/实际图像验证和共享层入口整合。
 
@@ -40,3 +44,5 @@ Blocked by: 01
 从05按可分离文件拆分；不扩大已批准范围。
 
 2026-10-31 独立外观实现与14项纯逻辑/既有色带回归 Passed；未启动 Blender，未修改依赖或发布。
+
+2026-10-31 主 Agent 最终验收：Passed：外观预设、透明 vdW 壳、零点/单侧色带和标签布局已接入；真实 P03 原生运行、GUI 与保存冷重开完成。 证据统一见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。独立人工科研签署与发布未执行。

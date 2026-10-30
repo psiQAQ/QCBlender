@@ -55,6 +55,8 @@
 
 **Passed**：网站路由、SVG 和来源说明定向 Node 7 项；教程工作区 Python 17 项；新增许可样例打包 Python 4 项。正式本地 prepare、Astro 构建及 built-site 校验实际通过：24 HTML 页、2,380 处内部链接/资源、112 个编号步骤、97 图、7 折叠块、92 附录小节，399 个许可允许的公开文件与摘要相符。网站使用已有依赖目录，`QCB_RELEASE_OFFLINE=1` 仅作本地检查；最初在线准备遭网络 EACCES，记录为环境限制，未据此改动发布逻辑。线上部署与搜索/视觉浏览器验收 Not Run。
 
-当前教程包需包含原有 Gaussian/科学显示样例，以及有现成许可的 analysis-v1 66 文件、orca-v1 9 文件；以实际打包报告为准。旧公开 ZIP 与下载入口不变。本地包不含扩展安装文件。
+**Passed**：完整本地教程包实际构建并逐成员读回核对，489 文件、67,125,490 字节，SHA-256 `2fae80d187330f79e7c15d3a9498bbcc08edbadebefa3aedf6fa1a2b4745b262`，源码 `8f31982d223c20a4f77887f06714ff7c955330f1`。包内包括原有 Gaussian/科学显示样例及 analysis-v1 66 文件、orca-v1 9 文件；许可、输入身份与原始输出摘要均通过。报告为 `E/ester-adoption/runs/ester-delivery/tutorial-bundle.json`。旧公开 ZIP 与下载入口不变。本地包不含扩展安装文件。
 
-独立教程包、字节保全、本地 main 快进及八个任务工作树归档：收尾中，尚未标记完成；最终收据写入本批报告目录。候选 10 的原始构建身份保持不变，纯文档/打包工具提交复用产品验证。
+**Passed**：本批573份独有证据/交付文件已逐字节复制至主仓库，177份同字节材料复用现存位置；另保留盘点脚本与两份清单。当前候选10与完整教程ZIP均已保全。逐文件当前位置见 `validation/agent/reports/2026-10-31/ester-adoption/preservation/copy-mapping.json`；清理收据为同目录 `cleanup.json` / `removed.jsonl.gz`。已验证的教程打包暂存副本可由当前ZIP还原，不重复保留。
+
+本地快进与归档收据集中在同批 `finish/`；八个任务分支对应 `archive/2026-10-31/{feat/ester-adoption,feat/ester-animation,feat/ester-appearance,feat/ester-external,feat/ester-orca,feat/ester-reactivity,docs/ester-sop,feat/ester-spectra}` 带注释标签。既有三份未提交研究文件按 `preservation/user-originals.json` 核对并保留。候选10的原始构建身份保持不变，后续仅文档/打包工具提交；137份产品Python文件与候选逐字节一致，`qcblender/` 与依赖锁相对构建源码无差异。源码对照记录见 `E/ester-adoption/runs/ester-delivery/candidate-source-match.json`。

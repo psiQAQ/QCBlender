@@ -14,6 +14,10 @@ Blocked by: none
 
 ## Answer
 
+当前整合与产品验收已完成，见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。下列独立开发阶段的范围和 Not Run 保留当时身份，最终结论以上述记录为准。
+
+### 独立开发阶段记录
+
 独立模块已实现，待主 Agent 接入共享读取入口及产品界面。
 
 - `qcblender/orca_results.py` 提供 `inspect_out(path)`、`read_out(path, job_index=0)`、`read_hess(path, out_path=None, job_index=0)`，返回现有 Dataset 原子、模式、能量、热化学、偶极、原子电荷结构；不依赖 ORCA 程序或新增依赖。

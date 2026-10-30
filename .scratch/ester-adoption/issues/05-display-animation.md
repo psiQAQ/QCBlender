@@ -1,7 +1,7 @@
 # 外观、叠合、播放与输出
 
 Triage: ready-for-agent
-Status: pending
+Status: resolved
 Blocked by: 11, 12
 
 ## Goal
@@ -14,9 +14,11 @@ Blocked by: 11, 12
 
 ## Answer
 
-由11外观与12比较/动画两个互不重叠的任务实现；本卡由主Agent汇总实际产品验证。
+Passed：11/12 已完成并整合；本批候选按受影响范围完成原生、GUI、媒体与冷重开验证。场梯度法线/深度渐淡仍属于 09 的限定评估。
 
 ## Comments
 
 2026-10-31 用户已批准实施及本地分阶段并行提交/快进整合/归档；不新增依赖，不远端发布。
 
+
+2026-10-31 主 Agent 最终验收：Passed：11/12 已完成并整合；本批候选按受影响范围完成原生、GUI、媒体与冷重开验证。场梯度法线/深度渐淡仍属于 09 的限定评估。 证据统一见[本批验收](../../../../validation/agent/acceptance/ester-adoption.md)。独立人工科研签署与发布未执行。
