@@ -540,7 +540,8 @@ class QCBLENDER_OT_contour_source(bpy.types.Operator):
 def _watch_contours():
     from .layers import sync_chart_children
 
-    for obj in bpy.data.objects:
+    # Child visibility uses the current view layer's implicit hide_get/hide_set.
+    for obj in bpy.context.view_layer.objects:
         if obj.get('qc_view_kind') in ('slice', 'profile', 'analysis'):
             sync_chart_children(obj)
         if obj.get('qc_view_kind') != 'slice' or not obj.get('qc_contour_enabled'):
