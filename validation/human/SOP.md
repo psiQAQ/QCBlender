@@ -17,11 +17,13 @@
 - [导出计算数据与参数](#export)
   - [10. 导出参数摘要](#step-10)
   - [11. 检查摘要文件](#step-11)
+- [统一结果与 CSV/SVG](#scientific-results)
 - [工程保存与归档](#save)
   - [12. 保存自包含工程](#step-12)
   - [13. 退出并重开验证](#step-13)
   - [14. 核对恢复状态](#step-14)
   - [15. 打包归档工程](#step-15)
+- [工程来源恢复](#source-recovery)
 - [专题教程导航](#topics)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解安装入口与界面语言](#appendix-step-01)
@@ -40,9 +42,12 @@
 
 ---
 
+<a id="version-scope"></a>
 ### 说明与前置要求
 
-- **适用版本**：Windows x64、Blender 5.1.1、QCBlender 0.1.0。
+- **适用范围**：Windows x64、Blender 5.1.1。基础主线保留 QCBlender 0.1.0 的操作；专题 13–16 及本轮增补步骤需要本次本地候选，已发布旧包不包含这些新增功能。
+- **本地候选**：使用本轮交付说明指定的 ZIP 与校验值，并在已准备的隔离 Blender 配置中操作。当前候选尚未发布，未替换日常安装；公开 Release 与网站仓库仍提供各自已发布版本。
+- **旧视频**：既有视频保留各自录制版本的适用范围，不覆盖本次候选新增功能。入口有差异时以本版图文步骤为准；本轮不重制视频。
 - **界面双语标注**：文中以“中文名称（English name）”形式注明，便于对照中英文界面。内部科学字段（如 `coordinate_unit`、`electron/bohr^3`、`qc_*`）均保持原样，无需翻译。
 - **文件路径基准**：所有相对路径均相对于**教程根目录**（即同时包含 `human/` 和 `shared/` 的文件夹）。QCBlender 已内置计算库，无需配置外部 Python 环境或安装 Gaussian、Multiwfn。
 - **截图与产物说明**：
@@ -60,7 +65,9 @@
 
 详细说明见[附录 A1：了解安装入口与界面语言](#appendix-step-01)。
 
-从 [QCBlender 0.1.0 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0) 下载扩展包 `qcblender-0.1.0.zip`，并与 `SHA256SUMS.txt` 核对校验和。安装方式二选一：
+本轮新增功能请使用交付说明指定的本地候选 ZIP，在已准备的隔离 Blender 配置中按下方“从 ZIP 安装”操作。候选路径与校验值以该交付说明为准，不从旧的版本号或同名 ZIP 推定。
+
+如仅练习已发布旧版的基础流程，可从 [QCBlender 0.1.0 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0) 下载扩展包 `qcblender-0.1.0.zip`，并与 `SHA256SUMS.txt` 核对校验和。安装方式二选一：
 
 - **从 ZIP 安装（推荐）**：
   打开 Blender，进入 **编辑（Edit） → 偏好设置（Preferences） → 获取扩展（Get Extensions） → 右上角菜单 → 从磁盘安装（Install from Disk）**，选中下载的 ZIP 文件。
@@ -107,7 +114,7 @@
 
 详细说明见[附录 A4：了解 FCHK、数据集与坐标单位](#appendix-step-04)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**，选择样例文件 [shared/data/public/gaussian-v2/P01/o2-uhf.fchk](../shared/data/public/gaussian-v2/P01/o2-uhf.fchk)。视口中将出现两个氧原子。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择样例文件 [shared/data/public/gaussian-v2/P01/o2-uhf.fchk](../shared/data/public/gaussian-v2/P01/o2-uhf.fchk)。视口中将出现两个氧原子。
 2. 在大纲视图中选中该对象，按 `F2` 重命名为 **P01-atoms**。
 3. 在 N 侧栏 **当前 QC 对象** 面板确认原子总数为 **2**。点击 **打开对象属性**，再在属性面板点击 **来源详情（Source Details）**，核对文件名 `o2-uhf.fchk` 与单位 `angstrom`。
 4. 截图保存至 `human/screenshots/P01-sidebar-summary.png`。
@@ -230,6 +237,26 @@
 
 ---
 
+<a id="scientific-results"></a>
+## 统一结果与 CSV/SVG
+
+> 结果表保留来源记录、方法和单位；排序、筛选、选中与固定显示不修改源数据。表中的原子、轨道和模式号沿用各自源编号，不用当前页的行位置替代。
+
+1. 选中需要查看的 QC 对象，展开 **N 侧栏 → QCBlender → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。主线可选 **P01-atoms → Molecular orbitals**；其它专题选择其指定结果表。
+2. 在 **结果表（Result）** 选择表，按需要设置 **查找文字（Find text）**、**排序列（Sort by）** 和 **降序（Descending）**。数值筛选先选 **数值筛选 / 着色列（Numeric column / color）**，再开启需要的最小值或最大值；按当前列的真实单位填写范围。
+3. 查看“符合条件 / 原始记录”总数；**页码（Page）** 只改变当前显示的行。点击一行，在 **选中记录完整值（Selected source row）** 阅读该行各列；展开 **来源、参数与质量（Source, parameters and quality）** 核对来源和适用条件。
+4. 有可信空间关联的行可点击 **定位（Locate）** 或 **固定显示（Pin）**；有轨道关联的行可用 **Orbital** 打开相应轨道生成参数。原子着色须先把筛选限定为一原子一数值，再点 **原子着色（Color atoms）**；用 **元素配色（Element colors）** 恢复。没有关联的汇总数值只作表格读取，不猜测三维位置。
+5. 点击 **导出科学 CSV / SVG（Export Scientific CSV / SVG）**，选择 **筛选后的结果表（Filtered table）** 和输出目录，例如 `work/human/ester-adoption/exports/`。需要全表时先清空文字和数值筛选；导出包含所有符合条件的行，不限当前页。
+6. 需要静态图时开启 **同时导出 SVG（Also export SVG）**，选择本专题指定的 X、Y 列及 **折线 / 柱图 / 能级（Line / Bars / Levels）**。原子或片段类别图启用 **X 为类别（X contains categories）**；纵轴保留实际物理量与单位，不把百分比改称电子数。
+7. 在新建的 `qc-results-…/` 子目录中查看 `table.csv`、`metadata.json`；启用绘图时另有 `plot.svg`。缺值在 CSV 中为空，并保留缺失原因；`metadata.json` 保存来源、方法、筛选条件和导出范围。
+
+IR/Raman、轨道能级、IRC 能量、Mayer 路径和空间取样曲线在同一导出对话框选择相应类型，各自参数见专题。光谱另含 `peaks.csv`、`curve.csv`；其它曲线含 `curve.csv`。本轮二维输出为 **CSV＋SVG**；三维 PNG、振动 PNG 序列和 MP4 见[主线出图](#render)及[振动输出专题](topics/12-gaussian-log.md#vibration-output)。
+
+需要整理工程引用时，在同一导出对话框选择 **工程文献核对单 / BibTeX / RIS**。它汇总当前场景中全部绑定来源；先阅读 `citations-checklist.json` 或 `.txt`，再使用 `references.bib`、`references.ris`。默认书目只包含已核对（verified）的条目，候选与未映射项继续留在核对单中，不表示所有方法文献已经齐全。
+
+---
+
+
 <a id="save"></a>
 ## 工程保存与归档
 
@@ -276,6 +303,27 @@
 
 ---
 
+<a id="source-recovery"></a>
+## 工程来源恢复
+
+> 可见的旧画面不证明科学来源仍完整。恢复时保持原数据身份；同名文件或相似构型不能代替原来的数据集。
+
+1. 打开工程后，如果科学记录或场显示不可用，展开 **N 侧栏 → QCBlender → 工程来源恢复（Project Source Recovery）**，点击 **检查工程来源（Check Project Sources）**。
+2. 按来源查看状态、原因及受影响对象数量，点击该来源下的对象名选中受影响对象；按下表处理实际报告的问题。
+
+| 报告的问题 | 操作 |
+| --- | --- |
+| 数据目录搬移或绑定路径失效 | 点击 **重新定位科学数据集（Relocate Scientific Dataset）**，选择原数据集完整目录中的 `manifest.json`；身份校验须匹配。 |
+| 科学数组完整，仅显示缓存缺失或损坏 | 先在 QC 对象导航中选中该来源的场视图，再点击 **重建体积缓存（Rebuild Volume Cache）**，从已有数组重建显示缓存；不重新计算量子化学结果。 |
+| 数组、元数据或保存的原始分析证据缺失/损坏 | 从已保留的完整 `.qcdata/` 或工程归档恢复同一份数据，再重新定位；仅重建显示缓存不能补回缺失的科学原件。 |
+
+3. 再次点击 **检查工程来源**，确认对应来源问题消除；按[保存自包含工程](#save)另存并重开，核对受影响的科学记录与显示。
+
+无法找到身份相同的完整数据时，保留原工程和提示，不修改校验记录来接受另一份文件。需要导入新的计算结果时，将其作为新的来源与对象处理。
+
+---
+
+
 <a id="topics"></a>
 ## 专题教程导航
 
@@ -295,6 +343,10 @@
 | 分子表面距离投影图、原子投影与等值线映射 | [10. 表面距离投影分析](topics/10-surface-projection.md) |
 | AICD 电流响应张量、Aniso 等值面与单位磁场响应 | [11. AICD 张量与电流响应](topics/11-aicd.md) |
 | Gaussian 日志解析：几何优化历程、简正振动模式与 NBO / E(2) | [12. Gaussian 优化、振动与 NBO](topics/12-gaussian-log.md) |
+| IR/Raman 原始峰、线型展宽及激光/温度条件下的静态 SVG | [13. IR 与 Raman 光谱](topics/13-spectra.md) |
+| 原子电荷、静态多方法键级与 Hirshfeld 轨道组成 | [14. 原子电荷、静态键级与轨道组成](topics/14-atomic-results.md) |
+| 冻结前线轨道近似的全局与局部反应性指标 | [15. 前线轨道近似下的反应性指标](topics/15-fmo-reactivity.md) |
+| 已验证版本范围内的 ORCA OUT 与 HESS 结果 | [16. ORCA OUT 与 HESS 结果](topics/16-orca-results.md) |
 
 ---
 
@@ -332,7 +384,7 @@ N 侧栏依次包含下列五区；**当前 QC 对象（Current QC Object）** �
 
 | 面板 | 分组与用途 |
 | --- | --- |
-| 导入与导出（Import and Export） | 导入 Gaussian/Cube/XYZ、IRC 和外部分析；导出已有数据与参数摘要。需要参考对象的操作先核对目标。 |
+| 导入与导出（Import and Export） | 导入 Gaussian/ORCA/Cube/XYZ、IRC 和外部分析；导出已有数据与参数摘要。需要参考对象的操作先核对目标。 |
 | 当前 QC 对象（Current QC Object） | 只读显示对象名、视图类型、来源原子总数、源文件、计算段及当前 XYZ/优化/IRC 步；**打开对象属性（Open Object Properties）** 是侧栏唯一的对象属性入口。 |
 | 数据与来源详情（Data and Source Details） | 按类别汇总方法、基组、计算状态及已有场、轨道、振动、轨迹和外部分析的数量、单位、维度；缺失信息明确提示。完整来源查看、刷新和关联在对象属性中操作。 |
 | QC 对象导航（QC Object Navigation） | 按来源分组选择 QC 对象；不修改显隐、参数或数据。 |

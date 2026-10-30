@@ -12,13 +12,22 @@
 | 轨道与基组 | `orbitals`、`basis`；`mo_coeffs[nAO,nMO]`、`mo_occs[nMO]`、可用 `mo_energies[nMO]` 及壳层数组 | 保留受限/非受限身份、通道数量、AO 约定、源编号从 1 开始 |
 | 密度矩阵 | `density_matrices` 中的 `kind`、`array` 引用 | `[nAO,nAO]`，求值还须核对方法和密度层次 |
 | 标量场 | `fields` 中的量名、单位、网格参数与数组引用 | 每场 `[nx,ny,nz]`，可选同形有效掩码；多 Cube 数据集分别保存 |
+| 科学结果表 | `result_sets` | 方法、来源、列单位、稳定行 ID、缺值原因及可选空间目标；显示筛选不改源记录 |
 | 电荷与偶极 | `charges`、`dipole` 中的量名/单位/数组引用 | 电荷 `[N]`，偶极 `[3]`，保持布居方法和原点 |
 | 振动 | `modes` 及 `mode_*` 数组 | 频率 `[M]`、位移 `[M,N,3]`；原始记录与归一化显示位移分开 |
 | 优化轨迹 | `optimization`、`optimization_positions[S,N,3]` | 每步保留构型、明确关联的能量、收敛表和原文位置；`positions` 仍为最终构型 |
 | 标准XYZ多帧 | `trajectory`、`trajectory_positions[F,N,3]`、`xyz_frames` | Å；每帧同原子数/元素顺序，帧号从1起；`positions`为第一帧，无优化/IRC/时间语义 |
 | 能量 | `energies` 及日志计算记录 | 方法、目标/参考/校正、状态与源位置；见第 4 节 |
 
-实际入口为 `readers.read_source(path, job_index=0)`、`association.compare_sources(reference, moving, allow_rigid=False, tolerance_angstrom=1e-3)`、`evaluate.evaluate_field(data, grid, quantity, spin='alpha', orbital=1, memory_mb=512, ...)`。Blender 使用 `views.atom_view(directory)`、`views.field_view(directory, parent=None, index=0)` 接入落盘 Dataset。
+实际入口为 `readers.read_source(path, job_index=0, companion_path=None)`、`association.compare_sources(reference, moving, allow_rigid=False, tolerance_angstrom=1e-3)`、`evaluate.evaluate_field(data, grid, quantity, spin='alpha', orbital=1, memory_mb=512, ...)`。Blender 使用 `views.atom_view(directory)`、`views.field_view(directory, parent=None, index=0)` 接入落盘 Dataset。
+
+新增分析表保存在 `metadata['result_sets']`，由 `result_tables.make_result_set` 构造并随 `Dataset.validate()` 校验。每表有非空 `id/kind/title/method`、来源字典 `source`、静态科学参考 `reference`、`columns=[{key,label,unit}]` 和 `rows`。表 ID、表内列 key 与行 id 分别唯一；单元格为字符串、有限数字、布尔或 `None`，缺值另记 `missing_reasons`，不补零。`evidence` 保存来源定位，`parameters` 保存模型/采样条件，`diagnostics` 保留积分闭合、归一化和不可用原因；读入不强制归一化。结构校验不替代科学来源核实。
+
+行 `target` 可含 `atoms`（不重复的零基原子索引）、`position_angstrom`（三个有限 Å 坐标）、`orbital={spin,source_number}`（`alpha/beta/restricted`，源编号从 1 起）或 `frame`（从 1 起）。没有可信关联时不填目标。电荷、MO/Fukui 组成、静态键级与盆积分保持各自物理量身份；Bader 核盆、非核吸引子盆和未归属量分别保留。
+
+ORCA `.out/.log` 按内容识别，`job_index` 为零基选择；每段保留版本、状态、源行与性质，结构取所选段最后一个显式 Cartesian 构型，不跨段继承。失败/未完成段保留可读记录，但不选作已完成目标能量。实际样例覆盖 OUT 4.0.1.2、5.0.0、6.0.1；其他版本保留未验证诊断，不宣称全版本兼容。
+
+原生 `.hess` 保存 Hessian（hartree/bohr²）、原子质量（u）、完整频率（cm⁻¹）与源正常模式，另生成显示用归一化位移，不重新对角化或追加质量加权。`companion_path` 可指定 OUT，配对核对原子顺序、构型、频率与正常模式（绝对容差依次为精确一致、2e-5 Å、0.011 cm⁻¹、1e-5）。当前配对证据为 4.0.1.2，另有独立 3.0.2 Raman 布局样例；现代 HESS 尚未验证。未能确认的物理量单位保持 `unknown`，缺适用单位/响应类型时不进行相应光谱换算；不提供 ORCA Molden 求值或 NEB。
 
 非法 shape、非有限数据和身份不匹配返回具体诊断；缺字段表现为缺失能力。独立优化视图仅携带该步结构与轨迹记录，不继承最终构型的电荷/偶极/场。旧工程没有逐步数组时不合成步骤。
 
@@ -49,6 +58,12 @@
 源数据保留 float64；显示体网格采用 float32 时保留转化记录。网格体元由行列式计算，先换成与场值分母一致的长度单位。等值面不能代替电子密度积分。
 
 Cube 的原子行中核电荷信息不直接映射为“原子部分电荷”。文件名不确定 HOMO/LUMO、场类型或电荷方法。负原子数轨道数据与多标量数据分别保留数据集编号；这些数组不自动解释成矢量场。
+
+### 外部 ALIE/RDG 成对场
+
+专用导入入口由使用者声明字段角色，保存 `interpretation='user_assigned'`。每个 Cube 仅含一个标量，几何/着色场须匹配参考原子与构型，并具有相同 shape、origin 和 steps（后两项绝对容差 1e-6 Å），不隐式重采样。ALIE 几何场为密度（本入口标识 `density`，electron/bohr³），着色场为 `alie`（hartree）；RDG 几何场为 `rdg`（无量纲），着色场为 `sign_lambda2_rho`（electron/bohr³）。普通 Cube 读取不自动赋予这些身份。
+
+完整数组不变，在各源有效掩码上叠加声明的有效域：ALIE 默认 ρ≥1e-8 electron/bohr³；RDG 默认 |sign(λ₂)ρ|<0.05 electron/bohr³ 且 RDG<100，排除本轮原生输出的高密度哨兵值 100。`analysis` 保存静态参考、两场来源、`domain` 参数和 `complete_arrays_retained`；排除区的占位值不作定量解释，本入口不内置求解器。完整 ALIE/ESP 表面顶点保存位置与映射数值，但顶点不是均匀或面积加权采样；表面积分布使用原生三角形面积 bin，保留原分母和百分比，不按选中区间归一化。
 
 ### 波函数求值契约
 
@@ -103,7 +118,7 @@ View 的布局变换与科学配准分开：移动对比图中的整个对象只
 
 振动位移保存源约定和一次性的规范化结果。节点使用规范化位移做 `R=R0+A*d*sin(phase)`；`A` 与播放速度是展示参数，原始频率保持不变。虚频保留符号；静态电子场保持在对应平衡构型，不随振动原子扭曲成“时变轨道”。
 
-IR保留原始频率/强度列表及源模式身份，可显式导出CSV。振动播放与位移箭头继续使用正常模式；原始IR强度不由动画推断。Raman活性不是Raman强度，当前未提供模拟Raman光谱或温度展宽处理。
+IR保留原始频率/强度列表及源模式身份，可显式导出CSV。振动播放与位移箭头继续使用正常模式；原始IR强度不由动画推断。Raman 活性与非共振 Stokes 相对强度分别保存；仅在活性单位明确为 `angstrom^4/amu` 且有静态极化率响应证据时，才按记录的激光波长、温度与未缩放频率换算。显示频率缩放和线型展宽不改变原始活性；未知单位或响应类型保留原始记录并给出不可换算原因。
 
 分子偶极保存物理矢量、单位和源坐标原点。带净电荷体系的偶极依赖原点；改变显示箭头锚点只改变绘图位置。物理方向箭头作为默认，化学示意方向若提供，应有独立标签。
 
@@ -120,15 +135,19 @@ IR保留原始频率/强度列表及源模式身份，可显式导出CSV。振�
 - `.blend` 保存项目 ID、schema、相对位置和内容摘要。缺失时明确显示并支持重定位，不创建空数据替代。
 - 项目“打包”将配套目录和 `.blend` 一起归档，不默认把大型数组编码进 Blender 自定义属性。
 
+新增分析的原始输入和配套凭据由 worker 保存为 Dataset 内的 `evidence/<sha256><suffix>`，`metadata['evidence_assets']` 每项记录 `filename/path/sha256/size_bytes`，按内容摘要去重。路径须位于 Dataset 根目录内，加载校验实际 SHA-256，缺失/损坏明确失败；缓存复制与 `.qcdata` 保存携带这些资产，移动和冷重开不依赖原绝对路径。表中 `evidence` 是来源说明，不能替代实际文件资产。证据资产总量单独受 1 GiB 预算约束，不计入下文的数组序列化预算。
+
 配套保存、原地/中文移动目录冷重开和缓存恢复的当前证据见 [VALIDATION](../VALIDATION.md)。
 
 ### 显式CSV数据导出
 
 工程与诊断的“导出数据与参数摘要”按当前Dataset提供`IR/optimization/IRC/Mayer/profile/paired/ESP_AREA`。UTF-8 CSV逐项保存已有值，metadata.json记录源文件/Dataset摘要、量/单位、原始网格、有效掩码语义、筛选范围和列角色。profile保留端点、距离Å、valid与无效值空白；paired全量/筛选导出逐个有效体素及原索引，筛选后仍保留原数组；ESP_AREA保留完整源bin边界/中心/面积/percent，百分比不归一化。优化/IRC/Mayer按完整源步骤/原子对导出，不用当前面板行替代全表。
 
+统一结果导出另保存 `table.csv` 与 `metadata.json`：CSV 包含源行 ID、列单位、缺值原因和 target；摘要保存表快照、筛选/排序条件、源行索引、源表/导出行数与 Dataset manifest 摘要。导出覆盖完整筛选结果，不受当前页限制；支持的静态 SVG 使用同一快照。导出文件不替代含证据资产的工程保存。
+
 跨工程Addon偏好`数据导出目录`使用绝对路径；留空时取已保存.blend父目录，否则取Windows真实系统Documents（包含系统重定向）。对话框`Output directory`可单次覆盖。每次在目标目录创建唯一结果子目录，先写完整暂存结果，成功后提交；取消/失败清理本次暂存，不覆盖已完成结果。导出目录不替代worker缓存或.qcdata。
 
-新建IR、IRC/Mayer、profile、paired和ESP面积记录不生成二维棒图、曲线/游标、剖面坐标轴、散点或柱图；三维构型/振动、场/切片/等值线/图例、AIM空间路径与数据表仍保留。旧工程图形不自动删除，其源Dataset仍可导出。本批界面/截图/保存与冷重开验证状态见[本批验证索引](../../validation/agent/acceptance/display-xyz-export-validation.json)。
+新建IR、IRC/Mayer、profile、paired和ESP面积记录不在 Blender 场景内生成二维棒图、曲线/游标、剖面坐标轴、散点或柱图；三维构型/振动、场/切片/等值线/图例、AIM空间路径与数据表仍保留。旧工程图形不自动删除，其源Dataset仍可导出。本批界面/截图/保存与冷重开验证状态见[本批验证索引](../../validation/agent/acceptance/display-xyz-export-validation.json)。
 
 ## 7. 缓存与状态
 

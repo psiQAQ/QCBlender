@@ -1,8 +1,8 @@
 # QCBlender 校验与教程
 
-人工操作从 [SOP](human/SOP.md) 开始，按目录选择需要学习的专题。完整材料包含安装包和案例输入，适用 Windows x64、Blender 5.1.1、QCBlender 0.1.0。
+人工操作从 [SOP](human/SOP.md) 开始，适用 Windows x64、Blender 5.1.1。当前图文包含主线及 16 个专题；新增分析、CSV/SVG、显示比较与动画输出使用本次本地候选，安装范围见 [版本说明](human/SOP.md#version-scope)。候选未发布、未替换日常安装，公开旧包和远程安装入口保持原身份。
 
-当前教程包含主线及 12 个专题，共 **98 个编号步骤、79 个展示图片引用**。按[工程索引](工程索引.md)查找步骤、图片与工程；当前 Gaussian 工程位于 `work/human/gaussian-v1/`，科学输入位于 `shared/data/public/gaussian-v2/`。21 份新工程均已保存并冷读通过，0 差异。首轮新增 44 张截图，原目标复查另补 4 张，并重拍 IRC 总览；当前共 48 张新增图及 27 张重拍图，均已转为 PNG。材料和独立公开副本检查通过，独立人工和科研验收 Not Run。详见[本批验收](agent/reports/2026-10-24/gaussian-sop/acceptance.md)。
+2026-10-24 的旧 Gaussian 教程批次包含主线及 12 个专题，共 **98 个编号步骤、79 个展示图片引用**。按[工程索引](工程索引.md)查找步骤、图片与工程；该批 Gaussian 工程位于 `work/human/gaussian-v1/`，科学输入位于 `shared/data/public/gaussian-v2/`。21 份新工程均已保存并冷读通过，0 差异。首轮新增 44 张截图，原目标复查另补 4 张，并重拍 IRC 总览；当前共 48 张新增图及 27 张重拍图，均已转为 PNG。材料和独立公开副本检查通过，独立人工和科研验收 Not Run。详见[旧批次验收](agent/reports/2026-10-24/gaussian-sop/acceptance.md)。
 
 旧 `work/human/P01/` 等目录及其 36 份工程保留历史身份。2026-10-22 的迁移与旧副本清理见[迁移记录](agent/acceptance/delivery-consolidation.md)，当时检查点的生成与保存前验证见[补验记录](agent/acceptance/checkpoint-rebuild.md)；这些旧记录不代表当前 Gaussian 案例已完成验证。
 
@@ -19,6 +19,12 @@
 | 查看当前安装文件 | [安装材料](shared/install/README.md) |
 | 运行技术校验 | [Agent 流程](agent/README.md)、[检查覆盖](agent/COVERAGE.md) |
 | 使用公开 P02 学习优化、振动与 NBO | [Gaussian 日志专题](human/topics/12-gaussian-log.md) |
+| 筛选全量结果并导出 CSV/SVG | [统一结果与 CSV/SVG](human/SOP.md#scientific-results) |
+| 恢复缺失/损坏来源及受影响对象 | [工程来源恢复](human/SOP.md#source-recovery) |
+| IR/Raman 展宽及 Stokes 换算 | [光谱专题](human/topics/13-spectra.md) |
+| 原子电荷、静态键级及 MO 组成 | [原子与轨道组成专题](human/topics/14-atomic-results.md) |
+| 冻结前线轨道反应性 | [FMO 专题](human/topics/15-fmo-reactivity.md) |
+| ORCA OUT/HESS | [ORCA 专题](human/topics/16-orca-results.md) |
 | 查找旧的本机限定日志案例 | [历史本地案例](agent/LOCAL-CASES.md) |
 | 审阅历史文件的保留与清理 | [清理清单](agent/CLEANUP.md) |
 
@@ -30,15 +36,17 @@
 | --- | --- |
 | `human/SOP.md`、`human/topics/` | 人工教程和按需专题，作为仓库及文档网站的教程源文件 |
 | `human/screenshots/`、`human/renders/` | 教程引用的界面截图和渲染图，与文档一起纳入 Git |
-| `shared/data/public/` | 当前 `gaussian-v1/` 的 P01–P06 公开案例、许可与来源说明；根目录旧输入保留历史身份 |
+| `shared/data/public/` | 当前 `gaussian-v2/` 的 P01–P06 公开案例、`analysis-v1/` 原生分析及 `orca-v1/` 来源与许可；根目录旧输入保留历史身份 |
 | `shared/data/local/` | 本机科学输入及原始计算材料，公开教程包排除 |
 | `shared/data/regression/` | 自动回归使用的小样本 |
-| `shared/install/` | 当前安装包 |
+| `shared/install/` | 已发布旧版安装包；本轮本地候选以交付说明为准 |
 | `agent/` | 技术流程、检查覆盖、冻结材料及技术报告 |
 | `work/human/gaussian-v2/` | 当前原生53帧 P04 与 P06 新工程、侧车、导出和归档，Git 忽略 |
 | `work/human/gaussian-v1/` | 未变化工程继续复用；旧69帧 P04/P06 保留历史身份 |
 | `work/human/` 其余历史案例目录 | 旧教程工程、配套数据与移动副本，保留原批次身份，Git 忽略 |
 | `work/agent/<批次>/` | 新 Agent 验证批次的工作文件，Git 忽略 |
+
+既有视频保留录制版本范围，新增功能以本次图文为准，不把旧视频中的界面视作新增入口的演示。
 
 截图前缀沿用所在章节的案例编号：P01 轨道入门与自旋密度，P02 Gaussian 日志，P03 水二聚体场和分析，P04 IRC，P05 ETS-NOCV，P06 XYZ 与公共节点，SD01 表面距离投影，AICD01 电流响应；后缀说明图片内容。截图用于展示独有的操作入口、控件或视觉结果，同一结果的重复确认保留文字说明。
 

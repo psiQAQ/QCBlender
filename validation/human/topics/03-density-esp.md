@@ -219,7 +219,9 @@
 2. 在 **N 侧栏 → 外观与标签（Appearance and Labels）** 点击 **Anchor Color Center at Zero**，核对上下限保留、中心值为 0。
 3. 保持零锚定，将颜色最小值改为 `0`，最大值保留 `0.05`。正值单侧范围只使用色带正半边；图例标注实际的 `0…0.05 hartree/e`，不显示不存在的负值范围。截图保存至 `human/screenshots/P03-zero-color-anchor.png`。
 
-![ESP 的零点锚定、正值半色带与实际范围图例](../screenshots/P03-zero-color-anchor.png)
+下图使用[步骤 14](#step-14)的 ALIE 案例演示同一操作：显示下限 `0.48 hartree`、上限 `0.82 hartree`、中心 `0`。需要复现截图时先完成 ALIE 导入；上面的 ESP 练习仍使用其 `hartree/e` 范围。
+
+![ALIE 的零点锚定、0.48–0.82 hartree 正值半色带与实际范围图例](../screenshots/P03-zero-color-anchor.png)
 
 4. 将下限恢复为 `-0.05`。需要自由中心时点击 **Use Free Color Center**，在上下限之间设置中心。普通 Viridis/Cividis 等顺序色带不需要强制零锚定。旧工程若提示升级，可先用 **Upgrade Zero-Anchored Color Mapping** 创建独立图副本；自定义连接不被强制改写。
 
@@ -241,12 +243,15 @@
 
 1. 选中原始静态 **P03-atoms**，在 **N 侧栏 → 科学结果（Scientific Results） → 导入分析（Import analysis）** 选择 **ALIE 配对场（ALIE field pair）**。
 2. 设置 **原生输出 / 几何 Cube（Native output / geometry Cube）** 为 `shared/data/public/analysis-v1/alie/surf.cub`，**IGMH atmdg / 映射 Cube（IGMH atmdg / color Cube）** 为 `shared/data/public/analysis-v1/alie/mapfunc.cub`；**ALIE minimum density = 0.00000001**（`electron/bohr^3`）。
-3. 导入后选择新密度几何表面，命名为 **P03-ALIE**。以 `rho=0.001 electron/bohr^3` 表面观察 ALIE 着色，核对颜色单位为 `hartree`。独立着色场保持隐藏。截图保存至 `human/screenshots/P03-alie-fields.png`。
+3. 导入后选择新密度几何表面，命名为 **P03-ALIE**。以 `rho=0.001 electron/bohr^3` 表面观察 ALIE 着色，核对颜色单位为 `hartree`。独立着色场保持隐藏。
+4. 在 **外观与标签（Appearance and Labels）** 点击 **将颜色中心锚定于零点（Anchor Color Center at Zero）**，将显示颜色下限设为 `0.48`、上限设为 `0.82 hartree`，中心保持 `0`。截图保存至 `human/screenshots/P03-alie-fields.png`。
 
-![同网格密度与 ALIE 配对、低密度有效域及 hartree 颜色图例](../screenshots/P03-alie-fields.png)
+![同网格密度与 ALIE 配对、低密度有效域及 0.48–0.82 hartree 单侧颜色图例](../screenshots/P03-alie-fields.png)
 
-4. 需要完整原生表面顶点时，选回 **P03-atoms**，用 **ESP / ALIE 表面顶点（ESP / ALIE surface vertices）** 导入 `shared/data/public/analysis-v1/alie/vtx.txt`，设置 **Quantity = ALIE**、**表面定义 / 阈值（Surface definition / threshold） = rho=0.001 electron/bohr^3**。原始 a.u./eV/kcal/mol 列分别保留。
-5. 需要表面积分布时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入 `shared/data/public/analysis-v1/alie/stdout.log`，设 **Quantity = ALIE**、**Value unit = eV** 和同一表面定义；按[统一结果与 CSV/SVG](../SOP.md#scientific-results)以源分箱中心为 X、面积为 Y 导出柱图。
+本例完整有效网格的自动颜色范围约为 `0.47697–19.7781 hartree`。截图手动使用 `0.48–0.82 hartree` 展示表面差异及正半色带；这是显示范围，不重算 ALIE，也不改变表面密度阈值、低密度有效域或原始数组。
+
+5. 需要完整原生表面顶点时，选回 **P03-atoms**，用 **ESP / ALIE 表面顶点（ESP / ALIE surface vertices）** 导入 `shared/data/public/analysis-v1/alie/vtx.txt`，设置 **Quantity = ALIE**、**表面定义 / 阈值（Surface definition / threshold） = rho=0.001 electron/bohr^3**。原始 a.u./eV/kcal/mol 列分别保留。
+6. 需要表面积分布时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入 `shared/data/public/analysis-v1/alie/stdout.log`，设 **Quantity = ALIE**、**Value unit = eV** 和同一表面定义；按[统一结果与 CSV/SVG](../SOP.md#scientific-results)以源分箱中心为 X、面积为 Y 导出柱图。
 
 完整场数组保留，低于声明密度下限的样本通过有效标志排除。顶点不是均匀或面积加权采样，不能把顶点计数直方图称作表面积分布；本例面积分布来自原生三角形面积。
 

@@ -19,7 +19,7 @@
 | `shared/data/public/analysis-v1/hirshfeld/stdout.log` | Hirshfeld |
 | `shared/data/public/analysis-v1/adch/stdout.log` | ADCH |
 
-3. 在 **结果表（Result）** 中选择 **ADCH atomic charge**。按[统一结果与 CSV/SVG](../SOP.md#scientific-results)选择 **Charge [e]** 列并排序；点选一行，再用 **定位（Locate）** 或 **固定显示（Pin）** 找到对应原子。
+3. 在 **结果表（Result）** 中选择 **ADCH atomic charge**。按[统一结果与 CSV/SVG](../SOP.md#scientific-results)将 **排序列（Sort by）** 和 **数值筛选 / 着色列（Numeric column / color）** 都设为 **Charge [e]**；点选一行，再用 **定位（Locate）** 或 **固定显示（Pin）** 找到对应原子。
 4. 点击 **原子着色（Color atoms）**，按当前电荷数值为原子着色；点击 **元素配色（Element colors）** 恢复元素颜色。截图保存至 `human/screenshots/P03-atomic-results.png`。
 
 ![P03 的 ADCH 原子电荷表、源原子定位与按值着色](../screenshots/P03-atomic-results.png)
