@@ -14,6 +14,8 @@ def reference_chain(obj):
 def cached_reference_reason(obj, cached_metadata):
     """Drawing and polling must use saved properties and already cached metadata."""
     for node in reference_chain(obj):
+        if node.get('qc_display_only'):
+            return 'Display snapshots cannot serve as scientific references; select the original source'
         if node.get('qc_dataset') and (dynamic_reference(cached_metadata(node))
                 or node.get('qc_optimization_available') or node.get('qc_optimization_step')
                 or node.get('qc_trajectory_frame') or node.get('qc_irc_step')):

@@ -63,8 +63,8 @@ def main():
             snapshot = directory / 'input' / source.name
             snapshot.parent.mkdir()
             shutil.copy2(source, snapshot)
-            gaussian = importlib.import_module(args.module + '.gaussian_log')
-            report = dict(gaussian.inspect_log(snapshot, include_nbo=request.get('include_nbo', False)), status='succeeded')
+            readers = importlib.import_module(args.module + '.readers')
+            report = dict(readers.inspect_source(snapshot, include_nbo=request.get('include_nbo', False)), status='succeeded')
         elif request['action'] == 'contours':
             storage = importlib.import_module(args.module + '.data')
             contours = importlib.import_module(args.module + '.contours')
@@ -73,6 +73,9 @@ def main():
             exports = importlib.import_module(args.module + '.data_export')
             report = dict(exports.export_report(request, directory,
                           lambda: (directory / 'cancel').exists()), status='succeeded')
+        elif request['action'] == 'export_results':
+            workflow = importlib.import_module(args.module + '.result_workflow')
+            report = dict(workflow.export_results(request), status='succeeded')
         elif request['action'] == 'field_range':
             storage = importlib.import_module(args.module + '.data')
             summarize = importlib.import_module(args.module + '.field_ranges').field_range
@@ -81,10 +84,26 @@ def main():
             preflight = importlib.import_module(args.module + '.science_preflight')
             report = dict(preflight.qualify_dataset(request['dataset'], request['dataset_sha256'],
                           lambda: (directory / 'cancel').exists(), request.get('memory_mb', 512)), status='succeeded')
-        elif request['action'] in ('import', 'import_pair', 'import_nbo', 'import_nocv', 'import_aicd', 'evaluate', 'rebuild_cache', 'declare_field'):
+        elif request['action'] in ('import', 'import_results', 'import_pair', 'import_nbo', 'import_nocv', 'import_aicd', 'evaluate', 'rebuild_cache', 'declare_field'):
             storage = importlib.import_module(args.module + '.data')
             static_reference = importlib.import_module(args.module + '.static_reference')
-            if request['action'] == 'import_aicd':
+            if request['action'] == 'import_results':
+                workflow = importlib.import_module(args.module + '.result_workflow')
+                reference = static_reference.load_static_reference(request['reference_dataset'], request['reference_sha256'])
+                snapshot = directory / 'input'
+                snapshot.mkdir()
+                copied = {}
+                for key in ('source', 'companion_path', 'receipt_path', 'wavefunction_path'):
+                    if request.get(key):
+                        original = Path(request[key])
+                        if original.stat().st_size > 512 * 1024**2:
+                            raise MemoryError('Analysis source exceeds 512 MiB')
+                        target = snapshot / key / original.name
+                        target.parent.mkdir()
+                        shutil.copy2(original, target)
+                        copied[key] = str(target)
+                data = workflow.import_results(reference, dict(request, **copied))
+            elif request['action'] == 'import_aicd':
                 adapter = importlib.import_module(args.module + '.aicd')
                 reference = static_reference.load_static_reference(request['reference_dataset'], request['reference_sha256'])
                 data = adapter.import_aicd(reference, request['source'], request['spacing'], request['padding'],
@@ -161,7 +180,12 @@ def main():
                 expected = request.get('source_sha256')
                 if expected and hashlib.sha256(snapshot.read_bytes()).hexdigest() != expected:
                     raise ValueError('Source changed after preview; preview the file again')
-                data = readers.read_source(snapshot, job_index=request.get('job_index', 0))
+                companion = None
+                if request.get('companion_path'):
+                    companion = directory / 'input' / 'companion' / Path(request['companion_path']).name
+                    companion.parent.mkdir()
+                    shutil.copy2(request['companion_path'], companion)
+                data = readers.read_source(snapshot, job_index=request.get('job_index', 0), companion_path=companion)
             else:
                 digest = hashlib.sha256((Path(request['dataset']) / 'manifest.json').read_bytes()).hexdigest()
                 if request.get('dataset_sha256', digest) != digest:
@@ -233,7 +257,7 @@ def main():
                     field['display_precision'] = 'float32'
                 evidence = importlib.import_module(args.module + '.evidence')
                 input_root = directory / 'input'
-                originals = list(input_root.iterdir()) if input_root.is_dir() else []
+                originals = [p for p in input_root.rglob('*') if p.is_file()] if input_root.is_dir() else []
                 if not originals and request.get('source') and Path(request['source']).is_file():
                     originals = [Path(request['source'])]
                 inherited = (request.get('dataset') or request.get('reference_dataset')

@@ -1,0 +1,78 @@
+import csv
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+from qcblender.data import save_dataset, load_dataset
+from qcblender.evidence import preserve_evidence
+from qcblender.readers import read_source, inspect_source
+from qcblender.result_tables import result_sets
+from qcblender.result_workflow import import_results, export_results
+from tools.workspace_paths import temporary_tests_root
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / 'validation/shared/data/public'
+
+
+class ResultWorkflowTests(unittest.TestCase):
+    def directory(self):
+        tmp = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
+        self.addCleanup(tmp.cleanup)
+        return Path(tmp.name)
+
+    def test_source_dispatch_native_raman_and_orca_units(self):
+        gaussian = read_source(PUBLIC / 'gaussian-v2/P02/water_neutral_nbo_opt_freq.log', 1)
+        self.assertEqual(len(gaussian.metadata['result_sets'][0]['rows']), 3)
+        for name in ('orca5-dvb-raman.out', 'orca6-dvb-raman.out', 'orca6-dvb-ir.out'):
+            path = PUBLIC / 'orca-v1' / name
+            self.assertIn('ORCA', inspect_source(path)['jobs'][0]['route'])
+            data = read_source(path)
+            tables = result_sets(data)
+            raw = [t for t in tables if t['id'].startswith('native:orca-spectrum:')]
+            self.assertTrue(raw)
+            self.assertEqual(raw[0]['source']['sha256'], hashlib.sha256(path.read_bytes()).hexdigest())
+            self.assertIn('mode_index', raw[0]['rows'][0]['target'])
+
+    def test_real_analysis_attach_filter_export_and_portable_source(self):
+        root = self.directory()
+        source = PUBLIC / 'gaussian-v2/P03/water-dimer.fchk'
+        native = PUBLIC / 'analysis-v1/mo/stdout.log'
+        reference = read_source(source)
+        data = import_results(reference, dict(kind='orbital_composition', source=str(native), parameters={}))
+        self.assertNotIn('result_sets', reference.metadata)
+        self.assertIn('mo_coeffs', data.arrays)
+        preserve_evidence(data, [source, native], root / 'dataset')
+        save_dataset(data, root / 'dataset')
+        table = data.metadata['result_sets'][0]
+        digest = hashlib.sha256((root / 'dataset/manifest.json').read_bytes()).hexdigest()
+        report = export_results(dict(dataset=str(root / 'dataset'), dataset_sha256=digest,
+            kind='table', table_id=table['id'], selection=dict(sort_by='percent', descending=True),
+            output_directory=str(root), plot=dict(x_key='atom', y_key='percent', kind='bar', categorical=True)))
+        output = Path(report['output_directory'])
+        rows = list(csv.reader((output / 'table.csv').open(encoding='utf-8', newline='')))
+        self.assertEqual(len(rows), 13)  # all 12 rows, not an eight-row UI page
+        snapshot = json.loads((output / 'metadata.json').read_text(encoding='utf-8'))
+        self.assertEqual(snapshot['exported_row_count'], 12)
+        self.assertEqual(snapshot['table']['source']['sha256'], hashlib.sha256(native.read_bytes()).hexdigest())
+        ET.parse(output / 'plot.svg')
+        self.assertEqual(len(load_dataset(root / 'dataset').metadata['evidence_assets']), 2)
+        with self.assertRaisesRegex(ValueError, 'already attached'):
+            import_results(data, dict(kind='orbital_composition', source=str(native)))
+
+    def test_spectrum_export_retains_parameters_and_native_peaks(self):
+        root = self.directory()
+        data = read_source(PUBLIC / 'gaussian-v2/P02/water_neutral_nbo_opt_freq.log', 1)
+        save_dataset(data, root / 'dataset')
+        digest = hashlib.sha256((root / 'dataset/manifest.json').read_bytes()).hexdigest()
+        report = export_results(dict(dataset=str(root / 'dataset'), dataset_sha256=digest, kind='raman',
+            parameters=dict(frequency_scale=.95, laser_nm=633, temperature_kelvin=300), output_directory=str(root)))
+        output = Path(report['output_directory'])
+        metadata = json.loads((output / 'metadata.json').read_text())['spectrum']
+        self.assertEqual(metadata['parameters']['laser_nm'], 633)
+        self.assertEqual(metadata['peaks'][0]['frequency_cm1'], 2170.0464)
+        ET.parse(output / 'plot.svg')
+        with self.assertRaisesRegex(ValueError, 'changed after'):
+            export_results(dict(dataset=str(root / 'dataset'), dataset_sha256='bad', output_directory=str(root)))
