@@ -4,6 +4,8 @@
 
 ## 当前交付
 
+正式版前证据核对（2026-10-27）：[本轮记录](../validation/agent/reports/2026-10-27/stable-evidence/README.md)保存当前 Alpha、输入、工程资源与操作证据的适用性核对，以及同一 CH4 MO8 Cube 的 VESTA/QCBlender 两方向实际对照；[任务 02](../.scratch/v1-acceptance/issues/02-human-acceptance.md)维护人工待办。对照输入、VESTA 配置、Blender 辅助工程及配套 `.qcdata` 成组保留于 `outputs/comparisons/stable-20261027/`，摘要和复现脚本见报告；辅助工程未冷重开，不替代教程工程。已有有效结果复用，独立人工与科研接受仍 Not Run。
+
 <a id="windows-preview-20261026"></a>
 Windows 0.1.0 Alpha Preview 已公开：[Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0)、[网站](https://notes.psiqaq.cn/QCBlender/)、[远程索引](https://notes.psiqaq.cn/QCBlender/index.json)。源码标签 `v0.1.0` 固定于 `bec0877d025d95a291e99efdbc09fdad9c423be6`，候选 run `40341330234` / artifact `12659470998`；[发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json)记录发布、部署、附件字节、正式索引安装及内置浏览器双语验收 Passed。[发布任务](../.scratch/alpha-readiness/issues/14-windows-preview.md)已完成，独立人工/科研与新包日常安装仍 Not Run。
 

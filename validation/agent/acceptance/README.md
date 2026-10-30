@@ -8,6 +8,7 @@
 
 | 内容 | 入口 |
 | --- | --- |
+| 正式版验收分工、证据复用与推荐候选 | [独立人工验收任务中的当前清单](../../../.scratch/v1-acceptance/issues/02-human-acceptance.md#本次正式版验收清单2026-10-27) |
 | 已确认 GUI 操作及复用条件 | [操作登记表](blender-operations.json)、[交互规则](../../../docs/agents/blender-interaction.md) |
 | 固定视觉与性能基准方法 | [基准说明](visual-performance-baselines.md) |
 | 历史生成物清理边界 | [清理记录](storage-cleanup.md)；现存位置见 [ARTIFACTS](../../../docs/ARTIFACTS.md) |
