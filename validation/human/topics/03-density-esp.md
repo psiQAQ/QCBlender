@@ -19,6 +19,11 @@
   - [10. 创建偶极箭头并调整显示长度](#step-10)
 - [选择其他密度](#densities)
   - [11. 生成氧分子的非零自旋密度](#step-11)
+- [零点、外观与外部场](#external-fields)
+  - [12. 保留色域上下限并将中心锚定为零](#step-12)
+  - [13. 应用外观预设和独立 vdW 壳](#step-13)
+  - [14. 导入 ALIE 完整场与表面](#step-14)
+  - [15. 导入 RDG/NCI 成对场](#step-15)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解电子密度、ESP、计算段与能量单位](#appendix-step-01)
   - [A2. 了解电子密度、ESP 与自旋通道](#appendix-step-02)
@@ -42,7 +47,7 @@
 
 详细说明见[附录 A1：了解电子密度、ESP、计算段与能量单位](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**。
 2. 选择文件 `shared/data/public/gaussian-v2/P03/water-dimer.fchk` 并完成导入。
 3. 选中新原子对象，按 `F2` 命名为 **P03-atoms**（包含 6 个原子）。
 4. 点击 **打开对象属性**，在 **科学记录与振动模式** 中确认电子总能量约为 `-152.027859 Eh`。
@@ -201,6 +206,62 @@
 5. 隐藏 P03 对象，观察氧分子周围的非零自旋密度曲面。截图保存至 `human/screenshots/P01-spin-density.png`。
 
 ![氧分子的非零自旋密度](../screenshots/P01-spin-density.png)
+
+---
+
+<a id="external-fields"></a>
+## 零点、外观与外部场
+
+<a id="step-12"></a>
+### 12. 保留色域上下限并将中心锚定为零
+
+1. 选中 **P03-density** 的 ESP 着色表面，确认当前上下限为 `-0.05/+0.05 hartree/e`。
+2. 在 **N 侧栏 → 外观与标签（Appearance and Labels）** 点击 **Anchor Color Center at Zero**，核对上下限保留、中心值为 0。
+3. 保持零锚定，将颜色最小值改为 `0`，最大值保留 `0.05`。正值单侧范围只使用色带正半边；图例标注实际的 `0…0.05 hartree/e`，不显示不存在的负值范围。截图保存至 `human/screenshots/P03-zero-color-anchor.png`。
+
+![ESP 的零点锚定、正值半色带与实际范围图例](../screenshots/P03-zero-color-anchor.png)
+
+4. 将下限恢复为 `-0.05`。需要自由中心时点击 **Use Free Color Center**，在上下限之间设置中心。普通 Viridis/Cividis 等顺序色带不需要强制零锚定。旧工程若提示升级，可先用 **Upgrade Zero-Anchored Color Mapping** 创建独立图副本；自定义连接不被强制改写。
+
+<a id="step-13"></a>
+### 13. 应用外观预设和独立 vdW 壳
+
+> vdW 壳按各原子的范德华半径形成独立显示层，不是电子密度等值面。
+
+1. 选中 **P03-atoms**，在 **外观与标签（Appearance and Labels） → 应用外观预设（Apply Appearance Preset）** 选择 **柔光（Soft）**；对 **P03-density** 也可应用 **Soft / Gloss / Illustration** 并比较高光。等值面阈值、ESP 数组、色域和色带继续沿用原设置。共享同一材质的其它视图也会改变外观。
+2. 切回 **P03-atoms**，点击 **创建或更新 vdW 外壳（Create or Update vdW Shell）**，设 **Opacity = 0.18**、**Visible = 开启**、**Sphere quality = 2**。
+3. 用同一入口切换 Visible 或调整 Opacity，核对壳层与原子、密度表面分别显示。截图保存至 `human/screenshots/P03-appearance-vdw-shell.png`。
+
+![P03 的材质外观预设与可独立开关、调透明度的 vdW 壳](../screenshots/P03-appearance-vdw-shell.png)
+
+<a id="step-14"></a>
+### 14. 导入 ALIE 完整场与表面
+
+> ALIE 是平均局域电离能。本功能导入外部计算好的场及有效域，不在 Blender 内重新求解。低密度区的原生 0 不能当成 ALIE 为零的物理结论。
+
+1. 选中原始静态 **P03-atoms**，在 **N 侧栏 → 科学结果（Scientific Results） → 导入分析（Import analysis）** 选择 **ALIE 配对场（ALIE field pair）**。
+2. 设置 **原生输出 / 几何 Cube（Native output / geometry Cube）** 为 `shared/data/public/analysis-v1/alie/surf.cub`，**IGMH atmdg / 映射 Cube（IGMH atmdg / color Cube）** 为 `shared/data/public/analysis-v1/alie/mapfunc.cub`；**ALIE minimum density = 0.00000001**（`electron/bohr^3`）。
+3. 导入后选择新密度几何表面，命名为 **P03-ALIE**。以 `rho=0.001 electron/bohr^3` 表面观察 ALIE 着色，核对颜色单位为 `hartree`。独立着色场保持隐藏。截图保存至 `human/screenshots/P03-alie-fields.png`。
+
+![同网格密度与 ALIE 配对、低密度有效域及 hartree 颜色图例](../screenshots/P03-alie-fields.png)
+
+4. 需要完整原生表面顶点时，选回 **P03-atoms**，用 **ESP / ALIE 表面顶点（ESP / ALIE surface vertices）** 导入 `shared/data/public/analysis-v1/alie/vtx.txt`，设置 **Quantity = ALIE**、**表面定义 / 阈值（Surface definition / threshold） = rho=0.001 electron/bohr^3**。原始 a.u./eV/kcal/mol 列分别保留。
+5. 需要表面积分布时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入 `shared/data/public/analysis-v1/alie/stdout.log`，设 **Quantity = ALIE**、**Value unit = eV** 和同一表面定义；按[统一结果与 CSV/SVG](../SOP.md#scientific-results)以源分箱中心为 X、面积为 Y 导出柱图。
+
+完整场数组保留，低于声明密度下限的样本通过有效标志排除。顶点不是均匀或面积加权采样，不能把顶点计数直方图称作表面积分布；本例面积分布来自原生三角形面积。
+
+<a id="step-15"></a>
+### 15. 导入 RDG/NCI 成对场
+
+> RDG 是约化密度梯度；NCI 图常用 RDG 确定几何、用 sign(λ₂)ρ 着色，两者的单位不同。
+
+1. 选回原始静态 **P03-atoms**，在 **导入分析（Import analysis）** 中选择 **RDG / NCI 配对场（RDG / NCI field pair）**。
+2. 设置几何 Cube 为 `shared/data/public/analysis-v1/rdg/func2.cub`，着色 Cube 为 `shared/data/public/analysis-v1/rdg/func1.cub`，**RDG density cutoff = 0.05**。
+3. 选择新 RDG 几何表面，以默认等值面 `0.5` 观察；核对 RDG 无量纲，sign(λ₂)ρ 的颜色单位为 `electron/bohr^3`。截图保存至 `human/screenshots/P03-rdg-fields.png`。
+
+![P03 的原生 RDG/NCI 配对场、密度截断与不同几何/颜色单位](../screenshots/P03-rdg-fields.png)
+
+本例高密度区的原生 RDG=100 是程序的排除标志，导入时记录为有效域外，不解释为真实极大值。两份场必须同构型、同原子顺序、同网格；不自动重采样或猜测另一份 Cube。
 
 ---
 

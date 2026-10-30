@@ -12,6 +12,9 @@
   - [4. 导入 AIM 临界点和路径](#step-04)
   - [5. 查看并高亮分子间的 AIM 临界点](#step-05)
   - [6. 浏览 AIM 路径记录并观察曲线](#step-06)
+- [整体指标、表面区域与 Bader](#surface-bader)
+  - [7. 读取 ESP 整体指标和原子/片段区域](#step-07)
+  - [8. 导入 Bader 盆积分并核对质量](#step-08)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解 ESP 表面分析、输入文件与单位](#appendix-step-01)
   - [A2. 区分源记录、匹配项与高亮标签](#appendix-step-02)
@@ -114,6 +117,39 @@
 3. 视口中观察平滑连接各原子的拓扑键径曲线。截图保存至 `human/screenshots/P03-aim-paths.png`。
 
 ![水二聚体的 AIM 路径及所选路径点数](../screenshots/P03-aim-paths.png)
+
+---
+
+<a id="surface-bader"></a>
+## 整体指标、表面区域与 Bader
+
+<a id="step-07"></a>
+### 7. 读取 ESP 整体指标和原子/片段区域
+
+1. 选中原始静态 **P03-atoms**，进入 **科学结果（Scientific Results） → 导入分析（Import analysis）**，选择 **ESP 整体表面指标（ESP whole-surface metrics）**。文件选 `shared/data/public/analysis-v1/esp/stdout.log`，表面定义填 `rho=0.001 electron/bohr^3`。
+2. 在 **结果表（Result）** 查看整体指标，逐行读取其原单位；本例整体表面积为 `74.68083 angstrom^2`，不能把所有列都解释为 ESP 单位。
+3. 再次导入同一日志，选择 **ESP 原子 / 片段区域（ESP atom / fragment regions）**，片段填 `1,2,3`，保留同一表面定义。查看 **ESP atom surface regions** 和 **ESP fragment surface region**；选择区域行并定位相应原子。截图保存至 `human/screenshots/P03-esp-summary-regions.png`。
+
+![ESP 表面分区的原子或片段身份、面积及整分子百分比分母](../screenshots/P03-esp-summary-regions.png)
+
+> 本例采用 Voronoi-like 最近核归属，以三角形重心决定所属原子，再按声明成员聚合片段。区域百分比的分母是整个分子表面积。
+
+原子 1–3 的片段面积为 `40.36305 angstrom^2`。零面积子区域的均值等缺失量保持为空并附原因，不把原生日志中的 NaN 填成 0。需要分布图时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入同一日志，设置 **Quantity=ESP、Value unit=kcal/mol** 和相同表面定义；X 选源分箱中心，Y 选面积。完整/筛选表和 SVG 沿用[统一结果与 CSV/SVG](../SOP.md#scientific-results)。
+
+<a id="step-08"></a>
+### 8. 导入 Bader 盆积分并核对质量
+
+> Bader/QTAIM 盆积分是在电子密度梯度划分的空间盆内积分。本功能只导入外部盆结果，不在插件中内置盆求解器。核盆、非核吸引子（NNA）、未归属或盒外网格分别保留。
+
+1. 保持原始静态 **P03-atoms** 活动，在 **导入分析（Import analysis）** 中选择 **Bader 盆积分（Bader basin integrals）**，输入 `shared/data/public/analysis-v1/bader-005/stdout.log`。
+2. 在 **结果表（Result） → Bader basin electron integrals** 核对 **Source basin** 与 **Source atom** 两列，按 **Unnormalized electron integral [electron]** 排序或定位。盆编号不等于源原子编号，不能用行号替代原生核盆对应。
+3. 同时阅读[分析样例的科学解释与质量](../../shared/data/public/analysis-v1/README.md#科学解释与质量)，核对本例独立收敛证据。截图保存至 `human/screenshots/P03-bader-quality.png`。
+
+![Bader 原始盆身份、核盆对应、未归一化电子积分与体积列](../screenshots/P03-bader-quality.png)
+
+最终 `0.05 Bohr` 网格的总电子积分为 `20.00003892 e`，相对 20 e 的残差为 `0.00003892 e`。与 `0.075 Bohr` 对照时，最大原子电子积分变化为 `0.0009539283 e`，低于本例 `0.002 e` 门槛；粗网格仅总电子数闭合仍不足以说明原子积分收敛。本例有 6 个核盆、0 个 NNA、0 个未分配网格，不能据此删除其它输入中真实存在的 NNA 或未归属记录。
+
+`Basin box volume` 是有限盒内盆体积，本例没有声称它已收敛；`Volume rho>0.001` 是另一种带密度阈值的体积。导入保留未归一化积分，不用日志随后给出的归一化原子电荷取代。单份导入日志不自动证明网格收敛；更换体系或网格时，另核对原始质量依据。
 
 ---
 

@@ -18,6 +18,10 @@
   - [9. 关联 XYZ 与 FCHK 数据源](#step-09)
   - [10. 导入并切换多帧 XYZ](#step-10)
   - [11. 观察随帧更新的二面角](#step-11)
+- [播放、显示叠合与标签整理](#playback-comparison)
+  - [12. 播放原始 XYZ 帧](#step-12)
+  - [13. 只为显示叠合两个构型](#step-13)
+  - [14. 整理当前相机下的标签](#step-14)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解 XYZ、坐标与源编号](#appendix-step-01)
   - [A2. 了解三种分子样式与半径](#appendix-step-02)
@@ -41,7 +45,7 @@
 
 详细说明见[附录 A1：了解 XYZ、坐标与源编号](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**。
 2. 选择文件 `shared/data/public/gaussian-v2/P06/water-dimer.xyz`。
 3. 选中新生成的原子对象，按 `F2` 命名为 **P06-single**。场景中应出现 6 个原子（顺序为 O/H/H/O/H/H）。
 4. 视口切换至 **材质预览（Material Preview）**。
@@ -221,7 +225,7 @@
 
 详细说明见[附录 A8：了解数据源关联与构型容差](#appendix-step-09)。
 
-1. 点击 **导入 Gaussian / Cube / XYZ**，导入 `shared/data/public/gaussian-v2/P03/water-dimer.fchk`，命名为 **P03-atoms**。
+1. 点击 **导入 Gaussian / ORCA / Cube / XYZ**，导入 `shared/data/public/gaussian-v2/P03/water-dimer.fchk`，命名为 **P03-atoms**。
 2. 在大纲视图中多选 **P06-single** 与 **P03-atoms**（以 **P03-atoms** 为活动对象）。
 3. 打开对象属性，点击 **关联选中数据源（Associate Selected Sources）**。
 4. 配置参数：
@@ -257,6 +261,47 @@
 4. 确认测量数值、弧线及三角面随当前构型实时自动重算。回退至第 2 帧，截图保存至 `human/screenshots/P06-xyz-frames.png`。
 
 ![三帧 XYZ 的当前帧与随帧二面角](../screenshots/P06-xyz-frames.png)
+
+---
+
+<a id="playback-comparison"></a>
+## 播放、显示叠合与标签整理
+
+<a id="step-12"></a>
+### 12. 播放原始 XYZ 帧
+
+> 显示帧率决定每秒浏览多少原始帧；XYZ 的帧序不自动表示真实时间。本功能不插入新构型，也不对坐标插值。
+
+1. 保持步骤 10–11 的 **P06-frames** 活动，在对象属性的 **XYZ Frames → XYZ 原始帧播放（Original XYZ Playback）** 点击 **播放 XYZ 原始帧（Play Original XYZ Frames）**。
+2. 设置 **显示帧率（Display frames per second） = 2**，勾选 **循环原始帧（Loop original frames）** 后开始播放，观察原始第 1/2/3 帧循环及对应二面角。
+3. 点击 **停止 XYZ 播放（Stop XYZ Playback）** 或按 `Esc` 停止。核对当前源帧号保留、状态为 `stopped`。截图保存至 `human/screenshots/P06-xyz-playback.png`。
+
+![P06 原始三帧播放的显示帧率、停止入口与当前源帧身份](../screenshots/P06-xyz-playback.png)
+
+保存会停止播放并保留当前源帧；重开后不会自动播放，需要再次点击 **播放 XYZ 原始帧（Play Original XYZ Frames）**。保存方式沿用[共同保存方法](../SOP.md#save)；来源不可用时按[工程来源恢复](../SOP.md#source-recovery)处理。
+
+<a id="step-13"></a>
+### 13. 只为显示叠合两个构型
+
+> RMSD 是所选对应原子叠合后位移平方平均值的平方根，单位 Å。本功能等权拟合刚体旋转和平移，不允许镜像，不由 RMSD 推断两份数据的科研性质兼容。
+
+1. 停止播放并隐藏多帧对象，重新显示本页的 **P06-single** 与 **P03-atoms**。多选两对象，以 **P03-atoms** 为活动对象。
+2. 在对象属性的 **构型显示比较（Display Comparison）** 点击 **将所选视图叠合到活动视图（Align Selected Display to Active）**。
+3. 两份材料同原子顺序，保留 **Atom pairs (reference:moving, 1-based)** 为空后确认。也可显式填入 `1:1,2:2,3:3,4:4,5:5,6:6`；每项前者是活动参考对象的源原子号，后者是被移动对象的源原子号。
+4. 查看报告中的 Å 单位 RMSD；同源构型应接近 0，源坐标仍保留。选中被移动对象，点击 **恢复显示变换（Restore Display Transform）** 恢复叠合前位置。
+
+这项操作只设置显示变换，不建立或替换步骤 9 的科学来源关联。显式子集拟合时 RMSD 只对输入的原子对计算；线性或单中心构型不能确定唯一空间旋转，更不能据此授权轨道或矢量变换。固定关键帧同屏见[专题 07](07-irc-mayer.md#keyframe-comparison)。
+
+<a id="step-14"></a>
+### 14. 整理当前相机下的标签
+
+1. 选中 **P03-atoms**，按[步骤 5](#step-05)创建两条测量标注，已有时直接复用。按[主线出图](../SOP.md#render)设置活动场景相机，并进入相机视图。
+2. 在 **N 侧栏 → 外观与标签（Appearance and Labels）** 点击 **按当前视角整理标签一次（Arrange Labels for Current View Once）**，选择 **Projection = 场景相机（Scene camera）**，保留 **Gap (pixels) = 8**，确认后观察标签与引线。需要整理自由视口时改选 **当前视口（Current viewport）**，并从目标三维视口调用。
+3. 选中需要微调的标注，沿用本页标注编辑中的 **Offset** 调整位置。截图保存至 `human/screenshots/P03-label-layout-once.png`。
+
+![当前场景相机下的一次标签避让、引线及可继续编辑的位置](../screenshots/P03-label-layout-once.png)
+
+整理只执行一次；换相机、转动视角或更改字号后，按需要再次执行，不会持续跟随视角。提示标签在相机后方、超出画框或仍有重叠时，先调整相机、标注朝向或字号再重试。
 
 ---
 

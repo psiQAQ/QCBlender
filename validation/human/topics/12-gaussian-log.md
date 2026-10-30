@@ -15,6 +15,8 @@
 - [查看 NBO 与 E(2)](#nbo)
   - [7. 导入指定计算段的 NBO 块](#step-07)
   - [8. 浏览和筛选 NBO 记录](#step-08)
+- [单周期与振动输出](#vibration-output)
+  - [9. 设置一个显示周期并导出 PNG 序列或 MP4](#step-09)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 理解计算段、静态构型与优化轨迹](#appendix-step-01)
   - [A2. 区分优化步与动画帧](#appendix-step-02)
@@ -36,7 +38,7 @@
 
 详细说明见[附录 A1：理解计算段、静态构型与优化轨迹](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**。
 2. 选择文件 `shared/data/public/gaussian-v2/P02/water_neutral_nbo_opt_freq.out`。
 3. 在 **选择 Gaussian 计算段（Choose Gaussian Calculation）** 弹窗中：
    - **计算段（Calculation）**：设为第 `1` 段（包含 Opt 任务）
@@ -148,6 +150,27 @@
 ![第2计算段第1个NBO块的轨道1与第一条E(2)记录](../screenshots/P02-nbo-browser.png)
 
 3. 展开 **外部结果浏览器**，可按轨道类型（如 `BD` 键轨道）及 E(2) 相互作用能进行高低排序与筛选浏览。
+
+---
+
+<a id="vibration-output"></a>
+## 单周期与振动输出
+
+<a id="step-09"></a>
+### 9. 设置一个显示周期并导出 PNG 序列或 MP4
+
+1. 保持本页 **P02-frequency** 活动并选中源模式 3，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光。
+2. 进入 **渲染属性 → 图像与振动输出（Image and Vibration Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
+3. 点击 **导出三维图像或振动（Export 3D Image or Vibration）**，选择 **Vibration PNG sequence**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要启用透明背景、可见 QC 标注和 caption。选择尚不存在的新输出目录，如 `work/human/ester-adoption/P02/vibration-png/`。截图保存至 `human/screenshots/P02-vibration-export.png`。
+
+![P02 源模式 3 的单周期范围、PNG 序列与统一输出配置](../screenshots/P02-vibration-export.png)
+
+4. 导出后查看 48 张 `frame-…png` 和 `metadata.json`；确认场景原有输出路径、格式、fps、帧范围及振动控制已恢复至导出前。第 2 步本来就在准备时间轴，因此导出后恢复的是第 2 步设好的周期状态。
+5. 需要视频时改选 **Vibration MP4**，另选新目录 `work/human/ester-adoption/P02/vibration-mp4/`，关闭透明背景后导出。MP4 使用 Blender 自带 H.264 编码，尺寸需为偶数；需要 alpha 时保留 PNG 序列。本轮不导出 GIF。
+
+> 周期帧数、显示帧率和显示振幅只控制画面，不把厘米倒数的科学频率换算成真实时间轴。虚频若用于往复位移演示，也不能因此当作稳定的物理振动。
+
+导出不覆盖旧输出目录；失败后保留错误记录与已有部分文件，先按错误修正，再选择新的目录。对象已有动画或驱动器时，使用独立视图准备振动，避免覆盖现有动画控制。IR/Raman 原始峰、展宽与静态 SVG 见[专题 13](13-spectra.md)。
 
 ---
 

@@ -9,6 +9,7 @@
 - [3. 设置 IGMH 表面阈值和着色图例](#step-03)
 - [4. 导入 IRI 成对场并单独观察表面](#step-04)
 - [5. 筛选成对场数值并导出 CSV](#step-05)
+- [6. 读取 IGMH 空间积分与原子贡献](#step-06)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解 IGMH 与 IRI](#appendix-step-01)
   - [A2. 了解成对场、IGMH 分量与片段声明](#appendix-step-02)
@@ -25,7 +26,7 @@
 
 详细说明见[附录 A1：了解 IGMH 与 IRI](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**。
 2. 选择文件 `shared/data/public/gaussian-v2/P03/water-dimer.fchk`。
 3. 导入后将原子对象命名为 **P03-atoms**（包含两个水分子，共 6 个原子）。
 
@@ -114,6 +115,22 @@
 7. 测试完成后关闭交换数值列并恢复原始范围。
 
 ![交换数值列后的X/Y物理量、单位和对应互换的范围](../screenshots/P03-paired-filter-swapped.png)
+
+---
+
+<a id="step-06"></a>
+### 6. 读取 IGMH 空间积分与原子贡献
+
+1. 保持原始静态 **P03-atoms** 活动，在 **科学结果（Scientific Results） → 导入分析（Import analysis）** 选择 **IGMH 积分与贡献（IGMH integrals and contributions）**。
+2. 设置 **原生输出 / 几何 Cube（Native output / geometry Cube）** 为 `shared/data/public/analysis-v1/igmh/stdout.log`，**IGMH atmdg / 映射 Cube（IGMH atmdg / color Cube）** 为 `shared/data/public/analysis-v1/igmh/atmdg.txt`，**片段原子编号（从 1 开始；片段间用 ; 分隔）（Fragments (1-based; separate with ;)）** 为 `1,2,3;4,5,6`。
+3. 在 **结果表（Result）** 依次选择 **IGMH space integrals**、**IGMH atom contributions**、**IGMH atom-pair contributions**。核对空间积分 `delta-g = 1.661653`、`delta-g_inter = 0.074435`、`delta-g_intra = 1.587218`，单位均为 `electron/bohr`。
+4. 在原子或原子对表选择一行并定位，观察对应的一个或两个源原子；截图保存至 `human/screenshots/P03-igmh-contributions.png`。
+
+![IGMH 原子对贡献、原生单位及对应原子的三维定位](../screenshots/P03-igmh-contributions.png)
+
+空间积分满足 total=inter+intra。原子对 delta-g 指数和为 `0.146956 electron/bohr`；每个片段的原子指数分别加和到这一分母，原子对表也加和到这一分母，不能强迫它等于 `delta-g_inter`。百分比沿用这项专属原生定义，不在导入时重新归一化。
+
+按[统一结果与 CSV/SVG](../SOP.md#scientific-results)导出完整或筛选表；原子贡献柱图先筛选一个片段，以 **Atom** 为 X、**Contribution [%]** 或原始指数为 Y，选 **柱图（Bars）** 并启用类别 X。本段的原子对积分使用原生 radial=40、angular=170 网格，不能由三维等值面的外形推断积分数值。
 
 ---
 

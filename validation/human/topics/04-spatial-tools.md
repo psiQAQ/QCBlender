@@ -16,6 +16,7 @@
 - [裁剪与体积雾](#display)
   - [8. 用平面和盒子裁剪分子显示](#step-08)
   - [9. 创建密度体积雾并调整不透明度](#step-09)
+- [10. 导出已有剖面的静态 SVG](#step-10)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解切片坐标、尺寸与分辨率](#appendix-step-01)
   - [A2. 了解等值线与场来源](#appendix-step-02)
@@ -183,6 +184,17 @@
 4. 观察半透明连续弥散雾效果，截图保存至 `human/screenshots/P03-fog.png`。
 
 ![密度体积雾及显示不透明度控件](../screenshots/P03-fog.png)
+
+---
+
+<a id="step-10"></a>
+### 10. 导出已有剖面的静态 SVG
+
+1. 完成步骤 6 的 101 点剖面采样后，选中对应剖面记录对象。
+2. 按[统一结果与 CSV/SVG](../SOP.md#scientific-results)打开导出，选择 **空间取样曲线（Spatial profile）**。
+3. 在输出目录查看 `curve.csv`、`plot.svg` 与 `metadata.json`；横轴为距离（angstrom），纵轴沿用所采样场的单位，本例为 `hartree/e`。无效采样在曲线中断开，不以 0 连线。
+
+这一步使用已有采样结果，不重新取点。普通三维 PNG、尺寸、透明背景及标注开关沿用[主线出图](../SOP.md#render)。
 
 ---
 
