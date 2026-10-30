@@ -17,6 +17,7 @@ from .output_settings import _has, _resolve, _settings, _write_settings
 
 
 MEDIA_PATHS = ('render.filepath', 'render.use_file_extension', 'render.fps', 'render.fps_base',
+               'render.image_settings.media_type',
                'render.use_sequencer', 'frame_start', 'frame_end', 'frame_step',
                'render.ffmpeg.format', 'render.ffmpeg.codec', 'render.ffmpeg.audio_codec',
                'render.ffmpeg.constant_rate_factor', 'render.ffmpeg.ffmpeg_preset',
@@ -122,6 +123,8 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
             render.use_file_extension, render.use_sequencer = True, False
             # Change the format before setting its constrained color/depth enums
             # (e.g. OpenEXR does not accept an 8-bit depth).
+            if hasattr(render.image_settings, 'media_type'):
+                render.image_settings.media_type = 'VIDEO' if kind == 'VIBRATION_MP4' else 'IMAGE'
             render.image_settings.file_format = 'FFMPEG' if kind == 'VIBRATION_MP4' else 'PNG'
             render.image_settings.color_mode = 'RGBA' if transparent else 'RGB'
             render.image_settings.color_depth = '8'
