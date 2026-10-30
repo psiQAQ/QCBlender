@@ -82,6 +82,117 @@ def color_fraction(tree, inputs, value, minimum, center, maximum):
     return node_socket(choose.outputs, 'Output')
 
 
+def clip_color_value(tree, inputs, value, minimum='Color Minimum', maximum='Color Maximum'):
+    """Clamp to the actual interval before using the unchanged v2 two-half map."""
+    from .assets import math
+    low = math(tree, 'MAXIMUM', value, node_socket(inputs.outputs, minimum))
+    low.node['qc_scalar_clip'] = 'LOW'
+    high = math(tree, 'MINIMUM', low, node_socket(inputs.outputs, maximum))
+    high.node['qc_scalar_clip'] = 'HIGH'
+    tree['qc_scalar_clip'] = 1
+    return high
+
+
+def upgrade_legend_mapping(tree, minimum, center, maximum):
+    """Upgrade only a recognizable physical legend branch, preserving its nodes.
+
+    Call on a new graph or an explicit copy of a saved graph. Unsupported/custom
+    connections fail before edits. The v2 scalar asset and materials stay intact.
+    """
+    from .assets import math
+    if tree.get('qc_legend_mapping') == 2:
+        return
+    if tree.get('qc_legend_layout') != 1:
+        raise ValueError('Upgrade the legacy legend layout before zero anchoring')
+    inputs = [n for n in tree.nodes if n.type == 'GROUP_INPUT']
+    if len(inputs) != 1:
+        raise ValueError('Legend group input is ambiguous')
+    inputs = inputs[0]
+
+    def linked(item):
+        if len(item.links) != 1:
+            raise ValueError('Legend branch was customized; retain it and create a new mapped view')
+        return item.links[0].from_socket
+
+    candidates = []
+    for node in tree.nodes:
+        if node.bl_idname != 'GeometryNodeStoreNamedAttribute' or node_socket(node.inputs, 'Name').default_value != 'qc_color_fraction':
+            continue
+        value = linked(node_socket(node.inputs, 'Value'))
+        if value.node.bl_idname == 'ShaderNodeMapRange':
+            candidates.append((node, value.node))
+    if len(candidates) != 1:
+        raise ValueError('Legend color fraction branch is missing or customized')
+    store, fraction = candidates[0]
+    if (fraction.data_type != 'FLOAT' or fraction.interpolation_type != 'LINEAR'
+            or node_socket(fraction.inputs, 'To Min').is_linked or node_socket(fraction.inputs, 'To Max').is_linked
+            or node_socket(fraction.inputs, 'To Min').default_value != 0
+            or node_socket(fraction.inputs, 'To Max').default_value != 1):
+        raise ValueError('Legend scalar interval was customized')
+    xyz = linked(node_socket(fraction.inputs, 'Value')).node
+    if (xyz.bl_idname != 'ShaderNodeSeparateXYZ'
+            or linked(node_socket(xyz.inputs, 'Vector')).node.bl_idname != 'GeometryNodeInputPosition'):
+        raise ValueError('Legend position sampling was customized')
+    for name, factor in [('From Min', -.5), ('From Max', .5)]:
+        value = linked(node_socket(fraction.inputs, name)).node
+        if (value.bl_idname != 'ShaderNodeMath' or value.operation != 'MULTIPLY'
+                or linked(node_socket(value.inputs, 0)) != node_socket(inputs.outputs, 'Legend Length')
+                or node_socket(value.inputs, 1).is_linked or node_socket(value.inputs, 1).default_value != factor):
+            raise ValueError('Legend position interval was customized')
+    numbers = [n for n in tree.nodes if n.bl_idname == 'FunctionNodeValueToString'
+               and node_socket(n.inputs, 'Value').links
+               and linked(node_socket(n.inputs, 'Value')) == node_socket(inputs.outputs, center)]
+    if len(numbers) != 1:
+        raise ValueError('Legend center text is missing or ambiguous')
+    node = numbers[0]
+    for output_name, expected in [('String', 'GeometryNodeStringToCurves'), ('Curve Instances', 'GeometryNodeRealizeInstances'),
+                                   ('Geometry', 'GeometryNodeFillCurve'), ('Mesh', 'GeometryNodeTransform')]:
+        links = node_socket(node.outputs, output_name).links
+        if len(links) != 1 or links[0].to_node.bl_idname != expected:
+            raise ValueError('Legend center text branch was customized')
+        node = links[0].to_node
+    transform = node
+    translation = linked(node_socket(transform.inputs, 'Translation'))
+    if translation.node.bl_idname != 'GeometryNodeSwitch' or translation.node.input_type != 'VECTOR':
+        raise ValueError('Legend center placement was customized')
+    assignment = node_socket(transform.outputs, 'Geometry').links
+    if len(assignment) != 1 or assignment[0].to_node.bl_idname != 'GeometryNodeSetMaterial':
+        raise ValueError('Legend center material was customized')
+    assignment = assignment[0].to_node
+    destinations = node_socket(assignment.outputs, 'Geometry').links
+    if len(destinations) != 1 or destinations[0].to_node.bl_idname != 'GeometryNodeJoinGeometry':
+        raise ValueError('Legend center visibility was customized')
+    destination = destinations[0].to_socket
+    # Mutations begin only after the complete affected branch passes preflight.
+    links, nodes = tree.links, tree.nodes
+    links.new(node_socket(inputs.outputs, minimum), node_socket(fraction.inputs, 'To Min'))
+    links.new(node_socket(inputs.outputs, maximum), node_socket(fraction.inputs, 'To Max'))
+    mapped = color_fraction(tree, inputs, node_socket(fraction.outputs, 'Result'), minimum, center, maximum)
+    links.new(mapped, node_socket(store.inputs, 'Value'))
+    normalized = math(tree, 'DIVIDE', math(tree, 'SUBTRACT', node_socket(inputs.outputs, center), node_socket(inputs.outputs, minimum)),
+                      math(tree, 'SUBTRACT', node_socket(inputs.outputs, maximum), node_socket(inputs.outputs, minimum)))
+    shift = math(tree, 'MULTIPLY', math(tree, 'SUBTRACT', normalized, .5), node_socket(inputs.outputs, 'Legend Length'))
+    horizontal, vertical = nodes.new('ShaderNodeCombineXYZ'), nodes.new('ShaderNodeCombineXYZ')
+    links.new(shift, node_socket(horizontal.inputs, 'X'))
+    links.new(shift, node_socket(vertical.inputs, 'Y'))
+    choose = nodes.new('GeometryNodeSwitch'); choose.input_type = 'VECTOR'
+    links.new(node_socket(inputs.outputs, 'Legend Vertical'), node_socket(choose.inputs, 'Switch'))
+    links.new(node_socket(horizontal.outputs, 'Vector'), node_socket(choose.inputs, 'False'))
+    links.new(node_socket(vertical.outputs, 'Vector'), node_socket(choose.inputs, 'True'))
+    offset = nodes.new('ShaderNodeVectorMath'); offset.operation = 'ADD'
+    links.new(translation, node_socket(offset.inputs, 0))
+    links.new(node_socket(choose.outputs, 'Output'), node_socket(offset.inputs, 1))
+    links.new(node_socket(offset.outputs, 'Vector'), node_socket(transform.inputs, 'Translation'))
+    visible = math(tree, 'MULTIPLY', math(tree, 'LESS_THAN', node_socket(inputs.outputs, minimum), node_socket(inputs.outputs, center)),
+                   math(tree, 'LESS_THAN', node_socket(inputs.outputs, center), node_socket(inputs.outputs, maximum)))
+    show = nodes.new('GeometryNodeSwitch'); show.input_type = 'GEOMETRY'
+    links.new(visible, node_socket(show.inputs, 'Switch'))
+    links.new(node_socket(assignment.outputs, 'Geometry'), node_socket(show.inputs, 'True'))
+    links.remove(next(l for l in destination.links if l.from_node == assignment))
+    links.new(node_socket(show.outputs, 'Output'), destination)
+    tree['qc_legend_mapping'] = 2
+
+
 def add_legend(obj, color_material, minimum, center, maximum, title, *, tree=None, text_material=None,
                destination=None):
     """Legend geometry reads the same range sockets and material as the colored view."""
@@ -221,6 +332,7 @@ def add_legend(obj, color_material, minimum, center, maximum, title, *, tree=Non
     links.new(node_socket(show.outputs, 'Output'), node_socket(join.inputs, 'Geometry'))
     links.new(node_socket(join.outputs, 'Geometry'), destination)
     tree['qc_legend_layout'] = 1
+    upgrade_legend_mapping(tree, minimum, center, maximum)
     return title_node
 
 
@@ -276,7 +388,7 @@ def add_mapping(target, source, low, high):
     links.new(node_socket(position.outputs, 'Position'), node_socket(sampler.inputs, 'Position'))
     assign = nodes.new('GeometryNodeGroup')
     assign.node_tree = color_group()
-    links.new(node_socket(sampler.outputs, 'Value'), node_socket(assign.inputs, 'Value'))
+    links.new(clip_color_value(tree, inputs, node_socket(sampler.outputs, 'Value')), node_socket(assign.inputs, 'Value'))
     links.new(node_socket(sampler.outputs, 'Valid'), node_socket(assign.inputs, 'Valid'))
     for name in ('Color Minimum', 'Color Center', 'Color Maximum'):
         links.new(node_socket(inputs.outputs, name), node_socket(assign.inputs, name))

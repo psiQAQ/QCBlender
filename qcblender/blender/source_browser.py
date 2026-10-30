@@ -233,10 +233,22 @@ def color_mapping(obj):
     links = node_socket(colors[0].inputs, 'Value').links
     if len(links) != 1:
         raise ValueError('Color sampling link is missing')
-    sampler = links[0].from_node
+    value_source = links[0].from_socket
+    if tree.get('qc_scalar_clip'):
+        for role, operation, control in [('HIGH', 'MINIMUM', 'Color Maximum'), ('LOW', 'MAXIMUM', 'Color Minimum')]:
+            node = value_source.node
+            if (node.bl_idname != 'ShaderNodeMath' or node.operation != operation or node.get('qc_scalar_clip') != role
+                    or value_source != node_socket(node.outputs, 0)
+                    or len(node_socket(node.inputs, 0).links) != 1 or len(node_socket(node.inputs, 1).links) != 1):
+                raise ValueError('Color interval clipping was customized')
+            bound = node_socket(node.inputs, 1).links[0]
+            if bound.from_node.type != 'GROUP_INPUT' or bound.from_socket != node_socket(bound.from_node.outputs, control):
+                raise ValueError('Color interval clipping controls were customized')
+            value_source = node_socket(node.inputs, 0).links[0].from_socket
+    sampler = value_source.node
     if sampler.bl_idname != 'GeometryNodeGroup' or not sampler.node_tree or sampler.node_tree.get('qc_asset_id') != 'qc.sample.v1':
         raise ValueError('Color sampling source is not a supported scalar sampler')
-    if links[0].from_socket != node_socket(sampler.outputs, 'Value') or len(node_socket(colors[0].inputs, 'Geometry').links) != 1:
+    if value_source != node_socket(sampler.outputs, 'Value') or len(node_socket(colors[0].inputs, 'Geometry').links) != 1:
         raise ValueError('Color sampling or receiving geometry was customized')
     valid = node_socket(colors[0].inputs, 'Valid').links
     if len(valid) != 1 or valid[0].from_node != sampler or valid[0].from_socket != node_socket(sampler.outputs, 'Valid'):

@@ -1,8 +1,8 @@
 """One-shot color ranges on the existing scalar mapping inputs."""
 from ..i18n import error_text, iface, ui_layout
+from ..color_mapping import validate_range
 from .node_identity import node_socket, socket_name
 import json
-import math
 
 import bpy
 from bpy.props import FloatProperty
@@ -34,19 +34,126 @@ def range_inputs(obj):
     return modifier, identifiers
 
 
-def apply_range(obj, values):
-    if len(values) != 3 or not all(math.isfinite(value) for value in values) or not values[0] < values[1] < values[2]:
-        raise ValueError('Require finite color minimum < center < maximum')
+def apply_range(obj, values, mode=None):
+    mode = obj.get('qc_color_range_mode', 'FREE') if mode is None else mode
+    if len(values) != 3:
+        raise ValueError('Color range needs minimum, center and maximum')
+    values = validate_range(*values, mode)
     modifier, identifiers = range_inputs(obj)
+    if mode == 'ZERO' and (modifier.node_group.get('qc_legend_mapping') != 2 or not modifier.node_group.get('qc_scalar_clip')):
+        raise ValueError('Use Upgrade Zero-Anchored Color Mapping first; the saved graph is retained')
     before = [modifier[key] for key in identifiers]
+    before_mode = obj.get('qc_color_range_mode', 'FREE')
     try:
         for key, value in zip(identifiers, values):
             modifier[key] = value
+        obj['qc_color_range_mode'] = mode
         obj.update_tag()
     except Exception:
         for key, value in zip(identifiers, before):
             modifier[key] = value
+        obj['qc_color_range_mode'] = before_mode
         raise
+
+
+def upgrade_zero_mapping(obj):
+    """Explicitly copy a recognized graph; retain original and custom materials."""
+    from .node_identity import adopt_generated_copy
+    from .graph import tag_view
+    from .scalars import clip_color_value, upgrade_legend_mapping
+    modifier, _ = range_inputs(obj)
+    original = modifier.node_group
+    if original.get('qc_legend_mapping') == 2 and original.get('qc_scalar_clip'):
+        return
+    copy = original.copy()
+    adopt_generated_copy(copy)
+    try:
+        upgrade_legend_mapping(copy, *RANGE_NAMES)
+        if not copy.get('qc_scalar_clip'):
+            color = next(n for n in copy.nodes if n.bl_idname == 'GeometryNodeGroup'
+                         and n.node_tree and n.node_tree.get('qc_asset_id') == 'qc.color_scalar.v2')
+            value = node_socket(color.inputs, 'Value').links[0].from_socket
+            inputs = next(n for n in copy.nodes if n.type == 'GROUP_INPUT')
+            copy.links.new(clip_color_value(copy, inputs, value), node_socket(color.inputs, 'Value'))
+        tag_view(copy)
+        modifier.node_group = copy
+        color_mapping(obj)
+    except Exception:
+        modifier.node_group = original
+        if copy.users == 0:
+            bpy.data.node_groups.remove(copy)
+        raise
+    obj.update_tag()
+    original.use_fake_user = True
+    obj['qc_zero_mapping_original_graph'] = original.name
+
+
+class QCBLENDER_OT_zero_color_center(bpy.types.Operator):
+    bl_idname = 'qcblender.zero_color_center'
+    bl_label = 'Anchor Color Center at Zero'
+    bl_description = 'Keep the current minimum and maximum; use the corresponding half of the color map for one-sided ranges'
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        return context.object is not None and bool(context.object.get('qc_color_source'))
+
+    def execute(self, context):
+        try:
+            modifier, keys = range_inputs(context.object)
+            apply_range(context.object, (modifier[keys[0]], 0., modifier[keys[2]]), mode='ZERO')
+        except (ValueError, KeyError, TypeError) as error:
+            self.report({'ERROR'}, error_text(error))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class QCBLENDER_OT_upgrade_zero_color_mapping(bpy.types.Operator):
+    bl_idname = 'qcblender.upgrade_zero_color_mapping'
+    bl_label = 'Upgrade Zero-Anchored Color Mapping'
+    bl_description = 'Copy a recognized saved color graph and upgrade its legend and range clipping; keep the original graph and all custom materials'
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=460)
+
+    def draw(self, context):
+        self.layout.label(text='Create an independent graph copy for this view.')
+        self.layout.label(text='Original graph and materials remain available.')
+        self.layout.label(text='Customized legend connections are refused.')
+
+    def execute(self, context):
+        try:
+            upgrade_zero_mapping(context.object)
+        except (ValueError, KeyError, TypeError, RuntimeError) as error:
+            self.report({'ERROR'}, error_text(error))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class QCBLENDER_OT_free_color_center(bpy.types.Operator):
+    bl_idname = 'qcblender.free_color_center'
+    bl_label = 'Use Free Color Center'
+    bl_description = 'Keep both limits and set a freely chosen interior color center'
+    bl_options = {'REGISTER', 'UNDO'}
+    center: FloatProperty(name='Center (field unit)', default=0.)
+
+    def invoke(self, context, event):
+        try:
+            modifier, keys = range_inputs(context.object)
+            low, mid, high = [float(modifier[key]) for key in keys]
+            self.center = mid if low < mid < high else (low + high) / 2
+        except (ValueError, KeyError, TypeError) as error:
+            self.report({'ERROR'}, error_text(error)); return {'CANCELLED'}
+        return context.window_manager.invoke_props_dialog(self)
+
+    def execute(self, context):
+        try:
+            modifier, keys = range_inputs(context.object)
+            apply_range(context.object, (modifier[keys[0]], self.center, modifier[keys[2]]), mode='FREE')
+        except (ValueError, KeyError, TypeError) as error:
+            self.report({'ERROR'}, error_text(error)); return {'CANCELLED'}
+        return {'FINISHED'}
 
 
 def color_source(obj):
@@ -120,5 +227,8 @@ class QCBLENDER_OT_read_color_range(AsyncOperation, bpy.types.Operator):
                 or any(report.get(key) != field[key] for key in ('quantity', 'unit'))
                 or report.get('field_array') != field['array']):
             raise ValueError('Color source or range changed during reading; result was not applied')
-        apply_range(self._target, [report[key] for key in ('minimum', 'center', 'maximum')])
+        values = [report[key] for key in ('minimum', 'center', 'maximum')]
+        if self._target.get('qc_color_range_mode', 'FREE') == 'ZERO':
+            values[1] = 0.
+        apply_range(self._target, values)
         self.report({'INFO'}, iface('Read {value0} valid grid points [{value1}]', value0=report['valid_count'], value1=field['unit']))
