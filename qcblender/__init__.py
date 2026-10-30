@@ -27,6 +27,8 @@ def register():
         fog.register()
         result_browser.attach_properties()
         scientific_results.attach_properties()
+        from .blender.trajectory_playback import register_playback_handlers
+        register_playback_handlers()
         custom_properties.register()
         localization.register()
         bpy.app.handlers.load_post.append(refresh_loaded_sources)
@@ -50,6 +52,8 @@ def unregister():
     from .blender.ui import cancel_operations, clear_qualifications, clear_qualification_handoffs
     cancel_operations()
     cancel_all()
+    from .blender.trajectory_playback import unregister_playback_handlers
+    unregister_playback_handlers()
     clear_qualifications()
     import bpy
     from .blender.source_browser import refresh_loaded_sources, clear_source_cache

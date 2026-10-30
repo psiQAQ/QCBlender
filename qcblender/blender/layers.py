@@ -9,7 +9,7 @@ from bpy.props import EnumProperty, StringProperty
 
 def display_layers(scene):
     return sorted((obj for obj in scene.objects
-                   if obj.get('qc_view_kind') in ('atoms', 'field', 'slice', 'fog', 'dipole', 'spectrum', 'scatter', 'nbo', 'analysis', 'profile')),
+                   if obj.get('qc_view_kind') in ('atoms', 'field', 'slice', 'fog', 'dipole', 'spectrum', 'scatter', 'nbo', 'analysis', 'profile', 'vdw_shell')),
                   key=lambda obj: (obj.get('qc_layer_order', 0), obj.name))
 
 

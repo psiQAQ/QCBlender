@@ -410,10 +410,10 @@ def _copy_material_values(source, target, appearance, numerical, role):
             new[key].outputs[0].default_value = old[key].outputs[0].default_value
 
 
-def _check_range(values, prefix):
+def _check_range(values, prefix, mode='FREE'):
+    from ..color_mapping import validate_range
     low, mid, high = (values[prefix + ' ' + suffix] for suffix in ('Minimum', 'Center', 'Maximum'))
-    if not all(math.isfinite(value) for value in (low, mid, high)) or not low < mid < high:
-        raise ValueError(f'{prefix} range must have finite minimum < center < maximum')
+    validate_range(low, mid, high, mode)
 
 
 def _state(obj):
@@ -460,7 +460,11 @@ def _plan(source, target, geometry, appearance, numerical):
     if numerical:
         for prefix, enabled in (('Color', source['mapping'][0]), ('Charge', source['mapping'][1])):
             if enabled:
-                _check_range(source['values'], prefix)
+                mode = source['obj'].get('qc_color_range_mode', 'FREE') if prefix == 'Color' else 'FREE'
+                _check_range(source['values'], prefix, mode)
+                if mode == 'ZERO' and (target['modifier'].node_group.get('qc_legend_mapping') != 2
+                                       or not target['modifier'].node_group.get('qc_scalar_clip')):
+                    raise ValueError('Upgrade the target zero-anchored color graph before copying numerical settings')
         if kind == 'field' and any(not math.isfinite(source['values'][name]) or source['values'][name] <= 0
                                    for name in ('Isovalue', 'Negative Isovalue')):
             raise ValueError('Isosurface thresholds must be finite and positive')
@@ -510,6 +514,9 @@ def copy_parameters(source_obj, targets, geometry=True, appearance=True, numeric
         for plan in plans:
             target = plan['target']
             modifier = target['modifier']
+            if numerical and source['mapping'][0]:
+                changes.append(('socket', target['obj'], 'qc_color_range_mode', target['obj'].get('qc_color_range_mode', _MISSING)))
+                target['obj']['qc_color_range_mode'] = source['obj'].get('qc_color_range_mode', 'FREE')
             for name in plan['names']:
                 if target['sockets'][name].socket_type == 'NodeSocketMaterial':
                     continue

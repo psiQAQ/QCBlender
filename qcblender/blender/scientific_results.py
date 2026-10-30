@@ -266,7 +266,7 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
     quantity: EnumProperty(name='Quantity', items=[('ESP', 'ESP', ''), ('ALIE', 'ALIE', '')])
     unit: StringProperty(name='Value unit', default='a.u.')
     property_name: StringProperty(name='Property name', default='Atomic property')
-    target_kind: EnumProperty(name='CSV target', items=[('atoms', 'Atoms', ''), ('bonds', 'Bonds', '')])
+    target_kind: EnumProperty(name='CSV target', items=[('atoms', 'Atoms', ''), ('pairs', 'Bonds', '')])
     density_floor: FloatProperty(name='ALIE minimum density', default=1e-8, min=1e-12, precision=8)
     rdg_maxrho: FloatProperty(name='RDG density cutoff', default=.05, min=.000001, precision=6)
     def invoke(self, context, event):
