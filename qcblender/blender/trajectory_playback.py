@@ -38,11 +38,16 @@ def register_playback_handlers():
                                (bpy.app.handlers.load_post, reset_loaded_playback)):
         if function not in handlers:
             handlers.append(function)
-    reset_loaded_playback()
+    # Add-on registration runs under Blender's restricted data context.
+    # Reset saved runtime state after registration, when data is accessible.
+    if not bpy.app.timers.is_registered(reset_loaded_playback):
+        bpy.app.timers.register(reset_loaded_playback, first_interval=0)
 
 
 def unregister_playback_handlers():
     stop_all_playback('Playback disabled')
+    if bpy.app.timers.is_registered(reset_loaded_playback):
+        bpy.app.timers.unregister(reset_loaded_playback)
     for handlers, function in ((bpy.app.handlers.save_pre, stop_for_save_or_load),
                                (bpy.app.handlers.load_pre, stop_for_save_or_load),
                                (bpy.app.handlers.load_post, reset_loaded_playback)):
