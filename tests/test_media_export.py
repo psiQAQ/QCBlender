@@ -1,5 +1,6 @@
 """Exercise render-state failure restoration without starting Blender."""
 import ast
+import copy
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
@@ -41,6 +42,15 @@ def scene_fixture():
     def frame_set(frame, subframe=0.):
         scene.frame_current, scene.frame_subframe = frame, subframe
     scene.frame_set = frame_set
+    def scene_copy():
+        result = copy.copy(scene)
+        result.render = copy.deepcopy(scene.render)
+        def copied_frame_set(frame, subframe=0.):
+            result.frame_current, result.frame_subframe = frame, subframe
+        result.frame_set = copied_frame_set
+        scene.last_output = result
+        return result
+    scene.copy = scene_copy
     return scene
 
 
@@ -48,7 +58,8 @@ class MediaExportTests(unittest.TestCase):
     def setUp(self):
         self.namespace = {'contextmanager': contextmanager, 'datetime': datetime, 'timezone': timezone,
                           'Path': Path, 'json': json, 'output_plan': output_plan,
-                          '__package__': 'qcblender.blender'}
+                          '__package__': 'qcblender.blender',
+                          'bpy': SimpleNamespace(data=SimpleNamespace(scenes=SimpleNamespace(remove=lambda scene: None)))}
         functions(ROOT / 'qcblender/blender/output_settings.py',
                   {'_resolve', '_has', '_settings', '_write_settings'}, self.namespace)
         functions(ROOT / 'qcblender/blender/media_export.py',
@@ -60,14 +71,14 @@ class MediaExportTests(unittest.TestCase):
                     scene.render.ffmpeg.codec, scene.render.fps, scene.render.fps_base,
                     scene.frame_current, scene.frame_subframe, scene.frame_start, scene.frame_end)
         with self.assertRaisesRegex(RuntimeError, 'render failed'):
-            with self.namespace['temporary_media_settings'](scene):
-                scene.render.filepath = 'changed'
-                scene.render.image_settings.file_format = 'FFMPEG'
-                scene.render.ffmpeg.codec = 'H264'
-                scene.render.fps, scene.render.fps_base = 24, 1
-                scene.frame_start, scene.frame_end = 1, 48
-                scene.frame_set(48)
-                scene.objects[0].hide_render = True
+            with self.namespace['temporary_media_settings'](scene) as output_scene:
+                output_scene.render.filepath = 'changed'
+                output_scene.render.image_settings.file_format = 'FFMPEG'
+                output_scene.render.ffmpeg.codec = 'H264'
+                output_scene.render.fps, output_scene.render.fps_base = 24, 1
+                output_scene.frame_start, output_scene.frame_end = 1, 48
+                output_scene.frame_set(48)
+                output_scene.objects[0].hide_render = True
                 raise RuntimeError('render failed')
         after = (scene.render.filepath, scene.render.image_settings.file_format,
                  scene.render.ffmpeg.codec, scene.render.fps, scene.render.fps_base,
@@ -78,10 +89,10 @@ class MediaExportTests(unittest.TestCase):
     def test_export_failure_writes_failure_receipt_and_restores_output(self):
         scene = scene_fixture()
         def failed_render(**kwargs):
-            self.assertFalse(scene.render.use_sequencer)
+            self.assertFalse(scene.last_output.render.use_sequencer)
             self.assertTrue(scene.objects[0].hide_render)
             raise RuntimeError('injected render failure')
-        self.namespace['bpy'] = SimpleNamespace(ops=SimpleNamespace(render=SimpleNamespace(render=failed_render)))
+        self.namespace['bpy'].ops = SimpleNamespace(render=SimpleNamespace(render=failed_render))
         playback = SimpleNamespace(stop_all_playback=lambda reason: None)
         destination = ROOT / '.tmp/runs/ester-animation/test-media' / uuid.uuid4().hex
         with patch.dict('sys.modules', {'qcblender.blender.trajectory_playback': playback}):

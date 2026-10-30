@@ -27,18 +27,16 @@ STAMP_FLAGS = ('date', 'time', 'render_time', 'frame', 'frame_range', 'memory', 
 
 @contextmanager
 def temporary_media_settings(scene):
-    """Restore the complete touched render subset, frame and annotation visibility."""
-    saved = _settings(scene)
-    paths = MEDIA_PATHS + tuple('render.use_stamp_' + flag for flag in STAMP_FLAGS)
-    saved.update({path: getattr(*_resolve(scene, path)) for path in paths if _has(scene, path)})
+    """Render with copied settings; preserve even unset/invalid native enum values."""
+    output_scene = scene.copy()
     frame, subframe = scene.frame_current, scene.frame_subframe
     annotations = [(obj, obj.hide_render) for obj in scene.objects if obj.get('qc_annotation')]
     try:
-        yield
+        yield output_scene
     finally:
-        _write_settings(scene, saved)
         for obj, hidden in annotations:
             obj.hide_render = hidden
+        bpy.data.scenes.remove(output_scene)
         scene.frame_set(frame, subframe=subframe)
 
 
@@ -117,8 +115,8 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
     from .trajectory_playback import stop_all_playback
     stop_all_playback('Stopped for independent render export')
     try:
-        with temporary_media_settings(scene):
-            render = scene.render
+        with temporary_media_settings(scene) as output_scene:
+            render = output_scene.render
             render.resolution_x, render.resolution_y, render.resolution_percentage = width, height, 100
             render.film_transparent = transparent
             render.use_file_extension, render.use_sequencer = True, False
@@ -136,14 +134,14 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
             if caption:
                 for flag in STAMP_FLAGS:
                     path = 'render.use_stamp_' + flag
-                    if _has(scene, path):
-                        setattr(*_resolve(scene, path), False)
+                    if _has(output_scene, path):
+                        setattr(*_resolve(output_scene, path), False)
             if kind == 'STILL_PNG':
                 render.image_settings.file_format = 'PNG'
                 render.filepath = str(directory / 'render.png')
-                status = bpy.ops.render.render(write_still=True, scene=scene.name)
+                status = bpy.ops.render.render(write_still=True, scene=output_scene.name)
             else:
-                report['cycle'] = set_single_cycle(scene, obj, frame_count=frame_count, fps=fps, record=False)
+                report['cycle'] = set_single_cycle(output_scene, obj, frame_count=frame_count, fps=fps, record=False)
                 if kind == 'VIBRATION_PNG':
                     render.image_settings.file_format = 'PNG'
                     render.filepath = str(directory / 'frame-')
@@ -154,7 +152,7 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
                     render.ffmpeg.audio_codec = 'NONE'
                     render.ffmpeg.constant_rate_factor, render.ffmpeg.ffmpeg_preset = 'MEDIUM', 'GOOD'
                     render.filepath = str(directory / 'vibration.mp4')
-                status = bpy.ops.render.render(animation=True, scene=scene.name)
+                status = bpy.ops.render.render(animation=True, scene=output_scene.name)
             if status != {'FINISHED'}:
                 raise RuntimeError('Blender render was cancelled or did not finish')
             files = sorted(p for p in directory.iterdir() if p.suffix.lower() in ('.png', '.mp4'))
