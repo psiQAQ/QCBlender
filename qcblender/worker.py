@@ -231,6 +231,15 @@ def main():
                     write_volume(data, directory / 'dataset' / field['vdb'], index)
                     field['vdb_sha256'] = storage._file_sha256(directory / 'dataset' / field['vdb'])
                     field['display_precision'] = 'float32'
+                evidence = importlib.import_module(args.module + '.evidence')
+                input_root = directory / 'input'
+                originals = list(input_root.iterdir()) if input_root.is_dir() else []
+                if not originals and request.get('source') and Path(request['source']).is_file():
+                    originals = [Path(request['source'])]
+                inherited = (request.get('dataset') or request.get('reference_dataset')
+                             or request.get('table_dataset'))
+                evidence.preserve_evidence(data, originals, directory / 'dataset',
+                                           inherited_directory=inherited)
                 storage.save_dataset(data, directory / 'dataset')
                 if cache_key:
                     project = importlib.import_module(args.module + '.project')

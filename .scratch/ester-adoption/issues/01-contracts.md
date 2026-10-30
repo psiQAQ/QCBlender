@@ -1,7 +1,7 @@
 # 规格与共享接口
 
 Triage: ready-for-agent
-Status: pending
+Status: resolved
 Blocked by: none
 
 ## Goal
@@ -14,7 +14,11 @@ Blocked by: none
 
 ## Answer
 
-尚未执行。
+Passed：实现通用 result_sets 契约、全量筛选/稳定排序和原值显示分离；适配已有轨道、电荷、模式、能量/热化学/偶极、ESP/AIM、NBO/NOCV和IRC/Mayer记录。新增证据资产的摘要校验、工程复制和ZIP保全，worker保存新来源原件。
+
+2026-10-31 定向实际运行：test_result_tables 与 test_science_project 共6项通过，证据为工作树 .tmp/runs/ester-contracts/3/checks.json。覆盖原值精度、缺值排序、错误原子目标、非有限值、原件移动保全与损坏检测、长路径与归档。首次调用误选不存在的test_project已纠正；第二次额外运行的Windows路径测试含POSIX预期skip，统一入口据此报Failed，非产品断言失败，保留原记录。
+
+Not Run：本批新增UI、最终整包和GUI由07/10处理，本任务不代签。
 
 ## Comments
 

@@ -2,7 +2,7 @@
 
 Triage: ready-for-agent
 Status: pending
-Blocked by: 01
+Blocked by: 11, 12
 
 ## Goal
 
@@ -14,7 +14,7 @@ Blocked by: 01
 
 ## Answer
 
-尚未执行。
+由11外观与12比较/动画两个互不重叠的任务实现；本卡由主Agent汇总实际产品验证。
 
 ## Comments
 
