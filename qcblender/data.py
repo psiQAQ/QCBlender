@@ -124,6 +124,8 @@ class Dataset:
             raise ValueError('Atomic numbers must be integers from 0 to 118')
         if self.metadata.get('coordinate_unit') != 'angstrom':
             raise ValueError('Dataset coordinates must be in angstrom')
+        from .result_tables import validate_result_sets
+        validate_result_sets(self)
         bonds = self.arrays.get('bonds')
         if bonds is not None and (bonds.ndim != 2 or bonds.shape[1] != 2 or bonds.dtype.kind not in 'iu'
                                   or np.any(bonds < 0) or np.any(bonds >= len(numbers))):
@@ -220,4 +222,6 @@ def load_dataset(directory, max_bytes=DATASET_MAX_BYTES):
         arrays[name] = np.array(array)
     result = Dataset(manifest['metadata'], arrays)
     result.validate()
+    from .evidence import evidence_assets
+    evidence_assets(result, directory)
     return result
