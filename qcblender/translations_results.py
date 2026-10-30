@@ -1,5 +1,8 @@
 """Scientific result and display workflows."""
 MESSAGES = {
+    'Anchor Color Center at Zero': '将颜色中心锚定于零点',
+    'Use Free Color Center': '使用自由颜色中心',
+    'Upgrade Zero-Anchored Color Mapping': '升级零点锚定颜色映射',
     'Choose orbital': '选择轨道',
     'Pin in 3D': '在三维视图中固定',
     'Atomic charge': '原子电荷',
