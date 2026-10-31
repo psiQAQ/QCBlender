@@ -1,5 +1,9 @@
 """Display range semantics and one-shot camera rectangle packing, without bpy."""
 import unittest
+import ast
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 
@@ -37,6 +41,55 @@ class ScalarRange(unittest.TestCase):
                              ((0, 0, 0), 'ZERO'), ((0, 0, float('inf')), 'ZERO'), ((-1, 0, 1), 'other')]:
             with self.subTest(values=values, mode=mode), self.assertRaises(ValueError):
                 validate_range(*values, mode)
+
+
+class RangeUpgradeTransaction(unittest.TestCase):
+    def test_zero_and_free_upgrade_by_default_and_preserve_old_graph_on_failure(self):
+        source = Path(__file__).resolve().parents[1] / 'qcblender/blender/color_ranges.py'
+        node = next(n for n in ast.parse(source.read_text(encoding='utf-8')).body
+                    if isinstance(n, ast.FunctionDef) and n.name == 'apply_range')
+        class Tree(dict):
+            use_fake_user = False
+            users = 0
+        class Owner(dict):
+            update_tag = Mock()
+        class Modifier(dict):
+            node_group = None
+        for mode, values in [('ZERO', (0., 0., 1.)), ('FREE', (-1., .2, 1.))]:
+            for fail in (False, True):
+                with self.subTest(mode=mode, fail=fail):
+                    original, clone = Tree(), Tree(qc_legend_mapping=2, qc_scalar_clip=1)
+                    obj, modifier = Owner(), Modifier(low=-1., mid=0., high=1.)
+                    modifier.node_group = original
+                    obj.update_tag = Mock(side_effect=RuntimeError('injected placement failure') if fail else None)
+                    def upgrade(owner):
+                        modifier.node_group = clone
+                        modifier['new_legend_socket'] = 2.
+                        original.use_fake_user = True
+                        owner['qc_zero_mapping_original_graph'] = 'retained original'
+                    namespace = dict(validate_range=validate_range,
+                                     range_inputs=lambda owner: (modifier, ['low', 'mid', 'high']),
+                                     upgrade_zero_mapping=Mock(side_effect=upgrade),
+                                     bpy=SimpleNamespace(data=SimpleNamespace(node_groups=SimpleNamespace(remove=Mock()))))
+                    exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), 'exec'), namespace)
+                    if fail:
+                        with self.assertRaisesRegex(RuntimeError, 'injected placement failure'):
+                            namespace['apply_range'](obj, values, mode)
+                        self.assertIs(modifier.node_group, original)
+                        self.assertEqual(dict(modifier), dict(low=-1., mid=0., high=1.))
+                        self.assertEqual(dict(obj), {})
+                        self.assertFalse(original.use_fake_user)
+                    else:
+                        namespace['apply_range'](obj, values, mode)
+                        self.assertIs(modifier.node_group, clone)
+                        self.assertEqual([modifier[k] for k in ('low', 'mid', 'high')], list(values))
+                    namespace['upgrade_zero_mapping'].assert_called_once_with(obj)
+        obj, modifier = Owner(), Modifier(low=-1., mid=0., high=1.)
+        modifier.node_group = Tree()
+        namespace['range_inputs'] = lambda owner: (modifier, ['low', 'mid', 'high'])
+        with self.assertRaisesRegex(ValueError, 'Upgrade Zero-Anchored'):
+            namespace['apply_range'](obj, (0., 0., 1.), 'ZERO', auto_upgrade_copy=False)
+
 
 
 class AppearanceAndLabels(unittest.TestCase):

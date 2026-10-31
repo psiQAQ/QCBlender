@@ -5,7 +5,8 @@ import numpy as np
 
 from qcblender.data import Dataset
 from qcblender.geometry_comparison import (display_path_dataset, keyframe_plan, mode_identity,
-                                           next_raw_frame, rigid_fit, vibration_cycle)
+                                           next_raw_frame, rigid_fit, vibration_cycle, keyframe_summary,
+                                           vibration_camera_bounds, camera_bounds_check, camera_fit_plan)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +77,62 @@ class GeometryComparisonTests(unittest.TestCase):
             np.testing.assert_allclose(item['source_positions_angstrom'], coordinates, atol=5e-9, rtol=0)
             self.assertTrue(item['geometry']['step_record']['sha256'])
         display_path_dataset(data, 'irc').validate()
+
+    def test_keyframe_defaults_deduplicate_and_extrema_use_available_source_records(self):
+        from qcblender.xyz import read_xyz
+        from qcblender.irc import import_irc
+        path = read_xyz(PUBLIC / 'P06/p04-three-frames.xyz')
+        summary = keyframe_summary(path, 'trajectory')
+        self.assertEqual(summary['default_frames'], [1, 2, 3])
+        self.assertEqual(summary['energy_available_count'], 0)
+        for count, expected in [(1, [1]), (2, [1, 2])]:
+            meta = dict(path.metadata)
+            meta.pop('trajectory')
+            meta['optimization'] = dict(status='available', array='optimization_positions',
+                                        steps=[{'energy': None}] * count)
+            arrays = dict(path.arrays, optimization_positions=path.arrays['trajectory_positions'][:count])
+            self.assertEqual(keyframe_summary(Dataset(meta, arrays), 'optimization')['default_frames'], expected)
+        irc = import_irc(PUBLIC / 'P04/steps.csv')
+        summary = keyframe_summary(irc, 'irc')
+        self.assertEqual(summary['default_frames'], [1, 27, 53])
+        self.assertEqual(summary['maximum_energy_frames'], [int(np.argmax(irc.arrays['irc_energies'])) + 1])
+        self.assertEqual(summary['minimum_energy_frames'], (np.flatnonzero(irc.arrays['irc_energies'] == np.min(irc.arrays['irc_energies'])) + 1).tolist())
+
+    def test_vibration_bounds_use_radius_both_extrema_and_transformed_geometry(self):
+        positions, displacement = np.array([[0., 0, 0]]), np.array([[1., 0, 0]])
+        original = positions.copy()
+        world = np.array([[0., -3, 0, 4], [2., 0, 0, 5], [0, 0, 4, -10], [0, 0, 0, 1]])
+        bounds = vibration_camera_bounds(positions, displacement, .5, [.2], world, np.eye(4))
+        np.testing.assert_allclose(bounds.reshape(-1, 3).min(axis=0), [3.4, 3.6, -10.8])
+        np.testing.assert_allclose(bounds.reshape(-1, 3).max(axis=0), [4.6, 6.4, -9.2])
+        np.testing.assert_array_equal(positions, original)
+        with self.assertRaises(ValueError):
+            vibration_camera_bounds(positions, displacement, .5, [-.2], world, np.eye(4))
+
+    def test_camera_framing_and_fit_cover_aspect_depth_radius_and_shift(self):
+        bounds = vibration_camera_bounds([[0., 0, -3], [.5, .6, -2]], [[2., 1, 2], [0, 0, 0]],
+                                         1., [.3, .4], np.eye(4), np.eye(4))
+        for kind in ('ORTHO', 'PERSP'):
+            for aspect in (.5, 16 / 9):
+                for shift in (0., .7):
+                    frame = np.array([[x * aspect + shift, y - .3, -1.] for x, y in
+                                      [(-1, -1), (-1, 1), (1, 1), (1, -1)]])
+                    with self.subTest(kind=kind, aspect=aspect, shift=shift):
+                        before = camera_bounds_check(bounds, kind, frame, .1, 2.)
+                        self.assertFalse(before['fits'])
+                        plan = camera_fit_plan(bounds, kind, frame, .1, 2.)
+                        moved = bounds - np.array(plan['local_offset'])
+                        fitted_frame = frame.copy()
+                        if kind == 'ORTHO':
+                            fitted_frame[:, :2] *= plan['ortho_scale_factor']
+                        after = camera_bounds_check(moved, kind, fitted_frame, plan['clip_start'], plan['clip_end'])
+                        self.assertTrue(after['fits'], after)
+        # The center fits; the rendered atom radius alone leaves the frame.
+        sphere = vibration_camera_bounds([[.85, 0, -2]], [[0, 0, 0]], 1, [.2], np.eye(4), np.eye(4))
+        frame = np.array([[x, y, -1.] for x, y in [(-1, -1), (-1, 1), (1, 1), (1, -1)]])
+        self.assertEqual(camera_bounds_check(sphere, 'ORTHO', frame, .1, 10)['outside_atom_numbers'], [1])
+        behind = sphere.copy(); behind[..., 2] += 3
+        self.assertFalse(camera_bounds_check(behind, 'PERSP', frame, .1, 10)['fits'])
 
     def test_single_cycle_has_no_duplicate_endpoint(self):
         plan = vibration_cycle(48, 24, 3)

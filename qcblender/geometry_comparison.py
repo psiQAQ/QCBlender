@@ -142,3 +142,118 @@ def mode_identity(data, index):
     return {'mode_index': index, 'source_number': int(numbers[index]) if numbers is not None else index + 1,
             'source_number_base': data.metadata['modes'].get('source_number_base', 1),
             'frequency_cm1': float(frequencies[index]), 'imaginary': bool(frequencies[index] < 0)}
+
+
+def keyframe_summary(data, kind):
+    """Summarize original path indexes and available energy extrema, never infer TS."""
+    from .geometry import scientific_geometry
+    if kind == 'trajectory':
+        records = data.metadata.get('trajectory', {}).get('frames', [])
+        energies = [None] * len(records)
+    elif kind == 'optimization':
+        records = data.metadata.get('optimization', {}).get('steps', [])
+        energies = [(r.get('energy') or {}).get('value_hartree') for r in records]
+    elif kind == 'irc':
+        records = data.metadata.get('analysis', {}).get('steps', [])
+        energies = list(data.arrays.get('irc_energies', []))
+    else:
+        raise ValueError('Display keyframes require an XYZ, IRC or optimization path')
+    count = len(records)
+    if not count or len(energies) != count:
+        raise ValueError('Path records and energies have inconsistent lengths')
+    scientific_geometry(data, kind, count)
+    available = [(i + 1, float(value)) for i, value in enumerate(energies)
+                 if value is not None and math.isfinite(float(value))]
+    result = dict(kind=kind, count=count, source_range=[1, count],
+                  default_frames=list(dict.fromkeys([1, (count + 1) // 2, count])),
+                  energy_available_count=len(available), energy_unit='hartree')
+    for name, operation in [('minimum', min), ('maximum', max)]:
+        if available:
+            value = operation(value for _, value in available)
+            result[name + '_energy_frames'] = [i for i, energy in available if energy == value]
+    return result
+
+
+def vibration_camera_bounds(positions, displacement, amplitude, radii, object_matrix, camera_matrix):
+    """Conservative camera-space sphere bounds at both continuous-mode extrema.
+
+    The transformed radius supports nonuniform scales and shear. Convex camera
+    half-spaces containing both endpoints also contain all intermediate phases.
+    No sampled animation or scientific array is modified.
+    """
+    positions, displacement = np.asarray(positions, float), np.asarray(displacement, float)
+    radii = np.asarray(radii, float)
+    world, camera = np.asarray(object_matrix, float), np.asarray(camera_matrix, float)
+    if (positions.ndim != 2 or positions.shape[1] != 3 or not len(positions)
+            or displacement.shape != positions.shape or radii.shape != (len(positions),)
+            or world.shape != (4, 4) or camera.shape != (4, 4)
+            or not all(np.isfinite(v).all() for v in (positions, displacement, radii, world, camera))
+            or np.any(radii < 0) or not math.isfinite(amplitude)):
+        raise ValueError('Vibration framing requires finite coordinates, display displacements and radii')
+    transform = np.linalg.solve(camera, world)
+    endpoints = positions[:, None, :] + np.asarray([-1, 1])[None, :, None] * float(amplitude) * displacement[:, None, :]
+    centers = endpoints @ transform[:3, :3].T + transform[:3, 3]
+    extent = radii[:, None] * np.linalg.norm(transform[:3, :3], axis=1)[None, :]
+    signs = np.asarray([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
+    return centers[:, :, None, :] + extent[:, None, None, :] * signs[None, None, :, :]
+
+
+def camera_bounds_check(bounds, camera_type, frame, clip_start, clip_end, margin=.02):
+    """Check export-aspect camera frame and both clipping planes for every atom."""
+    points, frame = np.asarray(bounds, float), np.asarray(frame, float)
+    if (points.ndim != 4 or points.shape[-1] != 3 or not np.isfinite(points).all()
+            or frame.shape != (4, 3) or not np.isfinite(frame).all()
+            or not 0 <= margin < .5 or not 0 < clip_start < clip_end):
+        raise ValueError('Invalid camera framing geometry or clipping planes')
+    if camera_type == 'PERSP':
+        if np.any(frame[:, 2] >= 0):
+            raise ValueError('Perspective camera frame must be in front of its lens')
+        edges = frame[:, :2] / -frame[:, 2, None]
+        depth = -points[..., 2]
+        xy = points[..., :2] / np.maximum(depth[..., None], 1e-12)
+    elif camera_type == 'ORTHO':
+        edges, depth, xy = frame[:, :2], -points[..., 2], points[..., :2]
+    else:
+        raise ValueError('Vibration framing requires a perspective or orthographic camera')
+    low, high = edges.min(axis=0), edges.max(axis=0)
+    if np.any(high <= low):
+        raise ValueError('Camera frame has no usable extent')
+    normalized = (xy - low) / (high - low)
+    outside = (np.any((normalized < margin) | (normalized > 1 - margin), axis=-1)
+               | (depth < clip_start) | (depth > clip_end))
+    atoms = np.flatnonzero(np.any(outside, axis=(1, 2))) + 1
+    return dict(status='Passed' if not len(atoms) else 'Warning', fits=not len(atoms),
+                outside_atom_numbers=atoms.tolist(), outside_atom_count=len(atoms), margin=margin,
+                normalized_min=normalized.reshape(-1, 2).min(axis=0).tolist(),
+                normalized_max=normalized.reshape(-1, 2).max(axis=0).tolist(),
+                depth_range=[float(depth.min()), float(depth.max())], camera_type=camera_type,
+                includes='equilibrium +/- display amplitude; transformed atom radii; near/far clipping')
+
+
+def camera_fit_plan(bounds, camera_type, frame, clip_start, clip_end, margin=.025):
+    """Return a temporary camera translation/scale and clip range, without edits."""
+    camera_bounds_check(bounds, camera_type, frame, clip_start, clip_end, margin)
+    points, frame = np.asarray(bounds, float).reshape(-1, 3), np.asarray(frame, float)
+    center = (points.min(axis=0) + points.max(axis=0)) / 2
+    edges = frame[:, :2] / -frame[:, 2, None] if camera_type == 'PERSP' else frame[:, :2]
+    low, high = edges.min(axis=0), edges.max(axis=0)
+    low, high = low + margin * (high - low), high - margin * (high - low)
+    edge_center = (low + high) / 2
+    factor = 1.
+    if camera_type == 'ORTHO':
+        factor = max(1., float(np.max(np.ptp(points[:, :2], axis=0) / (high - low)))) * 1.01
+        offset = np.asarray([*(center[:2] - edge_center * factor), 0.])
+    else:
+        delta, dz = points[:, :2] - center[:2], center[2] - points[:, 2]
+        required = np.maximum((delta - high * dz[:, None]) / (high - edge_center),
+                              (low * dz[:, None] - delta) / (edge_center - low))
+        distance = max(float(required.max()), float(clip_start - dz.min()), float(-center[2])) * 1.01
+        offset = np.asarray([*(center[:2] - edge_center * distance), float(center[2] + distance)])
+    depth = -(points - offset)[:, 2]
+    if depth.min() <= 0:
+        extra = float(clip_start - depth.min()) + .01
+        offset[2] += extra
+        depth += extra
+    return dict(local_offset=offset.tolist(), ortho_scale_factor=factor,
+                clip_start=min(clip_start, float(depth.min()) * .5),
+                clip_end=max(clip_end, float(depth.max()) * 1.01))

@@ -46,6 +46,9 @@ def check_node_mapping(context):
     modifier = obj.modifiers.new('QC numerical test', 'NODES'); modifier.node_group = tree
     tag_view(tree)
     add_legend(obj, mat, 'Color Minimum', 'Color Center', 'Color Maximum', 'Numerical check')
+    for text in tree.nodes:
+        if text.bl_idname == 'GeometryNodeStringToCurves':
+            assert text.font is not None and text.font.packed_file is not None
     sockets = json.loads(tree['qc_sockets'])
     modifier[sockets['Legend Position']] = (0., 0., 0.)
     results = []
@@ -116,12 +119,15 @@ def check_saved_zero_upgrade(mapped_view):
     links = [(l.from_node.name, l.from_socket.identifier, l.to_node.name, l.to_socket.identifier) for l in original.links]
     asset = next(n.node_tree for n in original.nodes if n.bl_idname == 'GeometryNodeGroup'
                  and n.node_tree and n.node_tree.get('qc_asset_id') == 'qc.color_scalar.v2')
-    upgrade_zero_mapping(mapped_view)
+    apply_range(mapped_view, (values[0], 0., values[2]), mode='ZERO')
     assert [(n.name, n.bl_idname) for n in original.nodes] == signature
     assert [(l.from_node.name, l.from_socket.identifier, l.to_node.name, l.to_socket.identifier) for l in original.links] == links
     if legacy:
         assert modifier.node_group != original and original.use_fake_user
-    assert [float(modifier[key]) for key in identifiers] == values
+    assert [float(modifier[key]) for key in identifiers] == [values[0], 0., values[2]]
+    for text in modifier.node_group.nodes:
+        if text.bl_idname == 'GeometryNodeStringToCurves':
+            assert text.font is not None and text.font.packed_file is not None
     assert next(n.node_tree for n in modifier.node_group.nodes if n.bl_idname == 'GeometryNodeGroup'
                 and n.node_tree and n.node_tree.get('qc_asset_id') == 'qc.color_scalar.v2') == asset
     for limits in [(.02, 0., .1), (-.1, 0., -.02)]:
@@ -177,6 +183,24 @@ def check_label_layout(context, atom):
                           and json.loads(c['qc_annotation'])['id'] == identifier
                           and json.loads(c['qc_annotation'])['role'] == 'LEADER')
             anchors[identifier] = (leader, tuple(leader.data.splines[0].points[0].co))
+        from unittest.mock import patch
+        for label in labels:
+            label.rotation_mode = 'XYZ'
+            label.rotation_euler = (.35, .7, .2)
+        context.view_layer.update()
+        snapshots = [(label, label.matrix_basis.copy(), label.rotation_mode, label['qc_annotation']) for label in labels]
+        endpoints = [(leader, leader.data.splines[0].points[1].co.copy()) for leader, _ in anchors.values()]
+        with patch('qcblender.blender.label_layout.layout_rectangles', side_effect=ValueError('injected packing failure')):
+            try:
+                layout_labels_once(context)
+                raise AssertionError('Injected failure was ignored')
+            except ValueError as error:
+                assert str(error) == 'injected packing failure'
+        for label, matrix, mode, entry in snapshots:
+            assert label.rotation_mode == mode and label['qc_annotation'] == entry
+            np.testing.assert_allclose(label.matrix_basis, matrix, atol=1e-6)
+        for leader, endpoint in endpoints:
+            np.testing.assert_allclose(leader.data.splines[0].points[1].co, endpoint, atol=1e-6)
         handlers_before = tuple(bpy.app.handlers.depsgraph_update_post)
         count = layout_labels_once(context, gap=8., max_shift=400.)
         assert count >= len(labels)
@@ -204,3 +228,68 @@ def check_label_layout(context, atom):
     finally:
         context.scene.camera = camera_before
         render.resolution_x, render.resolution_y, render.resolution_percentage = render_before
+
+
+def check_vibration_framing_and_camera_isolation(context, atom):
+    """Bounded actual geometry checks, no render and no Blender launch.
+
+    Call with a bound vibration view in the parent's isolated session. Covers
+    transformed atom spheres, wide/tall output, both projections, and failure
+    cleanup of a constrained/parented source camera. Source arrays stay intact.
+    """
+    from mathutils import Vector
+    from qcblender.blender.geometry import current_geometry
+    from qcblender.blender.media_export import (temporary_media_settings, check_vibration_framing,
+                                                _fit_vibration_camera, _camera_record)
+    positions, identity = current_geometry(atom)
+    vertices = np.array([v.co[:] for v in atom.data.vertices])
+    scene = context.scene
+    original = scene.camera
+    camera_data = bpy.data.cameras.new('QC temporary framing validation')
+    camera = bpy.data.objects.new('QC temporary framing validation', camera_data)
+    target = bpy.data.objects.new('QC temporary framing target', None)
+    context.collection.objects.link(camera)
+    context.collection.objects.link(target)
+    target.location = atom.matrix_world @ Vector(positions.mean(axis=0))
+    camera.parent = target
+    camera.location = (0, 0, 2)
+    constraint = camera.constraints.new('TRACK_TO')
+    constraint.target, constraint.track_axis, constraint.up_axis = target, 'TRACK_NEGATIVE_Z', 'UP_Y'
+    scene.camera = camera
+    results = []
+    try:
+        for kind in ('ORTHO', 'PERSP'):
+            camera_data.type, camera_data.ortho_scale, camera_data.lens = kind, .1, 120
+            camera_data.clip_start, camera_data.clip_end = .1, 2.5
+            context.view_layer.update()
+            record = _camera_record(camera)
+            counts = (len(bpy.data.scenes), len(bpy.data.objects), len(bpy.data.cameras))
+            for width, height in ((640, 360), (360, 640)):
+                with temporary_media_settings(scene) as output:
+                    assert output.camera != camera and output.camera.data != camera_data
+                    assert output.camera.parent is None and not output.camera.constraints
+                    before = check_vibration_framing(output, atom, width=width, height=height, camera=output.camera)
+                    assert not before['fits'], before
+                    after = _fit_vibration_camera(output, atom, width, height)
+                    assert after['fits'], after
+                    results.append(dict(kind=kind, resolution=[width, height], before=before, after=after))
+                assert _camera_record(camera) == record
+                assert (len(bpy.data.scenes), len(bpy.data.objects), len(bpy.data.cameras)) == counts
+            try:
+                with temporary_media_settings(scene) as output:
+                    _fit_vibration_camera(output, atom, 320, 240)
+                    raise RuntimeError('injected render failure')
+            except RuntimeError as error:
+                assert str(error) == 'injected render failure'
+            assert (len(bpy.data.scenes), len(bpy.data.objects), len(bpy.data.cameras)) == counts
+            assert _camera_record(camera) == record and camera.parent == target and len(camera.constraints) == 1
+        np.testing.assert_array_equal(np.array([v.co[:] for v in atom.data.vertices]), vertices)
+        np.testing.assert_array_equal(current_geometry(atom)[0], positions)
+        assert current_geometry(atom)[1] == identity
+        return dict(status='Passed', checks=results, scope='actual geometry and temporary camera ownership; no rendered image claim')
+    finally:
+        scene.camera = original
+        bpy.data.objects.remove(camera, do_unlink=True)
+        bpy.data.objects.remove(target, do_unlink=True)
+        if camera_data.users == 0:
+            bpy.data.cameras.remove(camera_data)

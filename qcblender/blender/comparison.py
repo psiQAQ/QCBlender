@@ -6,7 +6,7 @@ from bpy.props import BoolProperty, FloatProperty, StringProperty
 from mathutils import Matrix
 
 from ..data import load_dataset
-from ..geometry_comparison import display_path_dataset, keyframe_plan, rigid_fit
+from ..geometry_comparison import display_path_dataset, keyframe_plan, keyframe_summary, rigid_fit
 from ..i18n import error_text, iface, ui_layout
 from .geometry import current_geometry
 
@@ -151,7 +151,7 @@ class QCBLENDER_OT_keyframes(bpy.types.Operator):
     bl_label = 'Create Keyframe Display Copies'
     bl_description = 'Create independent geometry-only copies of explicitly chosen original path frames; retain source identities and copy appearance without transferring static scientific properties'
     bl_options = {'REGISTER', 'UNDO'}
-    frames: StringProperty(name='Source frames (1-based, comma separated)', default='1,27,53')
+    frames: StringProperty(name='Source frames (1-based, comma separated)', default='')
     align: BoolProperty(name='Rigidly fit to first chosen frame', default=False)
     overlay: BoolProperty(name='Overlay instead of side by side', default=False)
     spacing: FloatProperty(name='Spacing (angstrom, 0 = automatic)', default=0, min=0)
@@ -162,9 +162,35 @@ class QCBLENDER_OT_keyframes(bpy.types.Operator):
         return obj is not None and obj.get('qc_view_kind') == 'atoms' and obj.mode == 'OBJECT'
 
     def invoke(self, context, event):
-        if context.object.get('qc_trajectory_count', 0) < 27 and context.object.get('qc_trajectory_frame'):
-            self.frames = '1,' + str(context.object['qc_trajectory_count'])
+        try:
+            data = load_dataset(bpy.path.abspath(context.object['qc_dataset']))
+            _, current = current_geometry(context.object, data)
+            kind = current['kind']
+            if kind == 'source' and data.metadata.get('optimization', {}).get('status') == 'available':
+                kind = 'optimization'
+            self._summary = keyframe_summary(data, kind)
+            self.frames = ','.join(str(frame) for frame in self._summary['default_frames'])
+        except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
+            self.report({'ERROR'}, error_text(error))
+            return {'CANCELLED'}
         return context.window_manager.invoke_props_dialog(self, width=520)
+
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        summary = self._summary
+        layout.label(text=iface('Path: {kind}; {count} source frames; range 1..{count}',
+                                kind=summary['kind'], count=summary['count']))
+        for name, title in [('minimum', 'Lowest available energy frames: {frames}'),
+                            ('maximum', 'Highest available energy frames: {frames}')]:
+            if name + '_energy_frames' in summary:
+                layout.label(text=iface(title, frames=', '.join(map(str, summary[name + '_energy_frames']))))
+        if summary['energy_available_count']:
+            layout.label(text=iface('Energy records: {count}/{total} (hartree)',
+                                    count=summary['energy_available_count'], total=summary['count']))
+        else:
+            layout.label(text='No source energy records available')
+        for key in ('frames', 'align', 'overlay', 'spacing'):
+            layout.prop(self, key)
 
     def execute(self, context):
         try:

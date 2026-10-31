@@ -100,7 +100,12 @@ def upgrade_legend_mapping(tree, minimum, center, maximum):
     connections fail before edits. The v2 scalar asset and materials stay intact.
     """
     from .assets import math
+    from .annotation_fonts import annotation_font
+    font = annotation_font()
     if tree.get('qc_legend_mapping') == 2:
+        for text in tree.nodes:
+            if text.bl_idname == 'GeometryNodeStringToCurves':
+                text.font = font
         return
     if tree.get('qc_legend_layout') != 1:
         raise ValueError('Upgrade the legacy legend layout before zero anchoring')
@@ -190,6 +195,9 @@ def upgrade_legend_mapping(tree, minimum, center, maximum):
     links.new(node_socket(assignment.outputs, 'Geometry'), node_socket(show.inputs, 'True'))
     links.remove(next(l for l in destination.links if l.from_node == assignment))
     links.new(node_socket(show.outputs, 'Output'), destination)
+    for text in tree.nodes:
+        if text.bl_idname == 'GeometryNodeStringToCurves':
+            text.font = font
     tree['qc_legend_mapping'] = 2
 
 
@@ -197,6 +205,8 @@ def add_legend(obj, color_material, minimum, center, maximum, title, *, tree=Non
                destination=None):
     """Legend geometry reads the same range sockets and material as the colored view."""
     from .assets import math
+    from .annotation_fonts import annotation_font
+    font = annotation_font()
 
     modifier = view_modifier(obj)
     tree = modifier.node_group if tree is None else tree
@@ -297,6 +307,7 @@ def add_legend(obj, color_material, minimum, center, maximum, title, *, tree=Non
     for label, role in [(minimum, 'minimum'), (center, 'center'),
                         (maximum, 'maximum'), (None, 'title')]:
         text = nodes.new('GeometryNodeStringToCurves')
+        text.font = font
         links.new(node_socket(inputs.outputs, 'Legend Text Size'), node_socket(text.inputs, 'Size'))
         if label:
             number = nodes.new('FunctionNodeValueToString')

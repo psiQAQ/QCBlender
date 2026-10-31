@@ -5,7 +5,7 @@ from .node_identity import node_socket, socket_name
 import json
 
 import bpy
-from bpy.props import FloatProperty
+from bpy.props import BoolProperty, FloatProperty
 
 from .graph import view_modifier
 from .jobs import Job
@@ -34,25 +34,42 @@ def range_inputs(obj):
     return modifier, identifiers
 
 
-def apply_range(obj, values, mode=None):
+def apply_range(obj, values, mode=None, *, auto_upgrade_copy=True):
     mode = obj.get('qc_color_range_mode', 'FREE') if mode is None else mode
     if len(values) != 3:
         raise ValueError('Color range needs minimum, center and maximum')
     values = validate_range(*values, mode)
     modifier, identifiers = range_inputs(obj)
-    if mode == 'ZERO' and (modifier.node_group.get('qc_legend_mapping') != 2 or not modifier.node_group.get('qc_scalar_clip')):
-        raise ValueError('Use Upgrade Zero-Anchored Color Mapping first; the saved graph is retained')
-    before = [modifier[key] for key in identifiers]
-    before_mode = obj.get('qc_color_range_mode', 'FREE')
+    original = modifier.node_group
+    properties = {key: modifier[key] for key in modifier.keys()}
+    records = {key: obj.get(key) for key in ('qc_color_range_mode', 'qc_zero_mapping_original_graph')}
+    fake_user = original.use_fake_user
     try:
+        if original.get('qc_legend_mapping') != 2 or not original.get('qc_scalar_clip'):
+            if not auto_upgrade_copy:
+                raise ValueError('Use Upgrade Zero-Anchored Color Mapping first; the saved graph is retained')
+            upgrade_zero_mapping(obj)
+            modifier, identifiers = range_inputs(obj)
         for key, value in zip(identifiers, values):
             modifier[key] = value
         obj['qc_color_range_mode'] = mode
         obj.update_tag()
     except Exception:
-        for key, value in zip(identifiers, before):
+        failed_copy = modifier.node_group
+        modifier.node_group = original
+        for key in set(modifier.keys()) - properties.keys():
+            del modifier[key]
+        for key, value in properties.items():
             modifier[key] = value
-        obj['qc_color_range_mode'] = before_mode
+        for key, value in records.items():
+            if value is None:
+                if key in obj:
+                    del obj[key]
+            else:
+                obj[key] = value
+        original.use_fake_user = fake_user
+        if failed_copy != original and failed_copy.users == 0:
+            bpy.data.node_groups.remove(failed_copy)
         raise
 
 
@@ -65,9 +82,16 @@ def upgrade_zero_mapping(obj):
     original = modifier.node_group
     if original.get('qc_legend_mapping') == 2 and original.get('qc_scalar_clip'):
         return
-    copy = original.copy()
-    adopt_generated_copy(copy)
+    properties = {key: modifier[key] for key in modifier.keys()}
+    copy = None
     try:
+        if not original.get('qc_legend_layout'):
+            from .legend import upgrade_legend
+            upgrade_legend(obj)
+            copy = modifier.node_group
+        else:
+            copy = original.copy()
+            adopt_generated_copy(copy)
         upgrade_legend_mapping(copy, *RANGE_NAMES)
         if not copy.get('qc_scalar_clip'):
             color = next(n for n in copy.nodes if n.bl_idname == 'GeometryNodeGroup'
@@ -80,7 +104,11 @@ def upgrade_zero_mapping(obj):
         color_mapping(obj)
     except Exception:
         modifier.node_group = original
-        if copy.users == 0:
+        for key in set(modifier.keys()) - properties.keys():
+            del modifier[key]
+        for key, value in properties.items():
+            modifier[key] = value
+        if copy is not None and copy.users == 0:
             bpy.data.node_groups.remove(copy)
         raise
     obj.update_tag()
@@ -93,15 +121,20 @@ class QCBLENDER_OT_zero_color_center(bpy.types.Operator):
     bl_label = 'Anchor Color Center at Zero'
     bl_description = 'Keep the current minimum and maximum; use the corresponding half of the color map for one-sided ranges'
     bl_options = {'REGISTER', 'UNDO'}
+    auto_upgrade_copy: BoolProperty(name='Upgrade legacy node tree as independent copy if needed', default=True)
 
     @classmethod
     def poll(cls, context):
         return context.object is not None and bool(context.object.get('qc_color_source'))
 
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self)
+
     def execute(self, context):
         try:
             modifier, keys = range_inputs(context.object)
-            apply_range(context.object, (modifier[keys[0]], 0., modifier[keys[2]]), mode='ZERO')
+            apply_range(context.object, (modifier[keys[0]], 0., modifier[keys[2]]), mode='ZERO',
+                        auto_upgrade_copy=self.auto_upgrade_copy)
         except (ValueError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
@@ -136,6 +169,7 @@ class QCBLENDER_OT_free_color_center(bpy.types.Operator):
     bl_label = 'Use Free Color Center'
     bl_description = 'Keep both limits and set a freely chosen interior color center'
     bl_options = {'REGISTER', 'UNDO'}
+    auto_upgrade_copy: BoolProperty(name='Upgrade legacy node tree as independent copy if needed', default=True)
     center: FloatProperty(name='Center (field unit)', default=0.)
 
     def invoke(self, context, event):
@@ -150,7 +184,8 @@ class QCBLENDER_OT_free_color_center(bpy.types.Operator):
     def execute(self, context):
         try:
             modifier, keys = range_inputs(context.object)
-            apply_range(context.object, (modifier[keys[0]], self.center, modifier[keys[2]]), mode='FREE')
+            apply_range(context.object, (modifier[keys[0]], self.center, modifier[keys[2]]), mode='FREE',
+                        auto_upgrade_copy=self.auto_upgrade_copy)
         except (ValueError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error)); return {'CANCELLED'}
         return {'FINISHED'}

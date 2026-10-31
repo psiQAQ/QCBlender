@@ -11,7 +11,8 @@ from unittest.mock import Mock, patch
 import uuid
 
 from qcblender.output_presets import output_plan
-from qcblender.geometry_comparison import next_raw_frame
+import numpy as np
+from qcblender.geometry_comparison import next_raw_frame, vibration_camera_bounds
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,8 +38,16 @@ def scene_fixture():
         film_transparent=True, image_settings=image, ffmpeg=ffmpeg, filepath='original-output',
         use_file_extension=False, fps=30, fps_base=1.001, use_sequencer=True,
         use_stamp=True, use_stamp_note=False, stamp_note_text='original', use_stamp_date=True)
-    scene = SimpleNamespace(render=render, frame_start=11, frame_end=60, frame_step=2,
-        frame_current=23, frame_subframe=.25, camera=SimpleNamespace(type='CAMERA', name='Existing camera'),
+    camera_data = SimpleNamespace(users=0)
+    camera_data.animation_data_clear = Mock()
+    camera_data.copy = lambda: copy.copy(camera_data)
+    camera = SimpleNamespace(type='CAMERA', name='Existing camera', data=camera_data,
+                             matrix_world=SimpleNamespace(copy=lambda: 'evaluated camera matrix'),
+                             animation_data_clear=Mock(), constraints=Mock(), parent=None)
+    camera.evaluated_get = lambda depsgraph: camera
+    camera.copy = lambda: copy.copy(camera)
+    scene = SimpleNamespace(collection=SimpleNamespace(objects=SimpleNamespace(link=Mock())), render=render, frame_start=11, frame_end=60, frame_step=2,
+        frame_current=23, frame_subframe=.25, camera=camera,
         name='Test scene', objects=[Annotation(qc_annotation='source record')])
     def frame_set(frame, subframe=0.):
         scene.frame_current, scene.frame_subframe = frame, subframe
@@ -83,6 +92,7 @@ class MediaExportTests(unittest.TestCase):
         operator.output_directory, operator.kind = 'new-vibration-output', 'VIBRATION_PNG'
         operator.width, operator.height = 1920, 1080
         operator.transparent, operator.annotations, operator.caption = False, True, ''
+        operator.fit_camera_margin = False
         self.assertEqual(callbacks['QCBLENDER_OT_export_media', 'execute'](operator, context), {'FINISHED'})
         self.assertIs(namespace['export_media'].call_args.kwargs['obj'], obj)
         context.view_layer.objects.active = None
@@ -92,7 +102,9 @@ class MediaExportTests(unittest.TestCase):
         self.namespace = {'contextmanager': contextmanager, 'datetime': datetime, 'timezone': timezone,
                           'Path': Path, 'json': json, 'output_plan': output_plan,
                           '__package__': 'qcblender.blender',
-                          'bpy': SimpleNamespace(data=SimpleNamespace(scenes=SimpleNamespace(remove=lambda scene: None)))}
+                          'bpy': SimpleNamespace(context=SimpleNamespace(evaluated_depsgraph_get=lambda: None),
+                              data=SimpleNamespace(scenes=SimpleNamespace(remove=Mock()),
+                                                   objects=SimpleNamespace(remove=Mock()), cameras=SimpleNamespace(remove=Mock())))}
         functions(ROOT / 'qcblender/blender/output_settings.py',
                   {'_resolve', '_has', '_settings', '_write_settings'}, self.namespace)
         functions(ROOT / 'qcblender/blender/media_export.py',
@@ -119,6 +131,31 @@ class MediaExportTests(unittest.TestCase):
         self.assertEqual(after, original)
         self.assertFalse(scene.objects[0].hide_render)
 
+    def test_temporary_camera_object_and_data_are_independent_and_removed_on_failure(self):
+        scene = scene_fixture()
+        original_camera, original_data = scene.camera, scene.camera.data
+        with self.assertRaisesRegex(RuntimeError, 'render failed'):
+            with self.namespace['temporary_media_settings'](scene) as output:
+                self.assertIsNot(output.camera, original_camera)
+                self.assertIsNot(output.camera.data, original_data)
+                output.camera.data.lens = 123.
+                output.camera.matrix_world = 'temporary fit'
+                raise RuntimeError('render failed')
+        self.assertIs(scene.camera, original_camera)
+        self.assertIs(scene.camera.data, original_data)
+        self.assertFalse(hasattr(original_data, 'lens'))
+        self.namespace['bpy'].data.objects.remove.assert_called_once_with(scene.last_output.camera, do_unlink=True)
+        self.namespace['bpy'].data.cameras.remove.assert_called_once_with(scene.last_output.camera.data)
+
+    def test_camera_copy_initialization_failure_still_removes_scene_and_object(self):
+        scene = scene_fixture()
+        scene.camera.data.copy = Mock(side_effect=RuntimeError('camera data copy failed'))
+        with self.assertRaisesRegex(RuntimeError, 'camera data copy failed'):
+            with self.namespace['temporary_media_settings'](scene):
+                self.fail('must not reach render')
+        self.namespace['bpy'].data.scenes.remove.assert_called_once_with(scene.last_output)
+        self.namespace['bpy'].data.objects.remove.assert_called_once()
+
     def test_export_failure_writes_failure_receipt_and_restores_output(self):
         scene = scene_fixture()
         def failed_render(**kwargs):
@@ -140,6 +177,35 @@ class MediaExportTests(unittest.TestCase):
         record = json.loads((destination / 'metadata.json').read_text(encoding='utf-8'))
         self.assertEqual(record['status'], 'Failed')
         self.assertIn('injected render failure', record['error'])
+
+    def test_framing_reads_geometry_socket_without_assuming_a_default_value(self):
+        class Atom(dict):
+            pass
+        positions = np.asarray([[0., 0, -3]])
+        data = SimpleNamespace(arrays={'mode_display_displacements': np.asarray([[[1., 0, 0]]])})
+        attrs = {name: SimpleNamespace(data=[SimpleNamespace(vector=value)]) for name, value in
+                 [('qc_equilibrium_position', [0., 0, -3]), ('qc_mode_displacement', [1., 0, 0])]}
+        atom = Atom(qc_dataset='fixture', qc_mode_index=0)
+        atom.qc_settings = SimpleNamespace(active_mode=0)
+        atom.data = SimpleNamespace(attributes=attrs)
+        atom.evaluated_get = lambda depsgraph: SimpleNamespace(matrix_world=np.eye(4))
+        sockets = [SimpleNamespace(item_type='SOCKET', in_out='INPUT', identifier='geometry', name='Geometry')]
+        for name, value in [('Style (0 ball-stick, 1 space-fill, 2 bonds)', 0), ('Atom Radius', .25), ('Bond Radius', .07)]:
+            sockets.append(SimpleNamespace(item_type='SOCKET', in_out='INPUT', identifier=name, name=name, default_value=value))
+        class Modifier(dict):
+            node_group = SimpleNamespace(interface=SimpleNamespace(items_tree=sockets))
+        modifier = Modifier(amplitude=1.)
+        namespace = dict(np=np, load_dataset=lambda path: data, mode_identity=lambda data, index: {},
+                         _mode_controls=lambda obj: (modifier, {'Amplitude (angstrom)': 'amplitude'}),
+                         socket_name=lambda item, tree: item.name, vibration_camera_bounds=vibration_camera_bounds,
+                         __package__='qcblender.blender', bpy=SimpleNamespace(path=SimpleNamespace(abspath=str),
+                             context=SimpleNamespace(evaluated_depsgraph_get=lambda: None)))
+        functions(ROOT / 'qcblender/blender/media_export.py', {'_vibration_bounds'}, namespace)
+        camera = SimpleNamespace(matrix_world=SimpleNamespace(normalized=lambda: np.eye(4)))
+        with patch.dict('sys.modules', {'qcblender.blender.geometry': SimpleNamespace(current_geometry=lambda obj, data: (positions, {}))}):
+            bounds = namespace['_vibration_bounds'](None, atom, camera)
+        np.testing.assert_allclose(bounds.reshape(-1, 3).min(axis=0), [-1.25, -.25, -3.25])
+        np.testing.assert_allclose(bounds.reshape(-1, 3).max(axis=0), [1.25, .25, -2.75])
 
     def test_mp4_transparency_and_odd_dimensions_fail_before_creating_files(self):
         self.namespace['bpy'] = SimpleNamespace(app=SimpleNamespace(build_options=SimpleNamespace(codec_ffmpeg=True)))
