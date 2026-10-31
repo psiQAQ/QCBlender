@@ -139,6 +139,57 @@ class OrcaResults(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'job_index'):
             read_hess(DATA / 'orca4-ts.hess', job_index=1)
 
+    def test_real_modern_hess_pair_with_translated_origin_and_ir_precision(self):
+        out = read_out(DATA / 'orca6.1-pentane.out')
+        data = read_hess(DATA / 'orca6.1-pentane.hess', DATA / 'orca6.1-pentane.out')
+        self.assertEqual(data.metadata['program_version'], '6.1.0')
+        self.assertEqual(data.metadata['calculation_status'], 'normal')
+        self.assertEqual(data.arrays['atomic_numbers'].tolist(), [6] * 5 + [1] * 12)
+        self.assertEqual(data.arrays['orca_hessian'].shape, (51, 51))
+        self.assertAlmostEqual(data.arrays['orca_hessian'][0, 0], .48598253990, places=11)
+        self.assertAlmostEqual(data.arrays['mode_frequencies'][0], 111.88757938294553, places=10)
+        self.assertEqual(len(data.arrays['mode_frequencies']), 45)
+        np.testing.assert_allclose(data.arrays['orca_native_frequencies'], out.arrays['orca_native_frequencies'], atol=.0051, rtol=0)
+        np.testing.assert_allclose(data.arrays['orca_native_modes'], out.arrays['orca_native_modes'], atol=5.1e-7, rtol=0)
+        shift = data.metadata['paired_geometry_translation_angstrom']
+        np.testing.assert_allclose(data.arrays['positions'] + shift, out.arrays['positions'], atol=6e-7, rtol=0)
+        self.assertGreater(np.linalg.norm(shift), .2)
+        # HESS has more precision than OUT; retain its nonzero value, not OUT's 0.00.
+        self.assertEqual(data.arrays['mode_ir_intensities'][0], .00005399)
+        self.assertEqual(data.metadata['modes']['ir_unit'], 'km/mol')
+        table = data.metadata['orca_spectra'][0]
+        self.assertEqual([c['key'] for c in table['columns']], ['frequency', 'eps', 'intensity', 'tx', 'ty', 'tz'])
+        self.assertEqual(table['unit_evidence']['source']['sha256'], out.metadata['source']['sha256'])
+        self.assertFalse(data.metadata['modes']['mass_weighting_applied_by_reader'])
+        self.assertNotIn('mode_raman_activities', data.arrays)
+        directory = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
+        self.addCleanup(directory.cleanup)
+        manifest = save_dataset(data, Path(directory.name) / 'data')
+        restored = load_dataset(manifest.parent)
+        np.testing.assert_array_equal(restored.arrays['mode_ir_intensities'], data.arrays['mode_ir_intensities'])
+        self.assertEqual(restored.metadata['paired_output'], data.metadata['paired_output'])
+
+    def test_modern_hess_without_out_preserves_values_but_not_inferred_units(self):
+        data = read_hess(DATA / 'orca6.1-pentane.hess')
+        self.assertIsNone(data.metadata['program_version'])
+        self.assertEqual(data.metadata['modes']['ir_unit'], 'unknown')
+        self.assertEqual(data.arrays['mode_ir_intensities'][0], .00005399)
+        self.assertNotIn('paired_output', data.metadata)
+
+    def test_modern_hess_rejects_changed_ir_identity_and_mass(self):
+        text = (DATA / 'orca6.1-pentane.hess').read_text()
+        changes = [text.replace('0.00005399', '1.00005399'),
+                   text.replace('C     12.01100', 'C     13.01100', 1),
+                   text.replace('4.823190152364', '4.923190152364', 1)]
+        for changed in changes:
+            with self.subTest(changed=changed[:20]), self.assertRaises(ValueError):
+                read_hess(self.temporary_source(changed, '.hess'), DATA / 'orca6.1-pentane.out')
+
+    def test_modern_hess_requires_explicit_six_column_header(self):
+        text = (DATA / 'orca6.1-pentane.hess').read_text().replace('wavenumber eps Int TX TY TZ', 'unknown column definition')
+        with self.assertRaisesRegex(ValueError, 'Unverified ORCA HESS spectrum layout'):
+            read_hess(self.temporary_source(text, '.hess'))
+
     def test_separate_legacy_raman_hess_layout_has_real_raw_activity(self):
         d = read_hess(ROOT / 'validation/shared/data/regression/orca/orca3-raman.hess')
         self.assertEqual(d.arrays['mode_frequencies'][0], 1292.217629)

@@ -36,10 +36,18 @@ Raman 活性采用 `angstrom^4/amu`，去偏振比无量纲；它们与换算后
 
 这份旧版 IR 表的 T² 单位未明确，因而不能把它标成 `km/mol` 或生成普通 IR 强度谱。HESS 单独读取时保留其原生模式；缺少 OUT 伴随信息不会从别的作业继承。
 
+## 4. 读取 ORCA 6.1.0 的现代配对
+
+沿用上一节入口，打开 `shared/data/public/orca-v1/orca6.1-pentane.hess`，配套 OUT 选择同目录 `orca6.1-pentane.out`。这是 pentane TT 的真实 r2SCAN-3c OPT FREQ 结果：17 个原子、45 个振动模式，源模式 6 约为 `111.887579 cm^-1`。
+
+现代 HESS 的 IR 表为 `wavenumber eps Int TX TY TZ` 六列。成功配对并核对数值后，`Int` 的单位依据 OUT 的明确标注为 `km/mol`；保留 HESS 原始精度，例如首个振动的强度为 `0.00005399`，不能用 OUT 舍入后的 `0.00` 覆盖。单独打开 HESS 时单位仍为 `unknown`。这组文件不含 Raman，不能用于验证 6.1.0 Raman。
+
+ORCA 可平移 HESS 的坐标原点。配对允许所有原子共同平移，记录两个原点的差异，仍拒绝原子顺序、质量、内部几何、频率或正常模式不符的文件。
+
 ## 适用范围与保存
 
-本轮有真实证据的范围是 **OUT 5.0.0/6.0.1**，以及 **4.0.1.2 的 OUT/HESS 配对**。现代 HESS 尚缺真实配对验证，不能把“旧配对成功”解释为所有 5/6 版本 HESS 都兼容。这里不提供 ORCA NEB 或 Molden 轨道求值。
+本轮有真实证据的范围是 **OUT 4.0.1.2/5.0.0/6.0.1/6.1.0**，以及 **4.0.1.2 和 6.1.0 的 OUT/HESS 配对**。其他版本仍未验证，不宣称所有 5/6 版本 HESS 都兼容。这里不提供 ORCA NEB 或 Molden 轨道求值。
 
-多作业文件按当前选定计算段读取，不跨作业补几何；失败或中断计算保留状态及已打印记录，不标为收敛的成功结果。输入来源和许可见 [sources.json](../../shared/data/public/orca-v1/sources.json)，分发样例时保留同目录 cclib 和 RMG-Py 许可证。
+多作业文件按当前选定计算段读取，不跨作业补几何；失败或中断计算保留状态及已打印记录，不标为收敛的成功结果。输入来源和许可见 [sources.json](../../shared/data/public/orca-v1/sources.json)，分发样例时保留同目录 cclib、RMG-Py 和 Kinisot 许可证。
 
 表格与二维图按[统一结果与 CSV/SVG](../SOP.md#scientific-results)导出。工程保存与缺失来源处理沿用[共同保存方法](../SOP.md#save)和[工程来源恢复](../SOP.md#source-recovery)。

@@ -1,7 +1,7 @@
 """ORCA printed results and native HESS data, without Blender or a QM executable.
 
-Qualified fixtures: OUT 4.0.1.2/5.0.0/6.0.1, paired HESS 4.0.1.2; separate
-legacy HESS 3.0.2 Raman layout. Modern HESS versions remain unverified.
+Qualified fixtures: OUT 4.0.1.2/5.0.0/6.0.1/6.1.0, paired HESS 4.0.1.2/6.1.0;
+separate legacy HESS 3.0.2 Raman layout. Other HESS versions remain unverified.
 Printed properties retain their own units/line evidence.
 """
 from pathlib import Path
@@ -13,8 +13,9 @@ from .data import BOHR_ANGSTROM, Dataset
 from .readers import infer_bonds, source_record
 
 NUMBER = r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?'
-PARSER = 'qcblender.orca_results 0.1'
-VERIFIED_OUT = {'4.0.1.2', '5.0.0', '6.0.1'}
+PARSER = 'qcblender.orca_results 0.2'
+VERIFIED_OUT = {'4.0.1.2', '5.0.0', '6.0.1', '6.1.0'}
+VERIFIED_HESS_PAIRS = {'4.0.1.2', '6.1.0'}
 RAMAN_DOCUMENTATION = {
     '5.0.0': {'url': 'https://www.kofo.mpg.de/970316/orca_manual_5_0_4.pdf',
               'manual_version': '5.0.4', 'section': '8.9, Raman spectra, printed page 299'},
@@ -285,7 +286,7 @@ def read_out(path, job_index=0):
                 'energies': [dict(e) for e in selected['energies']], 'energy_selection': selected['energy_selection'],
                 'fields': [], 'charges': [], 'diagnostics': [], 'thermochemistry': []}
     if selected['version'] not in VERIFIED_OUT:
-        metadata['diagnostics'].append('ORCA OUT version is unverified; qualified versions: 4.0.1.2, 5.0.0, 6.0.1')
+        metadata['diagnostics'].append('ORCA OUT version is unverified; qualified versions: ' + ', '.join(sorted(VERIFIED_OUT)))
     data = Dataset(metadata, {'atomic_numbers': atoms, 'positions': positions})
     input_lines = [m[1].strip() for line in lines if (m := re.match(r'\s*\|\s*\d+>\s*(.*)', line))]
     metadata['method'] = ' '.join(s[1:].strip() for s in input_lines if s.startswith('!')) or None
@@ -402,15 +403,19 @@ def _properties(data, lines, start):
 
 
 def _sections(lines):
-    result, key = {}, None
+    result, key, comments = {}, None, []
     for i, line in enumerate(lines):
-        if line.strip().startswith('$'):
+        if line.lstrip().startswith('#'):
+            comments.append(line.lstrip('# ').strip())
+        elif line.strip().startswith('$'):
             key = line.strip().lower()
             if key in result:
                 raise ValueError('Duplicate ORCA HESS section: ' + key)
-            result[key] = {'line_start': i + 1, 'lines': []}
+            result[key] = {'line_start': i + 1, 'lines': [], 'header': '\n'.join(comments)}
+            comments = []
         elif key is not None and line.strip() and not line.lstrip().startswith('#'):
             result[key]['lines'].append(line)
+            comments = []
     return result
 
 
@@ -466,12 +471,13 @@ def read_hess(path, out_path=None, job_index=0):
               'atomic_masses': np.asarray(masses), 'orca_hessian': hessian}
     metadata = {'source': source_record(path, 'orca-hess', PARSER), 'coordinate_unit': 'angstrom',
                 'source_coordinate_unit': 'bohr', 'title': path.name, 'fields': [], 'charges': [], 'energies': [],
-                'calculation_status': 'unknown', 'diagnostics': ['Modern ORCA HESS versions are unverified; paired fixture: 4.0.1.2; separate legacy Raman layout: 3.0.2'],
+                'calculation_status': 'unknown', 'diagnostics': [],
+                'geometry_source': 'native HESS $atoms', 'geometry_line_start': sections['$atoms']['line_start'],
                 'hessian': {'array': 'orca_hessian', 'unit': 'hartree/bohr^2', 'atomic_mass_unit': 'u',
                             'normalization': 'native source matrix; no diagonalization or reweighting'},
                 'program': 'ORCA', 'program_version': None}
     data = Dataset(metadata, arrays)
-    convention = 'ORCA native HESS normal coordinates; preserved without further mass weighting (paired 4.0.1.2 OUT convention verified)'
+    convention = 'ORCA native HESS normal coordinates; preserved without further mass weighting'
     _set_modes(data, frequencies, native, ids, convention, {'section': '$normal_modes', 'line_start': sections['$normal_modes']['line_start'], 'source': metadata['source']})
     spectra = []
     for section, kind in [('$ir_spectrum', 'ir'), ('$raman_spectrum', 'raman')]:
@@ -481,37 +487,73 @@ def read_hess(path, out_path=None, job_index=0):
         if int(rows[0]) != count or len(rows) != count + 1:
             raise ValueError('ORCA HESS spectrum count disagrees with modes')
         keys = ['frequency', 'transition_squared', 'tx', 'ty', 'tz'] if kind == 'ir' else ['frequency', 'activity', 'depolarization']
+        modern_ir = kind == 'ir' and bool(re.search(r'\bwavenumber\s+eps\s+Int\s+TX\s+TY\s+TZ\b', sections[section]['header']))
+        if modern_ir:
+            keys = ['frequency', 'eps', 'intensity', 'tx', 'ty', 'tz']
         records = []
         for number, row in enumerate(rows[1:]):
             values = [_number(v) for v in row.split()]
             if len(values) != len(keys):
-                raise ValueError('Unverified ORCA HESS spectrum layout; expected legacy ' + kind)
+                raise ValueError('Unverified ORCA HESS spectrum layout: ' + kind)
             if abs(values[0] - frequencies[number]) > .011:
                 raise ValueError('ORCA HESS spectrum frequency disagrees with mode')
             records.append(dict(zip(keys, values), source_number=number, raw_line=row))
         spectra.append({'kind': kind, 'columns': [{'key': k, 'unit': 'cm^-1' if k == 'frequency' else 'dimensionless' if k == 'depolarization' else 'unknown'} for k in keys],
                         'rows': records, 'section': section, 'line_start': sections[section]['line_start'],
+                        'header': sections[section]['header'],
                         'source': metadata['source'],
-                        'unit_note': 'legacy HESS supplies no explicit intensity/activity units'})
+                        'unit_note': 'HESS supplies no explicit intensity/activity units; paired OUT required for modern IR units'})
     metadata['orca_spectra'] = spectra
     _spectrum_arrays(data, spectra)
     if out_path is not None:
         paired = read_out(out_path, job_index)
-        if not np.array_equal(paired.arrays['atomic_numbers'], arrays['atomic_numbers']) or not np.allclose(paired.arrays['positions'], arrays['positions'], atol=2e-5, rtol=0):
+        if not np.array_equal(paired.arrays['atomic_numbers'], arrays['atomic_numbers']):
             raise ValueError('ORCA OUT/HESS ordered atoms or geometry do not match')
+        # ORCA can recenter the Hessian geometry; retain both original origins.
+        shifts = paired.arrays['positions'] - arrays['positions']
+        translation = shifts.mean(axis=0)
+        if not np.allclose(shifts, translation, atol=2e-5, rtol=0):
+            raise ValueError('ORCA OUT/HESS ordered atoms or geometry do not match')
+        if 'atomic_masses' not in paired.arrays or not np.allclose(paired.arrays['atomic_masses'], arrays['atomic_masses'], atol=1e-5, rtol=0):
+            raise ValueError('ORCA OUT/HESS atomic masses do not match')
         if 'orca_native_frequencies' not in paired.arrays or not np.allclose(paired.arrays['orca_native_frequencies'], frequencies, atol=.011, rtol=0):
             raise ValueError('ORCA OUT/HESS frequencies do not match')
         if not np.allclose(paired.arrays['orca_native_modes'], arrays['orca_native_modes'], atol=1e-5, rtol=0):
             raise ValueError('ORCA OUT/HESS normal coordinates do not match')
         metadata.update({key: value for key, value in paired.metadata.items()
-                         if key not in ('source', 'source_coordinate_unit', 'title', 'modes', 'orca_spectra', 'diagnostics')})
+                         if key not in ('source', 'source_coordinate_unit', 'title', 'modes', 'orca_spectra', 'diagnostics', 'geometry_source', 'geometry_line_start')})
         metadata['paired_output'] = paired.metadata['source']
+        metadata['paired_geometry_translation_angstrom'] = translation.tolist()
+        for table in spectra:
+            if table['kind'] != 'ir' or 'intensity' not in {c['key'] for c in table['columns']}:
+                continue
+            references = [t for t in paired.metadata['orca_spectra'] if t['kind'] == 'ir']
+            lookup = {r['source_number']: r for r in references[0]['rows']} if len(references) == 1 else {}
+            if not all(number in lookup for number in metadata['modes']['source_numbers']):
+                metadata['diagnostics'].append('HESS IR units remain unknown: paired OUT IR table is incomplete')
+                continue
+            for row in table['rows']:
+                reference = lookup.get(row['source_number'])
+                if reference is None:
+                    continue  # OUT omits the projected translation/rotation modes.
+                for key, tolerance in [('eps', 5.1e-7), ('intensity', .0051), ('tx', 1.1e-6), ('ty', 1.1e-6), ('tz', 1.1e-6)]:
+                    if key not in reference or abs(row[key] - reference[key]) > tolerance:
+                        raise ValueError('ORCA OUT/HESS IR values do not match: ' + key)
+            units = {c['key']: c['unit'] for c in references[0]['columns']}
+            for column in table['columns']:
+                column['unit'] = units.get(column['key'], 'unknown')
+            table['unit_evidence'] = {'source': paired.metadata['source'], 'section': 'IR SPECTRUM',
+                                      'declaration': 'paired OUT printed units after mode and value comparison'}
+            table['unit_note'] = 'Native HESS precision retained; units from the verified matching OUT table'
+        _spectrum_arrays(data, spectra)
         for key, array in paired.arrays.items():
             if key.startswith('charge_') or key == 'dipole':
                 arrays[key] = array
         metadata['diagnostics'].extend(paired.metadata['diagnostics'])
     elif job_index != 0:
         raise ValueError('HESS has one native dataset; job_index requires an explicit OUT')
+    if metadata['program_version'] not in VERIFIED_HESS_PAIRS:
+        metadata['diagnostics'].append('HESS version is unverified without a qualified paired OUT; qualified pairs: ' + ', '.join(sorted(VERIFIED_HESS_PAIRS)))
     data.validate()
     infer_bonds(data)
     return data

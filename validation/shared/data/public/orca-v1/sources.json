@@ -70,5 +70,45 @@
     "bytes": 1164,
     "retrieved": "2026-10-31",
     "license": "MIT"
+  },
+  {
+    "filename": "orca6.1-pentane.out",
+    "url": "https://raw.githubusercontent.com/patonlab/Kinisot/b1969d5164b1ef69a5a51d46c60bea8b952925a2/tests/data/orca/pentane_TT.out",
+    "commit": "b1969d5164b1ef69a5a51d46c60bea8b952925a2",
+    "sha256": "892f83c823a7ddda1d38e02324973a8cff7ef532cfdeb66674c667840f460be3",
+    "bytes": 304517,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "license_file": "LICENSE-Kinisot"
+  },
+  {
+    "filename": "orca6.1-pentane.hess",
+    "url": "https://raw.githubusercontent.com/patonlab/Kinisot/b1969d5164b1ef69a5a51d46c60bea8b952925a2/tests/data/orca/pentane_TT.hess",
+    "commit": "b1969d5164b1ef69a5a51d46c60bea8b952925a2",
+    "sha256": "4e055a32c1b9f58d3978732bd6b4b121b55e5c4189f07896ce402c55d8776d9e",
+    "bytes": 121485,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "license_file": "LICENSE-Kinisot"
+  },
+  {
+    "filename": "README-Kinisot-orca.md",
+    "url": "https://raw.githubusercontent.com/patonlab/Kinisot/b1969d5164b1ef69a5a51d46c60bea8b952925a2/tests/data/orca/README.md",
+    "commit": "b1969d5164b1ef69a5a51d46c60bea8b952925a2",
+    "sha256": "f726c5dc3d5414923c222e783a1d236126cd67c87d9b3208fdbb9891a9365e23",
+    "bytes": 1701,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "license_file": "LICENSE-Kinisot"
+  },
+  {
+    "filename": "LICENSE-Kinisot",
+    "url": "https://raw.githubusercontent.com/patonlab/Kinisot/b1969d5164b1ef69a5a51d46c60bea8b952925a2/LICENSE.txt",
+    "commit": "b1969d5164b1ef69a5a51d46c60bea8b952925a2",
+    "sha256": "a04bbe1ba2db797e363000faeae1ff5255c19b260a9a9014ceb7092bebc88c52",
+    "bytes": 1079,
+    "retrieved": "2026-10-31",
+    "license": "MIT",
+    "license_file": "LICENSE-Kinisot"
   }
 ]
