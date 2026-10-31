@@ -1,8 +1,16 @@
 # 产物查找入口
 
-更新：2026-10-31。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-11-01。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
+
+### 本地教程视频（2026-11-01）
+
+主 SOP 与专题 01–16 共 17 部修订候选由本机 `.local/tutorial-video/README.md` 统一定位；当前身份、分镜、字幕和证据在 `.local/tutorial-video/delivery.json`。连续操作组织为 301 组讲解，保留 1961 镜头，约 1 小时 55 分钟；操作说明位于底部，同面板取景固定，结果旁白与字幕最多三位有效数字。完整解码、字幕绑定、全操作组 PCM 与实际波形、严格步骤覆盖，以及 Agent 静态字幕状态和动态抽帧审阅 Passed；逐组连续播放、实际试听、独立完整观看及科研验收 Not Run，仍为待验收候选。
+
+当前制作使用 `00-SOP`、01–16 固定目录及 `_shared/`。每个专题按录屏、图片、音频、字幕、文案、脚本、工程、记录和临时文件分类；完整 `.blend + .qcdata`、必要图表源数据和一套共用录制环境保留。维护入口为 `_shared/scripts/tutorial.py`，分类和命令见 `.local/tutorial-video/ASSET_RULES.md`；编译直接读取当前稳定操作组与句子 ID，不依赖旧批次。当前 MP4/SRT 字节保持一致；全量保留文件核对、四类代表片段重建与四个代表工程冷重开 Passed。逐文件迁移映射及删除结果从 `_shared/records/layout-gate.json` 定位，旧路径只保留必要来源摘要，不作为当前执行入口。 已按批准清单删除 9 个旧入口的 42,447 文件约 10.25 GiB；当前保留约 2.65 GiB，无备份及未处理对象。
+
+录制中的振动按钮缺陷已按授权提交修复并构建 `outputs/candidates/tutorial-media-context-fix/1/qcblender-0.1.0.zip`，仅更新本批隔离安装，现位于 `_shared/projects/recording-profile/`。P03 同会话重新着色、Orbital 默认编号与通用能级 SVG 的失败和实际替代步骤保留在制作记录中；日常安装和公开版本未改变。任务见[视频更新](../.scratch/tutorial-video-update-20261031/issues/01-update-videos.md)、[配音取景修订](../.scratch/tutorial-video-update-20261031/issues/02-narration-framing.md)及[目录整理](../.scratch/tutorial-video-update-20261031/issues/03-organize-materials.md)。
 
 ### 现代 ORCA HESS 候选（2026-10-31）
 
@@ -15,7 +23,7 @@
 
 Ester 批次使用 `outputs/candidates/ester-adoption/10/qcblender-0.1.0.zip`，精确源码、SHA-256、验证范围与限制统一见[本批验收](../validation/agent/acceptance/ester-adoption.md)。它与下方公开 Alpha 同为 0.1.0 文件名，但属于不同候选；公开 Release、远程索引、`current-install.json` 及日常 Blender 安装均保持原身份。
 
-- 教程：主线及 16 专题，共 112 个编号步骤、97 个展示图片引用；本轮新增 17 张真实界面截图及 1 张 Raman SVG。入口为 [SOP](../validation/human/SOP.md)和[工程索引](../validation/工程索引.md)；旧教程视频保留旧版适用范围。
+- 教程：主线及 16 专题，共 112 个编号步骤、97 个展示图片引用；本轮新增 17 张真实界面截图及 1 张 Raman SVG。入口为 [SOP](../validation/human/SOP.md)和[工程索引](../validation/工程索引.md)；后续本地视频更新见上方专节，历史素材保持原适用范围。
 - 当前可编辑工程：`outputs/projects/ester-adoption/gui-8/tutorial.blend` 与同名 `.qcdata/`，含 P02、P03、P04、P06、ORCA 6 和 ORCA 4 六个场景。候选 10 冷重开核对 27 个科学对象及配套数据 Passed；原始数组、来源绑定与保存基线一致。
 - 新输入：`validation/shared/data/public/analysis-v1/`、`orca-v1/`，来源、条件、SHA-256 与许可在各自 manifest/sources 及许可文件中。P03 波函数复用 `gaussian-v2/P03/`，不新增 Gaussian 计算，不安装 ORCA。
 - 本地完整教程包：`outputs/candidates/ester-adoption/tutorial/qcblender-tutorial-0.1.0.zip`；包含当前图文及有许可的科学样例，不含扩展安装包。原公开教程和样本包保持原身份。
