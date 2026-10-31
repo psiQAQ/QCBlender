@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import uuid
 
 from qcblender.output_presets import output_plan
@@ -56,6 +56,38 @@ def scene_fixture():
 
 
 class MediaExportTests(unittest.TestCase):
+    def test_render_properties_operators_use_active_view_layer_object(self):
+        # Blender's Render Properties context has object=None even with an active
+        # atom view. Exercise the real callbacks with that observed context.
+        tree = ast.parse((ROOT / 'qcblender/blender/media_export.py').read_text(encoding='utf-8'))
+        namespace = {'set_single_cycle': Mock(), 'export_media': Mock(),
+                     'error_text': str,
+                     'bpy': SimpleNamespace(path=SimpleNamespace(abspath=lambda path: path))}
+        callbacks = {}
+        for node in tree.body:
+            if isinstance(node, ast.ClassDef) and node.name in (
+                    'QCBLENDER_OT_single_vibration_cycle', 'QCBLENDER_OT_export_media'):
+                for method in node.body:
+                    if isinstance(method, ast.FunctionDef) and method.name in ('poll', 'execute'):
+                        method.decorator_list = []
+                        exec(compile(ast.Module(body=[method], type_ignores=[]), 'media_callback', 'exec'), namespace)
+                        callbacks[node.name, method.name] = namespace[method.name]
+        obj = {'qc_mode_source_number': 3}
+        context = SimpleNamespace(object=None, scene=object(),
+                                  view_layer=SimpleNamespace(objects=SimpleNamespace(active=obj)))
+        cycle = 'QCBLENDER_OT_single_vibration_cycle'
+        self.assertTrue(callbacks[cycle, 'poll'](None, context))
+        operator = SimpleNamespace(frames=48, fps=24, report=Mock())
+        self.assertEqual(callbacks[cycle, 'execute'](operator, context), {'FINISHED'})
+        namespace['set_single_cycle'].assert_called_once_with(context.scene, obj, frame_count=48, fps=24)
+        operator.output_directory, operator.kind = 'new-vibration-output', 'VIBRATION_PNG'
+        operator.width, operator.height = 1920, 1080
+        operator.transparent, operator.annotations, operator.caption = False, True, ''
+        self.assertEqual(callbacks['QCBLENDER_OT_export_media', 'execute'](operator, context), {'FINISHED'})
+        self.assertIs(namespace['export_media'].call_args.kwargs['obj'], obj)
+        context.view_layer.objects.active = None
+        self.assertFalse(callbacks[cycle, 'poll'](None, context))
+
     def setUp(self):
         self.namespace = {'contextmanager': contextmanager, 'datetime': datetime, 'timezone': timezone,
                           'Path': Path, 'json': json, 'output_plan': output_plan,

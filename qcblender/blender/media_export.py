@@ -186,14 +186,15 @@ class QCBLENDER_OT_single_vibration_cycle(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return context.object is not None and 'qc_mode_source_number' in context.object
+        obj = context.view_layer.objects.active
+        return obj is not None and 'qc_mode_source_number' in obj
 
     def invoke(self, context, event):
         return context.window_manager.invoke_props_dialog(self)
 
     def execute(self, context):
         try:
-            set_single_cycle(context.scene, context.object, frame_count=self.frames, fps=self.fps)
+            set_single_cycle(context.scene, context.view_layer.objects.active, frame_count=self.frames, fps=self.fps)
         except (ValueError, OSError, KeyError, RuntimeError, TypeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
@@ -235,7 +236,7 @@ class QCBLENDER_OT_export_media(bpy.types.Operator):
         try:
             if not self.output_directory.strip():
                 raise ValueError('Choose a new output folder')
-            export_media(context.scene, bpy.path.abspath(self.output_directory), kind=self.kind, obj=context.object,
+            export_media(context.scene, bpy.path.abspath(self.output_directory), kind=self.kind, obj=context.view_layer.objects.active,
                          width=self.width, height=self.height, transparent=self.transparent,
                          include_annotations=self.annotations, caption=self.caption, frame_count=self.frames, fps=self.fps)
         except (ValueError, OSError, KeyError, RuntimeError, TypeError) as error:
