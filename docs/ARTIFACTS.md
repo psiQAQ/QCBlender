@@ -8,6 +8,8 @@
 
 最新本地扩展候选为 `outputs/candidates/orca-modern-hess/1/qcblender-0.1.0.zip`，包含下方 Ester 功能及 ORCA 6.1.0 真实配对修复。完整构建、隔离安装、原生振动显示和保存冷重开 Passed；精确身份、范围与报告见[现代 HESS 验收](../validation/agent/acceptance/orca-modern-hess.md)。配对工程为 `outputs/projects/orca-modern-hess/pentane.blend` 与 `.qcdata/`，原始证据为 `validation/agent/reports/2026-10-31/orca-modern-hess/`。公开包、教程包和日常安装仍保持各自原身份；旧 Ester 候选保留其历史验证身份。
 
+本批已合入 main；隔离依赖副本已清理。旧临时 `.qcdata` 子目录权限拒绝使标准工作树归档失败，保留 `.worktrees/orca-modern-hess` 及任务分支，详细路径和收据见验收记录；不影响已保全工程和候选。
+
 <a id="ester-adoption-20261031"></a>
 ### 本地功能增强候选（2026-10-31）
 

@@ -34,3 +34,9 @@ OUT 已有证据版本：4.0.1.2、5.0.0、6.0.1、6.1.0。HESS 配对已验版�
 历史失败保留在 `baseline.json`、`red/`、`green/`（若有）及构建重试收据中。原缺陷为六列 IR 布局拒绝；初次科学校验脚本的函数名及换算常数容差已修正，未作为产品缺陷。首次候选输出目录受沙箱写入限制，获自动审查允许后重试成功，未改变 ACL。
 
 复现使用仓库开发入口及现有 Blender Python/science 环境；独立原始值核对使用 `tools/verify_orca_modern_hess.py --site <已有 science 目录> --report <报告路径>`。Blender 案例脚本见证据中的 `blender_verify.py`，其执行目录路径按保全映射调整。本地归档标签为 `archive/2026-10-31/test/orca-modern-hess`。
+
+## 本地收尾
+
+本任务已快进合入 main。依赖副本清理先被自动审批拒绝；补充全部文件创建时间窗口、无链接父目录、候选逐字节副本及隔离安装 PID 的证据后获准执行，4,270 文件、269,660,571 bytes 已删除，见 `cleanup-copies.json`；主共享环境和候选未动。
+
+标准 `finish` **Failed**：枚举旧临时目录 `.worktrees/orca-modern-hess/.tmp/runs/orca-modern-hess/product/pentane.qcdata/datasets/06631c83939c04b6f310f93de811e390691284533286db6216476745a32646eb/` 返回 `Permission denied`，随后归档器拒绝处理含警告的路径列表。受阻工作树与 `test/orca-modern-hess` 分支保留，不修改 ACL 或强制删除。主目录 `outputs/projects/orca-modern-hess/` 的完整工程已按 `preservation.json` 核对，不受旧目录权限影响。归档标签保留本次实现及验证提交；工作树移除尚未完成。
