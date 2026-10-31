@@ -39,4 +39,6 @@ OUT 已有证据版本：4.0.1.2、5.0.0、6.0.1、6.1.0。HESS 配对已验版�
 
 本任务已快进合入 main。依赖副本清理先被自动审批拒绝；补充全部文件创建时间窗口、无链接父目录、候选逐字节副本及隔离安装 PID 的证据后获准执行，4,270 文件、269,660,571 bytes 已删除，见 `cleanup-copies.json`；主共享环境和候选未动。
 
-标准 `finish` **Failed**：枚举旧临时目录 `.worktrees/orca-modern-hess/.tmp/runs/orca-modern-hess/product/pentane.qcdata/datasets/06631c83939c04b6f310f93de811e390691284533286db6216476745a32646eb/` 返回 `Permission denied`，随后归档器拒绝处理含警告的路径列表。受阻工作树与 `test/orca-modern-hess` 分支保留，不修改 ACL 或强制删除。主目录 `outputs/projects/orca-modern-hess/` 的完整工程已按 `preservation.json` 核对，不受旧目录权限影响。归档标签保留本次实现及验证提交；工作树移除尚未完成。
+此前标准 `finish` **Failed**：旧临时 `.qcdata/datasets/06631c83939c04b6f310f93de811e390691284533286db6216476745a32646eb/` 返回 `Permission denied`。2026-10-31 经用户明确授权排查并修复 ACL 后解决：管理员读取的原 ACL 禁止继承，仅授予所有者、SYSTEM 和 Administrators 完全访问；所有者为沙箱离线账户，普通执行账户不在允许范围内。原 ACL 及管理员 PID 保存于 `finish-retry/acl-repair-result.json`；无法据此确定是哪一步设置了该 ACL。先核对 38 个保全文件，再仅对该目录执行 `icacls /reset` 恢复继承成功，没有更改所有者。
+
+最终标准 `finish` **Passed**：74 个剩余文件（878,613 bytes）已归档并逐成员验证，工作树正常移除，已合并分支 `test/orca-modern-hess` 经 `branch -d` 删除，原注释归档标签保持提交 `357d61180ae8bb1e359ea7277ca5c9e03bfdecc8`。收据为 `finish-final/orca-modern-hess-archive.json`，同目录 ZIP 保留剩余临时证据。主目录 `outputs/projects/orca-modern-hess/` 的完整工程和最终候选保留。当前仅余 main 工作树与分支；本次未重复运行未受影响的产品测试。
