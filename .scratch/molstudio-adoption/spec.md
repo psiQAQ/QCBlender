@@ -8,7 +8,7 @@ QCBlender 已实现本规格的九片外部结果导入与显示，真实样本�
 
 ## Solution
 
-以 `docs/research/gxnu-molstudio-comparison.md` 固定对照基准：QCBlender HEAD `1007375f0b3c2704a5acdd696c0322ae381b2f09`，MolStudio 子模块 `6f3e859020e27d11511b512a7cc47564386b6216`。复用当前单个 Blender 扩展的数据、节点、显示层和工程存储。通过逐文件指定角色导入外部结果，校验来源、单位和构型关联，保存到 `.qcdata`；不运行或打包 Multiwfn、VMD、Tachyon，不复制 MolStudio 代码。
+以 `docs/research/software/molstudio/gxnu-molstudio-comparison.md` 固定对照基准：QCBlender HEAD `1007375f0b3c2704a5acdd696c0322ae381b2f09`，MolStudio 子模块 `6f3e859020e27d11511b512a7cc47564386b6216`。复用当前单个 Blender 扩展的数据、节点、显示层和工程存储。通过逐文件指定角色导入外部结果，校验来源、单位和构型关联，保存到 `.qcdata`；不运行或打包 Multiwfn、VMD、Tachyon，不复制 MolStudio 代码。
 
 ## User Stories
 

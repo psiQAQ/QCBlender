@@ -1,6 +1,6 @@
 # QCBlender 首版实施
 
-以 [主设计](../../docs/QCBLENDER_V1_DESIGN.md) 及其数据/节点契约为规格；任务状态只在下列文件维护。Status 为 triage 标签，Execution 为 pending/in_progress/complete，技术完成不代替独立用户认可。
+以 主设计（仅本机：`docs/QCBLENDER_V1_DESIGN.md`） 及其数据/节点契约为规格；任务状态只在下列文件维护。Status 为 triage 标签，Execution 为 pending/in_progress/complete，技术完成不代替独立用户认可。
 
 - [M0 科学后端与安装资格验证](issues/01-m0-runtime.md)
 - [M1 数据导入与已有场](issues/02-m1-data.md)

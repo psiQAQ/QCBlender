@@ -1,6 +1,6 @@
 # 文档逐份处置
 
-基线 `1b877516`。当前权威入口：用户操作 USER_GUIDE、架构 QCBLENDER_V1_DESIGN、数据/节点 specs、构建 DEVELOPMENT、状态 VALIDATION；README 导航由 06 更新。历史材料不作为当前安装手册。
+基线 `1b877516`。本表路径和处置属于该基线；后续本机研究资料的当前位置见 `docs/research/README.md`。当时的权威入口：用户操作 USER_GUIDE、架构 QCBLENDER_V1_DESIGN、数据/节点 specs、构建 DEVELOPMENT、状态 VALIDATION；README 导航由 06 更新。历史材料不作为当前安装手册。
 
 | 文件 | 受众 / 用途 | 处置与理由 |
 | --- | --- | --- |

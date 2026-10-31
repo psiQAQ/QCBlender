@@ -49,3 +49,11 @@ submodules/MolecularNodes/reference-docs/
 
 # Author-hosted research originals; retained locally with provenance.
 /submodules/ASAP/reference-paper-2021/
+
+# Research, historical records, and selected design documents are local-only.
+/docs/research/
+/docs/archive/
+/docs/COMPLEX_EXAMPLES.md
+/docs/EXTERNAL_ANALYSIS_IMPORT.md
+/docs/QCBLENDER_V1_DESIGN.md
+/docs/specs/

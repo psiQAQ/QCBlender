@@ -48,7 +48,7 @@ Blocked by: 01
 | 当前产品自动检查 | [最新候选 CI](https://github.com/psiQAQ/QCBlender/actions/runs/40443226100)：科学检查、单元检查、节点资产、原生安装和公开复现 Passed | 产品源码及依赖未变时复用；不代替真实 GUI、科研判断或最终包资格 |
 | Gaussian 与工程闭环 | [2026-10-24 Gaussian SOP](../../../validation/agent/reports/2026-10-24/gaussian-sop/acceptance.md)：原批次实际运行和工程保存重开 Passed | 原批次源码 `43125d44`；至 Alpha 产品变化限于 worker 仓库命名空间，已由发布安装补验。输入、相关功能和工程身份仍须对照 |
 | 原生 IRC 与 Mayer | [2026-10-24 IRC](../../../validation/agent/reports/2026-10-24/native-irc-current/acceptance.md)：53 帧、TS 27、Mayer 与代表帧显示、冷重开 Passed | 保留原输入和候选身份；不推导其他 IRC 文件或科研结论正确 |
-| 公开投影与 AICD 案例、许可 | [公开专题记录](../../../validation/agent/acceptance/tutorial-public-extras.json)、[本批许可复核](../../../docs/research/windows-preview-license-review-20261026.md)、上述发布记录 | 同一数据和实现可复用技术、来源及许可检查；模型近似与结果适用性需要科研确认 |
+| 公开投影与 AICD 案例、许可 | [公开专题记录](../../../validation/agent/acceptance/tutorial-public-extras.json)、本批许可复核（仅本机：`docs/research/engineering/windows-preview-license-review-20261026.md`）、上述发布记录 | 同一数据和实现可复用技术、来源及许可检查；模型近似与结果适用性需要科研确认 |
 | 早期 C01–C13 / N01–N18 | [任务 04](04-agent-replay.md)、[技术覆盖](../../../validation/agent/COVERAGE.md) | 保留历史覆盖定位；只复用未受变更影响且输入可追溯的部分，不将整张旧矩阵改签为新候选 |
 | 网站与教程构建 | [当前 Pages CI](https://github.com/psiQAQ/QCBlender/actions/runs/40443226057)：构建和静态链接等检查 Passed | 可复用当前教程构建结果；不等于读者按教程操作通过，也不等于未来正式版网站已部署 |
 

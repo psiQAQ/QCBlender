@@ -55,4 +55,4 @@
 | `MOLECULARNODES_PARAMETERS.md` | [MolecularNodes 参数交互](history/MOLECULARNODES_PARAMETERS.md) |
 | `MULTIWFN_PARAMETERS.md` | [Multiwfn 参数与界面](history/MULTIWFN_PARAMETERS.md) |
 
-原始报告或工程退役后的可用性从 [ARTIFACTS](../../../docs/ARTIFACTS.md) 查找，历史批次摘要见 [outputs 索引](../../../docs/archive/outputs-history/README.md)。技术验证不替代独立人工或科研签署。
+原始报告或工程退役后的可用性从 [ARTIFACTS](../../../docs/ARTIFACTS.md) 查找，历史批次摘要见 outputs 索引（仅本机：`docs/archive/outputs-history/README.md`）。技术验证不替代独立人工或科研签署。

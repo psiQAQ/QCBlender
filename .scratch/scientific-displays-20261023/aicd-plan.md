@@ -10,9 +10,9 @@
 
 ## 1. 补齐真实材料并冻结数值契约
 
-公开检索已扩展至 MolStudio 发布附件及 AICD 官方/教程作者材料，范围、原件身份及结果见[公开样例核查](../../docs/research/aicd-public-samples-20261023.md)。已取得提取器和一个苯输入，完整 all/π 原始结果仍缺；不重复搜索这些已检查包。按用户追加意见，继续检查其他分子的公开原始材料，仍无合格结果时再评估重算条件。
+公开检索已扩展至 MolStudio 发布附件及 AICD 官方/教程作者材料，范围、原件身份及结果见公开样例核查（仅本机：`docs/research/scientific-data/samples/aicd-public-samples-20261023.md`）。已取得提取器和一个苯输入，完整 all/π 原始结果仍缺；不重复搜索这些已检查包。按用户追加意见，继续检查其他分子的公开原始材料，仍无合格结果时再评估重算条件。
 
-现有材料已完成定向盘点，结论和原件身份沿用[真实样本记录](../../docs/research/scientific-display-reference-inventory-20261023.md)第 2 节，不再重复全库搜索。已有官方 π/σ 输入和正常结束日志，日志记录生成 `AICD.txt`；实际转储未随现有材料保存。全电子 NICS 示例采用 GIAO，不能与 CSGT π 结果配成同源 AICD 对照。
+现有材料已完成定向盘点，结论和原件身份沿用真实样本记录（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md`）第 2 节，不再重复全库搜索。已有官方 π/σ 输入和正常结束日志，日志记录生成 `AICD.txt`；实际转储未随现有材料保存。全电子 NICS 示例采用 GIAO，不能与 CSGT π 结果配成同源 AICD 对照。
 
 最小材料包包括：
 
@@ -85,4 +85,4 @@ Aniso(T)² = 1/2 [(Txx−Tyy)² + (Tyy−Tzz)² + (Tzz−Txx)²]
 
 ## 当前结果
 
-04、05 均已完成。真实输入、独立参照、误差界及完整积分复现限制见[数值契约](../../docs/research/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约)；26 个相关测试、实际 GUI、渲染、完整包隔离安装及冷读见[实现验收](../../validation/agent/acceptance/aicd.md)。日常安装与独立人工/科研验收未执行，不宣称网格收敛或完整磁化率积分复现。上文资料缺件描述保留材料取得前的决策过程，当前状态以 04/05 为准。
+04、05 均已完成。真实输入、独立参照、误差界及完整积分复现限制见数值契约（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约`）；26 个相关测试、实际 GUI、渲染、完整包隔离安装及冷读见[实现验收](../../validation/agent/acceptance/aicd.md)。日常安装与独立人工/科研验收未执行，不宣称网格收敛或完整磁化率积分复现。上文资料缺件描述保留材料取得前的决策过程，当前状态以 04/05 为准。

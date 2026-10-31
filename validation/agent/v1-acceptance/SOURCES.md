@@ -44,7 +44,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/aligfellow/xyzrender/$
 
 ## 本轮补充的真实波函数与 IRC 输入
 
-以下是本轮已下载或真实计算生成的输入，原件位于忽略目录。核查依据见 [C07–C09 来源研究](../../../docs/research/sop-real-sources-c07-c09.md)和 [C10–C13 来源与生成记录](../../../docs/research/sop-real-sources-c10-c13.md)。波函数齐全不等于外部分析输出已经生成，也不替代 GUI、渲染、冷重开或人工签署。
+以下是本轮已下载或真实计算生成的输入，原件位于忽略目录。核查依据见 C07–C09 来源研究（仅本机：`docs/research/scientific-data/samples/sop-real-sources-c07-c09.md`）和 C10–C13 来源与生成记录（仅本机：`docs/research/scientific-data/samples/sop-real-sources-c10-c13.md`）。波函数齐全不等于外部分析输出已经生成，也不替代 GUI、渲染、冷重开或人工签署。
 
 | ID | 本地路径（相对仓库根） | 固定公开来源、版本和许可 | SHA-256 | 计算条件 / 用途 |
 | --- | --- | --- | --- | --- |

@@ -31,7 +31,7 @@ Windows 0.1.0 Alpha Preview 已公开：[Release](https://github.com/psiQAQ/QCBl
 - 原始报告、脚本、MCP 收据、界面截图、80 张图审阅及原图在 `validation/agent/reports/2026-10-26/windows-preview/`，运行记录按原目录关系保存在 `runs/`；旧案例截图在同级 `windows-preview-prior-screenshots/`。`preservation/mapping.jsonl.gz` 是迁移映射，`preservation/cleanup.json` 与 `removed.jsonl.gz` 为清理结果；`finish/` 为正常归档收据。
 - 本地归档标签：`archive/2026-10-26/release/windows-preview-0.1.0`。重新构建按 [DEVELOPMENT](DEVELOPMENT.md)，既有公开包保持原 CI 字节及标签。
 
-AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-20261023/`；来源、归档成员和哈希见[公开检索记录](research/aicd-public-samples-20261023.md)。后续已生成并验收同源苯 all/π 原始材料，保存在 `validation/shared/data/local/scientific-displays/aicd-benzene/`，独立提取与全部点值参照在 `validation/agent/reports/2026-10-23/aicd-reference/`；均 Git 忽略。科学条件、重算依据、格式及误差契约见[本次结果](research/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约)。原件由 `local-inputs.json` 核对，独立参照可用原 AICD 提取器及该报告目录的 C++ 入口重建；04/05 均完成，当前候选已包含 AICD 功能，见下节。
+AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-20261023/`；来源、归档成员和哈希见公开检索记录（仅本机：`docs/research/scientific-data/samples/aicd-public-samples-20261023.md`）。后续已生成并验收同源苯 all/π 原始材料，保存在 `validation/shared/data/local/scientific-displays/aicd-benzene/`，独立提取与全部点值参照在 `validation/agent/reports/2026-10-23/aicd-reference/`；均 Git 忽略。科学条件、重算依据、格式及误差契约见本次结果（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约`）。原件由 `local-inputs.json` 核对，独立参照可用原 AICD 提取器及该报告目录的 C++ 入口重建；04/05 均完成，当前候选已包含 AICD 功能，见下节。
 
 本地环境与工作目录现按 [modules](../modules/README.md) 和[维护规则](agents/storage-maintenance.md#当前目录职责)分类：共用依赖在 `modules/`，缓存和临时工作在 `.tmp/`，本机 Blender 配置在 `.local/blender/`。`outputs/` 保留实际输出。2026-10-22 整理的逐文件旧/新路径、SHA-256、用途和清理状态以 `validation/agent/reports/2026-10-22/output-layout/migration.jsonl.gz` 为准；ZIP 成员保全映射在同批 `archive-members.jsonl.gz`。历史记录中的旧路径和 Passed 保持当时身份，当前位置按映射查询；实际验证和残留见[本批验收](../validation/agent/acceptance/output-layout.md)。
 
@@ -93,7 +93,7 @@ GUI 便携工程在 `outputs/projects/surface-projection/gui/projection-gui.blen
 <a id="projection-reference-20261023"></a>
 ## 表面距离投影真实参照（2026-10-23）
 
-官方 Ru 构型的 Multiwfn 2026.9.20 vdW 实际输出及独立球面求交参照，集中在 `validation/shared/data/local/scientific-displays/ru-vdw-20261023/`，八文件均由 `local-inputs.json` 的同名 key 前缀定位并核对哈希。输入、设置、命令、运行日志、扫描参数及完整 2,501 点参考均保留；原件和工作副本未删除。数值和有效域核对 Passed，02 前置解除；适配器、Blender 与独立人工科研验收 Not Run，当前安装包未改变。详细条件与误差界见[研究记录](research/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收)，机器验收及标准库复现脚本位于 `validation/agent/reports/2026-10-23/projection-reference/`；脚本的 prepare/run 在新工作目录生成输入与实际结果，verify 更新同批验收 JSON，复验前保全旧记录。AICD 仍缺同源 all/π转储，缺件清单沿用同一研究记录。
+官方 Ru 构型的 Multiwfn 2026.9.20 vdW 实际输出及独立球面求交参照，集中在 `validation/shared/data/local/scientific-displays/ru-vdw-20261023/`，八文件均由 `local-inputs.json` 的同名 key 前缀定位并核对哈希。输入、设置、命令、运行日志、扫描参数及完整 2,501 点参考均保留；原件和工作副本未删除。数值和有效域核对 Passed，02 前置解除；适配器、Blender 与独立人工科研验收 Not Run，当前安装包未改变。详细条件与误差界见研究记录（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收`），机器验收及标准库复现脚本位于 `validation/agent/reports/2026-10-23/projection-reference/`；脚本的 prepare/run 在新工作目录生成输入与实际结果，verify 更新同批验收 JSON，复验前保全旧记录。AICD 仍缺同源 all/π转储，缺件清单沿用同一研究记录。
 
 <a id="mayer-20261023"></a>
 ## IRC Mayer 逐键着色（2026-10-23）
@@ -300,7 +300,7 @@ Sidebar 收敛到导入导出、只读对象摘要、详情、选择导航和工
 | --- | --- |
 | 当前身份及验证 | `validation/agent/reports/2026-10-11/upstream/delivery.json`；[验收说明](../validation/agent/acceptance/upstream-20261011.md)和[机器索引](../validation/agent/acceptance/upstream-20261011.json) |
 | 当前构建与上一候选 | `outputs/candidates/current/upstream-7dc0d11/`；上一批 `ui-bounds-50f1f3b/` 原包继续保留 |
-| 科学、节点、色带、有效域、视觉及性能报告 | `validation/agent/reports/2026-10-11/upstream/final/`；性能口径见[研究](research/upstream-20261011-atom-performance.md) |
+| 科学、节点、色带、有效域、视觉及性能报告 | `validation/agent/reports/2026-10-11/upstream/final/`；性能口径见研究（仅本机：`docs/research/engineering/upstream-20261011-atom-performance.md`） |
 | 实际界面截图与读回记录 | 同批 `gui/`、`daily-gui/`；截图属于 Agent Computer Use |
 | 自包含工程与输入副本 | `outputs/runs/up11/gui-project/accepted.blend` 和同名 `.qcdata/`；`daily-gui-project/`、`final-multicube/` 保留日常与公开叠加工程 |
 | 日常安装更新前备份 | `outputs/runs/up11/daily-backup.zip`、`daily-backup.json`，包含原扩展和配置文件的逐项摘要 |
@@ -351,17 +351,17 @@ Passed：151 项基础测试、124 项完整科学测试、5 项重建入口测�
 
 ## 历史任务路由
 
-[历史批次索引](archive/outputs-history/README.md) 保存 67 份 Markdown，覆盖原日期、源码/标签、候选身份、参数、Passed / Failed / Not Run、限制和重建入口。原始日志、历史 Agent 工程、数组、渲染、重复环境及保全 ZIP 以精确退役清单为准；不再承诺这些旧路径可读。压缩逐文件记录和对象 aliases 在本批报告目录，不整批搬移历史二进制。
+历史批次索引（仅本机：`docs/archive/outputs-history/README.md`） 保存 67 份 Markdown，覆盖原日期、源码/标签、候选身份、参数、Passed / Failed / Not Run、限制和重建入口。原始日志、历史 Agent 工程、数组、渲染、重复环境及保全 ZIP 以精确退役清单为准；不再承诺这些旧路径可读。压缩逐文件记录和对象 aliases 在本批报告目录，不整批搬移历史二进制。
 
 | 历史主题 | 摘要入口 |
 | --- | --- |
-| 2026-09-30 整理与迁移 | [output-maintenance](archive/outputs-history/evidence--2026-09-30--output-maintenance.md) |
-| 2026-10-01 公开教程 | [public-tutorial-mcp](archive/outputs-history/evidence--2026-10-01--public-tutorial-mcp.md) |
-| 2026-10-02 教程与显示/导出 | [tutorial-cu](archive/outputs-history/evidence--2026-10-02--tutorial-cu.md)、[display-xyz-export](archive/outputs-history/evidence--2026-10-02--display-xyz-export.md) |
-| 2026-10-03 完成度调研 | [plugin-audit](archive/outputs-history/evidence--2026-10-03--plugin-audit.md) |
-| 2026-10-04 P1/P2 与旧工作树 | [audit-p1](archive/outputs-history/evidence--2026-10-04--audit-p1.md)、[audit-p2](archive/outputs-history/evidence--2026-10-04--audit-p2.md)、[legacy-worktree-retry](archive/outputs-history/evidence--2026-10-04--legacy-worktree-retry.md) |
-| 2026-10-05 Alpha 与可靠性 | [alpha-readiness](archive/outputs-history/evidence--2026-10-05--alpha-readiness.md)、[reliability](archive/outputs-history/evidence--2026-10-05--reliability.md) |
-| 2026-10-06 CI 与 alpha-core 残余 | [actions-fix](archive/outputs-history/evidence--2026-10-06--actions-fix.md)、[alpha-core-cleanup](archive/outputs-history/evidence--2026-10-06--alpha-core-cleanup.md) |
+| 2026-09-30 整理与迁移 | output-maintenance（仅本机：`docs/archive/outputs-history/2026-09-30/evidence--2026-09-30--output-maintenance.md`） |
+| 2026-10-01 公开教程 | public-tutorial-mcp（仅本机：`docs/archive/outputs-history/2026-10-01/evidence--2026-10-01--public-tutorial-mcp.md`） |
+| 2026-10-02 教程与显示/导出 | tutorial-cu（仅本机：`docs/archive/outputs-history/2026-10-02/evidence--2026-10-02--tutorial-cu.md`）、display-xyz-export（仅本机：`docs/archive/outputs-history/2026-10-02/evidence--2026-10-02--display-xyz-export.md`） |
+| 2026-10-03 完成度调研 | plugin-audit（仅本机：`docs/archive/outputs-history/2026-10-03/evidence--2026-10-03--plugin-audit.md`） |
+| 2026-10-04 P1/P2 与旧工作树 | audit-p1（仅本机：`docs/archive/outputs-history/2026-10-04/evidence--2026-10-04--audit-p1.md`）、audit-p2（仅本机：`docs/archive/outputs-history/2026-10-04/evidence--2026-10-04--audit-p2.md`）、legacy-worktree-retry（仅本机：`docs/archive/outputs-history/2026-10-04/evidence--2026-10-04--legacy-worktree-retry.md`） |
+| 2026-10-05 Alpha 与可靠性 | alpha-readiness（仅本机：`docs/archive/outputs-history/2026-10-05/evidence--2026-10-05--alpha-readiness.md`）、reliability（仅本机：`docs/archive/outputs-history/2026-10-05/evidence--2026-10-05--reliability.md`） |
+| 2026-10-06 CI 与 alpha-core 残余 | actions-fix（仅本机：`docs/archive/outputs-history/2026-10-06/evidence--2026-10-06--actions-fix.md`）、alpha-core-cleanup（仅本机：`docs/archive/outputs-history/2026-10-06/evidence--2026-10-06--alpha-core-cleanup.md`） |
 
 ## 遗留清理状态
 
@@ -369,7 +369,7 @@ Passed：151 项基础测试、124 项完整科学测试、5 项重建入口测�
 
 2026-10-04重试：f458工作树Git登记和已合并`chore/repository-cleanup`分支已正常移除；该次收尾仅保留main工作树/分支，原注释归档标签`archive/2026-09-30/chore/repository-cleanup`仍指向`47fd82c`且可达main。b48c目录已不存在。f458磁盘残留因访问拒绝保留，06继续pending。
 
-以上旧批次的路径与结论按当时身份保留；历史原件可用性改由[摘要索引](archive/outputs-history/README.md)及本次精确删除收据定位。仓库 outputs 之外的旧 f458、alpha-core 磁盘残余不在本次清理范围内，未更新其权限或未完成状态。
+以上旧批次的路径与结论按当时身份保留；历史原件可用性改由摘要索引（仅本机：`docs/archive/outputs-history/README.md`）及本次精确删除收据定位。仓库 outputs 之外的旧 f458、alpha-core 磁盘残余不在本次清理范围内，未更新其权限或未完成状态。
 
 ## 教程整合与本地归档（2026-10-06）
 
@@ -380,7 +380,7 @@ Passed：151 项基础测试、124 项完整科学测试、5 项重建入口测�
 <a id="用户验证-sop2026-10-06"></a>
 ## 2026-10-06 旧 SOP 整理记录
 
-当前操作进入[人工 SOP](../validation/human/SOP.md)，历史材料见[v1 索引](../validation/agent/v1-acceptance/README.md)。原 SOP 文档整理的范围和验证由[历史摘要](archive/outputs-history/evidence--2026-10-06--sop-user-guide.md)保存。
+当前操作进入[人工 SOP](../validation/human/SOP.md)，历史材料见[v1 索引](../validation/agent/v1-acceptance/README.md)。原 SOP 文档整理的范围和验证由历史摘要（仅本机：`docs/archive/outputs-history/2026-10-06/evidence--2026-10-06--sop-user-guide.md`）保存。
 
 ## 文档整理（2026-10-06）
 

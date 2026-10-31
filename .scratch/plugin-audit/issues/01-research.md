@@ -7,7 +7,7 @@ Blocked by: none
 
 ## Answer
 
-调研、复现与报告完成。见 `docs/research/qcblender-completion-audit-2026-10-03.md` 和主仓 `outputs/evidence/2026-10-03/plugin-audit/README.md`。82科学测试、30相关单测Passed，1项POSIX测试Windows跳过；安装、XYZ/七类CSV、来源浏览、原地/中文移动及最终保全冷读Passed。四类缺陷产品行为Failed，其中两类P1通过实际Computer Use复现。独立人工/科研签署、跨软件运行与发布Not Run。
+调研、复现与报告完成。见 `docs/research/project-history/qcblender-completion-audit-2026-10-03.md` 和主仓 `outputs/evidence/2026-10-03/plugin-audit/README.md`。82科学测试、30相关单测Passed，1项POSIX测试Windows跳过；安装、XYZ/七类CSV、来源浏览、原地/中文移动及最终保全冷读Passed。四类缺陷产品行为Failed，其中两类P1通过实际Computer Use复现。独立人工/科研签署、跨软件运行与发布Not Run。
 
 ## Comments
 

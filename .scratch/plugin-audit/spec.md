@@ -18,7 +18,7 @@ Type: research
 
 ## 产物
 
-- `docs/research/qcblender-completion-audit-2026-10-03.md`
+- `docs/research/project-history/qcblender-completion-audit-2026-10-03.md`
 - 主仓库 `outputs/evidence/2026-10-03/plugin-audit/`；工作文件位于 `outputs/runs/plugin-audit/1/`。
 - `issues/01-research.md` 记录当前执行状态与最终证据。
 
@@ -28,4 +28,4 @@ Type: research
 
 ## Answer
 
-调研交付完成。完成矩阵、四类未修复缺陷、六参考对象十维比较及五项功能建议见 `docs/research/qcblender-completion-audit-2026-10-03.md`；执行及保全证据见主仓 `outputs/evidence/2026-10-03/plugin-audit/`。82科学测试、30相关单测Passed，1项Windows跳过；两类P1实际GUI复现，综合及缺陷工程迁移后冷读Passed。独立科研签署与发布Not Run。任务resolved只表示调研完成，不表示产品缺陷已修复或发布完成。
+调研交付完成。完成矩阵、四类未修复缺陷、六参考对象十维比较及五项功能建议见 `docs/research/project-history/qcblender-completion-audit-2026-10-03.md`；执行及保全证据见主仓 `outputs/evidence/2026-10-03/plugin-audit/`。82科学测试、30相关单测Passed，1项Windows跳过；两类P1实际GUI复现，综合及缺陷工程迁移后冷读Passed。独立科研签署与发布Not Run。任务resolved只表示调研完成，不表示产品缺陷已修复或发布完成。
