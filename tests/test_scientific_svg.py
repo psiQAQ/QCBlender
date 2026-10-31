@@ -13,6 +13,65 @@ from test_spectroscopy import sample_data
 
 
 class ScientificSVGTests(unittest.TestCase):
+    def test_dense_levels_space_labels_without_moving_energies(self):
+        energies = [0.5 + i * .00001 for i in range(48)]
+        plot = {'x_range': [0, 2], 'y_range': [0, 1], 'series': [
+            {'kind': 'levels', 'x': [1] * 48, 'y': energies,
+             'point_labels': [str(i) for i in range(48)]}]}
+        svg = render_svg(plot)
+        self.assertEqual(svg, render_svg(plot))
+        root = ET.fromstring(svg)
+        labels = root.findall('.//*[@data-role="level-label"]')
+        positions = sorted(float(label.get('y')) for label in labels)
+        self.assertEqual(len(labels), 48)
+        self.assertTrue(all(b - a >= 13 for a, b in zip(positions, positions[1:])))
+        self.assertGreater(int(root.get('height')), 600)
+        self.assertTrue(root.findall('.//*[@data-role="label-leader"]'))
+        bottom = int(root.get('height')) - 123
+        for line, energy in zip(root.findall('.//*[@data-role="energy-level"]'), energies):
+            self.assertAlmostEqual(float(line.get('y1')), bottom - energy * (bottom - 65), places=3)
+
+    def test_levels_accept_discrete_channels_and_frontier_view_only(self):
+        table = {'title': 'Orbitals', 'method': 'source', 'columns': [
+            {'key': 'spin', 'label': 'Spin', 'unit': ''},
+            {'key': 'energy', 'label': 'Energy', 'unit': 'hartree'}],
+            'rows': [dict(id=str(i), spin='alpha', number=i, energy=i / 10,
+                          frontier='HOMO' if i == 5 else 'LUMO' if i == 6 else '') for i in range(1, 11)]}
+        plot = result_set_plot(table, 'spin', 'energy', kind='levels',
+                               label_mode='FRONTIER', energy_window=[.4, .7])
+        self.assertEqual(plot['series'][0]['x'], [1] * 10)
+        self.assertEqual(plot['series'][0]['y'], [i / 10 for i in range(1, 11)])
+        root = ET.fromstring(render_svg(plot))
+        labels = [n.text for n in root.findall('.//*[@data-role="level-label"]')]
+        self.assertEqual(set(labels), {'4', '5 (HOMO)', '6 (LUMO)', '7'})
+        plot = result_set_plot(table, 'spin', 'energy', kind='levels', label_mode='FRONTIER')
+        self.assertEqual(sum(plot['series'][0]['label_mask']), 6)  # HOMO/LUMO union ±2
+        with self.assertRaisesRegex(ValueError, 'mode'):
+            result_set_plot(table, 'spin', 'energy', kind='levels', label_mode='bad')
+
+    def test_spectrum_sticks_use_an_independent_physical_axis(self):
+        result = spectrum(sample_data(), 'ir')
+        plot = spectrum_plot(result)
+        sticks = plot['series'][1]
+        self.assertEqual(sticks['axis'], 'y2')
+        included = [p for p in result['peaks'] if p['strength'] is not None]
+        self.assertEqual(sticks['y'], [p['strength'] for p in included])
+        self.assertEqual(sticks['x'], [p['display_frequency_cm1'] for p in included])
+        self.assertNotEqual(plot['y_unit'], plot['y2_unit'])
+        svg = render_svg(plot)
+        self.assertIn('Integrated IR intensity', svg)
+        plain = spectrum_plot(result, show_sticks=False, reverse_x=False)
+        self.assertEqual(len(plain['series']), 1)
+        self.assertFalse(plain['reverse_x'])
+        self.assertEqual(plain['series'][0]['y'], plot['series'][0]['y'])
+        limited = spectrum(sample_data(), 'ir', {'x_min_cm1': 500, 'x_max_cm1': 800})
+        self.assertEqual(spectrum_plot(limited)['x_range'], [500, 800])
+        # Changing only peak strength cannot change the curve's y transform.
+        plot['series'][1]['y'] = [v * 100 for v in sticks['y']]
+        ns = '{http://www.w3.org/2000/svg}'
+        self.assertEqual(ET.fromstring(svg).find('.//' + ns + 'path').get('d'),
+                         ET.fromstring(render_svg(plot)).find('.//' + ns + 'path').get('d'))
+
     def test_xml_escaping_axes_units_and_legend(self):
         plot = {'title': 'ESP <surface> & "density"', 'x_label': 'ESP', 'x_unit': 'kcal/mol',
                 'y_label': 'Area', 'y_unit': 'angstrom^2',

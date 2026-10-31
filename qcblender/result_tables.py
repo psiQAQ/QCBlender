@@ -167,7 +167,7 @@ def result_sets(data):
                     occupation=occupation, energy=row['energy_hartree'], frontier=frontier.get(number, ''),
                     target={'orbital': {'spin': spin, 'source_number': number}}))
         add('native:orbitals', 'orbitals', 'Molecular orbitals',
-            _columns(('number','MO',''),('spin','Spin',''),('occupation','Occupation','electron'),
+            _columns(('number','MO','1-based'),('spin','Spin','channel'),('occupation','Occupation','electron'),
                      ('energy','Energy','hartree'),('frontier','Frontier','')), rows)
     for prop in meta.get('charges', []):
         values = arrays[prop['array']]

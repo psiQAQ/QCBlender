@@ -137,7 +137,7 @@ def export_results(request):
         files['peaks.csv'] = spectrum_csv(spectrum_data, peaks=True)
         files['curve.csv'] = spectrum_csv(spectrum_data)
         metadata['spectrum'] = {k: v for k, v in spectrum_data.items() if k not in ('x', 'y')}
-        plot = spectrum_plot(spectrum_data)
+        plot = spectrum_plot(spectrum_data, **request.get('plot_options', {}))
     else:
         from .plot_data import dataset_plot
         plot = dataset_plot(data, kind, request.get('parameters'))

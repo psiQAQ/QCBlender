@@ -18,6 +18,23 @@ PUBLIC = ROOT / 'validation/shared/data/public'
 
 
 class ResultWorkflowTests(unittest.TestCase):
+    def test_native_orbital_levels_and_view_options_preserve_csv(self):
+        root = self.directory()
+        data = read_source(PUBLIC / 'gaussian-v2/P03/water-dimer.fchk')
+        save_dataset(data, root / 'dataset')
+        digest = hashlib.sha256((root / 'dataset/manifest.json').read_bytes()).hexdigest()
+        request = dict(dataset=str(root / 'dataset'), dataset_sha256=digest,
+            kind='table', table_id='native:orbitals', output_directory=str(root),
+            plot=dict(x_key='spin', y_key='energy', kind='levels'))
+        all_output = Path(export_results(request)['output_directory'])
+        request['plot'].update(label_mode='FRONTIER', energy_window=[-.8, .3])
+        view_output = Path(export_results(request)['output_directory'])
+        self.assertEqual((all_output / 'table.csv').read_bytes(), (view_output / 'table.csv').read_bytes())
+        snapshot = json.loads((view_output / 'metadata.json').read_text(encoding='utf-8'))
+        self.assertEqual(snapshot['source_row_count'], snapshot['exported_row_count'])
+        self.assertEqual(snapshot['plot']['y_range'], [-.8, .3])
+        self.assertIn('hartree', (view_output / 'plot.svg').read_text(encoding='utf-8'))
+
     def directory(self):
         tmp = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
         self.addCleanup(tmp.cleanup)
@@ -74,6 +91,11 @@ class ResultWorkflowTests(unittest.TestCase):
         self.assertEqual(metadata['parameters']['laser_nm'], 633)
         self.assertEqual(metadata['peaks'][0]['frequency_cm1'], 2170.0464)
         ET.parse(output / 'plot.svg')
+        alternate = export_results(dict(dataset=str(root / 'dataset'), dataset_sha256=digest, kind='raman',
+            parameters=dict(frequency_scale=.95, laser_nm=633, temperature_kelvin=300),
+            plot_options=dict(show_sticks=False, reverse_x=False), output_directory=str(root)))
+        for name in ('peaks.csv', 'curve.csv'):
+            self.assertEqual((output / name).read_bytes(), (Path(alternate['output_directory']) / name).read_bytes())
         with self.assertRaisesRegex(ValueError, 'changed after'):
             export_results(dict(dataset=str(root / 'dataset'), dataset_sha256='bad', output_directory=str(root)))
 
