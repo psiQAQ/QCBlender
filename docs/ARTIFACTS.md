@@ -4,10 +4,14 @@
 
 ## 当前交付
 
+### 现代 ORCA HESS 候选（2026-10-31）
+
+最新本地扩展候选为 `outputs/candidates/orca-modern-hess/1/qcblender-0.1.0.zip`，包含下方 Ester 功能及 ORCA 6.1.0 真实配对修复。完整构建、隔离安装、原生振动显示和保存冷重开 Passed；精确身份、范围与报告见[现代 HESS 验收](../validation/agent/acceptance/orca-modern-hess.md)。配对工程为 `outputs/projects/orca-modern-hess/pentane.blend` 与 `.qcdata/`，原始证据为 `validation/agent/reports/2026-10-31/orca-modern-hess/`。公开包、教程包和日常安装仍保持各自原身份；旧 Ester 候选保留其历史验证身份。
+
 <a id="ester-adoption-20261031"></a>
 ### 本地功能增强候选（2026-10-31）
 
-当前新增功能使用 `outputs/candidates/ester-adoption/10/qcblender-0.1.0.zip`，精确源码、SHA-256、验证范围与限制统一见[本批验收](../validation/agent/acceptance/ester-adoption.md)。它与下方公开 Alpha 同为 0.1.0 文件名，但属于不同候选；公开 Release、远程索引、`current-install.json` 及日常 Blender 安装均保持原身份。
+Ester 批次使用 `outputs/candidates/ester-adoption/10/qcblender-0.1.0.zip`，精确源码、SHA-256、验证范围与限制统一见[本批验收](../validation/agent/acceptance/ester-adoption.md)。它与下方公开 Alpha 同为 0.1.0 文件名，但属于不同候选；公开 Release、远程索引、`current-install.json` 及日常 Blender 安装均保持原身份。
 
 - 教程：主线及 16 专题，共 112 个编号步骤、97 个展示图片引用；本轮新增 17 张真实界面截图及 1 张 Raman SVG。入口为 [SOP](../validation/human/SOP.md)和[工程索引](../validation/工程索引.md)；旧教程视频保留旧版适用范围。
 - 当前可编辑工程：`outputs/projects/ester-adoption/gui-8/tutorial.blend` 与同名 `.qcdata/`，含 P02、P03、P04、P06、ORCA 6 和 ORCA 4 六个场景。候选 10 冷重开核对 27 个科学对象及配套数据 Passed；原始数组、来源绑定与保存基线一致。
@@ -16,7 +20,7 @@
 - 原始报告、脚本、成功与失败日志、截图及迁移/清理收据：`validation/agent/reports/2026-10-31/ester-adoption/`。已保全工程与动画、效果对照留在 `outputs/projects/ester-adoption/`；旧工作路径通过 `preservation/copy-mapping.json` 定位，不改写历史收据。
 - 重建：按[开发流程](agents/development-workflow.md)使用已有锁定环境；输入重建见 analysis-v1 README；本地教程打包入口为 `tools/tutorial_bundle.py`。本批任务和归档分支由[实施规格](../.scratch/ester-adoption/spec.md)与验收记录定位。
 
-独立人工/科研验收、现代 ORCA HESS、日常安装和发布均未执行。场梯度法线及深度渐淡仅完成有限效果评估，本轮不作为正式显示功能。
+Ester 批次未执行独立人工/科研验收、现代 ORCA HESS、日常安装和发布；现代 HESS 后续验证见上方专节。场梯度法线及深度渐淡仅完成有限效果评估，本轮不作为正式显示功能。
 
 ### 已公开 Alpha 与旧版证据
 

@@ -1,7 +1,7 @@
 # 现代 HESS 配对与兼容
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 ## Goal
@@ -10,7 +10,7 @@ Blocked by: none
 
 ## Answer
 
-执行中：核对现有读取器，查找来源/许可明确的真实配对。
+已完成 ORCA 6.1.0 pentane 真实配对及兼容修复。完整原始数值、20 项定向回归、隔离安装、Blender 实际位移与保存冷重开 Passed。无 Raman 数据，不扩大兼容范围。交付身份和原始证据统一见[验收记录](../../../validation/agent/acceptance/orca-modern-hess.md)。
 
 ## Comments
 

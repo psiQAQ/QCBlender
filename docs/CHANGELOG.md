@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-10-31：加入有许可的 ORCA 6.1.0 pentane 真实 OUT/HESS 配对；修复六列 IR 读取、整体坐标平移配对并核对质量，保留原生强度精度和单位依据。20 项定向检查、完整原始矩阵比较、隔离候选安装、Blender 振动及工程冷重开 Passed。该现代样例不含 Raman，其他 HESS 版本及独立人工科研验收仍未验证；未发布或替换日常安装。身份和证据见[现代 HESS 验收](../validation/agent/acceptance/orca-modern-hess.md)。
+
 - 2026-10-31：整理文档入口；本机研究资料按科学数据、参考软件、工程与项目历史分类，历史批次摘要按原批次日期归档。研究、历史、外部分析指南、复杂案例与设计契约改为本机 Git 忽略；网站和 Agent 所需文档、文档索引及版本说明继续公开。原始资料与历史 Git 记录保留，既有结果仍按原日期和候选解释。
 
 - 2026-10-31：完成已选 Ester 参考功能的独立实现：统一科学结果表、IR/Raman 与 CSV/SVG、外部定量分析及 ALIE/RDG、闭壳层 FMO、来源文献导出、ORCA OUT/HESS、显示预设与叠合/关键帧/播放/动画输出。真实 Multiwfn 分析、许可明确的 ORCA 样例、定向数值检查、隔离候选安装、原生运行、GUI 与保存冷重开 Passed；新增四专题、17 张界面截图和 Raman SVG，补齐本地教程构建与打包。修复实际 GUI 发现的播放事件、跨场景标签及 FMO 对话框问题。场梯度法线和深度渐淡只交付限定评估，暂不接入产品。二维只提供 CSV/SVG，无新增依赖或 Gaussian 计算；未发布或替换日常安装，独立人工/科研与现代 HESS 仍 Not Run。当前候选与产物见 [ARTIFACTS](ARTIFACTS.md#ester-adoption-20261031)，验证边界见[本批验收](../validation/agent/acceptance/ester-adoption.md)。
