@@ -9,7 +9,7 @@
 | 安装包、工程、保全与重建 | [ARTIFACTS](../../../docs/ARTIFACTS.md) |
 | 独立人工验收状态 | [任务 02](../../../.scratch/v1-acceptance/issues/02-human-acceptance.md) |
 | 完整版本验收与外部对照范围 | [验收规格](../../../.scratch/v1-acceptance/spec.md) |
-| Alpha 技术验证和发布门禁 | [Alpha 验证](../acceptance/alpha-readiness-validation.md)、[发布流程](../../../docs/research/github-release-workflow.md) |
+| Alpha 技术验证和发布门禁 | [Alpha 验证](../acceptance/alpha-readiness-validation.md)、发布流程（仅本机：`docs/research/engineering/github-release-workflow.md`） |
 | P1 关联与共享 mesh | [P1 验证](../acceptance/audit-p1-validation.md) |
 | 拼接日志与重复 ETS-NOCV | [P2 验证](../acceptance/audit-p2-baselines-validation.md) |
 | 静态参考、IGMH、取消及 VDB | [可靠性验证](../acceptance/reliability-validation.md) |
@@ -36,7 +36,7 @@
 | 7 缺陷与复做 | Failed 时保留错误、工程与输入，登记缺陷；修复后以新候选重做相关操作、导出及工程闭环 | 未解决必需项仍为 Failed；缺输入或未执行仍为 Not Run，不能从历史通过记录继承 |
 | 8 汇总与签署 | 按 3.1 填写工具、对象、参数及证据；按 3.2 逐行汇总；满足 3.3 条件后由独立使用者签署 | C/X、N、必要技术与许可材料全部符合完成条件，签名及科研适用性由实际独立验收者填写 |
 
-本路线适用于 manifest **0.1.0** 的 GitHub Alpha 候选。每次记录扩展 ZIP、源码提交、样本 ZIP 和 P01 SHA-256；候选技术结果、Agent 点击、独立使用者试装与科研签署分别记录。首次 Alpha 的公开门禁见[发布研究与流程](../../../docs/research/github-release-workflow.md)，正式 v1 仍按全部 C/N 案例验收。
+本路线适用于 manifest **0.1.0** 的 GitHub Alpha 候选。每次记录扩展 ZIP、源码提交、样本 ZIP 和 P01 SHA-256；候选技术结果、Agent 点击、独立使用者试装与科研签署分别记录。首次 Alpha 的公开门禁见发布研究与流程（仅本机：`docs/research/engineering/github-release-workflow.md`），正式 v1 仍按全部 C/N 案例验收。
 
 先取得本批扩展 ZIP、v2 公开样本 ZIP、`release-manifest.json` 和 `SHA256SUMS.txt`。本地候选由[产物路由](../../../docs/ARTIFACTS.md)定位；GitHub 附件仅在实际发布后下载。核对包大小、摘要及清单中的源码提交，不把本地 run ID 0 当作 GitHub CI 身份。将 v2 包解压到 `inputs/`，保持 P01 等目录结构。
 

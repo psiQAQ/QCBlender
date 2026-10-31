@@ -26,7 +26,7 @@
 
 - 子模块 HEAD 与固定目标一致，内部工作区干净；原远端、tag 集合、浅克隆及 VTK 稀疏配置保留。
 - 完整增量清单可复核，分页与浅历史的限制写清楚。
-- 交付 `docs/research/upstream-20261023-review.md`，更新研究索引及本批任务；产品代码和依赖锁保持不变。
+- 交付 `docs/research/software/cross-project/upstream-20261023-review.md`，更新研究索引及本批任务；产品代码和依赖锁保持不变。
 - 检查受影响链接及 `git diff --check`；插件运行、GUI、渲染和独立科学验收均为 `Not Run`。
 
 任务入口：[01 更新参考与整理建议](issues/01-references-and-review.md)。

@@ -6,7 +6,7 @@
 
 产品源码 `368a4ab5cec47dd2514778a2ee7babd4114f96b9`；完整候选为 `outputs/candidates/surface-projection/build-2/qcblender-0.1.0.zip`，50,984,291 字节，SHA-256 `53b412c62fda4503ad3d1054e949ee2b7238b3aaf78978cb7037d0bd6bc4f3bf`。当前材料入口 `validation/shared/install/qcblender-0.1.0.zip` 已核对同一摘要。GUI 在隔离源码配置实际点击，最终包的 111 个 Python 源文件与已验证快照一致；重建后的资产由最终包原生案例、渲染及冷读覆盖，不宣称另做了一轮安装后 GUI 点击。
 
-真实材料为官方 Ru 构型、Multiwfn 2026.9.20 vdW 表面、61×41 网格，负 Z 从 6 Å 扫至 −6 Å、步长 0.05 Å。源 XY 相对扫描起点，偏移为 `(−7,−6) Å`；完整输入及哈希由 `validation/shared/data/local-inputs.json` 中 `ru-vdw-20261023` 前缀定位。原始输出及独立参照的条件、连续/离散误差界见[研究记录](../../../docs/research/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收)。
+真实材料为官方 Ru 构型、Multiwfn 2026.9.20 vdW 表面、61×41 网格，负 Z 从 6 Å 扫至 −6 Å、步长 0.05 Å。源 XY 相对扫描起点，偏移为 `(−7,−6) Å`；完整输入及哈希由 `validation/shared/data/local-inputs.json` 中 `ru-vdw-20261023` 前缀定位。原始输出及独立参照的条件、连续/离散误差界见研究记录（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收`）。
 
 | 检查 | 状态 | 范围 |
 | --- | --- | --- |

@@ -24,7 +24,7 @@ Status: resolved
 - 初始源码 `d0a504496638cb95516b00be39ad797953f88dd7`，分支 `release/windows-preview-0.1.0`。当前没有 Release。候选 run 40319030172 在 stdlib 两项数据准备测试失败；Website run 40319030532 已成功。
 - 本地通过 `python -m tools.dev_workflow --run-dir .tmp/runs/windows-preview-0.1.0/ci-baseline check --module test_validation_data` 复现同两项错误；报告 `.tmp/runs/windows-preview-0.1.0/ci-baseline/checks.json`。迁移记录保存 README 826 字节，当前说明为 1139 字节；其他 package/catalog/regression 记录字节摘要匹配。
 - 定向回归先失败后通过：`.tmp/runs/windows-preview-0.1.0/ci-regression-red/checks.json` 与 `ci-fixed/checks.json`。新增检查覆盖包导航变化可恢复旧样本、冻结回归输入篡改仍拒绝；原两项测试均通过。远端完整候选 CI 尚未重跑。
-- 许可核查见[本次来源核对](../../../docs/research/windows-preview-license-review-20261026.md)。已读原作者页面及原始附件，无明确覆盖现有 Ru/苯素材的公开教程分发依据；用户随后批准改用自建公开案例，见下条。
+- 许可核查见本次来源核对（仅本机：`docs/research/engineering/windows-preview-license-review-20261026.md`）。已读原作者页面及原始附件，无明确覆盖现有 Ru/苯素材的公开教程分发依据；用户随后批准改用自建公开案例，见下条。
 - 2026-10-26 用户明确答复“我没有额外授权，改用自建公开案例”。据此改用自有 P03 水二聚体构型的距离投影，以及解析正六边形初始构型生成的苯 CSGT all/π；不公开原 Ru/苯来源素材，保留历史输入与验收。
 - 新投影实际 Multiwfn 运行及独立离散球面求交核对完成：61×41，849 个采样命中、1652 个未命中。旧 Ru 专用脚本“连续相交与采样命中数相等”假设在新数据有 1 个薄弦反例；保留该现象，按独立离散采样定义验证全部深度，不宣称连续表面精确性。脚本、实际日志和对照位于 `.tmp/runs/windows-preview-0.1.0/examples/`，待最终证据保全。
 - 新苯 all/π 实际计算已正常结束，固定解析构型，轨道 17、20、21，经 Multiwfn 核实；两套各 240,630 点。参考张量和单位磁场响应一致，Aniso 误差不超过 2.23e-16。两组新公开案例的 MCP 导入、Computer Use 观察及便携工程冷读 Passed；最终 CI 候选安装尚待执行。

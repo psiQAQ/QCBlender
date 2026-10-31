@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-10-31：整理文档入口；本机研究资料按科学数据、参考软件、工程与项目历史分类，历史批次摘要按原批次日期归档。研究、历史、外部分析指南、复杂案例与设计契约改为本机 Git 忽略；网站和 Agent 所需文档、文档索引及版本说明继续公开。原始资料与历史 Git 记录保留，既有结果仍按原日期和候选解释。
+
 - 2026-10-31：完成已选 Ester 参考功能的独立实现：统一科学结果表、IR/Raman 与 CSV/SVG、外部定量分析及 ALIE/RDG、闭壳层 FMO、来源文献导出、ORCA OUT/HESS、显示预设与叠合/关键帧/播放/动画输出。真实 Multiwfn 分析、许可明确的 ORCA 样例、定向数值检查、隔离候选安装、原生运行、GUI 与保存冷重开 Passed；新增四专题、17 张界面截图和 Raman SVG，补齐本地教程构建与打包。修复实际 GUI 发现的播放事件、跨场景标签及 FMO 对话框问题。场梯度法线和深度渐淡只交付限定评估，暂不接入产品。二维只提供 CSV/SVG，无新增依赖或 Gaussian 计算；未发布或替换日常安装，独立人工/科研与现代 HESS 仍 Not Run。当前候选与产物见 [ARTIFACTS](ARTIFACTS.md#ester-adoption-20261031)，验证边界见[本批验收](../validation/agent/acceptance/ester-adoption.md)。
 
 - 2026-10-27：Pages 去除重复文档准备，保留本地构建钩子；候选 CI 对明确无关的改动执行轻量检查，教程与未知路径仍完整验证，手动触发始终运行完整门禁。子命令新增耗时、失败记录和独立计时附件。网站结构校验同步教程附录重排，仍核对完整源码、98 步、79 图、7 个折叠块及 92 个附录小节。发布身份、公开附件与人工／许可门禁不变；运行结果见对应提交的 Actions。
@@ -28,15 +30,15 @@
 
 - 2026-10-23：实现 AICD 原始张量导入、Aniso 等值面、单位磁场箭头、来源及轨道声明、原始点和全量 CSV。26 个相关定向测试、两套真实原始点及两种间距独立映射、实际 GUI/撤销重做/取消/点值、渲染与工程冷读 Passed；修复细网格边界并列邻居及窄面板数值截断。新增第 11 教程，本地网站构建/静态核验通过；源码 `79edb8d` 的完整包、137 成员隔离安装、最终真实案例/渲染/冷读 Passed，当前候选入口已更新。日常安装未变，独立人工/科研、全量回归及远端 CI Not Run；本地合入归档，不推送。见[验收](../validation/agent/acceptance/aicd.md)与[产物入口](ARTIFACTS.md#aicd-20261023)。
 
-- 2026-10-23：按资源评估后的授权生成苯同源全电子/π AICD 基准，保存 8 个原件与独立提取/点值参照；两套各 240,570 点，坐标、九分量和 +Z 响应逐点一致，Aniso 误差不超过 2.23e-16，04 resolved。转储重算磁化率未达到日志打印精度，差异与适用边界保留；显示/GUI/候选及独立人工科研验收尚未执行，未新增依赖。见[本次结果](research/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约)。
+- 2026-10-23：按资源评估后的授权生成苯同源全电子/π AICD 基准，保存 8 个原件与独立提取/点值参照；两套各 240,570 点，坐标、九分量和 +Z 响应逐点一致，Aniso 误差不超过 2.23e-16，04 resolved。转储重算磁化率未达到日志打印精度，差异与适用边界保留；显示/GUI/候选及独立人工科研验收尚未执行，未新增依赖。见本次结果（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约`）。
 
-- 2026-10-23：保全 MolStudio 与 AICD 公开资料及来源身份，完成源码、公开归档和三个运行包目录的定向查阅；按用户追加意见取消苯限定，补查其他分子公开材料。取得 AICD 提取器与部分输入/日志，仍未取得同源 all/π 原始结果。下载与目录检查 Passed，Gaussian 计算和科学验收 Not Run，04 材料前置继续 pending；见[研究记录](research/aicd-public-samples-20261023.md)。
+- 2026-10-23：保全 MolStudio 与 AICD 公开资料及来源身份，完成源码、公开归档和三个运行包目录的定向查阅；按用户追加意见取消苯限定，补查其他分子公开材料。取得 AICD 提取器与部分输入/日志，仍未取得同源 all/π 原始结果。下载与目录检查 Passed，Gaussian 计算和科学验收 Not Run，04 材料前置继续 pending；见研究记录（仅本机：`docs/research/scientific-data/samples/aicd-public-samples-20261023.md`）。
 
 - 2026-10-23：按追加授权将表面距离投影候选 `53b412c6…` 安装到日常 Blender，未备份旧插件与偏好；134 个安装成员、原生真实案例、实际 GUI 配色/等值线/有效点查询、便携保存和新进程冷读 Passed。证据及工程见[日常追加验收](../validation/agent/acceptance/surface-projection.md#日常配置追加验收)；本地提交记录，不推送。独立人工/科研验收、全量回归和远端 CI Not Run。
 
 - 2026-10-23：实现表面距离投影适配器，以真实 Multiwfn 日志和扫描声明约束单位、网格及一次性 XY 偏移；保留有效/未命中/未知三态、原子投影、色表与等值线、逐点读取和全量 CSV。21 项定向、实际 GUI、便携保存冷重开 Passed；GUI 发现的点值刷新已修复并复验。源码 `368a4ab` 的完整包、134 成员隔离安装、最终包真实案例/渲染/冷读 Passed，当前包入口已更新；日常安装未变，独立人工/科研及远端 CI Not Run，AICD 继续阻塞。新增第 10 专题并通过本地网站构建/链接检查，未部署。见[验收](../validation/agent/acceptance/surface-projection.md)和[产物入口](ARTIFACTS.md#surface-projection-20261023)。
 
-- 2026-10-23：按追加授权生成官方 Ru 构型的真实 Multiwfn vdW 距离投影，2,501 点与独立球面求交/离散采样参照核对 Passed，确认相对 XY 导出及一次性偏移；完整扫描条件、八文件及哈希已保全，距离投影材料前置解除。AICD 原始张量仍缺失；适配器、Blender 与独立人工科研验收 Not Run，安装包未变。见[参照与误差界](research/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收)及[产物入口](ARTIFACTS.md#projection-reference-20261023)。
+- 2026-10-23：按追加授权生成官方 Ru 构型的真实 Multiwfn vdW 距离投影，2,501 点与独立球面求交/离散采样参照核对 Passed，确认相对 XY 导出及一次性偏移；完整扫描条件、八文件及哈希已保全，距离投影材料前置解除。AICD 原始张量仍缺失；适配器、Blender 与独立人工科研验收 Not Run，安装包未变。见参照与误差界（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#本次实际运行及数值验收`）及[产物入口](ARTIFACTS.md#projection-reference-20261023)。
 
 - 2026-10-23：调整分子教程局部选择表格列宽，表头补充说明移至表后，桌面与手机滚动验收通过；同步 Mayer 教程计数。候选 CI 的翻译覆盖测试改为检查实际合并目录，菜单预期补齐已存在的出图操作，273 项标准库测试通过。后续补齐候选/发布核验的中英文节点资产清单，完整远端候选资格与上传通过；网站已部署。证据见[跟进记录](../.scratch/website/issues/03-ci-followup.md)。
 
@@ -136,7 +138,7 @@
 
 - 2026-10-04：修复Gaussian首段SCF前失败时遗漏后续任务边界，以及ETS-NOCV重复记录遗漏正负本征值/单轨道能量冲突。建立六场景固定视觉基准和64³/128³/256³、1/8/32视图性能采样；91科学测试、17基准单测、28视觉检查、原生GUI与工程冷读Passed。Standards/Spec各1项已修复、0遗留；独立人工签署Not Run，两项P1仍在范围外。[验证](../validation/agent/acceptance/audit-p2-baselines-validation.md)与[产物路由](ARTIFACTS.md)记录候选、工程、原始成功失败报告；本批合并、注释标签、工作树清理和推送状态见[交付收据](../validation/agent/acceptance/audit-p2-delivery.json)。
 
-- 2026-10-03：完成固定96f9c7e的插件完成度与六参考对象调研。82科学测试、30相关单测通过（1项Windows跳过），候选安装、XYZ/七类CSV、来源浏览及保存/迁移冷读Passed；四类产品缺陷未修复，两类P1实际点击复现。十维比较、五项改进建议和证据见[调研报告](research/qcblender-completion-audit-2026-10-03.md)。保全工程与日志后清理6,036文件/500,234,681字节，74份已核对副本的原件因权限边界保留；独立人工/科研签署Not Run。研究工作树未提交/合并，产品与依赖未改，未push/发布。
+- 2026-10-03：完成固定96f9c7e的插件完成度与六参考对象调研。82科学测试、30相关单测通过（1项Windows跳过），候选安装、XYZ/七类CSV、来源浏览及保存/迁移冷读Passed；四类产品缺陷未修复，两类P1实际点击复现。十维比较、五项改进建议和证据见调研报告（仅本机：`docs/research/project-history/qcblender-completion-audit-2026-10-03.md`）。保全工程与日志后清理6,036文件/500,234,681字节，74份已核对副本的原件因权限边界保留；独立人工/科研签署Not Run。研究工作树未提交/合并，产品与依赖未改，未push/发布。
 
 - 2026-10-03：展示/XYZ/CSV任务本地ff-only收尾；四个注释archive标签、本轮四工作树及分支正常移除，已归档cleanup-followup旧分支删除。清理11,095文件/1,073,258,330字节，保留最新候选、工程、输入和必要证据；清理后重建与12Dataset/249数组/1VDB原生冷读Passed。旧f458权限及空b48c占用单列延期，独立签署Not Run；收据见[产物路由](ARTIFACTS.md)与[清理索引](../validation/agent/acceptance/display-xyz-export-cleanup.json)，不push/发布。
 

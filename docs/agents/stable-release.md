@@ -56,7 +56,7 @@ GitHub 的预发布标记与版本字符串相互独立；草稿和预发布不�
 | `validation/agent/current-install.json`、`validation/shared/install/` | 最终确切包通过验证后更新版本、channel、源码、大小、SHA 和证据入口。当前可下载包与日常 Blender 已安装版本分开记录；仅更新包入口不代表已执行日常安装。 |
 | `validation/agent/acceptance/releases/<tag>/` | 新建当次候选、门禁、实际安装和发布后核验记录，绑定 run ID、artifact ID、source commit、扩展 SHA 及证据文件摘要。保留 `v0.1.0` 的原始记录。 |
 | `docs/ARTIFACTS.md`、`docs/CHANGELOG.md`、当次 `.scratch/` 任务 | 分别更新产物位置、用户可见变化、实际完成状态；通过链接复用证据，不复制第二套状态。 |
-| `docs/DEVELOPMENT.md` | 正式流程实现后补充当前接口及资格要求，保留明确标注的 0.1.0 历史流程；`docs/research/github-release-workflow.md` 作为带日期的研究依据，不把旧观察改写成新结果。 |
+| `docs/DEVELOPMENT.md` | 正式流程实现后补充当前接口及资格要求，保留明确标注的 0.1.0 历史流程；本机 `docs/research/engineering/github-release-workflow.md` 作为带日期的研究依据，不把旧观察改写成新结果。 |
 
 原则上沿用五个公开附件：`qcblender-<版本>.zip`、`qcblender-tutorial-<版本>.zip`、`index.json`、`release-manifest.json`、`SHA256SUMS.txt`。公开集合变更必须同时调整打包、推广、网站校验及文档；内部报告、受限输入和复现工程继续按既有边界保存。
 

@@ -23,7 +23,7 @@ GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcb
 
 ## 外部结果与轨迹
 
-源码提供 IGMH/IRI 配对 Cube、ESP 极值/面积、NBO/E(2)、AIM、IRC FCHK/Mayer、ETS-NOCV 表与 NOCV pair Cube 的读取和显示；运行时不执行这些外部分析算法。输入角色、单位及关联限制见 [外部分析导入](EXTERNAL_ANALYSIS_IMPORT.md)。
+源码提供 IGMH/IRI 配对 Cube、ESP 极值/面积、NBO/E(2)、AIM、IRC FCHK/Mayer、ETS-NOCV 表与 NOCV pair Cube 的读取和显示；运行时不执行这些外部分析算法。输入角色、单位及关联限制见 外部分析导入（仅本机：`docs/EXTERNAL_ANALYSIS_IMPORT.md`）。
 
 真实结果的历史技术证据见 [SOP Agent 复跑](../validation/agent/v1-acceptance/AGENT-REPLAY.md)、[来源清单](../validation/agent/v1-acceptance/SOURCES.md) 和 [源码借鉴验收](../validation/agent/acceptance/source-adoption.md)。本次科学回归覆盖相应解析/身份检查，未重跑每项外部结果的全部渲染及 GUI 工作流。Gaussian 优化日志仅支持已识别任务类型；扫描、重启、QST2/QST3 和复合路径不纳入逐步浏览。外部 IRC 使用显式有序 FCHK 清单，不代表任意 IRC 日志均可解析。
 
@@ -31,9 +31,9 @@ GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcb
 
 现有独立参考测试保留 CH4 UHF/cc-pVDZ 的 27 点 MO 与 18 点 Gaussian Cubegen 密度/ESP 对照；最大绝对误差约为 4.85e-9、8.44e-7 electron/bohr³、4.61e-6 hartree/e。AO 重叠与电子数测试覆盖开闭壳层、球谐/笛卡尔及矩形 MO；这些结果只证明所测样本。
 
-网格收敛与远场专项历史证据：LiH+ 半宽 8 bohr、步长 0.1 bohr 得 2.99994998 个电子，200 bohr 的 rΦ=0.99993221；原报告 `outputs/scientific-convergence.json`。本次未单独重跑该完整实验。当前[原子样式性能基准](research/upstream-20261011-atom-performance.md)覆盖 32/128/512 原子的工程重复构型，记录创建/求值/提取和工作集；没有旧版本对照、视口 FPS 或更大体系的结论。
+网格收敛与远场专项历史证据：LiH+ 半宽 8 bohr、步长 0.1 bohr 得 2.99994998 个电子，200 bohr 的 rΦ=0.99993221；原报告 `outputs/scientific-convergence.json`。本次未单独重跑该完整实验。当前原子样式性能基准（仅本机：`docs/research/engineering/upstream-20261011-atom-performance.md`）覆盖 32/128/512 原子的工程重复构型，记录创建/求值/提取和工作集；没有旧版本对照、视口 FPS 或更大体系的结论。
 
-当前构建、输入校验、安装和同批工程冷重开步骤见 [DEVELOPMENT](DEVELOPMENT.md)。`qualify_package.py` 只核对报告及文件身份，不代替实际运行。四组真实案例的计算参数与复建入口见 [复杂案例](COMPLEX_EXAMPLES.md)。
+当前构建、输入校验、安装和同批工程冷重开步骤见 [DEVELOPMENT](DEVELOPMENT.md)。`qualify_package.py` 只核对报告及文件身份，不代替实际运行。四组真实案例的计算参数与复建入口见 复杂案例（仅本机：`docs/COMPLEX_EXAMPLES.md`）。
 
 独立复做使用 [人工 SOP](../validation/human/SOP.md)。候选身份、数值比较和技术结果由 Agent 流程维护；使用者的实际操作与科研接受不能由自动测试代替。
 

@@ -27,4 +27,4 @@ Status: resolved
 
 本轮仅新增正交取景和既有场的离散线采样。ORCA、.mwfn、周期体系、新分析算法、透视取景、表面碎片过滤不纳入。普通缺陷自主修复；新增依赖、科学语义歧义、许可影响、范围变化或用户现有工程风险先反馈具体证据和选项，仅暂停受影响工作。
 
-源码参考及许可见 [研究记录](../../docs/research/source-adoption.md)，执行状态见 [进度](progress.md)。
+源码参考及许可见 研究记录（仅本机：`docs/research/software/cross-project/source-adoption.md`），执行状态见 [进度](progress.md)。

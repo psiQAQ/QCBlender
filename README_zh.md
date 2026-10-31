@@ -15,16 +15,18 @@ QCBlender/
 ├── qcblender/              # 插件源码核心包
 │   ├── *.py                # 科学求值、文件解析与数据模型模块
 │   └── blender/            # 操作符、界面、材质与几何节点集成
-├── docs/                   # 开发者文档、接口规范与设计决策（ADR）
-│   ├── specs/              # 数据契约与几何节点资产规范
-│   ├── research/           # 量化格式调研与物理量语义定义
-│   └── adr/                # 关键架构决策记录
+├── docs/                   # 用户与开发者文档
+│   ├── agents/             # Agent 流程和项目规则
+│   ├── adr/                # 关键架构决策记录
+│   └── releases/           # 版本说明
 ├── validation/             # 用户教程、验证脚本与样例数据
-│   ├── human/              # 人工实操 SOP 及 12 个专题指南、截图与渲染图
+│   ├── human/              # 人工实操 SOP、专题指南、截图与渲染图
 │   ├── agent/              # 自动化验收脚本与执行证据
 │   └── shared/data/        # 公开示例、本地测试与回归基准数据集
 └── tools/                  # 开发辅助脚本与 CLI 流程工具
 ```
+
+本机检出可能还包含 Git 忽略的研究、历史记录和接口契约，分别位于 `docs/research/`、`docs/archive/` 和 `docs/specs/`；新的公开检出不包含这些材料。
 
 ---
 
@@ -36,7 +38,7 @@ QCBlender/
 | 静电势（ESP）分析 | 支持的 FCHK 文件，或密度/ESP Cube 网格 | 密度表面按 ESP 映射着色、固定色阶图例、2D 截面切片、空间探针与沿线取值剖面 |
 | 分子性质与振动分析 | Gaussian `.log/.out`，或包含相应性质的 FCHK | 分子结构、指定计算方法的能量、电荷与偶极矩；交互播放简正振动模式，导出原始红外（IR）频率与强度 |
 | 几何构型变化与轨迹 | Gaussian 结构优化日志、有序 IRC FCHK 列表或标准 XYZ 文件 | 优化/IRC 逐步几何构型与收敛曲线，多帧 XYZ 结构离散浏览 |
-| 外部分析成果展示 | 配对 Cube 文件、点/路径数据或分析结果表 | IGMH/IRI 弱相互作用、ESP 极值点与表面积统计、NBO/E(2)、AIM 拓扑关键点与键径、Mayer 键级及 ETS-NOCV 轨道对（详见 [外部分析导入指南](docs/EXTERNAL_ANALYSIS_IMPORT.md)） |
+| 外部分析成果展示 | 配对 Cube 文件、点/路径数据或分析结果表 | IGMH/IRI 弱相互作用、ESP 极值点与表面积统计、NBO/E(2)、AIM 拓扑关键点与键径、Mayer 键级及 ETS-NOCV 轨道对（本机导入指南：`docs/EXTERNAL_ANALYSIS_IMPORT.md`） |
 
 > [!NOTE]
 > 外部分析需要预先由相应专业量化软件完成，QCBlender 负责读取并呈现结果；插件内置计算模块不执行自洽场（SCF）能量迭代。
@@ -119,10 +121,10 @@ QCBlender/
 | 分类 | 核心入口 |
 | --- | --- |
 | 编译构建与测试验证 | [开发指南](docs/DEVELOPMENT.md) 与 [验证状态一览](docs/VALIDATION.md) |
-| 系统架构与规范契约 | [架构设计](docs/QCBLENDER_V1_DESIGN.md)、[数据契约](docs/specs/qc-data-contract.md)、[几何节点规范](docs/specs/geometry-nodes.md)、[单扩展架构 ADR](docs/adr/0001-self-contained-extension.md) |
-| 量化理论与研究依据 | [领域术语模型](CONTEXT.md)、[高斯输入格式调研](docs/research/gaussian-inputs.md)、[高斯能量语义](docs/research/gaussian-energy-semantics.md) |
-| 教程指引与验证用例 | [人工实操 SOP](validation/human/SOP.md)、[公共数据集说明](validation/shared/data/README.md)、[复杂案例参数复现](docs/COMPLEX_EXAMPLES.md)、[Agent 自动化流水线](validation/agent/README.md) |
+| 系统架构与规范契约 | [单扩展架构 ADR](docs/adr/0001-self-contained-extension.md)；架构设计和接口契约仅保存在本机 `docs/QCBLENDER_V1_DESIGN.md`、`docs/specs/` |
+| 量化理论与研究依据 | [领域术语模型](CONTEXT.md)；本机研究索引为 `docs/research/README.md` |
+| 教程指引与验证用例 | [人工实操 SOP](validation/human/SOP.md)、[公共数据集说明](validation/shared/data/README.md)、复杂案例参数复现（仅本机：`docs/COMPLEX_EXAMPLES.md`）、[Agent 自动化流水线](validation/agent/README.md) |
 | 协作规则与避坑指南 | [Agent 协作规则](AGENTS.md)、[本地 Issue 规则](docs/agents/issue-tracker.md)、[开发常见问题排查](docs/DEVELOPMENT_PITFALLS.md) |
 | 开源许可与更新历史 | [LICENSE](LICENSE)、[第三方软件与引用声明](THIRD_PARTY.md)、[版本变更记录](docs/CHANGELOG.md) |
 
-Alpha 首次操作使用 [P01/MO9 主流程](validation/human/SOP.md)，在“导入与导出 → 导出 → 导出数据与参数摘要”选择“当前视图参数摘要”，保存中文 Markdown 与 JSON。发布方式及门禁见[GitHub 发布研究](docs/research/github-release-workflow.md)。
+Alpha 首次操作使用 [P01/MO9 主流程](validation/human/SOP.md)，在“导入与导出 → 导出 → 导出数据与参数摘要”选择“当前视图参数摘要”，保存中文 Markdown 与 JSON。发布研究保存在本机 `docs/research/engineering/github-release-workflow.md`。

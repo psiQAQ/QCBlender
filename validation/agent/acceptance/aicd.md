@@ -1,6 +1,6 @@
 # AICD 原始张量导入与显示验收
 
-2026-10-23。按[专题计划](../../../.scratch/scientific-displays-20261023/aicd-plan.md)导入同源 Gaussian CSGT 全电子/π 原始张量，保留全部采样点、权重和九分量，生成 Aniso 等值面及单位磁场响应箭头。原件与独立原始点参照的条件和误差界见[04 数值契约](../../../docs/research/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约)。初批仅本地隔离安装；后续日常安装与推送授权见文末追加验收。
+2026-10-23。按[专题计划](../../../.scratch/scientific-displays-20261023/aicd-plan.md)导入同源 Gaussian CSGT 全电子/π 原始张量，保留全部采样点、权重和九分量，生成 Aniso 等值面及单位磁场响应箭头。原件与独立原始点参照的条件和误差界见04 数值契约（仅本机：`docs/research/scientific-data/samples/scientific-display-reference-inventory-20261023.md#aicd-本次实际运行及数值契约`）。初批仅本地隔离安装；后续日常安装与推送授权见文末追加验收。
 
 ## 当前结果
 

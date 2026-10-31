@@ -13,6 +13,6 @@ Status: resolved
 
 ## Answer
 
-2026-10-05：完成 [GitHub 发布流程研究](../../../docs/research/github-release-workflow.md)。核对 MolecularNodes 固定子模块源码、ChemBlender 两份干净工作区 workflow 及 SHA-256、BlenderKit 官方 actions、Sverchok 官方安装/兼容说明和 GitHub/Blender 官方接口；采用候选构建与精确原附件推广分离，Alpha `0.1.0`/`v0.1.0` 草稿及人工公开门禁，正式 v1 独立签署前置保留。
+2026-10-05：完成 GitHub 发布流程研究（仅本机：`docs/research/engineering/github-release-workflow.md`）。核对 MolecularNodes 固定子模块源码、ChemBlender 两份干净工作区 workflow 及 SHA-256、BlenderKit 官方 actions、Sverchok 官方安装/兼容说明和 GitHub/Blender 官方接口；采用候选构建与精确原附件推广分离，Alpha `0.1.0`/`v0.1.0` 草稿及人工公开门禁，正式 v1 独立签署前置保留。
 
 源码/来源核查 Passed；文档差异格式检查 Passed。实际远端 CI、草稿创建、人工试装、公开批准及 Blender Extensions 均 Not Run。05 仍待 03 完成后领取，不从研究结论推导发布通过。

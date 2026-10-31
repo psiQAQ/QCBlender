@@ -17,4 +17,4 @@ Status: resolved
 
 Passed：提交身份、完整清单、重点源码比较、相对链接、文本格式和 `git diff --check`。Not Run：上游程序、插件运行、GUI、渲染、打包安装及独立科学验收；本批不修改插件功能。
 
-来源、采用顺序、命令与验证边界统一见[本批研究报告](../../../docs/research/upstream-20261023-review.md)。主仓库保持未提交、未暂存；没有推送、发布或额外工作树需要归档。
+来源、采用顺序、命令与验证边界统一见本批研究报告（仅本机：`docs/research/software/cross-project/upstream-20261023-review.md`）。主仓库保持未提交、未暂存；没有推送、发布或额外工作树需要归档。

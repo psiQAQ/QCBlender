@@ -51,6 +51,6 @@ P01 为 UHF/STO-3G，源 SHA-256 `ef562c4b210e7c380219282d7684370cca1f0e8349dffa
 
 ## 发布门禁
 
-发布研究由独立 subagent 完成，参考 MolecularNodes 草稿流程、ChemBlender 精确标签/artifact 核验与 BlenderKit 阶段交接，见[研究与来源](../../../docs/research/github-release-workflow.md)。默认分支手动发布，输入 `tag`、`candidate_run_id`、`dry_run`；默认仅验证。公开附件排除 P02。artifact 过期、标签/提交/版本/摘要不一致、报告或许可证据缺失均停止；重复附件核对原摘要，不覆盖公开内容。
+发布研究由独立 subagent 完成，参考 MolecularNodes 草稿流程、ChemBlender 精确标签/artifact 核验与 BlenderKit 阶段交接，见研究与来源（仅本机：`docs/research/engineering/github-release-workflow.md`）。默认分支手动发布，输入 `tag`、`candidate_run_id`、`dry_run`；默认仅验证。公开附件排除 P02。artifact 过期、标签/提交/版本/摘要不一致、报告或许可证据缺失均停止；重复附件核对原摘要，不覆盖公开内容。
 
 维护者完成组件许可复核和独立短 SOP 试装后，明确批准并在 GitHub UI 将草稿公开为 prerelease。首次 Alpha 的门禁与正式 `v1.0.0` 完整验收分别维护。

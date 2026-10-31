@@ -43,4 +43,4 @@ npm run preview
 
 发布后的网页版本以精确 main 提交的成功 Pages job 和线上检查为准。插件候选工作流、安装包发布和独立科研验收各有自己的结果。
 
-方案依据见 [网站研究](../docs/research/website-github-pages.md)。网站源码沿用仓库 GPL-3.0-or-later；公开科学样本的 CC BY 4.0 及第三方引用保留在样本许可和 NOTICE 中。
+方案依据见 网站研究（仅本机：`docs/research/engineering/website-github-pages.md`）。网站源码沿用仓库 GPL-3.0-or-later；公开科学样本的 CC BY 4.0 及第三方引用保留在样本许可和 NOTICE 中。

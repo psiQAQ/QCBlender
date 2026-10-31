@@ -28,6 +28,5 @@ GBasis wheel 内保留 Python 源码与原始许可文本；SciPy 二进制及�
 构建工具 uv、build、setuptools 只用于开发。
 `qcblender/radii.py` 的范德华半径表提取自 MolecularNodes contributors 的 `molecularnodes/assets/data.py`，固定 commit `5ad56c9cf33c4f82ceb3ca507d26d0cab6f7203c`，GPL-3.0-or-later；修改为从皮米转换至埃的数值表。原始文件和许可证保留于 MolecularNodes 子模块；插件无 MolecularNodes 运行时依赖。
 
-`qcblender/color_presets.py` 的 Viridis、Cividis 各 13 个 RGBA 色阶、位置与插值方式提取自 MolecularNodes contributors 的 `molecularnodes/nodes/geometry/color_matplotlib.py`，固定 commit `2eb05987d0fa60678ea2d793c95fe4bc886270af`，GPL-3.0-or-later。两组冻结数据在本批参考提交 `f88961b28828dfb32697748b575298dec20af3af` 中相同；保留完整数值并改为 QCBlender 的静态预设表。QC_DEFAULT 为本项目既有红白蓝色带。原始来源与采用边界见 `docs/research/upstream-20261011-molecularnodes.md`；运行及构建均不增加 MolecularNodes、matplotlib 或 nodebpy 依赖。
-2026-10-26 已核对两份锁所选的 11 个 wheel 的身份和原始许可材料，见
-`docs/research/windows-preview-license-review-20261026.md`；最终发布门禁还须核对实际 CI 候选中的相同字节。
+`qcblender/color_presets.py` 的 Viridis、Cividis 各 13 个 RGBA 色阶、位置与插值方式提取自 MolecularNodes contributors 的 `molecularnodes/nodes/geometry/color_matplotlib.py`，固定 commit `2eb05987d0fa60678ea2d793c95fe4bc886270af`，GPL-3.0-or-later。两组冻结数据在本批参考提交 `f88961b28828dfb32697748b575298dec20af3af` 中相同；保留完整数值并改为 QCBlender 的静态预设表。QC_DEFAULT 为本项目既有红白蓝色带。本机采用记录位于 `docs/research/software/molecularnodes/upstream-20261011-molecularnodes.md`；运行及构建均不增加 MolecularNodes、matplotlib 或 nodebpy 依赖。
+2026-10-26 已核对两份锁所选的 11 个 wheel 的身份和原始许可材料；记录保存在本机 `docs/research/engineering/windows-preview-license-review-20261026.md`。最终发布门禁还须核对实际 CI 候选中的相同字节。
