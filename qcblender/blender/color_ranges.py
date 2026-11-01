@@ -128,7 +128,12 @@ class QCBLENDER_OT_zero_color_center(bpy.types.Operator):
         return context.object is not None and bool(context.object.get('qc_color_source'))
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self)
+        return context.window_manager.invoke_props_dialog(self, width=560)
+
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        layout.use_property_split = False
+        layout.prop(self, 'auto_upgrade_copy')
 
     def execute(self, context):
         try:
@@ -179,7 +184,13 @@ class QCBLENDER_OT_free_color_center(bpy.types.Operator):
             self.center = mid if low < mid < high else (low + high) / 2
         except (ValueError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error)); return {'CANCELLED'}
-        return context.window_manager.invoke_props_dialog(self)
+        return context.window_manager.invoke_props_dialog(self, width=560)
+
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        layout.use_property_split = False
+        layout.prop(self, 'center')
+        layout.prop(self, 'auto_upgrade_copy')
 
     def execute(self, context):
         try:
