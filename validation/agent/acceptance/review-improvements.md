@@ -1,0 +1,32 @@
+# 审阅建议改进与本地候选
+
+更新：2026-11-01。实施范围为四份审阅报告中的现有功能 P0/P1、文档、图文教程和视频；五类 P2 科学能力只完成评估登记，见[任务规格](../../../.scratch/review-improvements-20261101/spec.md)。
+
+## 当前候选
+
+本地候选 5 位于 `outputs/candidates/review-improvements-20261101/5/qcblender-0.1.0.zip`，51,110,235 字节，SHA-256 `4d5a1b407e56111153ccf472ed99445d64e7180a09e377e26c05132e4b2f1c15`，产品源码为 `76e244d1f9df16a34c31fbd60f20b7dd8f39007e`。后续文档和截图提交未改变产品源码。本批只使用隔离安装，公开 Alpha 和日常 Blender 安装保持各自原身份。
+
+原始证据已按相对目录保全到本机 `validation/agent/reports/2026-11-01/review-improvements/`，下表路径均相对此目录。`preservation/copy-mapping.json` 记录原路径、现路径和逐文件 SHA-256；原始收据中的历史路径及候选身份保持不变。
+
+| 检查类型 | 状态与实际范围 | 证据 |
+| --- | --- | --- |
+| 定向测试 | **Passed**：轨道参数与资源重试、范围、结果显示、翻译、绘图、FMO 输入来源及外观/媒体逻辑 | `runs/qualification/`、`runs/display/`、`runs/i18n/`、`runs/runtime-followup/`、`subtasks/` |
+| 实际 Blender 与渲染 | **Passed**：同会话着色/恢复/再着色、材质复用、源数组不变、旧节点升级、零锚定/自由中心、标签失败回滚、相机隔离；着色首尾渲染 RGB 相同 | `runs/runtime/report.json`、`runs/legacy/report.json`、`runs/render-colors/visual-check.json` |
+| 完整候选与隔离安装 | **Passed**：最终候选 5 完整构建与安装；候选 3 的科学数组和布局回归保留原身份，后续改动只涉及对话框宽度和面板重绘 | `runs/build-refresh/candidate.json`、`runs/candidate5/isolated-install.json`、`runs/candidate3/smoke/report.json` |
+| GUI 实际操作及观察 | **Passed（所列入口）**：着色恢复、源 MO4 参数交接、能级默认轴、FMO 编辑路径反馈、ALIE `1e-08`、标签选项、窄栏 Bader 信息、振动越框提示、关键帧和峰棒选项；最终候选 ZERO/FREE 切换立即刷新 | `runs/candidate/gui/`、`runs/candidate2/gui/`、`runs/candidate3/gui/`、`runs/candidate5/gui/` |
+| 保存与新进程冷读 | **Passed**：候选 3 核对科学数组及图例/材质；候选 5 核对本批媒体工程的 5 个 QC 对象、Raman 与 IRC 显示副本绑定 | `runs/candidate3/smoke/cold-read.json`、`runs/candidate5/cold-read.json` |
+| 图文教程与材料包 | **Passed**：主 SOP 与 16 专题共 126 步，10 张本轮截图；包内 493 个成员逐项核对源字节、CRC、引用与所需图片 | `runs/tutorial/captures.json`、`runs/tutorial-bundle-final.json` |
+| 网站离线构建 | **Passed**：24 页、97 张教程图片、273 个许可样本成员；类型检查、2599 个内部链接/资源和 399 个公开文件摘要核对；复用既有依赖，无安装 | `runs/website/offline/build-receipt.json` |
+
+## 交付物与限制
+
+- 当前图文教程：`validation/human/`；本地教程包为 `outputs/tutorial/review-improvements/qcblender-tutorial-0.1.0.zip`，62,835,793 字节，SHA-256 `819413890fcb87726390de0203250b527e37237099e4c3ea264204e877b7d0d2`，来源提交 `131faa405aff1819651eef96b4f07ddde37cf7b0`。后续仅改 Agent 记录，不改包内教程与样本。
+- 离线网站：`outputs/website/review-improvements/`，来源提交 `131faa4`。这份静态产物绑定当时文档；之后的验收记录更新不会自动进入它。
+- 本批自包含媒体工程：`.local/tutorial-video/_shared/projects/review-media-capture.blend` 及同名 `.qcdata`；来源与冷读见上述候选 5 记录。其他必要科学输入继续沿用原权威目录。
+- 视频继续在 `.local/tutorial-video/` 固定目录修订；当前身份和验收状态由其 `delivery.json` 与[阶段 04](../../../.scratch/review-improvements-20261101/issues/04-video.md)维护。视频尚在构建/画面审阅阶段，不将图文教程完成视作视频完成。
+
+**Failed／已处理或保留限制**：GUI 验收中发现 FMO 反馈未刷新、ALIE 数值/标题和标签控件截断、ZERO/FREE 切换后面板未刷新，均已修复并复验。早期 GUI 环境与工程权限差异、首次普通保存的外部绑定失败保留原记录；改为可读输入和自包含保存后冷读通过，未更改 ACL。Blender `VFont → Node` 依赖图警告仍存在，字体替换未消除它，已撤去无效替换；实际图例输出通过不等于日志零警告。
+
+**Failed／外部服务**：网站在线核验先遇沙箱权限限制，获准重试后 GitHub 附件读取超时。保留 `runs/website/build-receipt.json` 和 `runs/website/online-retry/build-receipt.json`，本地离线构建通过不代替真实 Release 附件核验。
+
+**Not Run**：浏览器中文搜索与网站交互、部署、公开发布、日常安装、独立人工与科研验收。视频连续观看和实际试听另行记录，静态抽帧、字幕及波形检查不能替代它们。没有新增依赖或重新计算未变化的科学输入。

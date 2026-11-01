@@ -1,7 +1,7 @@
 # SOP、截图、候选与教程包
 
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: 02
 
 ## Goal
@@ -14,4 +14,4 @@ Blocked by: 02
 
 ## Answer
 
-阶段 02 已完成；继续教程闭环、截图及材料构建。
+已完成 126 步教程同步、10 张真实截图、493 成员教程包、候选 5 构建/隔离安装/GUI/必要冷读及离线网站构建。完整身份、Passed 范围及在线失败见[本轮验收](../../../validation/agent/acceptance/review-improvements.md)。浏览器中文搜索与交互、实际 Release 附件核验、发布及独立科研验收未执行；视频由阶段 04 继续。

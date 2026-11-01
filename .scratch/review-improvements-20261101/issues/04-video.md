@@ -1,7 +1,7 @@
 # 17 部视频增量修订与交付
 
 Triage: ready-for-agent
-Status: pending
+Status: claimed
 Blocked by: 03
 
 ## Goal
@@ -14,4 +14,4 @@ Blocked by: 03
 
 ## Answer
 
-待阶段 03。
+阶段 03 已完成。17 部固定工程已更新讲稿与说明卡，新增 18 个带来源的独立观察镜头；受影响 TTS 已生成并绑定。专题 03 的候选已通过解码、字幕和波形检查，其余候选批量构建与编码画面审阅进行中，尚未覆盖固定成片。连续观看、实际试听及独立科研验收保持 Not Run。
