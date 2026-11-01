@@ -14,4 +14,10 @@ Blocked by: 03
 
 ## Answer
 
-阶段 03 已完成。17 部固定工程已更新讲稿与说明卡，新增 18 个带来源的独立观察镜头；受影响 TTS 已生成并绑定。专题 03 的候选已通过解码、字幕和波形检查，其余候选批量构建与编码画面审阅进行中，尚未覆盖固定成片。连续观看、实际试听及独立科研验收保持 Not Run。
+技术修订与交付已完成：17 部固定候选共 2007 镜头、474 组讲解，合计 6872.58425 秒。当前 MP4/SRT、分镜、字幕与逐片证据由 `.local/tutorial-video/delivery.json` 绑定；`_shared/records/review-promotion.json` 记录全部替换结果。
+
+- Passed（实际编码与静态/抽帧审阅）：完整解码、每条字幕绑定、全部有声镜头波形、严格步骤覆盖及受影响编码画面。两段有前文说明的观察静音保留。
+- Passed（GUI 与内容修订）：补齐源轨道 4 按钮交接、同会话恢复/再次着色、质量参数、标签、光谱和 FMO 等受影响画面；修正字幕遮挡、结果时序、制作措辞和错误弹窗截图。旧失败、未演示范围及来源保持原身份。
+- Passed（交付与清理）：固定目录当前入口与索引更新；仅清理无当前引用的 `current/build` 编码缓存 9593 文件、2976387515 字节，零失败。科学输入、完整工程、当前素材和画面审阅证据保留，收据为 `_shared/records/review-render-cache-cleanup.json`。
+- Not Run：连续观看、实际试听（宿主无法接收音频）、节奏、独立完整观看与科研接受。技术检查不能代替这些验收，视频仍为待人工接受候选。
+- 本地改动已分阶段提交并快进合入 main，未 push、发布、安装依赖或改变日常 Blender。三个子任务已归档；集成工作树部分历史 `.qcdata/datasets` 目录返回 Permission denied，`finish --apply` 未完成全量保全，因此保留工作树与分支，不改 ACL 或强制删除。具体阻塞见 `validation/agent/reports/2026-11-01/review-improvements/archive/integration-blocker.json`。Status 保持 claimed，仅集成工作树归档清理尚未完成。
