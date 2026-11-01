@@ -61,7 +61,7 @@
 
 P03 的 HOMO 为源轨道 **10**，LUMO 为 **11**，限制性占据数分别为 **2** 和 **0**。原生日志打印能量约为 `-0.468756 hartree` 和 `+0.193431 hartree`。由正 LUMO 能得到的负 A 只是本近似的结果，不能据此替代真实电子附着或阴离子稳定性计算。
 
-1. 在 **结果表（Result）** 切到全局表 **Frozen-frontier global reactivity**，勾选 **来源、参数与质量（Source, parameters and quality）**。
+1. 在 **结果表（Result）** 切到全局表 **Frozen-frontier global reactivity**；需要展开来源及适用性说明时，勾选 **来源、参数与质量（Source, parameters and quality）**。
 2. 逐行读取 **Metric、Orbital approximation、Unit、Formula**，核对 I、A、μ、χ、η、ω 使用 `hartree`，S 使用 `hartree^-1`；硬度约定为 `eta=I-A`，没有额外的 1/2 因子。软度不配能量单位。
 
 <a id="step-03"></a>
@@ -71,11 +71,11 @@ P03 的 HOMO 为源轨道 **10**，LUMO 为 **11**，限制性占据数分别为
 
 1. 在 **结果表（Result）** 中选择原子级表 **Frozen-frontier atom descriptors**，不要停留在全局指标表。
 2. 将数值列设为 **f- = HOMO composition**、**f+ = LUMO composition**、**f0** 或 **Delta f = f+ - f-**，按[统一结果与 CSV/SVG](../SOP.md#scientific-results)排序、定位、固定标记或按值着色，比较 6 个源原子。
-3. 将数值列设为 **Delta f = f+ - f-** 并点击 **原子着色（Color atoms）**，选择 **零点锚定（Zero anchored）**，核对色域及无量纲单位；固定一个反应位点，勾选 **来源、参数与质量（Source, parameters and quality）**。截图保存至 `human/screenshots/P03-fmo-reactivity.png`。
+3. 将数值列设为 **Delta f = f+ - f-** 并点击 **原子着色（Color atoms）**，选择 **零点锚定（Zero anchored）**，核对色域及无量纲单位。需要持续标注反应位点或展开来源说明时，可使用 **固定显示（Pin）** 或 **来源、参数与质量（Source, parameters and quality）**。截图保存至 `human/screenshots/P03-fmo-reactivity.png`。
 
 ![P03 的冻结前线轨道近似、适用性说明及局部原子指标](../screenshots/P03-fmo-reactivity.png)
 
-4. 点击 **元素配色（Element colors）** 后，再按同一列着色验证可在当前会话切换；按[共同保存方法](../SOP.md#save)保存为 `work/human/ester-adoption/P03/fmo.blend`，重开后核对全局与原子级表。
+4. 按[共同保存方法](../SOP.md#save)保存自包含工程；本片使用 **P03-electronic-portable.blend**。重开后刷新科学结果并查看局部指标。需要比较元素颜色时，可点击 **元素配色（Element colors）**，再按同一列着色；当前版本可在同一会话切换，具体操作见[专题 14](14-atomic-results.md#step-01)，不需要以重开工程恢复着色功能。
 
 原始百分比换成份额后参与计算，归一化状态和打印舍入继续保留；这些局部指标无量纲，不写入电荷列。若切换到新的波函数或原子顺序，重新取得对应组成与身份收据，不能沿用旧的 HOMO/LUMO 百分比。
 

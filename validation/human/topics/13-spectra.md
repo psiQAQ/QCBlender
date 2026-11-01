@@ -73,7 +73,7 @@ IR 列位于 **Vibrational modes** 表；Raman 表保留活性和两类去偏振
 
 ![P02 在 532 nm、298.15 K、高斯 FWHM 16 cm^-1 条件下的 Raman 静态 SVG](../renders/P02-raman-spectrum.svg)
 
-4. 按[共同保存方法](../SOP.md#save)保存为 `work/human/ester-adoption/spectra.blend`；重开后核对 P02 来源与三条模式，再导出相同参数的峰表比较。
+4. 按[共同保存方法](../SOP.md#save)保存自包含工程，保留同名 `.qcdata/`；本片使用 **P02-spectra-portable.blend**。需要进一步核对恢复结果时，可重开工程检查 P02 来源与三条模式，再导出相同参数的峰表比较。
 
 本轮二维输出为 CSV＋SVG，不提供二维 PNG。三维振动的 PNG 序列与 MP4 见[专题 12 的动画输出](12-gaussian-log.md#vibration-output)。保存和缺失来源处理分别沿用[共同保存方法](../SOP.md#save)和[工程来源恢复](../SOP.md#source-recovery)。
 

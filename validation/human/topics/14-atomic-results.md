@@ -37,7 +37,7 @@
 | `shared/data/public/analysis-v1/adch/stdout.log` | ADCH |
 
 3. 在 **结果表（Result）** 中选择 **ADCH atomic charge**。按[统一结果与 CSV/SVG](../SOP.md#scientific-results)将 **排序列（Sort by）** 和 **数值筛选 / 着色列（Numeric column / color）** 都设为 **Charge [e]**；点选一行，再用 **定位（Locate）** 或 **固定显示（Pin）** 找到对应原子。
-4. 点击 **原子着色（Color atoms）**，在弹窗核对 **色标范围模式（Color range mode）**、范围及所选列单位；按当前电荷数值着色，并对关键原子 **固定显示（Pin）**。保持结果配色截图，保存至 `human/screenshots/P03-atomic-results.png`。
+4. 点击 **原子着色（Color atoms）**，在弹窗核对 **色标范围模式（Color range mode）**、范围及所选列单位，再按当前电荷数值着色。需要持续标注关键原子时，可使用 **固定显示（Pin）**。保持结果配色截图，保存至 `human/screenshots/P03-atomic-results.png`。
 
 ![P03 的 ADCH 原子电荷表、源原子定位与按值着色](../screenshots/P03-atomic-results.png)
 
@@ -75,7 +75,7 @@
 
 5. 将轨道筛选改为 `11`，查看 LUMO 11（占据数 `0`）；或切换 **Hirshfeld fragment MO composition** 表比较两个水片段。原子贡献图以 **Source atom** 为 X、**Native normalized contribution** 为 Y；片段图以 **Fragment** 为 X、**Contribution** 为 Y，选 **柱图（Bars）** 并启用 **X 为类别（X contains categories）**。
 
-6. 按[共同保存方法](../SOP.md#save)保存为 `work/human/ester-adoption/P03/atomic-results.blend`；重开核对三类电荷、键级和轨道组成表的来源、单位与原子身份。
+6. 按[共同保存方法](../SOP.md#save)保存自包含工程；本片使用包含本页分析记录的 **P03-electronic-portable.blend**。重开后刷新科学结果，确认保全的记录仍可读取；需要核对某类分析时，再切到对应表查看来源、单位与原子身份。
 
 本页的二维图和完整筛选表统一按[统一结果与 CSV/SVG](../SOP.md#scientific-results)导出；保存与来源修复见[共同保存方法](../SOP.md#save)和[工程来源恢复](../SOP.md#source-recovery)。
 

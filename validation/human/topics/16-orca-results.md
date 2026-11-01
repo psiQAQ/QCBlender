@@ -61,9 +61,9 @@
 详细说明见[附录 A4](#appendix-step-04)。
 
 1. 点击 **导入 Gaussian / Cube / XYZ / ORCA（Import Gaussian / Cube / XYZ / ORCA）**，选择 `shared/data/public/orca-v1/orca6.1-pentane.hess`；在 **HESS 配套 OUT（可选）（HESS paired OUT (optional)）** 核对并选择同目录 `orca6.1-pentane.out`，不依赖文件名自动证明配对。
-2. 导入后将原子对象命名为 **ORCA61-pentane**，在 **科学结果（Scientific Results）** 点击 **刷新（Refresh）**，切到 **Vibrational modes**。这份真实 pentane TT、r2SCAN-3c OPT FREQ 结果有 17 个原子；排除前 6 个平移/旋转零频模式后应有 45 条振动记录，源模式 6 约为 `111.887579 cm^-1`。
-3. 在原生 IR 结果中核对六列及单位，源模式 6 的 Int 为 `0.00005399 km/mol`。选中模式后用 **预览（Preview）** 观察位移，显示尺度不改变原始频率或模式。
-4. 按[共同保存方法](../SOP.md#save)保存为 `work/human/orca-modern-hess/pentane.blend`，保留同名 `.qcdata/`；关闭再打开，核对 45 条振动记录、源模式 6、IR 单位与配对来源恢复。
+2. 导入后保持原子对象活动，在 **科学结果（Scientific Results）** 点击 **刷新（Refresh）**，切到 **Vibrational modes**。这份真实 pentane TT、r2SCAN-3c OPT FREQ 结果有 17 个原子；排除前 6 个平移/旋转零频模式后应有 45 条振动记录，源模式 6 约为 `111.887579 cm^-1`。
+3. 在原生 IR 结果中核对六列及单位，源模式 6 的 Int 为 `0.00005399 km/mol`。需要观察位移时，可选中模式并使用 **预览（Preview）**；显示尺度不改变原始频率或模式。
+4. 按[共同保存方法](../SOP.md#save)保存自包含工程，保留同名 `.qcdata/`；本片使用 **ORCA61-paired-portable.blend**。关闭再打开，刷新并核对原生 IR 的源模式 6、强度与单位仍可读取。原生 IR 表含 0–5 零频行，共 51 条记录，与 **Vibrational modes** 的 45 条振动记录区分；需要进一步核对时，再切换模式表或打开配对来源详情。
 
 
 ---
