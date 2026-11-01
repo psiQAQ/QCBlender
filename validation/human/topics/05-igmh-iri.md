@@ -16,6 +16,7 @@
   - [A3. 区分表面阈值与颜色范围](#appendix-step-03)
   - [A4. 了解 IRI 密度指数与原始单位](#appendix-step-04)
   - [A5. 了解 X/Y 列、筛选条件与 CSV 范围](#appendix-step-05)
+  - [A6. IGMH 空间积分与贡献分母](#appendix-step-06)
 
 路径均相对教程材料根目录（同时含 `human/` 和 `shared/`）。先完成[安装](../SOP.md#install)，按[准备新工程](../SOP.md#new-scene)开始；每次换对象后重新打开其对象属性。
 
@@ -121,14 +122,16 @@
 <a id="step-06"></a>
 ### 6. 读取 IGMH 空间积分与原子贡献
 
+详细说明见[附录 A6：IGMH 空间积分与贡献分母](#appendix-step-06)。
+
 1. 保持原始静态 **P03-atoms** 活动，在 **科学结果（Scientific Results） → 导入分析（Import analysis）** 选择 **IGMH 积分与贡献（IGMH integrals and contributions）**。
 2. 设置 **原生输出 / 几何 Cube（Native output / geometry Cube）** 为 `shared/data/public/analysis-v1/igmh/stdout.log`，**IGMH atmdg / 映射 Cube（IGMH atmdg / color Cube）** 为 `shared/data/public/analysis-v1/igmh/atmdg.txt`，**片段原子编号（从 1 开始；片段间用 ; 分隔）（Fragments (1-based; separate with ;)）** 为 `1,2,3;4,5,6`。
 3. 在 **结果表（Result）** 依次选择 **IGMH space integrals**、**IGMH atom contributions**、**IGMH atom-pair contributions**。核对空间积分 `delta-g = 1.661653`、`delta-g_inter = 0.074435`、`delta-g_intra = 1.587218`，单位均为 `electron/bohr`。
-4. 在原子或原子对表选择一行并定位，观察对应的一个或两个源原子；截图保存至 `human/screenshots/P03-igmh-contributions.png`。
+4. 在原子或原子对表选择一行并定位，观察对应的一个或两个源原子；勾选 **来源、参数与质量（Source, parameters and quality）**，核对片段声明与积分来源。截图保存至 `human/screenshots/P03-igmh-contributions.png`。
 
 ![IGMH 原子对贡献、原生单位及对应原子的三维定位](../screenshots/P03-igmh-contributions.png)
 
-空间积分满足 total=inter+intra。原子对 delta-g 指数和为 `0.146956 electron/bohr`；每个片段的原子指数分别加和到这一分母，原子对表也加和到这一分母，不能强迫它等于 `delta-g_inter`。百分比沿用这项专属原生定义，不在导入时重新归一化。
+空间积分与原子对贡献的定义不同，不要求其数值相等；详细分母见[附录 A6](#appendix-step-06)。
 
 按[统一结果与 CSV/SVG](../SOP.md#scientific-results)导出完整或筛选表；原子贡献柱图先筛选一个片段，以 **Atom** 为 X、**Contribution [%]** 或原始指数为 Y，选 **柱图（Bars）** 并启用类别 X。本段的原子对积分使用原生 radial=40、angular=170 网格，不能由三维等值面的外形推断积分数值。
 
@@ -197,3 +200,10 @@
 - **当前筛选（Current filter）**：导出满足当前 X、Y 条件的有效网格点，适合只分析某个数值区域。
 
 `paired_voxels.csv` 每行对应一个满足筛选条件的有效网格点，包含位置及 X、Y 两个场值，可用于绘制散点图或比较两场的数值关系。
+
+<a id="appendix-step-06"></a>
+### A6. IGMH 空间积分与贡献分母
+
+空间积分满足 total=inter+intra。原子对 delta-g 指数和为 `0.146956 electron/bohr`；每个片段的原子指数分别加和到这一分母，原子对表也加和到这一分母，不能强迫它等于 `delta-g_inter`。百分比沿用这项专属原生定义，不在导入时重新归一化。
+
+原子对指标使用原生 radial=40、angular=170 的双原子 Becke 积分；三维网格空间积分与它的定义和积分域不同，不能强行相等，也不能由等值面外形推断贡献。

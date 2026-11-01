@@ -39,6 +39,8 @@
   - [A11. 了解参数摘要、元数据与 CSV](#appendix-step-11)
   - [A12. 了解自包含工程与配套数据](#appendix-step-12)
   - [A13. 了解工程归档](#appendix-step-15)
+  - [A14. 结果快照、颜色与引用范围](#appendix-scientific-results)
+  - [A15. 来源健康检查与身份恢复](#appendix-source-recovery)
 
 ---
 
@@ -46,8 +48,8 @@
 ### 说明与前置要求
 
 - **适用范围**：Windows x64、Blender 5.1.1。基础主线保留 QCBlender 0.1.0 的操作；专题 13–16 及本轮增补步骤需要本次本地候选，已发布旧包不包含这些新增功能。
-- **本地候选**：本轮为 2026-10-31 候选 10，使用随交付说明提供的 `qcblender-0.1.0.zip`，并在已准备的隔离 Blender 配置中操作。当前候选尚未发布，未替换日常安装；公开 Release 与网站仓库仍提供各自已发布版本。
-- **旧视频**：既有视频保留各自录制版本的适用范围，不覆盖本次候选新增功能。入口有差异时以本版图文步骤为准；本轮不重制视频。
+- **本地候选**：本轮为 2026-11-01 候选 3（构建源码 `edd2747fbc91f442ebaf2d4898f9095e45aa2c1f`），使用随交付说明提供的 `qcblender-0.1.0.zip`，并在已准备的隔离 Blender 配置中操作。当前候选尚未发布，未替换日常安装；公开 Release 与网站仓库仍提供各自已发布版本。
+- **旧视频**：既有视频保留各自录制版本的适用范围，不覆盖本次候选新增功能。入口有差异时以本版图文步骤为准；本轮视频更新的实际完成范围以交付清单为准；图文、截图及视频各自保留对应候选身份。
 - **界面双语标注**：文中以“中文名称（English name）”形式注明，便于对照中英文界面。内部科学字段（如 `coordinate_unit`、`electron/bohr^3`、`qc_*`）均保持原样，无需翻译。
 - **文件路径基准**：所有相对路径均相对于**教程根目录**（即同时包含 `human/` 和 `shared/` 的文件夹）。QCBlender 已内置计算库，无需配置外部 Python 环境或安装 Gaussian、Multiwfn。
 - **截图与产物说明**：
@@ -240,17 +242,19 @@
 <a id="scientific-results"></a>
 ## 统一结果与 CSV/SVG
 
+详细说明见[附录 A14：结果快照、颜色与引用范围](#appendix-scientific-results)。
+
 > 结果表保留来源记录、方法和单位；排序、筛选、选中与固定显示不修改源数据。表中的原子、轨道和模式号沿用各自源编号，不用当前页的行位置替代。
 
-1. 选中需要查看的 QC 对象，展开 **N 侧栏 → QCBlender → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。主线可选 **P01-atoms → Molecular orbitals**；其它专题选择其指定结果表。
+1. 选中需要查看的 QC 对象，展开 **N 侧栏 → QCBlender → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。主线可选 **P01-atoms** 的 **分子轨道（Molecular orbitals）** 表；其它专题选择其指定结果表。
 2. 在 **结果表（Result）** 选择表，按需要设置 **查找文字（Find text）**、**排序列（Sort by）** 和 **降序（Descending）**。数值筛选先选 **数值筛选 / 着色列（Numeric column / color）**，再开启需要的最小值或最大值；按当前列的真实单位填写范围。
 3. 查看“符合条件 / 原始记录”总数；**页码（Page）** 只改变当前显示的行。点击一行，在 **选中记录完整值（Selected source row）** 阅读该行各列；展开 **来源、参数与质量（Source, parameters and quality）** 核对来源和适用条件。
-4. 有可信空间关联的行可点击 **定位（Locate）** 或 **固定显示（Pin）**；有轨道关联的行可用 **Orbital** 打开相应轨道生成参数。原子着色须先把筛选限定为一原子一数值，再点 **原子着色（Color atoms）**；用 **元素配色（Element colors）** 恢复。没有关联的汇总数值只作表格读取，不猜测三维位置。
+4. 有可信空间关联的行可点击 **定位（Locate）** 或 **固定显示（Pin）**；有轨道关联的行可点击 **轨道（Orbital）**，当前选中行的源自旋和轨道编号会传入生成参数；确认前仍核对 **自旋（Spin）** 与 **轨道编号（Orbital number）**，例如主线 Alpha MO9。原子着色须先把筛选限定为一原子一数值，再点 **原子着色（Color atoms）**；用 **元素配色（Element colors）** 恢复后，可在同一会话重新选择结果列并再次着色，无需重开工程。着色对话框的 **色标范围模式（Color range mode）** 可选 **零点锚定（Zero anchored）** 或 **自由中心（Free center）**；核对所选列单位、上下限和图例。没有关联的汇总数值只作表格读取，不猜测三维位置。
 5. 点击 **导出科学 CSV / SVG（Export Scientific CSV / SVG）**，选择 **筛选后的结果表（Filtered table）** 和输出目录，例如 `work/human/ester-adoption/exports/`。需要全表时先清空文字和数值筛选；导出包含所有符合条件的行，不限当前页。
 6. 需要静态图时开启 **同时导出 SVG（Also export SVG）**，选择本专题指定的 X、Y 列及 **折线 / 柱图 / 能级（Line / Bars / Levels）**。原子或片段类别图启用 **X 为类别（X contains categories）**；纵轴保留实际物理量与单位，不把百分比改称电子数。
 7. 在新建的 `qc-results-…/` 子目录中查看 `table.csv`、`metadata.json`；启用绘图时另有 `plot.svg`。缺值在 CSV 中为空，并保留缺失原因；`metadata.json` 保存来源、方法、筛选条件和导出范围。
 
-IR/Raman、轨道能级、IRC 能量、Mayer 路径和空间取样曲线在同一导出对话框选择相应类型，各自参数见专题。光谱另含 `peaks.csv`、`curve.csv`；其它曲线含 `curve.csv`。本轮二维输出为 **CSV＋SVG**；三维 PNG、振动 PNG 序列和 MP4 见[主线出图](#render)及[振动输出专题](topics/12-gaussian-log.md#vibration-output)。
+分子轨道能级图优先将 **导出（Export）** 设为 **轨道能级（Orbital energy levels）**；通用表格的 **能级（Levels）** 使用所选 X/Y 列，仍须核对单位和列身份。**轨道标签（Orbital labels）** 可选全部轨道或 HOMO/LUMO 及两侧相邻轨道；需要时启用 **限制 SVG 能量窗口（Limit SVG energy window）**，上下限按纵轴能量单位填写。IR/Raman、IRC 能量、Mayer 路径和空间取样曲线也在同一对话框选择专用类型，各自参数见专题。光谱另含 `peaks.csv`、`curve.csv`；其它曲线含 `curve.csv`。本轮二维输出为 **CSV＋SVG**；三维 PNG、振动 PNG 序列和 MP4 见[主线出图](#render)及[振动输出专题](topics/12-gaussian-log.md#vibration-output)。
 
 需要整理工程引用时，在同一导出对话框选择 **工程文献核对单 / BibTeX / RIS**。它汇总当前场景中全部绑定来源；先阅读 `citations-checklist.json` 或 `.txt`，再使用 `references.bib`、`references.ris`。默认书目只包含已核对（verified）的条目，候选与未映射项继续留在核对单中，不表示所有方法文献已经齐全。
 
@@ -306,6 +310,8 @@ IR/Raman、轨道能级、IRC 能量、Mayer 路径和空间取样曲线在同�
 <a id="source-recovery"></a>
 ## 工程来源恢复
 
+详细说明见[附录 A15：来源健康检查与身份恢复](#appendix-source-recovery)。
+
 > 可见的旧画面不证明科学来源仍完整。恢复时保持原数据身份；同名文件或相似构型不能代替原来的数据集。
 
 1. 打开工程后，如果科学记录或场显示不可用，展开 **N 侧栏 → QCBlender → 工程来源恢复（Project Source Recovery）**，点击 **检查工程来源（Check Project Sources）**。
@@ -331,7 +337,7 @@ IR/Raman、轨道能级、IRC 能量、Mayer 路径和空间取样曲线在同�
 
 | 研究需求 | 对应专题文档 |
 | --- | --- |
-| 球棍模型、显示层控制、测量标注与多帧 XYZ 离散浏览 | [01. 分子结构与 XYZ 帧浏览](topics/01-molecule-xyz.md) |
+| 球棍模型、显示层控制、测量标注与多帧 XYZ 原始帧播放与显示叠合 | [01. 分子结构与 XYZ 帧浏览](topics/01-molecule-xyz.md) |
 | Cube 标量场导入、物理量声明、多场叠加与跨场映射 | [02. Cube 空间场管理](topics/02-cube.md) |
 | 电子密度曲面按静电势（ESP）着色、图例色条、电荷与偶极 | [03. 电子密度与静电势分析](topics/03-density-esp.md) |
 | 空间剖面切片、等值线轮廓、空间点探针与 CSV 数据提取 | [04. 空间观测工具与剖面导出](topics/04-spatial-tools.md) |
@@ -530,3 +536,15 @@ N 侧栏依次包含下列五区；**当前 QC 对象（Current QC Object）** �
 ### A13. 了解工程归档
 
 > 归档把已保存的工程及配套数据打包成一个 ZIP 压缩文件，便于备份或传递。
+
+<a id="appendix-scientific-results"></a>
+### A14. 结果快照、颜色与引用范围
+
+结果表把来源、方法、单位、缺值和源行作为同一记录保留；分页只控制界面，导出采用全部筛选匹配行。选中行的轨道入口沿用源自旋与编号，仍需核对实际生成参数。原子着色要求一原子一数值，色域与色带只改变呈现；零点锚定保持物理零点，自由中心用于其它范围，缺值不当作零。
+
+通用表格适合按指定列作图；专用轨道能级、光谱和路径类型保留各自物理身份。光谱峰棒标示原始峰，展宽曲线有自己的纵轴量纲；不能把两者峰高直接比较。引用核对单依据实际来源与调用证据，verified 表示使用映射及书目已有依据，不代表科研结论、引用完整性或独立人工验收通过。
+
+<a id="appendix-source-recovery"></a>
+### A15. 来源健康检查与身份恢复
+
+工程按数据身份分组检查元数据、数组、保存的证据和显示缓存。重新定位只接受匹配的完整数据集，不用相似几何或同名文件替换；显示缓存可由原数组重建，原科学数组或证据缺失则需要从原备份恢复。保留 `.blend` 与 `.qcdata/` 的相对关系，修复后再检查、保存与重开。

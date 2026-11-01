@@ -35,7 +35,7 @@
 
 详细说明见[附录 A1：了解本例计算条件与 π 轨道来源](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**。
 2. 选择文件 `shared/data/public/scientific-displays/benzene-aicd-v1/all/all.fchk`。
 3. 导入 12 原子静态苯分子，保持其原始朝向（Standard orientation）。
 

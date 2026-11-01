@@ -32,6 +32,9 @@
   - [A7. 了解三组显示参数的复制范围](#appendix-step-08)
   - [A8. 了解数据源关联与构型容差](#appendix-step-09)
   - [A9. 了解 XYZ 帧与来源行](#appendix-step-10)
+  - [A10. XYZ 原始帧播放边界](#appendix-step-12)
+  - [A11. 显示叠合与科学关联的区别](#appendix-step-13)
+  - [A12. 标签一次整理与投影边界](#appendix-step-14)
 
 路径均相对教程材料根目录（同时含 `human/` 和 `shared/`）。先完成[安装](../SOP.md#install)，按[准备新工程](../SOP.md#new-scene)开始；每次换对象后重新打开其对象属性。
 
@@ -270,9 +273,11 @@
 <a id="step-12"></a>
 ### 12. 播放原始 XYZ 帧
 
+详细说明见[附录 A10：XYZ 原始帧播放边界](#appendix-step-12)。
+
 > 显示帧率决定每秒浏览多少原始帧；XYZ 的帧序不自动表示真实时间。本功能不插入新构型，也不对坐标插值。
 
-1. 保持步骤 10–11 的 **P06-frames** 活动，在对象属性的 **XYZ Frames → XYZ 原始帧播放（Original XYZ Playback）** 点击 **播放 XYZ 原始帧（Play Original XYZ Frames）**。
+1. 保持步骤 10–11 的 **P06-frames** 活动，在对象属性的 **XYZ 帧（XYZ Frames） → XYZ 原始帧播放（Original XYZ Playback）** 点击 **播放 XYZ 原始帧（Play Original XYZ Frames）**。
 2. 设置 **显示帧率（Display frames per second） = 2**，勾选 **循环原始帧（Loop original frames）** 后开始播放，观察原始第 1/2/3 帧循环及对应二面角。
 3. 点击 **停止 XYZ 播放（Stop XYZ Playback）** 或按 `Esc` 停止。核对当前源帧号保留、状态为 `stopped`。截图保存至 `human/screenshots/P06-xyz-playback.png`。
 
@@ -283,11 +288,13 @@
 <a id="step-13"></a>
 ### 13. 只为显示叠合两个构型
 
+详细说明见[附录 A11：显示叠合与科学关联的区别](#appendix-step-13)。
+
 > RMSD 是所选对应原子叠合后位移平方平均值的平方根，单位 Å。本功能等权拟合刚体旋转和平移，不允许镜像，不由 RMSD 推断两份数据的科研性质兼容。
 
 1. 停止播放并隐藏多帧对象，重新显示本页的 **P06-single** 与 **P03-atoms**。多选两对象，以 **P03-atoms** 为活动对象。
 2. 在对象属性的 **构型显示比较（Display Comparison）** 点击 **将所选视图叠合到活动视图（Align Selected Display to Active）**。
-3. 两份材料同原子顺序，保留 **Atom pairs (reference:moving, 1-based)** 为空后确认。也可显式填入 `1:1,2:2,3:3,4:4,5:5,6:6`；每项前者是活动参考对象的源原子号，后者是被移动对象的源原子号。
+3. 两份材料同原子顺序，保留 **原子对应（参考:待叠合；编号从 1 开始）（Atom pairs (reference:moving, 1-based)）** 为空后确认。也可显式填入 `1:1,2:2,3:3,4:4,5:5,6:6`；每项前者是活动参考对象的源原子号，后者是被移动对象的源原子号。
 4. 查看报告中的 Å 单位 RMSD；同源构型应接近 0，源坐标仍保留。选中被移动对象，点击 **恢复显示变换（Restore Display Transform）** 恢复叠合前位置。
 
 这项操作只设置显示变换，不建立或替换步骤 9 的科学来源关联。显式子集拟合时 RMSD 只对输入的原子对计算；线性或单中心构型不能确定唯一空间旋转，更不能据此授权轨道或矢量变换。固定关键帧同屏见[专题 07](07-irc-mayer.md#keyframe-comparison)。
@@ -295,9 +302,11 @@
 <a id="step-14"></a>
 ### 14. 整理当前相机下的标签
 
+详细说明见[附录 A12：标签一次整理与投影边界](#appendix-step-14)。
+
 1. 选中 **P03-atoms**，按[步骤 5](#step-05)创建两条测量标注，已有时直接复用。按[主线出图](../SOP.md#render)设置活动场景相机，并进入相机视图。
-2. 在 **N 侧栏 → 外观与标签（Appearance and Labels）** 点击 **按当前视角整理标签一次（Arrange Labels for Current View Once）**，选择 **Projection = 场景相机（Scene camera）**，保留 **Gap (pixels) = 8**，确认后观察标签与引线。需要整理自由视口时改选 **当前视口（Current viewport）**，并从目标三维视口调用。
-3. 选中需要微调的标注，沿用本页标注编辑中的 **Offset** 调整位置。截图保存至 `human/screenshots/P03-label-layout-once.png`。
+2. 在 **N 侧栏 → 外观与标签（Appearance and Labels）** 点击 **按当前视角整理标签一次（Arrange Labels for Current View Once）**，选择 **投影方式（Projection） = 场景相机（Scene camera）**，保留 **标签间距（像素）（Gap (pixels)） = 8** 和 **最大位移（像素）（Maximum shift (pixels)）** 的默认值；需要朝向当前画面时启用 **排列前将标签朝向当前投影（Face labels to current projection before layout）**，确认后观察标签与引线。需要整理自由视口时改选 **当前视口（Current viewport）**，并从目标三维视口调用。
+3. 选中需要微调的标注，沿用本页标注编辑中的 **偏移（Offset）** 调整位置。截图保存至 `human/screenshots/P03-label-layout-once.png`。
 
 ![当前场景相机下的一次标签避让、引线及可继续编辑的位置](../screenshots/P03-label-layout-once.png)
 
@@ -438,3 +447,18 @@
 ### A9. 了解 XYZ 帧与来源行
 
 > XYZ 帧是同一原子顺序的一组坐标，下一步（Next）/上一步（Previous）逐帧切换；来源行（Source lines）标示该帧在原文件中的行区间。帧序本身不提供物理时间。本例只抽取三个代表构型练习 XYZ 切帧，完整53步原生路径及电子能量请看 [IRC专题](07-irc-mayer.md#step-01)；XYZ 不包含这些波函数和能量。
+
+<a id="appendix-step-12"></a>
+### A10. XYZ 原始帧播放边界
+
+播放只依次显示已有坐标，不插值、不增加物理时间，也不会重算波函数。显示帧率与源帧号分别保留；保存、重开或按 Esc 会停止，当前帧仍可继续检查。多帧 XYZ 不是静态科学参考，不能把当前画面当作该帧已取得电荷、轨道或模式。
+
+<a id="appendix-step-13"></a>
+### A11. 显示叠合与科学关联的区别
+
+按明确原子对应进行等权、无镜像的刚体 Kabsch 拟合，RMSD 的单位为 Å；子集拟合只评价输入原子对。操作仅改变显示变换，不修改源构型，也不生成科学数据关联。需要比较物理量时仍按各自来源和原生成坐标核对。恢复显示变换会回到本次叠合前的位置。
+
+<a id="appendix-step-14"></a>
+### A12. 标签一次整理与投影边界
+
+整理使用当前视口或场景相机投影下的标签矩形、像素间距与最大位移，保留原子锚点和可编辑偏移。朝向投影选项默认开启；先确认标签可见且在画框内，再整理。相机后方、越框或无法在位移范围内消除重叠时会明确失败并恢复原标签状态；换视角后需再次执行。

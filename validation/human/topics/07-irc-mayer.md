@@ -20,6 +20,8 @@
   - [A4. 了解 Mayer 键级与分析来源](#appendix-step-04)
   - [A5. 了解原子对筛选与 IRC/Mayer 导出](#appendix-step-05)
   - [A6. 了解色域、来源与失败处理](#appendix-step-06)
+  - [A7. 关键帧只读显示契约](#appendix-step-07)
+  - [A8. IRC 与 Mayer 静态科学图](#appendix-step-08)
 
 路径均相对教程材料根目录（同时含 `human/` 和 `shared/`）。先完成[安装](../SOP.md#install)，按[准备新工程](../SOP.md#new-scene)开始；每次换对象后重新打开其对象属性。
 
@@ -133,8 +135,10 @@ Mayer 连线来自导入的原子对及键级，距离推断的普通连线不�
 <a id="step-07"></a>
 ### 7. 并列显示第 1、27、53 步
 
+详细说明见[附录 A7：关键帧只读显示契约](#appendix-step-07)。
+
 1. 选中原始 **IRC path** 原子视图，打开对象属性中的 **构型显示比较（Display Comparison） → 创建关键帧显示副本（Create Keyframe Display Copies）**。
-2. 将 **原始帧号（从 1 开始，逗号分隔）（Source frames (1-based, comma separated)）** 设为 `1,27,53`；先关闭 **刚体叠合到首个选定帧（Rigidly fit to first chosen frame）** 和 **叠加显示（Overlay instead of side by side）**，**Spacing = 0** 使用自动间距。
+2. 先核对弹窗中的源帧数、最低/最高可用能量帧及默认帧号；默认通常是首/中/末帧，不自动证明中间帧是过渡态。将 **原始帧号（从 1 开始，逗号分隔）（Source frames (1-based, comma separated)）** 设为 `1,27,53`；先关闭 **刚体叠合到首个选定帧（Rigidly fit to first chosen frame）** 和 **叠加显示（Overlay instead of side by side）**，**间距（Å；0 为自动）（Spacing (angstrom, 0 = automatic)） = 0** 使用自动间距。
 3. 确认后在新 **QC Keyframes (display only)** 集合看到三个独立原子显示副本。核对各副本的源步号 1、27、53，原路径仍可单独浏览。截图保存至 `human/screenshots/P04-display-keyframes.png`。
 
 ![原生 53 帧 IRC 的负端、第 27 步过渡态与正端固定显示副本](../screenshots/P04-display-keyframes.png)
@@ -146,8 +150,10 @@ Mayer 连线来自导入的原子对及键级，距离推断的普通连线不�
 <a id="step-08"></a>
 ### 8. 导出 IRC 能量与 Mayer 路径 SVG
 
-1. 选中 **IRC path**，按[统一结果与 CSV/SVG](../SOP.md#scientific-results)选择 **Export = IRC energy**，保留 `curve.csv`、`plot.svg`、`metadata.json`。横轴是清单源步次序，纵轴为电子总能量（hartree）；本图不引入物理时间。
-2. 选中本页已导入的 IRC-Mayer 结果对象，选择 **Export = Mayer path**，按源原子对读取各条无量纲键级曲线。
+详细说明见[附录 A8：IRC 与 Mayer 静态科学图](#appendix-step-08)。
+
+1. 选中 **IRC path**，按[统一结果与 CSV/SVG](../SOP.md#scientific-results)选择 **导出（Export） = IRC 能量（IRC energy）**，保留 `curve.csv`、`plot.svg`、`metadata.json`。横轴是清单源步次序，纵轴为电子总能量（hartree）；本图不引入物理时间。
+2. 选中本页已导入的 IRC-Mayer 结果对象，选择 **导出（Export） = Mayer 路径曲线（Mayer path）**，按源原子对读取各条无量纲键级曲线。
 
 这里使用实际路径逐步结果。单一固定构型的 Mayer/Wiberg/Fuzzy 表见[专题 14](14-atomic-results.md#2-导入静态多方法键级)，不能把静态多方法值拼成路径。
 
@@ -214,3 +220,13 @@ Mayer 连线来自导入的原子对及键级，距离推断的普通连线不�
 整条路径色域由全部导入步骤的最小、最大 Mayer 键级确定，便于跨步比较。手动范围用于统一不同工程的显示尺度。两种范围都只改变颜色；键级是无量纲数值。
 
 所有步骤必须包含相同原子对集合；缺失值不会按零补齐。导入文件与 IRC 构型的步号、原子顺序必须对应，来源身份随数据保存。若提示原子对载体、源身份或节点图不一致，先撤销对内部载体或节点的改动，再切步；预检失败时不会推进到新构型。首版应在未映射其他标量颜色场的 IRC 原子视图上开启 Mayer 显示；配置 Mayer 后，如需其他标量场着色，请另建原子视图。
+
+<a id="appendix-step-07"></a>
+### A7. 关键帧只读显示契约
+
+默认帧号由可用源帧选择首、中、末项；能量极值提示只基于已有能量记录，不以默认中帧证明过渡态。每次创建得到独立集合；重复练习时隐藏旧组以免将不同组混看。副本保留来源帧身份和外观，剥离静态科学属性，不随原路径导航，也不能作为静态科学参考。刚体叠合仅改变显示位置。
+
+<a id="appendix-step-08"></a>
+### A8. IRC 与 Mayer 静态科学图
+
+IRC 图横轴是显式清单中的源步次序；电子能量单位与曲线元数据一同保留。Mayer 路径按源原子对和源步号组织，键级无量纲；缺步或缺值不能补成零。CSV 与 SVG 使用同一导出快照，不把横轴称为物理时间。

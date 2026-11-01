@@ -27,7 +27,7 @@
 
 详细说明见[附录 A1：了解 ETS-NOCV、轨道对与能量单位](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**。
 2. 选择文件 `shared/data/public/gaussian-v2/P05/complex.fchk`。
 3. 保持选中新生成的六原子（C/O/B/H/H/H）分子对象。
 4. 点击 **导入外部结果 → 能量分解 → ETS-NOCV 表（ETS-NOCV Table）**。

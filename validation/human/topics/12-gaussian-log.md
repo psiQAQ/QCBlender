@@ -25,6 +25,7 @@
   - [A5. 区分源模式与显示振幅](#appendix-step-05)
   - [A6. 理解 NBO、块编号与参考构型](#appendix-step-07)
   - [A7. 区分行位置、源轨道号与 E(2) 单位](#appendix-step-08)
+  - [A8. 显示周期、取景与媒体恢复](#appendix-step-09)
 
 路径均相对教程材料根目录（同时含 `human/` 和 `shared/`）。先完成[安装](../SOP.md#install)，按[准备新工程](../SOP.md#new-scene)开始；每次换对象后重新打开其对象属性。
 
@@ -159,14 +160,16 @@
 <a id="step-09"></a>
 ### 9. 设置一个显示周期并导出 PNG 序列或 MP4
 
+详细说明见[附录 A8：显示周期、取景与媒体恢复](#appendix-step-09)。
+
 1. 保持本页 **P02-frequency** 活动并选中源模式 3，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光。
 2. 进入 **渲染属性 → 图像与振动输出（Image and Vibration Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
-3. 点击 **导出三维图像或振动（Export 3D Image or Vibration）**，选择 **Vibration PNG sequence**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要启用透明背景、可见 QC 标注和 caption。选择尚不存在的新输出目录，如 `work/human/ester-adoption/P02/vibration-png/`。截图保存至 `human/screenshots/P02-vibration-export.png`。
+3. 点击 **导出三维图像或振动（Export 3D Image or Vibration）**，将 **输出（Output）** 设为 **振动 PNG 序列（Vibration PNG sequence）**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要设置 **透明背景（PNG）（Transparent background (PNG)）**、**包含可见 QC 标注（Include visible QC annotations）** 和 **图注（可选）（Caption (optional)）**。核对振动极值处的相机越框预检；**按振动包络调整临时相机（Fit temporary camera to vibration bounds）** 默认关闭，只有需要时才开启，导出使用相机副本并在结束后恢复原相机。在 **新建输出文件夹（New output folder）** 选择尚不存在的目录，如 `work/human/ester-adoption/P02/vibration-png/`。截图保存至 `human/screenshots/P02-vibration-export.png`。
 
 ![P02 源模式 3 的单周期范围、PNG 序列与统一输出配置](../screenshots/P02-vibration-export.png)
 
 4. 导出后查看 48 张 `frame-…png` 和 `metadata.json`；确认场景原有输出路径、格式、fps、帧范围及振动控制已恢复至导出前。第 2 步本来就在准备时间轴，因此导出后恢复的是第 2 步设好的周期状态。
-5. 需要视频时改选 **Vibration MP4**，另选新目录 `work/human/ester-adoption/P02/vibration-mp4/`，关闭透明背景后导出。MP4 使用 Blender 自带 H.264 编码，尺寸需为偶数；需要 alpha 时保留 PNG 序列。本轮不导出 GIF。
+5. 需要视频时将输出改选 **振动 MP4（Vibration MP4）**，另选新目录 `work/human/ester-adoption/P02/vibration-mp4/`，关闭透明背景后导出。MP4 使用 Blender 自带 H.264 编码，尺寸需为偶数；需要 alpha 时保留 PNG 序列。本轮不导出 GIF。
 
 > 周期帧数、显示帧率和显示振幅只控制画面，不把厘米倒数的科学频率换算成真实时间轴。虚频若用于往复位移演示，也不能因此当作稳定的物理振动。
 
@@ -221,3 +224,8 @@
 ### A7. 区分行位置、源轨道号与 E(2) 单位
 
 NBO 行控件按摘要中的记录位置浏览，轨道自身的源编号仍保留在行内；筛选或排序后不要把匹配位置当成新的源轨道号。BD 表示成键轨道，BD* 表示反键轨道，LP 表示孤对轨道。轨道能量单位为 hartree，E(2) 的相互作用能单位为 kcal/mol，不能混用。
+
+<a id="appendix-step-09"></a>
+### A8. 显示周期、取景与媒体恢复
+
+48 帧、24 fps 是一个 2 秒的显示周期，末帧不重复起始相位。它不把科学振动频率换算成可观看的真实时间。导出前预检振动极值处的原子包络；画框不足时先调整相机，或明确启用默认关闭的临时相机取景。临时相机由副本承担，结束或失败后恢复原场景相机和输出状态。PNG 可含 alpha；MP4 为 Blender 原生 H.264，像素尺寸需为偶数。导出失败保留现有部分文件，修正后使用新的输出目录。

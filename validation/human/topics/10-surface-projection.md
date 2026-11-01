@@ -29,7 +29,7 @@
 
 使用生成距离图的同源静态构型和朝向，不使用另行对齐后的坐标或动态轨迹。构型与旋转条件见[本例 NOTICE](../../shared/data/public/scientific-displays/water-dimer-vdw-v1/NOTICE.md)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**。
 2. 选择文件 `shared/data/public/scientific-displays/water-dimer-vdw-v1/reference.xyz`。
 3. 导入 6 原子静态分子，保持其原始坐标与朝向。
 

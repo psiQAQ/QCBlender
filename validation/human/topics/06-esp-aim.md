@@ -22,6 +22,8 @@
   - [A4. 了解 AIM 临界点与路径输入](#appendix-step-04)
   - [A5. 了解临界点密度与记录编号](#appendix-step-05)
   - [A6. 了解路径编号、点数与曲线显示](#appendix-step-06)
+  - [A7. ESP 全表面与区域统计](#appendix-step-07)
+  - [A8. Bader 盆积分与双重收敛](#appendix-step-08)
 
 本页接续[专题 03 步骤 1–5](03-density-esp.md#step-01)，在同一工程中保留 **P03-atoms、P03-density、P03-esp**。开始时显示原子层和已按 ESP 着色的密度表面，独立 ESP 表面保持隐藏。路径相对教程材料根目录；每次换对象后重新打开其对象属性。
 
@@ -126,24 +128,28 @@
 <a id="step-07"></a>
 ### 7. 读取 ESP 整体指标和原子/片段区域
 
+详细说明见[附录 A7：ESP 全表面与区域统计](#appendix-step-07)。
+
 1. 选中原始静态 **P03-atoms**，进入 **科学结果（Scientific Results） → 导入分析（Import analysis）**，选择 **ESP 整体表面指标（ESP whole-surface metrics）**。文件选 `shared/data/public/analysis-v1/esp/stdout.log`，表面定义填 `rho=0.001 electron/bohr^3`。
 2. 在 **结果表（Result）** 查看整体指标，逐行读取其原单位；本例整体表面积为 `74.68083 angstrom^2`，不能把所有列都解释为 ESP 单位。
-3. 再次导入同一日志，选择 **ESP 原子 / 片段区域（ESP atom / fragment regions）**，片段填 `1,2,3`，保留同一表面定义。查看 **ESP atom surface regions** 和 **ESP fragment surface region**；选择区域行并定位相应原子。截图保存至 `human/screenshots/P03-esp-summary-regions.png`。
+3. 再次导入同一日志，选择 **ESP 原子 / 片段区域（ESP atom / fragment regions）**，片段填 `1,2,3`，保留同一表面定义。查看 **ESP atom surface regions** 和 **ESP fragment surface region**；切回原子分区表，选择区域行并定位相应原子，勾选 **来源、参数与质量（Source, parameters and quality）**。截图展示原子分区而非整体指标表，保存至 `human/screenshots/P03-esp-summary-regions.png`。
 
 ![ESP 表面分区的原子或片段身份、面积及整分子百分比分母](../screenshots/P03-esp-summary-regions.png)
 
 > 本例采用 Voronoi-like 最近核归属，以三角形重心决定所属原子，再按声明成员聚合片段。区域百分比的分母是整个分子表面积。
 
-原子 1–3 的片段面积为 `40.36305 angstrom^2`。零面积子区域的均值等缺失量保持为空并附原因，不把原生日志中的 NaN 填成 0。需要分布图时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入同一日志，设置 **Quantity=ESP、Value unit=kcal/mol** 和相同表面定义；X 选源分箱中心，Y 选面积。完整/筛选表和 SVG 沿用[统一结果与 CSV/SVG](../SOP.md#scientific-results)。
+原子 1–3 的片段面积为 `40.36305 angstrom^2`。零面积子区域的均值等缺失量保持为空并附原因，不把原生日志中的 NaN 填成 0。需要分布图时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入同一日志，设置 **物理量（Quantity） = ESP、数值单位（Value unit） = kcal/mol** 和相同表面定义；X 选源分箱中心，Y 选面积。完整/筛选表和 SVG 沿用[统一结果与 CSV/SVG](../SOP.md#scientific-results)。
 
 <a id="step-08"></a>
 ### 8. 导入 Bader 盆积分并核对质量
+
+详细说明见[附录 A8：Bader 盆积分与双重收敛](#appendix-step-08)。
 
 > Bader/QTAIM 盆积分是在电子密度梯度划分的空间盆内积分。本功能只导入外部盆结果，不在插件中内置盆求解器。核盆、非核吸引子（NNA）、未归属或盒外网格分别保留。
 
 1. 保持原始静态 **P03-atoms** 活动，在 **导入分析（Import analysis）** 中选择 **Bader 盆积分（Bader basin integrals）**，输入 `shared/data/public/analysis-v1/bader-005/stdout.log`。
 2. 在 **结果表（Result） → Bader basin electron integrals** 核对 **Source basin** 与 **Source atom** 两列，按 **Unnormalized electron integral [electron]** 排序或定位。盆编号不等于源原子编号，不能用行号替代原生核盆对应。
-3. 同时阅读[分析样例的科学解释与质量](../../shared/data/public/analysis-v1/README.md#科学解释与质量)，核对本例独立收敛证据。截图保存至 `human/screenshots/P03-bader-quality.png`。
+3. 勾选 **来源、参数与质量（Source, parameters and quality）**，查看总电子数、闭合残差及收敛信息；单份日志可能显示未提供收敛检查，不据此否定另行保留的独立实验。同时阅读[分析样例的科学解释与质量](../../shared/data/public/analysis-v1/README.md#科学解释与质量)，核对本例独立收敛证据。截图保存至 `human/screenshots/P03-bader-quality.png`。
 
 ![Bader 原始盆身份、核盆对应、未归一化电子积分与体积列](../screenshots/P03-bader-quality.png)
 
@@ -224,3 +230,13 @@
 > 路径（Path）选择源路径中的第几条；points 是该路径包含的采样点数，用于了解导入曲线的离散记录。
 
 **路径（从1开始）（Path (1-based)）** 用于浏览各条路径的来源和点数；视口中的路径显示仍由对象的可见性和几何控件管理。
+
+<a id="appendix-step-07"></a>
+### A7. ESP 全表面与区域统计
+
+各指标有各自单位，表面积、均值、方差和原子百分比不能统一当作 ESP。最近核的类 Voronoi 分区按三角形重心归属原子，再聚合声明片段；百分比分母是整个分子表面积。零面积区域的均值等不可用量保持缺失，不用 0 替代。面积分布使用原生面积 bin，不能把顶点数当作面积。
+
+<a id="appendix-step-08"></a>
+### A8. Bader 盆积分与双重收敛
+
+先核对盆的原生角色和核盆对应，再分别检查总电子闭合误差与相邻网格每原子积分的最大变化。闭合良好不保证单原子已收敛；本例门槛为总数残差 `0.001 e`、最大原子变化 `0.002 e`，只覆盖对应体系与电子积分。核盆、NNA、未归属和逸出盒边界部分保留独立记录。有限盒盆体积和密度阈值体积是不同量，本例不声称体积已收敛。单次导入若没有网格对照，质量区会明确没有提供收敛证据。

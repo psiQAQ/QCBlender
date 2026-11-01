@@ -10,7 +10,7 @@
 - [4. 筛选氧原子并切换表示方式](#step-04)
 - [5. 裁剪上方水分子并恢复完整显示](#step-05)
 - [源属性与求值几何](#attributes)
-  - [读取与几何对应的属性](#section-01)
+  - [6. 读取与几何对应的属性](#step-06)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. 了解节点树、修改器与显示副本](#appendix-step-01)
   - [A2. 了解选择、表示、裁剪节点与界面语言](#appendix-step-02)
@@ -18,7 +18,7 @@
   - [A4. 了解元素筛选、编号范围与三种样式](#appendix-step-04)
   - [A5. 裁剪、本地节点与工程保存](#appendix-step-05)
   - [A6. 区分源原子属性与求值网格](#appendix-attributes)
-  - [A7. 了解 Named Attribute 与标量场采样接口](#appendix-section-01)
+  - [A7. 了解 Named Attribute 与标量场采样接口](#appendix-step-06)
 
 路径均相对教程材料根目录（同时含 `human/` 和 `shared/`）。先完成[安装](../SOP.md#install)，按[准备新工程](../SOP.md#new-scene)开始；每次换对象后重新打开其对象属性。
 
@@ -29,7 +29,7 @@
 
 详细说明见[附录 A1：了解节点树、修改器与显示副本](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**。
 2. 选择文件 `shared/data/public/gaussian-v2/P06/water-dimer.xyz`。
 3. 选中新原子对象，按 `F2` 命名为 **P06-original**。
 4. 打开对象属性，在 **显示层管理** 中点击 **复制（Duplicate）**。
@@ -113,11 +113,15 @@
 详细说明见[附录 A6：区分源原子属性与求值网格](#appendix-attributes)。
 
 <a id="section-01"></a>
-### 读取与几何对应的属性
+<a id="step-06"></a>
+### 6. 读取与几何对应的属性
 
 详细说明见[附录 A7：了解 Named Attribute 与标量场采样接口](#appendix-section-01)。
 
-在几何节点中用 `Named Attribute` 读取与当前几何对应的属性，例如 `qc_atomic_number`。本页 XYZ 只有元素与坐标，没有电荷；读取 `qc_charge` 前须另导入具有电荷的来源，并同时检查 **Exists** 与 `qc_charge_valid`。缺失属性返回的默认零不能当作真实零电荷。源属性、求值网格与场采样的区别见本节附录。
+1. 保持 **P06-nodes**，在几何节点编辑器添加 **已命名属性（Named Attribute）**，将数据类型设为整数，在 **名称（Name）** 输入 `qc_atomic_number`。添加 **查看器（Viewer）**，把组输入的源原子 **几何（Geometry）** 和该属性输出接入查看器的对应输入；在 **电子表格（Spreadsheet）** 查看六个源点的元素值，不把球棍顶点序号作为原子号。
+2. 添加第二个同类节点，使用浮点类型读取 `qc_charge`，先把 **存在（Exists）** 接入查看器的数值输入，在电子表格检查是否存在，再查看属性输出。本页 XYZ 只有元素和坐标，不提供电荷；缺失属性的默认零不是真实零电荷。
+3. 需要练习真实电荷时另导入有电荷的来源，在其源原子分支读取 `qc_charge` 并同时检查 `qc_charge_valid`。结果表着色另用 `qc_result_value` 与 `qc_result_valid`；缺值和有效零必须区分。
+4. 保留本页原有表示分支，按共同保存方法保存 **P06-nodes**，重开后核对新增属性节点及完整六原子显示。
 
 ---
 
@@ -212,11 +216,14 @@
 | --- | --- |
 | `qc_atom_id`、`qc_atomic_number` | 源原子零起始编号与元素原子序数 |
 | `qc_charge`、`qc_charge_valid` | 电荷值及其有效标志；未提供电荷数据时这两个属性可能都不存在 |
+| `qc_result_value`、`qc_result_valid`、`qc_result_color` | 源原子 POINT 的 FLOAT 数值、BOOLEAN 有效标志和 FLOAT_COLOR RGBA；专题 14 结果着色写入，值的量名和单位取决于所选表列，不固定为电荷 |
+| `qc_vdw_radius` | 源原子 POINT 的 FLOAT 范德华半径，单位 Å，供独立 vdW 外壳使用 |
 | `qc_mode_displacement` | 已选择振动模式的位移；没有模式数据时不要假定它存在 |
 | `qc_scalar_value`、`qc_sample_valid` | 表面或切片上的场采样值及有效标志，应配对使用 |
 
 > 有效标志说明当前位置或记录是否有可用数据。属性不存在、标志为 false、有效数值恰好为零，含义各不相同。
 
+<a id="appendix-step-06"></a>
 <a id="appendix-section-01"></a>
 ### A7. 了解 Named Attribute 与标量场采样接口
 
@@ -240,3 +247,5 @@
 本页 XYZ 样本提供原子坐标和元素。练习电荷或体场着色时，应先导入具有对应数据的来源；可按[电子密度、自旋密度与 ESP](03-density-esp.md)使用带场的案例。
 
 标准着色中，无效区域显示为洋红色。网格外位置和内部缺失区域都不能按“真实零值”解读；更换预设或反转颜色不会使这些位置变成有效数据。导出剖面时，无效点在 CSV 中显示 **valid=0、value 留空**，有效零值则保留为数值零。剖面操作见[空间观察与数据导出](04-spatial-tools.md#profile)。
+
+零点锚定色域让单侧正值使用色带正半边、单侧负值使用负半边，图例只显示实际上下限；显示属性和配色不改变源科学数组。独立 vdW 壳使用 `QC independent vdW shell`，与主球棍几何分别控制。

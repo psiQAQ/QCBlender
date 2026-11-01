@@ -35,7 +35,7 @@
 
 详细说明见[附录 A1：了解 Cube 物理量、自旋与单位声明](#appendix-step-01)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**。
 2. 选择文件 `shared/data/public/gaussian-v2/P03/color.cube` 并导入。
 3. 选中新生成的场表面对象，按 `F2` 命名为 **P03-cube-field**。
 4. 点击 **打开对象属性**，在属性面板中点击 **声明 Cube 物理量与单位（Identify Cube Quantity and Unit）**。
