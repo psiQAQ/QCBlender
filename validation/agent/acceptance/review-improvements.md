@@ -20,10 +20,11 @@
 
 ## 交付物与限制
 
-- 当前图文教程：`validation/human/`；本地教程包为 `outputs/tutorial/review-improvements/qcblender-tutorial-0.1.0.zip`，62,835,793 字节，SHA-256 `819413890fcb87726390de0203250b527e37237099e4c3ea264204e877b7d0d2`，来源提交 `131faa405aff1819651eef96b4f07ddde37cf7b0`。后续仅改 Agent 记录，不改包内教程与样本。
-- 离线网站：`outputs/website/review-improvements/`，来源提交 `131faa4`。这份静态产物绑定当时文档；之后的验收记录更新不会自动进入它。
+- 当前图文教程：`validation/human/`；本地教程包为 `outputs/tutorial/review-improvements/qcblender-tutorial-0.1.0.zip`，63,811,841 字节，SHA-256 `6a4283b6cf3f11566aa23c9c311ce382f54574d88f200aa18798b00f9ba574ae`，来源提交 `da7bca84261b680b80dc394042eb4af03a1bd22b`。最后修正了 ESP 正值色域、ALIE 零点锚定截图及教程中的可选练习；493 成员、源字节、引用与 CRC 检查 Passed。证据为报告根目录的 `final/tutorial/report.json`；上表原教程包记录保持历史身份。
+- 离线网站：`outputs/website/review-improvements/`，来源提交 `da7bca8`。更新文档与截图后构建并复验 Passed，见 `final/website/final-verification.json`。首次检查发现离线输出混入旧在线缓存的扩展索引，已移除并复验；原缓存与失败记录保留，未发布本地候选。此静态产物绑定当时文档，后续 Agent 验收记录更新不会自动进入它。
 - 本批自包含媒体工程：`.local/tutorial-video/_shared/projects/review-media-capture.blend` 及同名 `.qcdata`；来源与冷读见上述候选 5 记录。其他必要科学输入继续沿用原权威目录。
-- 视频继续在 `.local/tutorial-video/` 固定目录修订；当前身份和验收状态由其 `delivery.json` 与[阶段 04](../../../.scratch/review-improvements-20261101/issues/04-video.md)维护。视频尚在构建/画面审阅阶段，不将图文教程完成视作视频完成。
+- 17 部视频已在 `.local/tutorial-video/` 固定目录更新为本轮修订候选；入口为 `README.md`，当前 MP4、SRT、分镜及逐片证据由 `delivery.json` 绑定。完整解码、每条字幕绑定、全部有声镜头波形、严格步骤覆盖、受影响编码画面审阅 Passed。主 SOP 补齐源轨道 4 的真实按钮交接及同会话恢复／再次着色；其他专题修正字幕遮挡、结果出现顺序、讲稿措辞与错误弹窗画面。旧失败与未演示范围保留原身份，不能据此推断本轮插件仍有同一缺陷。
+- 视频替换收据为 `.local/tutorial-video/_shared/records/review-promotion.json`；本轮只清理已交付视频的可重建编码缓存，逐文件记录在同目录 `review-render-cache-cleanup.json`。必要素材、工程、科学输入和画面审阅证据保留。连续播放、实际试听、节奏及独立科研接受仍为 Not Run，技术检查通过不等于最终人工接受。
 
 **Failed／已处理或保留限制**：GUI 验收中发现 FMO 反馈未刷新、ALIE 数值/标题和标签控件截断、ZERO/FREE 切换后面板未刷新，均已修复并复验。早期 GUI 环境与工程权限差异、首次普通保存的外部绑定失败保留原记录；改为可读输入和自包含保存后冷读通过，未更改 ACL。Blender `VFont → Node` 依赖图警告仍存在，字体替换未消除它，已撤去无效替换；实际图例输出通过不等于日志零警告。
 

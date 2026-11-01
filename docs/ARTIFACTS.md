@@ -8,17 +8,17 @@
 
 当前本地产品为候选 5：`outputs/candidates/review-improvements-20261101/5/qcblender-0.1.0.zip`，源码 `76e244d`，SHA-256 `4d5a1b407e56111153ccf472ed99445d64e7180a09e377e26c05132e4b2f1c15`。完整构建、隔离安装、GUI 和必要冷读 Passed；原始记录已保全，见[本轮验收](../validation/agent/acceptance/review-improvements.md)。公开安装入口和日常 Blender 保持原身份。
 
-本轮图文教程包为 `outputs/tutorial/review-improvements/qcblender-tutorial-0.1.0.zip`，493 个成员，SHA-256 `819413890fcb87726390de0203250b527e37237099e4c3ea264204e877b7d0d2`；包含 126 步教程和许可样本，不含扩展安装包。离线网站在 `outputs/website/review-improvements/`，两者来源均为 `131faa4`。本批媒体工程及完整配套目录在 `.local/tutorial-video/_shared/projects/review-media-capture.blend` 和同名 `.qcdata`，已在新进程冷读。证据与逐文件保全映射在 `validation/agent/reports/2026-11-01/review-improvements/`；重建沿用开发流程及 `tools/tutorial_bundle.py`。
+本轮图文教程包为 `outputs/tutorial/review-improvements/qcblender-tutorial-0.1.0.zip`，493 个成员，SHA-256 `6a4283b6cf3f11566aa23c9c311ce382f54574d88f200aa18798b00f9ba574ae`；包含 126 步教程和许可样本，不含扩展安装包。离线网站在 `outputs/website/review-improvements/`，两者来源均为 `da7bca8`。本批媒体工程及完整配套目录在 `.local/tutorial-video/_shared/projects/review-media-capture.blend` 和同名 `.qcdata`，已在新进程冷读。证据与逐文件保全映射在 `validation/agent/reports/2026-11-01/review-improvements/`；重建沿用开发流程及 `tools/tutorial_bundle.py`。
 
-视频正在固定目录内更新，现有入口在下一节。浏览器交互、实际在线附件核验、发布和独立人工/科研验收尚未完成；五类 P2 新科学能力仅登记，不属于已实现能力。
+17 部视频已完成本轮技术修订和固定路径替换，当前入口与未完成人工验收见下一节。浏览器交互、实际在线附件核验、发布和独立人工/科研验收尚未完成；五类 P2 新科学能力仅登记，不属于已实现能力。
 
 ### 本地教程视频（2026-11-01）
 
-主 SOP 与专题 01–16 共 17 部修订候选由本机 `.local/tutorial-video/README.md` 统一定位；当前身份、分镜、字幕和证据在 `.local/tutorial-video/delivery.json`。连续操作组织为 301 组讲解，保留 1961 镜头，约 1 小时 55 分钟；操作说明位于底部，同面板取景固定，结果旁白与字幕最多三位有效数字。完整解码、字幕绑定、全操作组 PCM 与实际波形、严格步骤覆盖，以及 Agent 静态字幕状态和动态抽帧审阅 Passed；逐组连续播放、实际试听、独立完整观看及科研验收 Not Run，仍为待验收候选。
+主 SOP 与专题 01–16 共 17 部修订候选由本机 `.local/tutorial-video/README.md` 定位；当前身份、时长、镜头与讲解组数量，以 `.local/tutorial-video/delivery.json` 为准。本轮合并碎片讲解、维护说明卡编辑源，补齐当前候选的控件与结果画面，并修正字幕遮挡、结果时序、制作措辞及错误弹窗画面。完整解码、字幕绑定、实际音轨波形、严格步骤覆盖和受影响编码画面审阅 Passed；连续播放、实际试听、节奏、独立完整观看及科研验收 Not Run，仍为待验收候选。
 
-当前制作使用 `00-SOP`、01–16 固定目录及 `_shared/`。每个专题按录屏、图片、音频、字幕、文案、脚本、工程、记录和临时文件分类；完整 `.blend + .qcdata`、必要图表源数据和一套共用录制环境保留。维护入口为 `_shared/scripts/tutorial.py`，分类和命令见 `.local/tutorial-video/ASSET_RULES.md`；编译直接读取当前稳定操作组与句子 ID，不依赖旧批次。当前 MP4/SRT 字节保持一致；全量保留文件核对、四类代表片段重建与四个代表工程冷重开 Passed。逐文件迁移映射及删除结果从 `_shared/records/layout-gate.json` 定位，旧路径只保留必要来源摘要，不作为当前执行入口。 已按批准清单删除 9 个旧入口的 42,447 文件约 10.25 GiB；当前保留约 2.65 GiB，无备份及未处理对象。
+素材继续使用 `00-SOP`、01–16 和 `_shared/` 固定目录。维护命令见 `.local/tutorial-video/ASSET_RULES.md`；当前成片、SRT、分镜和句子 ID 保持单一入口，不留旧成片备份。本轮固定文件替换及编码缓存清理记录分别为 `_shared/records/review-promotion.json`、`review-render-cache-cleanup.json`，原始素材、完整工程和画面审阅证据保留。此前目录整理的逐文件迁移、删除收据及当时空间统计仍从 `_shared/records/layout-gate.json` 查询，不作为本轮修订后的容量统计。
 
-录制中的振动按钮缺陷已按授权提交修复并构建 `outputs/candidates/tutorial-media-context-fix/1/qcblender-0.1.0.zip`，仅更新本批隔离安装，现位于 `_shared/projects/recording-profile/`。P03 同会话重新着色、Orbital 默认编号与通用能级 SVG 的失败和实际替代步骤保留在制作记录中；日常安装和公开版本未改变。任务见[视频更新](../.scratch/tutorial-video-update-20261031/issues/01-update-videos.md)、[配音取景修订](../.scratch/tutorial-video-update-20261031/issues/02-narration-framing.md)及[目录整理](../.scratch/tutorial-video-update-20261031/issues/03-organize-materials.md)。
+录制使用隔离候选，日常安装和公开版本未改变。新增工程为 `_shared/projects/review-controls.blend`、`review-media-capture.blend` 及各自 `.qcdata`，均有新进程冷读证据；本轮结束后专用 Blender 会话已关闭。旧录制失败按原候选身份保留；本轮插件修复与视频改进见[本轮验收](../validation/agent/acceptance/review-improvements.md)及[阶段 04](../.scratch/review-improvements-20261101/issues/04-video.md)。
 
 ### 现代 ORCA HESS 候选（2026-10-31）
 
