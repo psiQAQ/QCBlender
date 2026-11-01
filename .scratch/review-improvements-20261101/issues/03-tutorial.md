@@ -1,7 +1,7 @@
 # SOP、截图、候选与教程包
 
 Triage: ready-for-agent
-Status: pending
+Status: claimed
 Blocked by: 02
 
 ## Goal
@@ -14,4 +14,4 @@ Blocked by: 02
 
 ## Answer
 
-待阶段 02。
+阶段 02 已完成；继续教程闭环、截图及材料构建。
