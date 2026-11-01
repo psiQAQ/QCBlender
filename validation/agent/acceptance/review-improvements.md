@@ -31,3 +31,11 @@
 **Failed／外部服务**：网站在线核验先遇沙箱权限限制，获准重试后 GitHub 附件读取超时。保留 `runs/website/build-receipt.json` 和 `runs/website/online-retry/build-receipt.json`，本地离线构建通过不代替真实 Release 附件核验。
 
 **Not Run**：浏览器中文搜索与网站交互、部署、公开发布、日常安装、独立人工与科研验收。视频连续观看和实际试听另行记录，静态抽帧、字幕及波形检查不能替代它们。没有新增依赖或重新计算未变化的科学输入。
+
+## 本地收尾
+
+交付记录已提交并快进合入 main；三个子任务已按流程归档。集成任务工作树 `.worktrees/review-improvements-20261101` 的归档为 **Failed／权限阻塞**：`finish --apply` 枚举 `candidate/smoke`、`candidate3/smoke`、`legacy` 和 `render-colors` 中部分 `.qcdata/datasets/` 时返回 `Permission denied`，未完成全量保全。工作树和 `review/improvements-20261101` 分支原位保留，未更改 ACL、取得所有权或强制删除；当前可用交付物与 main 不受影响。具体入口见报告根目录 `archive/integration-blocker.json`。本轮 Blender 和临时 TTS 实例已退出。
+
+## 本地收尾
+
+交付记录已提交并快进合入 main；三个子任务已按流程归档。集成任务工作树 `.worktrees/review-improvements-20261101` 的归档为 **Failed／权限阻塞**：`finish --apply` 枚举 `candidate/smoke`、`candidate3/smoke`、`legacy` 和 `render-colors` 中部分 `.qcdata/datasets/` 时返回 `Permission denied`，未完成全量保全。工作树和 `review/improvements-20261101` 分支原位保留，未更改 ACL、取得所有权或强制删除；当前可用交付物与 main 不受影响。具体入口见报告根目录 `archive/integration-blocker.json`。本轮 Blender 和临时 TTS 实例已退出。
