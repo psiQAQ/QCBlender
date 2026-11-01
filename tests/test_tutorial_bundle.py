@@ -52,6 +52,18 @@ class CandidateTutorialFiles(unittest.TestCase):
         for path, raw in original.items():
             self.assertEqual(path.read_bytes(), raw)
 
+    def test_explicit_orca_license_takes_precedence(self):
+        self.sources[0]['license_file'] = 'LICENSE-modern'
+        self.write(self.orca / 'sources.json', json.dumps(self.sources).encode())
+        with self.assertRaisesRegex(ValueError, 'license is incomplete'):
+            candidate_tutorial_files(self.root)
+        self.sources.append(dict(filename='LICENSE-modern', license='BSD-3-Clause',
+                                 license_file='LICENSE-modern',
+                                 **self.write(self.orca / 'LICENSE-modern', b'Actual upstream license')))
+        self.write(self.orca / 'sources.json', json.dumps(self.sources).encode())
+        self.assertIn('validation/shared/data/public/orca-v1/LICENSE-modern',
+                      candidate_tutorial_files(self.root))
+
     def test_changed_scientific_output_is_rejected(self):
         self.write(self.analysis / 'mo/stdout.log', b'Changed native values')
         with self.assertRaisesRegex(ValueError, 'size mismatch|checksum mismatch'):

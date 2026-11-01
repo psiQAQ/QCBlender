@@ -75,7 +75,7 @@ def candidate_tutorial_files(root):
     if len(names) != len(sources):
         raise ValueError('Duplicate candidate ORCA source filename')
     for entry in sources:
-        license_name = license_files.get(entry.get('license'))
+        license_name = entry.get('license_file') or license_files.get(entry.get('license'))
         if not license_name or license_name not in names:
             raise ValueError('Candidate ORCA source license is incomplete')
         path = orca + entry['filename']
