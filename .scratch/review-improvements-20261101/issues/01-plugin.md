@@ -19,4 +19,13 @@ Blocked by: none
 
 ## Answer
 
-进行中。
+进行中；源码已整合，实际 CLI 回归继续验证，新增 UI 验收尚未完成。
+
+- Passed（定向测试）：`qualification/`、`display/`、`i18n/` 与 `runtime-followup/`，证据位于本工作树 `.tmp/runs/review-improvements-20261101/`。实际包身份尚待阶段 03。
+- Passed（Blender 5.1.1 实际 CLI）：P03 同会话 4 轮结果着色/恢复/原生电荷着色，材质、节点和对象数量稳定，求值后几何颜色属性有效，源数组不变；切表清理筛选及能量列默认值；零锚定与自由中心数值/图例；外观和标签排列；振动横竖幅、透视/正交相机复制与失败清理。见 `runtime/report.json`。
+- Passed（旧工程实际运行）：当前 P03 教程工程副本的旧电荷节点清理，3 个标量视图独立升级且保留旧图，保存自包含工程；见 `legacy/report.json`。沙箱内冷读验证了迁移后数据与图例/材质绑定，见 `gui/cold-read.json`。
+- 实际纠正：Blender 5.1 字体是 `Font` 输入 socket，没有报告所建议的 `text.font` 属性；替换为打包 CJK 字体仍不能消除警告，且实际渲染改变文字尺寸，因此撤去该无效替换，保留原字体。上述字体升级尝试为历史证据，不代表当前源码仍实施它。图例不再占用 `qc_annotation` 的 JSON 契约，避免标签布局解析失败。
+- Failed / 上游限制：保存重开仍有 `VFont -> Node` 警告，不能声称指定字体已消除它。Blender 上游修复 `7632c28e88d52ed837881ad359d693ae04da8fc2` 将依赖节点从不存在的 `GENERIC_DATABLOCK` 改为 `PARAMETERS`；实际查阅来源为 https://projects.staging.blender.org/blender/blender/commit/7632c28e88d52ed837881ad359d693ae04da8fc2 。本批不升级 Blender 或修改其二进制，继续核对图例实际输出。
+- Not Run（当前阻塞）：GUI 窗口未绘制，桌面 `python.exe - 应用程序错误` 弹窗仍存在；Computer Use 对系统错误窗口访问授权超时，已请用户手动关闭。最小场景已执行到 `GUI_READY`（PID 23132），仍未绘制；本批 GUI 均经身份核对后结束，未关闭用户工程。没有把 CLI 检查记为点击验收。
+
+- Passed（实际渲染与 Agent 图像审阅）：`render-colors/visual-check.json` 绑定 P03 的着色/恢复/再着色三幅图，首尾 RGB 像素差为 0；原子图例默认长度 3 避免数字重叠，保留原数值小数精度。撤去字体替换后重新渲染通过。

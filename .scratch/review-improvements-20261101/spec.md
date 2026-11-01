@@ -9,7 +9,7 @@
 3. [SOP、截图、候选与教程包](issues/03-tutorial.md)，依赖 02
 4. [17 部视频增量修订与收尾](issues/04-video.md)，依赖 03
 
-[建议处置表](suggestions.md)逐条承载四报告的建议判断。原报告位于本机 docs/research/software/ester-studio/ 及 docs/research/project-history/，保持原文，不改写历史结论。
+[建议处置表](suggestions.md)逐条承载四报告的建议判断。五类 P2 的边界与后续立项条件见[后续能力任务](issues/05-deferred-capabilities.md)，不计入本批实施门禁。原报告位于本机 docs/research/software/ester-studio/ 及 docs/research/project-history/，保持原文，不改写历史结论。
 
 ## 关键决策
 
