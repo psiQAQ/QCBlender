@@ -497,10 +497,19 @@ class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
     bl_idname = 'qcblender.fmo_results'
     bl_label = 'Frozen-Frontier Reactivity'
     bl_options = {'REGISTER', 'UNDO'}
-    wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH', update=fmo_inputs_changed)
-    log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH', update=fmo_inputs_changed)
-    composition_path: StringProperty(name='Hirshfeld HOMO/LUMO log (optional)', subtype='FILE_PATH', update=fmo_inputs_changed)
-    receipt_path: StringProperty(name='Multiwfn input/output receipt (run.json)', subtype='FILE_PATH', update=fmo_inputs_changed)
+    wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH')
+    log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH')
+    composition_path: StringProperty(name='Hirshfeld HOMO/LUMO log (optional)', subtype='FILE_PATH')
+    receipt_path: StringProperty(name='Multiwfn input/output receipt (run.json)', subtype='FILE_PATH')
+    def check(self, context):
+        # RNA property updates receive OperatorProperties, not this Python
+        # operator instance and its dialog cache. check() retains that state.
+        paths = tuple(getattr(self, name) for name in FMO_INPUT_FIELDS)
+        if paths == getattr(self, '_checked_paths', None):
+            return False
+        self._checked_paths = paths
+        fmo_inputs_changed(self, context)
+        return True
     def invoke(self, context, event):
         from ..fmo_candidates import discover_fmo_inputs
         try:
@@ -513,6 +522,7 @@ class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
                     setattr(self, name, path)
             self._filling_candidates = False
             self._candidate_dialog = True
+            self._checked_paths = tuple(getattr(self, name) for name in FMO_INPUT_FIELDS)
         except (ValueError, OSError, KeyError) as error:
             self._candidate_info = {'status': {}, 'diagnostics': [str(error)]}
         return context.window_manager.invoke_props_dialog(self, width=650)
