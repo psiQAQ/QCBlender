@@ -3,11 +3,10 @@ import json
 from .node_identity import node_socket, socket_name, label_role
 
 import bpy
-from bpy.props import EnumProperty, FloatProperty, IntProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
 import numpy as np
 
 from ..data import load_dataset
-from .scalars import scalar_material, add_legend, color_fraction
 from .views import material, socket
 from .graph import view_modifier, tag_view, frame_nodes
 from .index_ranges import atom_bounds, atom_count, bounded_int, limit_property
@@ -87,6 +86,9 @@ class QCBLENDER_OT_color_charge(bpy.types.Operator):
     method: EnumProperty(name='Charge method', items=charge_items)
     minimum: FloatProperty(name='Minimum (e)', default=-1)
     maximum: FloatProperty(name='Maximum (e)', default=1)
+    color_mode: EnumProperty(name='Color range mode', items=[('ZERO', 'Zero anchored', ''), ('FREE', 'Free center', '')], default='ZERO')
+    center: FloatProperty(name='Center (e)', default=0)
+    show_legend: BoolProperty(name='Show physical legend', default=True)
 
     @classmethod
     def poll(cls, context):
@@ -103,69 +105,24 @@ class QCBLENDER_OT_color_charge(bpy.types.Operator):
         return context.window_manager.invoke_props_dialog(self)
 
     def execute(self, context):
-        from ..i18n import iface, error_text
+        from ..i18n import error_text
+        from .atom_colors import apply_atom_colors
         obj = context.object
-        tree = view_modifier(obj).node_group
-        if tree.get('qc_color_mapping'):
-            self.report({'ERROR'}, iface('This view already uses a scalar field for color; use a separate atom view for charges'))
+        try:
+            data = load_dataset(bpy.path.abspath(obj['qc_dataset']))
+            prop = next((c for c in data.metadata['charges'] if c['method'] == self.method), None)
+            if prop is None:
+                raise ValueError('Choose an available charge method and an increasing finite color range')
+            values = {i: float(value) for i, value in enumerate(data.arrays[prop['array']]) if np.isfinite(value)}
+            limits = (self.minimum, 0. if self.color_mode == 'ZERO' else self.center, self.maximum)
+            apply_atom_colors(obj, values, limits, self.color_mode, self.method + ' atomic charge [e]', show_legend=self.show_legend)
+            obj['qc_charge_method'] = self.method
+            for key in ('qc_result_attribute', 'qc_result_color_binding'):
+                if key in obj:
+                    del obj[key]
+        except (ValueError, OSError, KeyError, RuntimeError) as error:
+            self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
-        data = load_dataset(bpy.path.abspath(obj['qc_dataset']))
-        prop = next((c for c in data.metadata['charges'] if c['method'] == self.method), None)
-        if prop is None or not np.isfinite([self.minimum, self.maximum]).all() or self.minimum >= self.maximum:
-            self.report({'ERROR'}, iface('Choose an available charge method and an increasing finite color range'))
-            return {'CANCELLED'}
-        obj.data.attributes['qc_charge'].data.foreach_set('value', data.arrays[prop['array']])
-        obj.data.update()
-        obj['qc_charge_method'] = self.method
-        if not tree.get('qc_charge_mapping'):
-            for name, value in [('Charge Minimum', self.minimum), ('Charge Center', (self.minimum + self.maximum) / 2),
-                                ('Charge Maximum', self.maximum)]:
-                item = socket(tree, name, 'NodeSocketFloat', default=value)
-                view_modifier(obj)[item.identifier] = value
-            nodes, links = tree.nodes, tree.links
-            existing_nodes = set(nodes)
-            inputs = next(n for n in nodes if n.type == 'GROUP_INPUT')
-            output = next(n for n in nodes if n.type == 'GROUP_OUTPUT')
-            geometry = node_socket(output.inputs, 'Geometry').links[0].from_socket
-            attr = nodes.new('GeometryNodeInputNamedAttribute')
-            attr.data_type = 'FLOAT'
-            node_socket(attr.inputs, 'Name').default_value = 'qc_charge'
-            valid = nodes.new('GeometryNodeInputNamedAttribute')
-            valid.data_type = 'BOOLEAN'
-            node_socket(valid.inputs, 'Name').default_value = 'qc_charge_valid'
-            fraction = color_fraction(tree, inputs, node_socket(attr.outputs, 'Attribute'), 'Charge Minimum', 'Charge Center', 'Charge Maximum')
-            for name, value, kind in [('qc_color_fraction', fraction, 'FLOAT'),
-                                       ('qc_sample_valid', node_socket(valid.outputs, 'Attribute'), 'BOOLEAN')]:
-                store = nodes.new('GeometryNodeStoreNamedAttribute')
-                store.data_type, store.domain = kind, 'POINT'
-                node_socket(store.inputs, 'Name').default_value = name
-                links.new(geometry, node_socket(store.inputs, 'Geometry'))
-                links.new(value, node_socket(store.inputs, 'Value'))
-                geometry = node_socket(store.outputs, 'Geometry')
-            assign = nodes.new('GeometryNodeSetMaterial')
-            color_material = scalar_material()
-            node_socket(assign.inputs, 'Material').default_value = color_material
-            links.new(geometry, node_socket(assign.inputs, 'Geometry'))
-            links.new(node_socket(assign.outputs, 'Geometry'), node_socket(output.inputs, 'Geometry'))
-            frame_nodes(tree, [node for node in nodes if node not in existing_nodes], 'Charge: attributes and colors')
-            existing_nodes = set(nodes)
-            add_legend(obj, color_material, 'Charge Minimum', 'Charge Center', 'Charge Maximum', self.method + ' atomic charge [e]')
-            frame_nodes(tree, [node for node in nodes if node not in existing_nodes], 'Legend: range and labels')
-            tree['qc_charge_mapping'] = True
-        else:
-            for node in tree.nodes:
-                if label_role(node) == 'QC Legend Title':
-                    node_socket(node.inputs, 'String').default_value = self.method + ' atomic charge [e]'
-            for item in tree.interface.items_tree:
-                if item.item_type == 'SOCKET' and item.in_out == 'INPUT':
-                    if socket_name(item, tree) == 'Charge Minimum':
-                        view_modifier(obj)[item.identifier] = self.minimum
-                    elif socket_name(item, tree) == 'Charge Center':
-                        view_modifier(obj)[item.identifier] = (self.minimum + self.maximum) / 2
-                    elif socket_name(item, tree) == 'Charge Maximum':
-                        view_modifier(obj)[item.identifier] = self.maximum
-        tag_view(tree)
-        obj.update_tag()
         return {'FINISHED'}
 
 

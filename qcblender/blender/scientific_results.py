@@ -1,5 +1,6 @@
 """One browser for source tables, scientific plots and external analyses."""
 import json
+import textwrap
 from pathlib import Path
 
 import bpy
@@ -8,6 +9,8 @@ from mathutils import Vector
 
 from ..i18n import error_text, iface, ui_layout
 from ..result_tables import format_cell, result_sets, select_rows
+from ..result_display import default_numeric_column, detail_lines
+from ..color_presets import PRESETS
 from .source_browser import binding_key, source_object, read_metadata
 from .ui import AsyncOperation
 
@@ -49,8 +52,18 @@ def column_choices(self, context):
                    for c in table['columns']] if table else [])
 
 
+def table_changed(self, context):
+    table = current_table(self.id_data)
+    self.text = ''
+    self.use_minimum = self.use_maximum = self.descending = False
+    self.page = 1
+    self.selected = table['rows'][0]['id'] if table and table['rows'] else ''
+    if table:
+        self.column = self.sort_by = default_numeric_column(table)
+
+
 class QCScientificResults(bpy.types.PropertyGroup):
-    table: EnumProperty(name='Result', items=table_choices)
+    table: EnumProperty(name='Result', items=table_choices, update=table_changed)
     text: StringProperty(name='Find text')
     column: EnumProperty(name='Numeric column / color', items=column_choices)
     sort_by: EnumProperty(name='Sort by', items=column_choices)
@@ -196,55 +209,84 @@ class QCBLENDER_OT_color_result(bpy.types.Operator):
     bl_idname = 'qcblender.color_result'
     bl_label = 'Color Atoms from Filtered Column'
     bl_options = {'REGISTER', 'UNDO'}
-    restore: BoolProperty(default=False)
-    def execute(self, context):
-        from .graph import view_modifier
-        from .node_identity import socket_name
-        from .views import material
+    restore: BoolProperty(default=False, options={'SKIP_SAVE'})
+    color_mode: EnumProperty(name='Color range mode', items=[('ZERO', 'Zero anchored', ''), ('FREE', 'Free center', '')],
+                             default='FREE', options={'SKIP_SAVE'})
+    automatic_range: BoolProperty(name='Use filtered value range', default=True, options={'SKIP_SAVE'})
+    minimum: FloatProperty(name='Minimum (column unit)', default=-1)
+    center: FloatProperty(name='Center (column unit)', default=0)
+    maximum: FloatProperty(name='Maximum (column unit)', default=1)
+    show_legend: BoolProperty(name='Show physical legend', default=True)
+    palette: EnumProperty(name='Color Ramp Preset', items=[('KEEP', 'Keep current color ramp', '')] +
+                         [(key, value.label, '') for key, value in PRESETS.items()], default='KEEP')
+
+    def values(self, context):
+        from ..result_display import atomic_values
+        obj = owner(context)
+        if obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms':
+            raise ValueError('Select an independent QC atom mesh')
+        read_metadata(obj)
+        table = current_table(obj)
+        if table is None:
+            raise ValueError('Refresh results and choose a table')
+        column = next(column for column in table['columns'] if column['key'] == obj.qc_results.column)
+        values = atomic_values(table, select_rows(table, **selection(obj.qc_results, table)),
+                               column['key'], len(obj.data.vertices))
+        return obj, table, column, values
+
+    def invoke(self, context, event):
+        if self.restore:
+            return self.execute(context)
+        from ..result_display import default_color_range
         try:
-            obj = owner(context)
-            if obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms':
-                raise ValueError('Select an independent QC atom mesh')
-            from .geometry import writable_atom_mesh
-            writable_atom_mesh(obj)
-            read_metadata(obj)
-            modifier = view_modifier(obj)
-            socket = next(i for i in modifier.node_group.interface.items_tree if i.item_type == 'SOCKET' and i.in_out == 'INPUT' and socket_name(i) == 'Material')
+            obj, table, column, values = self.values(context)
+            signed = column['unit'] == 'e' or column['key'] == 'dual'
+            self.color_mode, limits = default_color_range(values.values(), signed)
+            self.minimum, self.center, self.maximum = limits
+        except (ValueError, OSError, KeyError, StopIteration) as error:
+            self.report({'ERROR'}, error_text(error))
+            return {'CANCELLED'}
+        return context.window_manager.invoke_props_dialog(self, width=500)
+
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        for name in ('color_mode', 'automatic_range'):
+            layout.prop(self, name)
+        if not self.automatic_range:
+            layout.prop(self, 'minimum')
+            if self.color_mode == 'FREE':
+                layout.prop(self, 'center')
+            layout.prop(self, 'maximum')
+        layout.prop(self, 'palette')
+        layout.prop(self, 'show_legend')
+        layout.label(text='Out of range: endpoint colors; invalid samples: magenta')
+
+    def execute(self, context):
+        from ..result_display import default_color_range
+        from .atom_colors import apply_atom_colors, restore_atom_colors
+        try:
             if self.restore:
-                modifier[socket.identifier] = material('QC Elements', (.35, .35, .35, 1), 'qc_element_color')
-                obj.update_tag()
+                obj = owner(context)
+                if obj.type != 'MESH' or obj.get('qc_view_kind') != 'atoms':
+                    raise ValueError('Select an independent QC atom mesh')
+                restore_atom_colors(obj)
                 return {'FINISHED'}
-            table = current_table(obj)
-            if table is None:
-                raise ValueError('Refresh results and choose a table')
-            indexes = select_rows(table, **selection(obj.qc_results, table))
-            values = {}
-            for index in indexes:
-                row = table['rows'][index]
-                atoms = row.get('target', {}).get('atoms', [])
-                value = row.get(obj.qc_results.column)
-                if len(atoms) != 1 or not isinstance(value, (int, float)):
-                    raise ValueError('Coloring needs one numeric value per atom; filter orbital/fragment rows first')
-                if atoms[0] in values:
-                    raise ValueError('Multiple rows refer to one atom; narrow the filter before coloring')
-                values[atoms[0]] = float(value)
-            if not values:
-                raise ValueError('No matching atomic values')
-            lo, hi = min(values.values()), max(values.values())
-            colors = []
-            for i in range(len(obj.data.vertices)):
-                fraction = (values[i] - lo) / (hi - lo) if i in values and hi != lo else .5
-                colors.extend((fraction, .25 + .5 * (1 - abs(2 * fraction - 1)), 1 - fraction, 1) if i in values else (.5, .5, .5, 1))
-            for name, dtype, field, payload in (
-                ('qc_result_value', 'FLOAT', 'value', [values.get(i, 0) for i in range(len(obj.data.vertices))]),
-                ('qc_result_valid', 'BOOLEAN', 'value', [i in values for i in range(len(obj.data.vertices))]),
-                ('qc_result_color', 'FLOAT_COLOR', 'color', colors)):
-                attribute = obj.data.attributes.get(name) or obj.data.attributes.new(name, dtype, 'POINT')
-                attribute.data.foreach_set(field, payload)
-            modifier[socket.identifier] = material('QC result colors', (.5, .5, .5, 1), 'qc_result_color')
-            obj['qc_result_attribute'] = json.dumps(dict(table=table['id'], column=obj.qc_results.column,
-                source=table['source'], minimum=lo, maximum=hi, selection=selection(obj.qc_results, table)))
-            obj.update_tag()
+            obj, table, column, values = self.values(context)
+            if self.automatic_range:
+                mode, limits = default_color_range(values.values(), column['unit'] == 'e' or column['key'] == 'dual')
+                if not self.properties.is_property_set('color_mode'):
+                    self.color_mode = mode
+                self.minimum, self.maximum = limits[0], limits[2]
+                self.center = 0. if self.color_mode == 'ZERO' else (self.minimum + self.maximum) / 2
+            limits = (self.minimum, 0. if self.color_mode == 'ZERO' else self.center, self.maximum)
+            title = table['title'] + ' - ' + column['label'] + (' [' + column['unit'] + ']' if column['unit'] else '')
+            apply_atom_colors(obj, values, limits, self.color_mode, title, show_legend=self.show_legend,
+                              preset=None if self.palette == 'KEEP' else self.palette)
+            obj['qc_result_attribute'] = json.dumps(dict(table=table['id'], column=column['key'], unit=column['unit'],
+                source=table['source'], minimum=limits[0], center=limits[1], maximum=limits[2], mode=self.color_mode,
+                selection=selection(obj.qc_results, table)), ensure_ascii=False)
+            if 'qc_charge_method' in obj:
+                del obj['qc_charge_method']
         except (ValueError, OSError, KeyError, StopIteration, RuntimeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
@@ -272,8 +314,11 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
     property_name: StringProperty(name='Property name', default='Atomic property')
     target_kind: EnumProperty(name='CSV target', items=[('atoms', 'Atoms', ''), ('pairs', 'Bonds', '')])
     density_floor: FloatProperty(name='ALIE minimum density', default=1e-8, min=1e-12, precision=8)
+    density_floor_text: StringProperty(name='ALIE minimum density (scientific notation)', default='1e-8', options={'SKIP_SAVE'})
     rdg_maxrho: FloatProperty(name='RDG density cutoff', default=.05, min=.000001, precision=6)
     def invoke(self, context, event):
+        self.density_floor_text = f'{self.density_floor:.8g}'
+        self._density_text_dialog = True
         return context.window_manager.invoke_props_dialog(self, width=620)
     def draw(self, context):
         layout = ui_layout(self.layout)
@@ -296,13 +341,19 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
             for name in ('property_name', 'unit', 'target_kind'):
                 layout.prop(self, name)
         if self.kind in ('ALIE', 'RDG'):
-            layout.prop(self, 'density_floor' if self.kind == 'ALIE' else 'rdg_maxrho')
-            threshold = self.density_floor if self.kind == 'ALIE' else self.rdg_maxrho
-            layout.label(text=iface('Density threshold: {value} electron/bohr^3', value=f'{threshold:.6g}'))
+            layout.prop(self, 'density_floor_text' if self.kind == 'ALIE' else 'rdg_maxrho')
+            if self.kind == 'RDG':
+                layout.label(text=iface('Density threshold: {value} electron/bohr^3', value=f'{self.rdg_maxrho:.6g}'))
         layout.label(text='Source atom order and calculation association must match the selected static view')
     def begin(self, context):
         from .static_reference import capture_reference
         from .jobs import Job
+        if self.kind == 'ALIE' and getattr(self, '_density_text_dialog', False):
+            from ..result_display import scientific_threshold
+            value = scientific_threshold(self.density_floor_text)
+            if value < 1e-12:
+                raise ValueError('ALIE minimum density must be at least 1e-12 electron/bohr^3')
+            self.density_floor = value
         self._reference = capture_reference(owner(context))
         obj = self._reference[0][4]
         fragments = [[int(i.strip()) for i in fragment.split(',')] for fragment in self.fragments.split(';')] if self.fragments.strip() else []
@@ -349,11 +400,24 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
     fwhm_cm1: FloatProperty(name='FWHM (cm^-1)', default=16, min=.001)
     laser_nm: FloatProperty(name='Laser wavelength (nm)', default=532, min=1)
     temperature_kelvin: FloatProperty(name='Temperature (K)', default=298.15, min=.01)
+    show_sticks: BoolProperty(name='Show original peak sticks', default=True)
+    reverse_x: BoolProperty(name='Descending wavenumber axis', default=True)
+    label_mode: EnumProperty(name='Orbital labels', items=[('ALL', 'All orbitals', ''),
+                            ('FRONTIER', 'HOMO/LUMO and two neighbours', '')], default='ALL')
+    use_energy_window: BoolProperty(name='Limit SVG energy window', default=False, options={'SKIP_SAVE'})
+    energy_minimum: FloatProperty(name='Minimum energy (Y unit)', default=-1, precision=6)
+    energy_maximum: FloatProperty(name='Maximum energy (Y unit)', default=1, precision=6)
     def invoke(self, context, event):
         from ..data_export import default_output_directory
         from .ui import ADDON_ID
         if not self.output_directory:
             self.output_directory = str(default_output_directory(context.preferences.addons[ADDON_ID].preferences.data_output_directory, bpy.data.filepath))
+        table = current_table(owner(context))
+        if table:
+            self.x_key = 'spin' if table['id'] == 'native:orbitals' else table['columns'][0]['key']
+            self.y_key = default_numeric_column(table)
+            if table['id'] == 'native:orbitals':
+                self.plot_kind, self.categorical = 'levels', True
         return context.window_manager.invoke_props_dialog(self, width=560)
     def draw(self, context):
         layout = ui_layout(self.layout)
@@ -371,6 +435,14 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
             if self.kind == 'raman':
                 layout.prop(self, 'laser_nm')
                 layout.prop(self, 'temperature_kelvin')
+            layout.prop(self, 'show_sticks')
+            layout.prop(self, 'reverse_x')
+        if self.kind == 'orbitals' or self.kind == 'table' and self.make_plot and self.plot_kind == 'levels':
+            layout.prop(self, 'label_mode')
+            layout.prop(self, 'use_energy_window')
+            if self.use_energy_window:
+                layout.prop(self, 'energy_minimum')
+                layout.prop(self, 'energy_maximum')
         if self.kind == 'citations':
             layout.label(text='All bound project sources; verified entries only in BibTeX/RIS')
     def begin(self, context):
@@ -388,9 +460,16 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
             request.update(table_id=table['id'], selection=selection(obj.qc_results, table))
             if self.make_plot:
                 request['plot'] = dict(x_key=self.x_key, y_key=self.y_key, kind=self.plot_kind, categorical=self.categorical)
+                if self.plot_kind == 'levels':
+                    request['plot'].update(label_mode=self.label_mode,
+                        energy_window=[self.energy_minimum, self.energy_maximum] if self.use_energy_window else None)
         elif self.kind in ('ir', 'raman'):
             request['parameters'] = dict(line_shape=self.line_shape, frequency_scale=self.frequency_scale,
                 fwhm_cm1=self.fwhm_cm1, laser_nm=self.laser_nm, temperature_kelvin=self.temperature_kelvin)
+            request['plot_options'] = dict(show_sticks=self.show_sticks, reverse_x=self.reverse_x)
+        elif self.kind == 'orbitals':
+            request['parameters'] = dict(label_mode=self.label_mode,
+                energy_window=[self.energy_minimum, self.energy_maximum] if self.use_energy_window else None)
         elif self.kind == 'citations':
             bindings = {binding_key(item) for item in context.scene.objects if item.get('qc_dataset')}
             request['datasets'] = [dict(dataset=path, dataset_sha256=digest) for path, digest in sorted(bindings)]
@@ -399,15 +478,43 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
         self.report({'INFO'}, 'Exported: ' + report['output_directory'])
 
 
+FMO_INPUT_FIELDS = ('wavefunction_path', 'log_path', 'composition_path', 'receipt_path')
+
+
+def fmo_inputs_changed(self, context):
+    if getattr(self, '_filling_candidates', False) or not getattr(self, '_candidate_dialog', False):
+        return
+    from ..fmo_candidates import inspect_fmo_inputs
+    try:
+        obj = owner(context)
+        supplied = {name: bpy.path.abspath(getattr(self, name)) if getattr(self, name) else '' for name in FMO_INPUT_FIELDS}
+        self._candidate_info = inspect_fmo_inputs(read_metadata(obj), bpy.path.abspath(obj['qc_dataset']), supplied)
+    except (ValueError, OSError, KeyError) as error:
+        self._candidate_info = {'status': {}, 'diagnostics': [str(error)]}
+
+
 class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
     bl_idname = 'qcblender.fmo_results'
     bl_label = 'Frozen-Frontier Reactivity'
     bl_options = {'REGISTER', 'UNDO'}
-    wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH')
-    log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH')
-    composition_path: StringProperty(name='Hirshfeld HOMO/LUMO log (optional)', subtype='FILE_PATH')
-    receipt_path: StringProperty(name='Multiwfn input/output receipt (run.json)', subtype='FILE_PATH')
+    wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH', update=fmo_inputs_changed)
+    log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH', update=fmo_inputs_changed)
+    composition_path: StringProperty(name='Hirshfeld HOMO/LUMO log (optional)', subtype='FILE_PATH', update=fmo_inputs_changed)
+    receipt_path: StringProperty(name='Multiwfn input/output receipt (run.json)', subtype='FILE_PATH', update=fmo_inputs_changed)
     def invoke(self, context, event):
+        from ..fmo_candidates import discover_fmo_inputs
+        try:
+            obj = owner(context)
+            supplied = {name: bpy.path.abspath(getattr(self, name)) if getattr(self, name) else '' for name in FMO_INPUT_FIELDS}
+            self._candidate_info = discover_fmo_inputs(read_metadata(obj), bpy.path.abspath(obj['qc_dataset']), supplied)
+            self._filling_candidates = True
+            for name, path in self._candidate_info['paths'].items():
+                if not getattr(self, name):
+                    setattr(self, name, path)
+            self._filling_candidates = False
+            self._candidate_dialog = True
+        except (ValueError, OSError, KeyError) as error:
+            self._candidate_info = {'status': {}, 'diagnostics': [str(error)]}
         return context.window_manager.invoke_props_dialog(self, width=650)
     def draw(self, context):
         layout = ui_layout(self.layout)
@@ -418,6 +525,11 @@ class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
                 ('receipt_path', 'Multiwfn input/output receipt (run.json)')):
             layout.label(text=label)
             layout.prop(self, name, text='')
+            for line in textwrap.wrap(getattr(self, '_candidate_info', {}).get('status', {}).get(name, ''), width=75):
+                layout.label(text=line)
+        for diagnostic in getattr(self, '_candidate_info', {}).get('diagnostics', []):
+            for line in textwrap.wrap(diagnostic, width=75):
+                layout.label(text=line, icon='INFO')
         layout.label(text='Closed-shell canonical orbitals only; degenerate frontiers are unavailable')
         layout.label(text='Frozen orbitals, not relaxed N+/-1 Fukui calculations; eta=I-A')
     def begin(self, context):
@@ -476,11 +588,9 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
         layout.label(text=table['method'])
         layout.prop(state, 'show_details')
         if state.show_details:
-            import textwrap
             details = dict(source=table['source'], parameters=table.get('parameters', {}), diagnostics=table.get('diagnostics', {}))
-            for key, value in details.items():
-                for line in textwrap.wrap(key + ': ' + json.dumps(value, ensure_ascii=False), width=58):
-                    layout.label(text=line)
+            for line in detail_lines(details, max(24, int(context.region.width / 7) - 7)):
+                layout.label(text=line)
         layout.prop(state, 'text')
         layout.prop(state, 'sort_by')
         layout.prop(state, 'descending')
@@ -505,9 +615,13 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
             button.row_id = record['id']
             button.action = 'SELECT'
         if state.selected:
+            selected = next((record for record in table['rows'] if record['id'] == state.selected), None)
+            target = selected.get('target', {}) if selected else {}
             row = layout.row(align=True)
             for action, label in (('LOCATE', 'Locate'), ('PIN', 'Pin'), ('ORBITAL', 'Orbital')):
-                button = row.operator('qcblender.result_row', text=label)
+                action_row = row.row(align=True)
+                action_row.enabled = bool(target.get('orbital')) if action == 'ORBITAL' else bool(target.get('atoms') or target.get('position_angstrom'))
+                button = action_row.operator('qcblender.result_row', text=label)
                 button.row_id = state.selected
                 button.action = action
             selected = next((record for record in table['rows'] if record['id'] == state.selected), None)
@@ -522,5 +636,5 @@ class QCBLENDER_PT_scientific_results(bpy.types.Panel):
                     for line in textwrap.wrap(text, width=width):
                         details.label(text=line)
         row = layout.row(align=True)
-        row.operator('qcblender.color_result', text='Color atoms')
+        row.operator('qcblender.color_result', text='Color atoms').restore = False
         row.operator('qcblender.color_result', text='Element colors').restore = True

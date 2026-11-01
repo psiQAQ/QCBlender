@@ -151,7 +151,7 @@ def upgrade_legend(obj):
 
     modifier, old_nodes, final, show, color_mat, text_mat, title, prefix = _legacy_legend(obj)
     old_tree = modifier.node_group
-    values = {socket_name(item, old_tree): modifier.get(item.identifier, item.default_value)
+    values = {socket_name(item, old_tree): modifier.get(item.identifier, getattr(item, 'default_value', None))
               for item in old_tree.interface.items_tree
               if item.item_type == 'SOCKET' and item.in_out == 'INPUT'}
     old_properties = {key: modifier[key] for key in modifier.keys()}

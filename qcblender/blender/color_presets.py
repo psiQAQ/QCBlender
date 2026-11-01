@@ -36,12 +36,15 @@ def preset_target(obj, role):
     """Resolve and validate the displayed material without changing any data."""
     if obj is None or obj.get('qc_view_kind') not in ('atoms', 'field', 'slice'):
         raise ValueError('Select a standard scalar or charge QC view')
-    if role not in ('scalar_map', 'charge_map'):
-        raise ValueError('Color presets require scalar_map or charge_map')
+    if role not in ('scalar_map', 'charge_map', 'result_map'):
+        raise ValueError('Color presets require scalar_map, charge_map or result_map')
     state = _state(obj)
-    if role not in state['materials']:
+    material_key = 'Material' if role == 'result_map' else role
+    if material_key not in state['materials']:
         raise ValueError(f'The active view has no {role} material')
-    mat = state['materials'][role][0]
+    mat = state['materials'][material_key][0]
+    if role == 'result_map' and not mat.get('qc_atomic_color_map'):
+        raise ValueError('The active view has no result_map material')
     node = _material_role(mat, role)['color_ramp']
     for data in (obj, mat, mat.node_tree):
         if data.library is not None or not data.is_editable:
@@ -89,7 +92,7 @@ class QCBLENDER_OT_apply_color_preset(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     material_role: EnumProperty(items=[('scalar_map', 'Scalar map', ''),
-                                       ('charge_map', 'Charge map', '')],
+                                       ('charge_map', 'Charge map', ''), ('result_map', 'Atomic result map', '')],
                                 default='scalar_map', options={'HIDDEN'})
     preset: EnumProperty(name='Color Ramp Preset', items=[(key, value.label, '')
                          for key, value in PRESETS.items()], default='QC_DEFAULT')

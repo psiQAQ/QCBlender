@@ -297,7 +297,7 @@ class QCBLENDER_OT_check_runtime(AsyncOperation, bpy.types.Operator):
 
 class QCBLENDER_OT_import(AsyncOperation, bpy.types.Operator, ImportHelper):
     bl_idname = 'qcblender.import_calculation'
-    bl_label = 'Import Gaussian / ORCA / Cube / XYZ'
+    bl_label = 'Import Gaussian / Cube / XYZ / ORCA'
     bl_description = 'Import Gaussian FCHK, Log or Out, Cube, or XYZ scientific data and create QC views; Gaussian logs require an explicit calculation selection'
     bl_options = {'REGISTER', 'UNDO'}
     filename_ext = '.fchk'
@@ -398,6 +398,7 @@ class QCBLENDER_OT_qualify_science(AsyncOperation, bpy.types.Operator):
     bl_description = 'Check whether the selected wavefunction source can generate fields within the memory budget before opening field-generation parameters'
     memory_mb: IntProperty(name='Qualification memory budget (MiB)', default=512, min=32, max=16384)
     reason: StringProperty(options={'HIDDEN'})
+    handoff_parameters: StringProperty(default='', options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def poll(cls, context):
@@ -430,19 +431,44 @@ class QCBLENDER_OT_qualify_science(AsyncOperation, bpy.types.Operator):
         same_science_source(context, self._source, self._dataset, self._digest, self._fingerprint)
         if report['dataset_sha256'] != self._digest or report['science_sha256'] != self._fingerprint:
             raise ValueError('Scientific qualification identity does not match this request')
+        parameters = json.loads(self.handoff_parameters or '{}')
+        if not isinstance(parameters, dict) or set(parameters) - set(GENERATION_PARAMETERS):
+            raise ValueError('Invalid field-generation handoff parameters')
         if not report['eligible']:
             if report.get('refusal_kind') == 'resource' and report['minimum_working_bytes'] <= 16384 * 1024**2:
                 import math
+                retry = {'reason': report['reason'],
+                         'memory_mb': max(32, math.ceil(report['minimum_working_bytes'] / 1024**2))}
+                if parameters:
+                    retry['handoff_parameters'] = self.handoff_parameters
                 defer_qualification_handoff(id(self),
                     (self._source, self._dataset, self._digest, self._fingerprint), self._handoff_context,
-                    'retry', {'reason': report['reason'],
-                              'memory_mb': max(32, math.ceil(report['minimum_working_bytes'] / 1024**2))})
+                    'retry', retry)
                 return
             raise ValueError(report['reason'])
         _qualifications[(self._digest, self._fingerprint)] = report['preview']
+        parameters['memory_mb'] = report.get('memory_mb', self.memory_mb)
         defer_qualification_handoff(id(self),
             (self._source, self._dataset, self._digest, self._fingerprint), self._handoff_context,
-            'generate', {'memory_mb': report.get('memory_mb', 512)}, report['preview'])
+            'generate', parameters, report['preview'])
+
+
+GENERATION_PARAMETERS = ('quantity', 'spin', 'orbital_choice', 'orbital', 'spacing', 'padding', 'memory_mb')
+
+
+def prefill_result_orbital(operator, obj):
+    state = getattr(obj, 'qc_results', None)
+    if (state is None or operator.quantity != 'orbital_amplitude'
+            or any(operator.properties.is_property_set(name) for name in ('spin', 'orbital_choice', 'orbital'))):
+        return
+    from .scientific_results import current_table
+    table = current_table(obj)
+    row = next((row for row in table['rows'] if row['id'] == state.selected), None) if table else None
+    orbital = row.get('target', {}).get('orbital') if row else None
+    if orbital:
+        operator.spin = 'beta' if orbital['spin'] == 'beta' else 'alpha'
+        operator.orbital_choice = 'EXPLICIT'
+        operator.orbital = orbital['source_number']
 
 
 class QCBLENDER_OT_generate(AsyncOperation, bpy.types.Operator):
@@ -457,12 +483,12 @@ class QCBLENDER_OT_generate(AsyncOperation, bpy.types.Operator):
         ('alpha_density', 'Alpha density', 'Alpha spin electrons'),
         ('beta_density', 'Beta density', 'Beta spin electrons'),
         ('spin_density', 'Spin density', 'Alpha minus beta, SCF occupations'),
-        ('electrostatic_potential', 'Electrostatic potential', 'Nuclear minus electronic potential')])
-    spin: EnumProperty(name='Spin', items=[('alpha', 'Alpha', ''), ('beta', 'Beta', '')], update=limit_orbital)
-    orbital: bounded_int('orbital', orbital_bounds, name='Orbital number (1-based)', default=1, min=1)
+        ('electrostatic_potential', 'Electrostatic potential', 'Nuclear minus electronic potential')], options={'SKIP_SAVE'})
+    spin: EnumProperty(name='Spin', items=[('alpha', 'Alpha', ''), ('beta', 'Beta', '')], update=limit_orbital, options={'SKIP_SAVE'})
+    orbital: bounded_int('orbital', orbital_bounds, name='Orbital number (1-based)', default=1, min=1, options={'SKIP_SAVE'})
     orbital_choice: EnumProperty(name='Orbital', items=[('HOMO', 'HOMO', 'Highest-energy occupied orbital in this spin channel'),
         ('LUMO', 'LUMO', 'Lowest-energy unoccupied orbital in this spin channel'),
-        ('EXPLICIT', 'Source number', 'Choose the original orbital number')], default='HOMO')
+        ('EXPLICIT', 'Source number', 'Choose the original orbital number')], default='HOMO', options={'SKIP_SAVE'})
     spacing: FloatProperty(name='Grid spacing (angstrom)', default=0.2, min=0.02, max=2)
     padding: FloatProperty(name='Grid margin (angstrom)', default=3, min=0.5, max=30)
     memory_mb: IntProperty(name='Memory budget (MiB)', default=512, min=32, max=16384)
@@ -475,9 +501,12 @@ class QCBLENDER_OT_generate(AsyncOperation, bpy.types.Operator):
     def invoke(self, context, event):
         try:
             self._source, self._dataset, self._input_digest, self._fingerprint = science_binding(context)
+            prefill_result_orbital(self, self._source)
             self._preview = _qualifications.get((self._input_digest, self._fingerprint))
             if self._preview is None:
-                result = bpy.ops.qcblender.qualify_science('EXEC_DEFAULT', memory_mb=self.memory_mb)
+                parameters = {name: getattr(self, name) for name in GENERATION_PARAMETERS}
+                result = bpy.ops.qcblender.qualify_science('EXEC_DEFAULT', memory_mb=self.memory_mb,
+                    handoff_parameters=json.dumps(parameters))
                 if 'CANCELLED' in result:
                     return {'CANCELLED'}
                 # This dispatcher changes no data. The independent qualification job
@@ -703,8 +732,11 @@ def draw_view_parameters(layout, obj, section=None):
     if section in (None, 'material'):
         from .copy_display import _state
         try:
-            preset_materials = {role: mat for role, (mat, _) in _state(obj)['materials'].items()
+            material_state = _state(obj)['materials']
+            preset_materials = {role: mat for role, (mat, _) in material_state.items()
                                 if role in ('scalar_map', 'charge_map')}
+            if 'Material' in material_state and material_state['Material'][0].get('qc_atomic_color_map'):
+                preset_materials['result_map'] = material_state['Material'][0]
         except (ValueError, KeyError, TypeError, ReferenceError):
             # Custom graphs keep their native controls without preset actions.
             pass
@@ -737,9 +769,14 @@ def draw_view_parameters(layout, obj, section=None):
                 row.operator('qcblender.symmetric_color_range', text='Zero-Centered Symmetry')
                 row.operator('qcblender.read_color_range', text='Read Valid Range')
                 box.label(text='Out of range: endpoint colors; invalid samples: magenta')
+            from ..color_mapping import validate_range
             for prefix in ('Color', 'Charge'):
-                if prefix + ' Center' in values and not values[prefix + ' Minimum'] < values[prefix + ' Center'] < values[prefix + ' Maximum']:
-                    box.label(text=iface('{value0}: minimum < center < maximum', value0=prefix), icon='ERROR')
+                if prefix + ' Center' in values:
+                    try:
+                        validate_range(*(values[prefix + ' ' + part] for part in ('Minimum', 'Center', 'Maximum')),
+                                       mode=obj.get('qc_color_range_mode', 'FREE') if prefix == 'Color' else 'FREE')
+                    except ValueError as error:
+                        box.label(text=error_text(error), icon='ERROR')
         for item in grouped:
             if socket_name(item) == STYLE_SOCKETS.get(obj.get('qc_view_kind')):
                 if obj.get('qc_mayer_enabled'):

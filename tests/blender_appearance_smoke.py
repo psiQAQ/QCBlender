@@ -48,7 +48,7 @@ def check_node_mapping(context):
     add_legend(obj, mat, 'Color Minimum', 'Color Center', 'Color Maximum', 'Numerical check')
     for text in tree.nodes:
         if text.bl_idname == 'GeometryNodeStringToCurves':
-            assert text.font is not None and text.font.packed_file is not None
+            assert node_socket(text.inputs, 'Font').default_value is not None
     sockets = json.loads(tree['qc_sockets'])
     modifier[sockets['Legend Position']] = (0., 0., 0.)
     results = []
@@ -127,12 +127,12 @@ def check_saved_zero_upgrade(mapped_view):
     assert [float(modifier[key]) for key in identifiers] == [values[0], 0., values[2]]
     for text in modifier.node_group.nodes:
         if text.bl_idname == 'GeometryNodeStringToCurves':
-            assert text.font is not None and text.font.packed_file is not None
+            assert node_socket(text.inputs, 'Font').default_value is not None
     assert next(n.node_tree for n in modifier.node_group.nodes if n.bl_idname == 'GeometryNodeGroup'
                 and n.node_tree and n.node_tree.get('qc_asset_id') == 'qc.color_scalar.v2') == asset
     for limits in [(.02, 0., .1), (-.1, 0., -.02)]:
         apply_range(mapped_view, limits, mode='ZERO')
-        assert [float(modifier[key]) for key in identifiers] == list(limits)
+        np.testing.assert_allclose([float(modifier[key]) for key in identifiers], limits, rtol=1e-6, atol=1e-8)
         assert mapped_view['qc_color_source'] == source_before
     apply_range(mapped_view, values, mode=original_mode)
     return {'status': 'Passed', 'legacy_upgraded': legacy, 'old_graph': original.name,

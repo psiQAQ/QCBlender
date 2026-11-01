@@ -1,5 +1,6 @@
 """UI qualification handoff and binding boundaries with controlled Blender calls."""
 import types
+import json
 from contextlib import nullcontext
 import hashlib
 from pathlib import Path
@@ -33,6 +34,12 @@ class Timers:
 
 class QualificationHandoff(unittest.TestCase):
     def setUp(self):
+        defaults = dict(quantity='orbital_amplitude', spin='alpha', orbital_choice='HOMO', orbital=1,
+                        spacing=.2, padding=3., memory_mb=512)
+        for name, value in defaults.items():
+            default = patch.object(ui.QCBLENDER_OT_generate, name, value, create=True)
+            default.start()
+            self.addCleanup(default.stop)
         self.source = types.SimpleNamespace(name='source')
         region = object()
         area = types.SimpleNamespace(regions=[region])
@@ -65,6 +72,8 @@ class QualificationHandoff(unittest.TestCase):
 
     def operator(self):
         operator = ui.QCBLENDER_OT_qualify_science()
+        operator.memory_mb = 512
+        operator.handoff_parameters = ''
         operator._source, operator._dataset, operator._digest, operator._fingerprint = self.binding
         operator._handoff_context = {name: getattr(self.context, name) for name in ('window', 'area', 'region')}
         return operator
@@ -74,7 +83,8 @@ class QualificationHandoff(unittest.TestCase):
         generate.memory_mb = 512
         generate.report = Mock()
         self.assertEqual(generate.invoke(self.context, None), {'CANCELLED'})
-        self.ops.qualify_science.assert_called_once_with('EXEC_DEFAULT', memory_mb=512)
+        self.assertEqual(self.ops.qualify_science.call_count, 1)
+        self.assertEqual(json.loads(self.ops.qualify_science.call_args.kwargs['handoff_parameters'])['orbital_choice'], 'HOMO')
         self.ops.generate_field.assert_not_called()
 
     def test_missing_source_cancels_qualification_dialog_with_reason(self):
@@ -93,7 +103,8 @@ class QualificationHandoff(unittest.TestCase):
         generate.memory_mb = 512
         generate.report = Mock()
         self.assertEqual(generate.invoke(self.context, None), {'CANCELLED'})
-        self.ops.qualify_science.assert_called_once_with('EXEC_DEFAULT', memory_mb=512)
+        self.assertEqual(self.ops.qualify_science.call_count, 1)
+        self.assertEqual(json.loads(self.ops.qualify_science.call_args.kwargs['handoff_parameters'])['memory_mb'], 512)
         self.ops.generate_field.assert_not_called()
         self.context.window_manager.invoke_props_dialog.assert_not_called()
         self.assertFalse(ui._qualifications)
@@ -145,6 +156,45 @@ class QualificationHandoff(unittest.TestCase):
             self.operator().accept(self.context, rejected)
         self.ops.generate_field.assert_not_called()
         self.assertFalse(ui._qualifications)
+
+    def test_explicit_source_orbital_survives_uncached_qualification_and_retry(self):
+        generate = ui.QCBLENDER_OT_generate()
+        generate.spin, generate.orbital_choice, generate.orbital = 'beta', 'EXPLICIT', 9
+        generate.spacing, generate.padding, generate.memory_mb = .12, 4., 32
+        generate.report = Mock()
+        self.assertEqual(generate.invoke(self.context, None), {'CANCELLED'})
+        request = self.ops.qualify_science.call_args.kwargs
+        operator = self.operator()
+        operator.handoff_parameters = request['handoff_parameters']
+        operator.memory_mb = request['memory_mb']
+        operator.accept(self.context, dict(self.report, eligible=False, refusal_kind='resource',
+                        reason='Needs 64 MiB', minimum_working_bytes=64 * 1024**2))
+        self.timers.tick()
+        retry = self.ops.qualify_science.call_args.kwargs
+        self.assertEqual(retry['handoff_parameters'], request['handoff_parameters'])
+        operator = self.operator()
+        operator.memory_mb = retry['memory_mb']
+        operator.handoff_parameters = retry['handoff_parameters']
+        operator.accept(self.context, self.report)
+        self.timers.tick()
+        expected = json.loads(request['handoff_parameters'])
+        expected['memory_mb'] = 64
+        self.ops.generate_field.assert_called_once_with('INVOKE_DEFAULT', True, **expected)
+
+    def test_result_row_prefill_respects_explicit_operator_parameters(self):
+        module = types.ModuleType('qcblender.blender.scientific_results')
+        module.current_table = Mock(return_value={'rows': [{'id': 'mo9', 'target': {
+            'orbital': {'spin': 'beta', 'source_number': 9}}}]})
+        self.source.qc_results = types.SimpleNamespace(selected='mo9')
+        generate = ui.QCBLENDER_OT_generate()
+        generate.properties = types.SimpleNamespace(is_property_set=lambda name: False)
+        with patch.dict(sys.modules, {module.__name__: module}):
+            ui.prefill_result_orbital(generate, self.source)
+            self.assertEqual((generate.spin, generate.orbital_choice, generate.orbital), ('beta', 'EXPLICIT', 9))
+            generate.orbital = 3
+            generate.properties.is_property_set = lambda name: name == 'orbital'
+            ui.prefill_result_orbital(generate, self.source)
+            self.assertEqual(generate.orbital, 3)
 
     def test_selected_object_change_or_binding_change_discards_handoff(self):
         self.context.object = types.SimpleNamespace(name='other')

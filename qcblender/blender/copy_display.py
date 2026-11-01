@@ -307,6 +307,14 @@ def _materials(obj, modifier, sockets, mapping):
             refs = [('socket', modifier, sockets[name].identifier)]
             if obj.get('qc_view_kind') == 'fog':
                 refs.extend(('slot', slot, None) for slot in obj.material_slots if slot.material == mat)
+            if mat.get('qc_atomic_color_map'):
+                refs.extend(('slot', slot, None) for slot in obj.material_slots if slot.material == mat)
+                for child in obj.children:
+                    if child.get('qc_atomic_result_legend'):
+                        legend = view_modifier(child).node_group
+                        refs.extend(('node', node_socket(node.inputs, 'Material'), None) for node in legend.nodes
+                                    if node.bl_idname == 'GeometryNodeSetMaterial'
+                                    and node_socket(node.inputs, 'Material').default_value == mat)
             roles[name] = (mat, refs)
     tree = modifier.node_group
     if mapping[0]:
@@ -356,7 +364,7 @@ def _material_nodes(mat):
 
 def _material_role(mat, role):
     nodes = _material_nodes(mat)
-    if role in ('scalar_map', 'charge_map'):
+    if role in ('scalar_map', 'charge_map', 'result_map') or role == 'Material' and mat.get('qc_atomic_color_map'):
         expected = {'color_ramp', 'color_invert'}
     elif mat.get('qc_fog'):
         expected = {'color_ramp', 'opacity_ramp', *FOG_APPEARANCE, *FOG_NUMERIC, *CLIP}

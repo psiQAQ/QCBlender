@@ -169,7 +169,7 @@ class QCBLENDER_PT_main(bpy.types.Panel):
         layout = ui_layout(self.layout)
         imports = layout.box()
         imports.label(text='Import')
-        imports.operator('qcblender.import_calculation', text='Import Gaussian / Cube / XYZ', icon='IMPORT')
+        imports.operator('qcblender.import_calculation', text='Import Gaussian / Cube / XYZ / ORCA', icon='IMPORT')
         imports.operator('qcblender.import_irc_path', text='Import IRC Path')
         obj = context.object
         if obj is not None:
