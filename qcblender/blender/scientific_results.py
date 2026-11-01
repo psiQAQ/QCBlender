@@ -317,7 +317,7 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
     density_floor_text: StringProperty(name='ALIE minimum density (scientific notation)', default='1e-8', options={'SKIP_SAVE'})
     rdg_maxrho: FloatProperty(name='RDG density cutoff', default=.05, min=.000001, precision=6)
     def invoke(self, context, event):
-        self.density_floor_text = f'{self.density_floor:.8g}'
+        self.density_floor_text = f'{self.density_floor:.7g}'
         self._density_text_dialog = True
         return context.window_manager.invoke_props_dialog(self, width=620)
     def draw(self, context):
@@ -341,7 +341,11 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
             for name in ('property_name', 'unit', 'target_kind'):
                 layout.prop(self, name)
         if self.kind in ('ALIE', 'RDG'):
-            layout.prop(self, 'density_floor_text' if self.kind == 'ALIE' else 'rdg_maxrho')
+            if self.kind == 'ALIE':
+                layout.label(text='ALIE minimum density (scientific notation)')
+                layout.prop(self, 'density_floor_text', text='')
+            else:
+                layout.prop(self, 'rdg_maxrho')
             if self.kind == 'RDG':
                 layout.label(text=iface('Density threshold: {value} electron/bohr^3', value=f'{self.rdg_maxrho:.6g}'))
         layout.label(text='Source atom order and calculation association must match the selected static view')

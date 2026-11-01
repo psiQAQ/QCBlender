@@ -8,7 +8,7 @@ from mathutils import Vector
 import numpy as np
 
 from ..appearance_presets import layout_rectangles
-from ..i18n import error_text
+from ..i18n import error_text, ui_layout
 
 
 def layout_labels_once(context, gap=8., max_shift=1000., projection='CAMERA', align_to_projection=True):
@@ -140,7 +140,12 @@ class QCBLENDER_OT_layout_labels_once(bpy.types.Operator):
     projection: EnumProperty(name='Projection', items=[('VIEWPORT', 'Current viewport', ''), ('CAMERA', 'Scene camera', '')])
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self)
+        return context.window_manager.invoke_props_dialog(self, width=520)
+
+    def draw(self, context):
+        layout = ui_layout(self.layout)
+        for name in ('gap', 'max_shift', 'align_to_projection', 'projection'):
+            layout.prop(self, name)
 
     def execute(self, context):
         try:
