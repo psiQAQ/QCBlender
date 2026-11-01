@@ -143,6 +143,8 @@ class QCBLENDER_OT_zero_color_center(bpy.types.Operator):
         except (ValueError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
+        if context.area is not None:
+            context.area.tag_redraw()
         return {'FINISHED'}
 
 
@@ -199,6 +201,8 @@ class QCBLENDER_OT_free_color_center(bpy.types.Operator):
                         auto_upgrade_copy=self.auto_upgrade_copy)
         except (ValueError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error)); return {'CANCELLED'}
+        if context.area is not None:
+            context.area.tag_redraw()
         return {'FINISHED'}
 
 
