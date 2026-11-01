@@ -1,7 +1,7 @@
 # 文档能力、入口与科学契约同步
 
 Triage: ready-for-agent
-Status: pending
+Status: claimed
 Blocked by: 01
 
 ## Goal
@@ -14,4 +14,4 @@ Blocked by: 01
 
 ## Answer
 
-待阶段 01。
+阶段 01 已完成；按最终候选及当前源码同步。
