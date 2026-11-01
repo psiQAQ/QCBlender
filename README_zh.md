@@ -4,7 +4,7 @@
 
 QCBlender 让你能在 Blender 中直接加载并可视化量子化学计算结果。它支持由 HF/DFT 波函数即时生成分子轨道、电子密度和静电势空间网格；分子结构、等值面、材质以及分子振动均可通过 Blender 原生几何节点（Geometry Nodes）交互调节，完整保留物理量单位与数据溯源。
 
-**QCBlender 0.1.0 Alpha Preview** 支持 Windows x64 与 Blender 5.1.1。发布包与校验状态详见 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0)。
+**QCBlender 0.1.0 Alpha Preview** 支持 Windows x64 与 Blender 5.1.1。发布包与校验状态详见 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0)。下表描述当前仓库及本地验证候选；后续新增功能不保证已包含在公开 Alpha ZIP 或教程包中，具体见[候选身份与验证范围](docs/VALIDATION.md)。
 
 ---
 
@@ -34,11 +34,21 @@ QCBlender/
 
 | 功能分类 | 输入数据 | 输出与呈现效果 |
 | --- | --- | --- |
-| 分子轨道与电子密度 | 含完整基组/MO 的 Gaussian `.fchk/.fch`，或已有 `.cube/.cub` 网格 | 正负相位等值面、总/Alpha/Beta/自旋密度的等值面与体积雾呈现 |
-| 静电势（ESP）分析 | 支持的 FCHK 文件，或密度/ESP Cube 网格 | 密度表面按 ESP 映射着色、固定色阶图例、2D 截面切片、空间探针与沿线取值剖面 |
-| 分子性质与振动分析 | Gaussian `.log/.out`，或包含相应性质的 FCHK | 分子结构、指定计算方法的能量、电荷与偶极矩；交互播放简正振动模式，导出原始红外（IR）频率与强度 |
-| 几何构型变化与轨迹 | Gaussian 结构优化日志、有序 IRC FCHK 列表或标准 XYZ 文件 | 优化/IRC 逐步几何构型与收敛曲线，多帧 XYZ 结构离散浏览 |
-| 外部分析成果展示 | 配对 Cube 文件、点/路径数据或分析结果表 | IGMH/IRI 弱相互作用、ESP 极值点与表面积统计、NBO/E(2)、AIM 拓扑关键点与键径、Mayer 键级及 ETS-NOCV 轨道对（本机导入指南：`docs/EXTERNAL_ANALYSIS_IMPORT.md`） |
+| 分子轨道与电子密度 | 含完整基组/MO 的 Gaussian `.fchk/.fch`，或已有 `.cube/.cub` | 轨道正负相位、总/Alpha/Beta/自旋密度等值面与体积雾 |
+| 静电势（ESP） | 支持的 FCHK，或密度/ESP Cube | 密度表面着色、固定色阶图例、切片、探针与沿线剖面 |
+| 分子性质与振动 | Gaussian `.log/.out`、含性质的 FCHK、ORCA `.out` 或 `.hess` | 方法对应的能量、电荷、偶极及简正模式；OUT/HESS 配对核对并分别保留来源，见 [ORCA 专题](validation/human/topics/16-orca-results.md) |
+| 几何轨迹 | Gaussian 优化日志、有序 IRC FCHK 或多帧 XYZ | 逐步浏览、收敛曲线；按显示帧率播放 XYZ 原始帧，不插值、不赋予物理时间 |
+| 外部分析场景 | 配对 Cube、点/路径文件或原生结果表 | IGMH/IRI、ESP 极值/面积、NBO/E(2)、AIM、Mayer、ETS-NOCV、表面距离投影及 AICD 张量 |
+| 科学结果表与定量分析 | 原生记录或外部分析输出 | 筛选、排序、分页、原始行检查；原子电荷、静态键级、Hirshfeld MO 组成、IGMH 贡献、ESP 分区/分布及 Bader 盆积分，见[原子结果专题](validation/human/topics/14-atomic-results.md) |
+| ALIE 与 RDG/NCI | 外部计算的成对场 | 显式物理量角色、单位、密度有效域掩码与定量表面记录；不提供内置 ALIE/RDG 求解器 |
+| 冻结前线轨道反应性（FMO） | 同源闭壳层 canonical FCHK、SCF 日志及身份记录 | 全局指标及可选 Hirshfeld 前线组成；属于冻结轨道近似，不等同 ΔSCF，见 [FMO 专题](validation/human/topics/15-fmo-reactivity.md) |
+| 光谱与静态科学图 | 已有模式、结果表、路径能量或剖面 | IR/非共振 Raman 展宽、轨道能级、IRC/Mayer/剖面曲线，导出 CSV、metadata 与 SVG，见[光谱专题](validation/human/topics/13-spectra.md) |
+| 文献核对单 | 实际解析与求值的来源证据 | JSON/文字清单区分 verified/candidate/unmapped；BibTeX/RIS 仅输出已核对条目 |
+| 外观与零点锚定配色 | 具有受支持材质的 QC 视图 | 外观预设、自由或零点锚定色域及旧映射升级；不改科学数组 |
+| vdW 外壳与标签 | 原子视图及标注 | 独立半透明 vdW 外壳、结果驱动原子着色、定位/固定及按视角整理标签一次 |
+| 显示叠合与关键帧副本 | 明确原子对应或优化/IRC/XYZ 原始帧 | 刚体显示叠合与 RMSD、仅含几何的副本；均不建立科学来源关联 |
+| 图像与振动媒体 | 现有相机、灯光及选定模式 | 三维 PNG、单周期振动 PNG 序列或 MP4；导出后恢复输出设置 |
+| 工程来源恢复 | 自包含 `.blend` 与 `.qcdata/` | 按来源分组诊断证据及缓存、重新定位数据、重建显示缓存 |
 
 > [!NOTE]
 > 外部分析需要预先由相应专业量化软件完成，QCBlender 负责读取并呈现结果；插件内置计算模块不执行自洽场（SCF）能量迭代。
@@ -71,7 +81,7 @@ QCBlender/
 
 以教程包中的 [P01 氧分子示例文件](validation/shared/data/public/gaussian-v2/P01/o2-uhf.fchk) 为例。该 FCHK 含完整基组和分子轨道；需要固定 Alpha MO9 的操作与预期结果时，按[轨道主流程](validation/human/SOP.md#orbital)进行。轨道表面的正负表示波函数相位。
 
-1. **导入波函数**：在 3D 视图中按 `N` 呼出侧边栏，打开 **QCBlender → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ**，选中 FCHK 文件。
+1. **导入波函数**：在 3D 视图中按 `N` 呼出侧边栏，打开 **QCBlender → 导入与导出 → 导入 → 导入 Gaussian / Cube / XYZ / ORCA**，选中 FCHK 文件。
 2. **打开对象设置**：选中视口中生成的原子对象，在 **当前 QC 对象** 面板点击 **打开对象属性**。
 3. **计算轨道场**：在 **创建视图与工具 → 计算** 区域点击 **生成量子化学场**。等待独立科学预检通过后，在参数对话框中：
    - 物理量选择 **分子轨道（Molecular orbital）**，选择 **Alpha** 自旋通道。
@@ -93,7 +103,7 @@ QCBlender/
 <details>
 <summary>导出计算数据与参数摘要</summary>
 
-选中包含目标记录的 QC 对象，点击 **N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要**。可选数据类型随对象已有记录变化：原始 IR、优化能量与收敛记录、IRC、Mayer 键级、采样线剖面、成对场体素及 ESP 面积均可导出为 UTF-8 CSV 和 `metadata.json`；**当前视图参数摘要**则生成 `view-summary.md` 与 `metadata.json`。具体操作见[共同导出步骤](validation/human/SOP.md#export)。
+选中包含目标记录的 QC 对象，点击 **N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要**。可选数据类型随对象已有记录变化：原始 IR、优化能量与收敛记录、IRC、Mayer 键级、采样线剖面、成对场体素及 ESP 面积均可导出为 UTF-8 CSV 和 `metadata.json`；**当前视图参数摘要**则生成 `view-summary.md` 与 `metadata.json`。筛选表格、光谱、静态 SVG 和文献清单使用 **科学结果 → 导出科学 CSV / SVG**；图像与振动媒体使用 **渲染属性 → 图像与振动输出**。见[导入导出分流](docs/USER_GUIDE.md#import-export-routing)及[共同导出步骤](validation/human/SOP.md#export)。
 
 每次导出会自动在工程所在目录（未保存时为用户文档目录）生成独立文件夹，亦可在插件偏好设置中指定全局默认导出路径。
 
@@ -105,12 +115,12 @@ QCBlender/
 
 - **数据存放规范**：`.blend` 工程文件记录场景拓扑、材质节点与视口布局；同名 `.qcdata/` 目录存放计算网格二进制数组与溯源信息。迁移或归档时两者必须一同存放，切勿拆分或单独重命名。
 - **文件格式要求**：高斯二进制 `.chk` 文件须预先用 Gaussian 自带的 `formchk` 工具转为文本 `.fchk`。普通 Cube 若量名或单位未知，导入后使用 **声明 Cube 物理量与单位**，依据生成条件填写；声明不转换数组数值。
-- **功能边界**：当前版本不支持周期性晶体体系（PBC）、有效核心势（ECP）、复数波函数、ORCA 原生格式以及 Multiwfn `.mwfn` 格式。
+- **功能边界**：当前版本不支持周期性晶体体系（PBC）、有效核心势（ECP）、复数波函数、ORCA 二进制波函数（`.gbw`）以及 Multiwfn `.mwfn` 格式。
 - **科学呈现须知**：视口中的原子连线仅基于共价半径估算，不代表严谨的量子力学键级；振动动画用于直观查看振动方向，不会将静态波函数转变为含时演化。
 
-标准 XYZ 使用元素符号或原子序数及 Å 单位有限坐标。同原子数、同元素顺序的多帧可离散切换，不支持插值和播放；多帧 XYZ 不能作为静态科学来源关联，单帧关联按真实构型核对。
+标准 XYZ 使用元素符号或原子序数及 Å 单位有限坐标。同原子数、同元素顺序的多帧可离散切换，或通过 **对象属性 → XYZ 帧 → XYZ 原始帧播放** 按源帧顺序播放；播放不插值、不赋予物理时间，停止或保存时保留当前源帧。多帧 XYZ 不能作为静态科学来源关联，单帧关联按真实构型核对。
 
-归档前保存最新工程；归档读取磁盘上的 `.blend` 及配套 `.qcdata/`。原始计算输出另行保留。科研出图应记录方法、基组、来源身份、物理量与单位、网格、等值和色标范围。[当前数据说明](validation/shared/data/public/NOTICE.md)区分自有公开样本和历史受限原件；候选检查与独立人工／科研验收分别记录，见[验证状态](docs/VALIDATION.md)。
+归档前保存最新工程；归档读取磁盘上的 `.blend` 及配套 `.qcdata/`。原始计算输出另行保留。受支持的结果表、ALIE/RDG 和 FMO 导入还会将证据文件保存在 `.qcdata/` 中；这不表示所有传统导入器都复制原件。科研出图应记录方法、基组、来源身份、物理量与单位、网格、等值和色标范围。[当前数据说明](validation/shared/data/public/NOTICE.md)区分自有公开样本和历史受限原件；候选检查与独立人工／科研验收分别记录，见[验证状态](docs/VALIDATION.md)。
 
 ---
 

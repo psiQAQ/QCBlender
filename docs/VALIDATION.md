@@ -1,8 +1,22 @@
 # 支持范围与验证入口
 
-更新：2026-10-23。当前 0.1.0 Alpha 教程材料在 [validation](../validation/README.md)，安装候选与原始报告由 [current-install.json](../validation/agent/current-install.json) 定位。环境为 Windows x64、Blender 5.1.1、CPython 3.13.9、NumPy 2.3.4、OpenVDB 13。技术流程见 [Agent 校验](../validation/agent/README.md)；独立使用者及科研接受仍依据实际反馈确认。
+更新：2026-11-01。本页描述当前仓库支持范围，并分别保留各候选的实际验证身份。公开 **0.1.0 Alpha Preview** 包与后续本地候选不能仅凭相同版本号视为相同产物；公开下载入口不变，见 [README](../README_zh.md)。教程材料从 [validation](../validation/README.md) 进入，安装记录由 [current-install.json](../validation/agent/current-install.json) 定位；保留候选及工程以 [ARTIFACTS](ARTIFACTS.md) 为准。
 
-本批源码 `7dc0d11` 的技术验收见[主干维护验证](../validation/agent/acceptance/upstream-20261011.md)：181 基础、130 科学、真实节点身份、三种色带的有效域/图例/CSV、多 Cube、默认画面、隔离及日常安装与实际 GUI Passed；独立人工与科研接受 Not Run。标准标量/电荷材质支持 QC Default、Viridis、Cividis，源构型检查保留科学身份并排除 UI 派生原子计数。参考子模块更新不增加运行依赖。
+技术环境为 Windows x64、Blender 5.1.1、CPython 3.13.9、NumPy 2.3.4、OpenVDB 13。其他版本和平台没有由本页取得验证资格。技术流程见 [Agent 校验](../validation/agent/README.md)，独立使用者与科研接受另行记录。
+
+## 本轮候选与已知限制
+
+2026-11-01 的本地候选 **3**：`outputs/candidates/review-improvements-20261101/3/qcblender-0.1.0.zip`，构建源码 `edd2747fbc91f442ebaf2d4898f9095e45aa2c1f`，SHA-256 `0c73e5c9694b93894c8f16c8800b2ed80ea19a411be8a02322e84cf4bc873828`。本轮摘要及原始证据相对路径见[阶段 01 最终候选与 GUI 复验](../.scratch/review-improvements-20261101/issues/01-plugin.md#最终候选与-gui-复验2026-11-01)。这是本地隔离候选，不代表公开包或日常安装已更新。
+
+| 检查类型 | 结果及范围 |
+| --- | --- |
+| 完整构建、隔离安装、实际插件运行 | **Passed**：`build-ui/candidate.json`、`candidate3/isolated-install.json`、`candidate3/smoke/report.json` 绑定上述候选；实际运行核对原子着色、范围映射、外观、标签失败回滚及相机隔离 |
+| 新进程冷读 | **Passed**：`candidate3/smoke/cold-read.json` 核对科学数组、数据绑定及图例/材质 |
+| 真实 GUI 与参数交接 | **Passed（所列入口）**：结果着色/恢复/再次着色、轨道表默认列及能力按钮、源轨道 4 异步参数交接、FMO 编辑路径后刷新、ALIE `1e-08`、完整标签选项及整理；Bader 窄栏元数据、振动极值越框提示、优化关键帧摘要、光谱峰棒与降序轴选项。不同候选截图保持原身份，不冒充完整媒体导出 |
+| 字体依赖图警告 | **Failed／上游限制仍存在**：保存重开仍有 Blender `VFont → Node` 警告；字体替换未消除它，已撤去。实际图例输出与上述冷读通过，不等于日志零警告 |
+| 独立人工操作与科研接受、公开发布 | **Not Run**：Agent 的 GUI 操作不代替独立使用者或科研签署；本地候选验证不更新公开入口 |
+
+本轮文档同步复用这些产品证据，只检查文档与链接；不把历史数值回归、渲染或其他平台记为本轮重新执行。
 
 ## 输入和科学边界
 
@@ -10,22 +24,29 @@
 | --- | --- |
 | FCHK | IOData 适配；坐标/原子顺序、SP、球谐/笛卡尔、Alpha/Beta、占据、轨道能量、可用 SCF 密度和性质保留。FCHK 本身不证明计算收敛 |
 | Log | cclib 性质 + 自有能量事件适配；G03/G09/G16 样本、Link1 job、正常/异常/截断状态分别处理。多构型 job 不自动把电荷/偶极/模式绑到最后构型 |
-| XYZ | 标准有限三坐标Å；单帧或同元素顺序多帧离散查看；extxyz、PBC、额外列、dummy中心及截断显式拒绝 |
+| XYZ | 标准有限三坐标 Å；单帧或同元素顺序多帧离散查看，并可按显示帧率播放原始帧，不插值、不表示物理时间；extxyz、PBC、额外列、dummy中心及截断显式拒绝 |
 | 表面距离投影 | Multiwfn 未缩放 Å 三列结果、扫描声明/日志、生成朝向静态构型；独立二维网格及有效/未命中/未知三态。真实 vdW 数值参照、GUI、最终包及冷读见[验收](../validation/agent/acceptance/surface-projection.md)；不计算新表面，不自动证明任意来源同源，不支持动态参考 |
+| ORCA OUT / HESS | 真实 OUT 证据覆盖 4.0.1.2、5.0.0、6.0.1、6.1.0；OUT/HESS 配对已验 4.0.1.2 和 6.1.0，另有旧 3.0.2 Raman 布局。配对核对原子顺序、质量、内部几何、频率与模式，允许共同平移并记录原点差；无明确单位不猜测。见 [ORCA 专题](../validation/human/topics/16-orca-results.md)及[现代 HESS 验收](../validation/agent/acceptance/orca-modern-hess.md)，不外推其他版本或 6.1.0 Raman |
 | Cube | 单/多 MO、交错、非立方斜轴、坐标单位、损坏数据检查；普通标量保持未知，可显式声明内置量或外部物理量名称/单位，不做猜测或隐式换算 |
 | 内置场 | 实值、非周期、全电子 HF/DFT；RHF/UHF/ROHF、UB3LYP 实例。MO、总/Alpha/Beta/自旋密度、核与电子密度 ESP |
 | 基组 | SP、球谐/笛卡尔 d/f 和实际 nMO<nAO 回归；g 的 Python 基组不变量另行检查。h 及以上、ECP、幽灵中心、广义/复轨道显式拒绝 |
 | 理论层次 | 已确认 SCF 轨道和密度一致才求值。方法白名单见 `evaluate.prepare`；白名单是入口边界，不代表每个泛函/版本组合都有独立参考 |
 | 能量 | HF/DFT、MP2、CCSD(T)、DSDPBEP86、明确标记选态的 TD，保留参考/目标/校正/热力学和源位置；多步或冲突不自动取最后值 |
-| 未支持及受限范围 | B2PLYP 目标规则仍为候选；CASSCF、复合方法等不宣称完整解析。相关方法密度、WFN/WFX、ORCA、`.mwfn`、周期体系及新分析类型不属于当前支持范围；外部 IRC FCHK 路径已通过 C10 真实结果技术验收 |
+| 统一结果表与定量分析 | 原生记录、原子电荷、静态键级、Hirshfeld MO 组成、IGMH 积分/贡献、ESP 全表面/分区/分布/顶点及 Bader 盆，保留量名、方法、单位、缺值与源行；筛选快照导出完整匹配行。Bader 区分核盆、NNA 与未归属部分，总电子闭合和相邻网格单原子变化分别检查，不能由闭合自动宣称收敛 |
+| 外部 ALIE / RDG | 完整成对 Cube、使用者声明及有效域掩码；ALIE 默认 ρ≥1e-8 electron/bohr³，RDG 默认 \|sign(λ₂)ρ\|<0.05 electron/bohr³ 并排除原生哨兵 100。不内置求解，不把完整顶点直方图冒充面积分布 |
+| 冻结前线轨道反应性 | 有同源 FCHK、SCF 日志及身份凭据的闭壳层 canonical 模型；I≈−εH、A≈−εL、η=I−A、S=1/η。可用同源 Hirshfeld 组成构造局部指标；开壳层、分数占据、前线简并不任取单轨道。不是 ΔSCF；缺同方法参考不提供 NNu |
+| IR / Raman 与静态 SVG | 原始峰、展宽曲线、轨道能级、IRC/Mayer 和剖面保留 CSV/metadata，静态 SVG 采用同一快照。Raman 活性与非共振 Stokes 相对强度分开；换算用未缩放频率，排除非正频率和不低于激光波数的模式，静态响应依据未知时不假定可换算 |
+| 文献核对单 | 依据实际解析/求值证据区分 verified、candidate、unmapped；BibTeX/RIS 仅含已核对条目，不由库已安装推断使用，也不证明文献完整性 |
+| 显示与媒体 | 零点锚定或自由中心配色、外观预设、独立 vdW 壳、定位/固定和标签整理；刚体叠合只改显示，关键帧副本只含几何，不建立静态科学关联。图像与振动媒体使用现有相机/灯光，结束后恢复设置 |
+| 未支持及受限范围 | B2PLYP 目标规则仍为候选；CASSCF、复合方法等不宣称完整解析。相关方法密度实时求值、WFN/WFX、ORCA 二进制波函数 `.gbw`、ORCA NEB/Molden 轨道求值、`.mwfn` 及周期体系不属于当前支持范围；外部 IRC FCHK 路径已通过 C10 真实结果技术验收 |
 
 GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcblender.071969c.pure1`，只打包 Python 数值路径。SciPy 等随包 wheels 固定 SHA-256，NumPy/OpenVDB 使用 Blender 自带版本；运行时不调用外部 Python/pip。
 
 ## 外部结果与轨迹
 
-源码提供 IGMH/IRI 配对 Cube、ESP 极值/面积、NBO/E(2)、AIM、IRC FCHK/Mayer、ETS-NOCV 表与 NOCV pair Cube 的读取和显示；运行时不执行这些外部分析算法。输入角色、单位及关联限制见 外部分析导入（仅本机：`docs/EXTERNAL_ANALYSIS_IMPORT.md`）。
+源码提供 IGMH/IRI 配对 Cube、ESP 极值/面积、NBO/E(2)、AIM、IRC FCHK/Mayer、ETS-NOCV 表、NOCV pair Cube、表面距离投影与 AICD 张量的读取和显示；统一科学结果入口另读定量表、ALIE/RDG 和 FMO 凭据，运行时不执行这些外部分析算法。三类入口见[导入与导出分流](USER_GUIDE.md#import-export-routing)。输入角色、单位及关联限制见 外部分析导入（仅本机：`docs/EXTERNAL_ANALYSIS_IMPORT.md`）。
 
-真实结果的历史技术证据见 [SOP Agent 复跑](../validation/agent/v1-acceptance/AGENT-REPLAY.md)、[来源清单](../validation/agent/v1-acceptance/SOURCES.md) 和 [源码借鉴验收](../validation/agent/acceptance/source-adoption.md)。本次科学回归覆盖相应解析/身份检查，未重跑每项外部结果的全部渲染及 GUI 工作流。Gaussian 优化日志仅支持已识别任务类型；扫描、重启、QST2/QST3 和复合路径不纳入逐步浏览。外部 IRC 使用显式有序 FCHK 清单，不代表任意 IRC 日志均可解析。
+真实结果的历史技术证据见 [SOP Agent 复跑](../validation/agent/v1-acceptance/AGENT-REPLAY.md)、[来源清单](../validation/agent/v1-acceptance/SOURCES.md) 和 [源码借鉴验收](../validation/agent/acceptance/source-adoption.md)。这些历史批次的解析/身份检查不等于本轮逐项重跑全部外部结果渲染与 GUI。Gaussian 优化日志仅支持已识别任务类型；扫描、重启、QST2/QST3 和复合路径不纳入逐步浏览。外部 IRC 使用显式有序 FCHK 清单，不代表任意 IRC 日志均可解析。
 
 ## 科学依据与复现
 
@@ -40,6 +61,14 @@ GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcb
 ## 历史候选结果
 
 以下记录保留原候选身份。专题全文和机器索引见[验收索引](../validation/agent/acceptance/README.md)，原产物可用性以[ARTIFACTS](ARTIFACTS.md)为准。
+
+### 2026-10-31 Ester 与现代 ORCA HESS
+
+[Ester 能力采用](../validation/agent/acceptance/ester-adoption.md)保留源码 `279939b27f44e3ff768fe05ff859e6ad33e8fe98`、候选 10 及更早原生结果的实际身份，覆盖结果表、外部定量分析、FMO、光谱、引用、外观、动画媒体与来源恢复。其“现代 HESS Not Run”是当时状态；后续[ORCA 6.1.0 配对验收](../validation/agent/acceptance/orca-modern-hess.md)在源码 `6b4d734d3543e873dee487dfb41e771ed8ac98f3` 完成真实数据、完整候选、原生 Blender 和冷读。两者均不代表独立人工科研验收通过。
+
+### 2026-10-23 主干维护批次
+
+源码 `7dc0d11` 的历史技术验收见[主干维护验证](../validation/agent/acceptance/upstream-20261011.md)：181 基础、130 科学、真实节点身份、三种色带的有效域/图例/CSV、多 Cube、默认画面、隔离及日常安装与实际 GUI **Passed**；独立人工与科研接受 **Not Run**。该批安装结论不自动适用于上述新候选。标准标量/电荷材质支持 QC Default、Viridis、Cividis，源构型检查保留科学身份并排除 UI 派生原子计数；参考子模块更新不增加运行依赖。
 
 ### 历史 0.0.1 可靠性候选与证据
 
@@ -65,4 +94,4 @@ GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcb
 | 公开v2样本 | Passed | P06增加两份自有XYZ，科学文件/来源/许可与摘要核对；P03/P05原Cube字节不改，P02继续独立取得 |
 | 用户复做、独立科研签署、发布 | Not Run | Agent不代签，不从技术通过推导科研接受；没有push或发布 |
 
-历史操作截图及候选图注保存在[SOP 历史证据](../validation/agent/v1-acceptance/HISTORY.md)，人工操作使用[教程](../validation/human/SOP.md)，按就地引用补充截图并反馈问题。0.2Å网格和显示细分是展示设置，不是收敛证明；原始Cube保留其固定源网格。旧二维图仅在历史工程与证据中保留，新建结果使用CSV。归档与权限/占用对象的状态见ARTIFACTS收尾路由。
+历史操作截图及候选图注保存在[SOP 历史证据](../validation/agent/v1-acceptance/HISTORY.md)，人工操作使用[教程](../validation/human/SOP.md)，按就地引用补充截图并反馈问题。0.2Å网格和显示细分是展示设置，不是收敛证明；原始Cube保留其固定源网格。旧二维视口图仅在历史工程与证据中保留；当前新建结果支持 CSV 与静态科学 SVG，入口为“科学结果 → 导出科学 CSV / SVG”。归档与权限/占用对象的状态见ARTIFACTS收尾路由。

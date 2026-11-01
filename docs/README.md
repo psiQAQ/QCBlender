@@ -1,12 +1,14 @@
 # 文档索引
 
-第一次使用从[人工教程](../validation/human/SOP.md)开始；安装包、输入和教程材料集中在 [validation](../validation/README.md)。公开文档提供使用说明、开发约定和架构决策；标记为“仅本机”的研究、历史与设计材料不包含在新的公开检出中。按候选归档的技术验收材料集中在 `validation/agent/`。
+第一次使用从[人工教程](../validation/human/SOP.md)开始；安装包、输入和教程材料集中在 [validation](../validation/README.md)。公开文档提供使用说明、开发约定和架构决策；标记为“仅本机”的研究、历史与设计材料不包含在新的公开检出中。按候选归档的技术验收材料集中在 `validation/agent/`。使用说明描述当前仓库能力；公开 Alpha 包与后续本地候选的身份分别见[验证范围](VALIDATION.md)，不能仅按同一版本号认定功能相同。
 
 ## 当前使用与开发
 
 | 要查什么 | 入口 |
 | --- | --- |
-| 界面入口与日常操作 | [用户指南](USER_GUIDE.md)；逐步操作见[人工教程](../validation/human/SOP.md) |
+| 界面入口与日常操作 | [用户指南](USER_GUIDE.md)；[三类导入与三类导出](USER_GUIDE.md#import-export-routing)；逐步操作见[人工教程](../validation/human/SOP.md) |
+| 科学结果、光谱与反应性 | [IR/Raman 与 SVG（13）](../validation/human/topics/13-spectra.md)、[原子结果与着色（14）](../validation/human/topics/14-atomic-results.md)、[冻结前线轨道 FMO（15）](../validation/human/topics/15-fmo-reactivity.md) |
+| ORCA 文本结果与 HESS | [OUT/HESS 配对及版本边界（16）](../validation/human/topics/16-orca-results.md)；不包括 `.gbw` 波函数求值 |
 | 宣传与教程网站 | [网站维护与预览](../website/README.md)、GitHub Pages 方案（仅本机：`docs/research/engineering/website-github-pages.md`） |
 | 文件支持、物理量及科学限制 | [支持范围](VALIDATION.md) |
 | 外部分析文件要求 | 外部结果导入（仅本机：`docs/EXTERNAL_ANALYSIS_IMPORT.md`） |

@@ -4,7 +4,7 @@ English | [简体中文](README_zh.md)
 
 QCBlender brings quantum chemistry data directly into Blender. It calculates orbital, density, and electrostatic potential grids from supported HF/DFT wavefunctions, and lets you inspect and adjust structures, isosurfaces, materials, and vibrations with native Geometry Nodes while retaining scientific units and provenance.
 
-**QCBlender 0.1.0 Alpha Preview** targets Windows x64 and Blender 5.1.1. Release packages and status are listed on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0).
+**QCBlender 0.1.0 Alpha Preview** targets Windows x64 and Blender 5.1.1. Release packages and status are listed on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0). The capability table describes the current repository and locally validated candidates. Later additions are not guaranteed to be in the published Alpha ZIP or tutorial package; check the [candidate identities and validation scope](docs/VALIDATION.md).
 
 ---
 
@@ -34,11 +34,21 @@ Local checkouts may also contain ignored research, historical records, and inter
 
 | Task | Input | Output |
 | --- | --- | --- |
-| Molecular orbitals & electron densities | Gaussian `.fchk/.fch` or existing `.cube/.cub` files | Positive/negative orbital phases; total, alpha, beta, and spin density isosurfaces or volume displays |
-| Electrostatic potential (ESP) | Supported FCHK or density/ESP Cube files | Density isosurfaces colored by ESP, fixed-range color bars, 2D slices, point probes, and line profiles |
-| Properties & vibrations | Gaussian `.log/.out` or property-rich FCHK | Structures, method-specific energies, atomic charges, dipole moments, interactive normal mode playback, and IR frequency/intensity exports |
-| Geometric trajectories | Gaussian optimization logs, IRC FCHK series, or multi-frame XYZ | Stepwise optimization/IRC geometries, convergence profiles, and discrete frame navigation |
-| External analyses | Paired Cube files, point/path files, or tabular exports | IGMH/IRI, ESP extrema/area statistics, NBO/E(2), AIM critical points/paths, Mayer bond orders, and ETS-NOCV pairs (local Import Guide: `docs/EXTERNAL_ANALYSIS_IMPORT.md`) |
+| Molecular orbitals & electron densities | Gaussian `.fchk/.fch` or existing `.cube/.cub` | Positive/negative orbital phases; total, alpha, beta, and spin density surfaces or volumes |
+| Electrostatic potential (ESP) | Supported FCHK or density/ESP Cube | Colored density surfaces, fixed-range legends, slices, probes, and line profiles |
+| Properties & vibrations | Gaussian `.log/.out`, property-rich FCHK, ORCA `.out` or `.hess` | Method-specific energies, charges, dipoles, and normal modes; paired OUT/HESS checks retain source identities ([ORCA guide](validation/human/topics/16-orca-results.md)) |
+| Geometric trajectories | Gaussian optimization logs, ordered IRC FCHK, or multi-frame XYZ | Step navigation and convergence profiles; original XYZ-frame playback at a display rate, without interpolation or a physical-time assumption |
+| External scene analyses | Paired Cube, point/path files, or native tables | IGMH/IRI, ESP extrema/area, NBO/E(2), AIM, Mayer, ETS-NOCV, surface-distance projection, and AICD tensor views |
+| Scientific result tables & quantitative analysis | Native records or imported analysis outputs | Filter/sort/page/source-row inspection; atomic charge, static bond order, Hirshfeld MO composition, IGMH contributions, ESP regions/distributions, and Bader basin integrals ([atomic results](validation/human/topics/14-atomic-results.md)) |
+| ALIE & RDG/NCI | Externally generated field pairs | Explicit quantity roles, units, density-domain masks, and quantitative surface records; no built-in ALIE/RDG solver |
+| Frozen-frontier reactivity (FMO) | Same-source closed-shell canonical FCHK, SCF log, and provenance receipt | Global indices and optional Hirshfeld frontier contributions; a frozen-orbital approximation, distinct from ΔSCF ([FMO guide](validation/human/topics/15-fmo-reactivity.md)) |
+| Spectra & static scientific plots | Existing modes, tables, path energies, or profiles | IR/non-resonant Raman broadening, orbital energy levels, IRC/Mayer/profile plots, CSV/metadata and SVG ([spectra guide](validation/human/topics/13-spectra.md)) |
+| Citation checklist | Evidence of actual source parsing/evaluation | JSON/text checklist with verified/candidate/unmapped entries; verified references in BibTeX/RIS |
+| Appearance & zero-anchored colors | QC views with supported materials | Appearance presets, free or zero-anchored ranges, and upgrades for older color mappings; scientific arrays remain unchanged |
+| vdW shell & labels | Atom views and annotations | Independent translucent vdW shells, result-driven atom colors, locate/pin, and one-time label layout |
+| Display comparison & keyframe copies | Explicit atom pairs or original optimization/IRC/XYZ frames | Rigid display alignment with RMSD and geometry-only copies; neither establishes scientific source association |
+| Images & vibration media | Existing camera, lights, and a selected mode | 3D PNG, one-cycle vibration PNG sequence or MP4; output settings restored after export |
+| Project source recovery | Self-contained `.blend` + `.qcdata/` | Grouped source/evidence/cache diagnostics, data relocation, and display-cache rebuilding |
 
 > [!NOTE]
 > External analyses must be generated by their respective quantum chemistry software beforehand. QCBlender reads and visualizes the results; it does not perform SCF calculations.
@@ -71,7 +81,7 @@ The tutorial package (`qcblender-tutorial-0.1.0.zip`) contains the complete tuto
 
 Try the [P01 oxygen molecule example](validation/shared/data/public/gaussian-v2/P01/o2-uhf.fchk) in the tutorial package. Its FCHK contains the basis set and MOs needed for evaluation; follow the [full orbital walkthrough](validation/human/SOP.md#orbital) for a fixed Alpha MO9 example. Positive and negative surfaces represent orbital phase.
 
-1. **Import Structure**: In the 3D Viewport, press `N` to open the sidebar. Go to **QCBlender → Import and Export → Import → Import Gaussian / Cube / XYZ**, then select the FCHK file.
+1. **Import Structure**: In the 3D Viewport, press `N` to open the sidebar. Go to **QCBlender → Import and Export → Import → Import Gaussian / Cube / XYZ / ORCA**, then select the FCHK file.
 2. **Open Object Settings**: Select the imported atom object. In the sidebar under **Current QC Object**, click **Open Object Properties**.
 3. **Generate Field**: In **Create Views and Tools → Compute**, click **Generate Quantum Field**. Wait for the independent scientific preflight to pass, then use the parameter dialog:
    - Set **Quantity** to `Molecular orbital`, **Spin** to `Alpha`.
@@ -93,7 +103,7 @@ Try the [P01 oxygen molecule example](validation/shared/data/public/gaussian-v2/
 <details>
 <summary>Exporting Data & Parameter Summaries</summary>
 
-Select the QC object containing the target records and navigate to **N sidebar → Import and Export → Export → Export Data and Parameter Summary**. The available data types depend on that object. Export original IR frequencies, optimization energy/convergence records, IRC records, Mayer bond orders, line-profile samples, paired-field voxels, or ESP area records as UTF-8 CSV files with `metadata.json`. **Current View Parameter Summary** instead exports `view-summary.md` and `metadata.json`. See the [shared export steps](validation/human/SOP.md#export).
+Select the QC object containing the target records and navigate to **N sidebar → Import and Export → Export → Export Data and Parameter Summary**. The available data types depend on that object. Export original IR frequencies, optimization energy/convergence records, IRC records, Mayer bond orders, line-profile samples, paired-field voxels, or ESP area records as UTF-8 CSV files with `metadata.json`. **Current View Parameter Summary** instead exports `view-summary.md` and `metadata.json`. For filtered tables, spectra, static SVG, and citations use **Scientific Results → Export Scientific CSV / SVG**. For rendered images or vibration media use **Render Properties → Image and Vibration Output**. See the [import/export routing guide](docs/USER_GUIDE.md#import-export-routing) and [shared export steps](validation/human/SOP.md#export).
 
 Export files are saved to a dedicated subfolder within your project directory (or the system Documents folder if unsaved). You can set a global default path in add-on preferences.
 
@@ -105,12 +115,12 @@ Export files are saved to a dedicated subfolder within your project directory (o
 
 - **Saving**: The `.blend` file holds nodes, materials, and scene layouts; the matching `.qcdata/` directory stores scientific arrays and provenance metadata. Always keep both together when moving or archiving projects.
 - **Inputs**: Binary `.chk` files must be converted to text `.fchk` via Gaussian's `formchk` before import. For generic Cube files with unknown quantity or units, use **Identify Cube Quantity and Unit** after import, based on their generating calculation. Declaring a unit does not convert array values.
-- **Current Limits**: Periodic boundary conditions (PBC), effective core potentials (ECP), complex wavefunctions, native ORCA formats, and Multiwfn `.mwfn` files are not supported.
+- **Current Limits**: Periodic boundary conditions (PBC), effective core potentials (ECP), complex wavefunctions, ORCA binary wavefunctions (`.gbw`), and Multiwfn `.mwfn` files are not supported.
 - **Scientific Caveats**: Display bonds are inferred from atomic distances and do not represent calculated bond orders. Vibration playback is a visual representation and does not alter static wavefunction fields into time-dependent solutions.
 
-Standard XYZ uses element symbols or atomic numbers and finite coordinates in Å. Multiple frames must retain atom count and element order; frame navigation is discrete, without interpolation or playback. Multi-frame XYZ cannot be associated as a static scientific reference. Single-frame association checks the actual geometry.
+Standard XYZ uses element symbols or atomic numbers and finite coordinates in Å. Multiple frames must retain atom count and element order. Navigate discrete frames or use **Object Properties → XYZ Frames → Original XYZ Playback** to play them in source order. Playback does not interpolate or assign physical time; stopping or saving preserves the current source frame. Multi-frame XYZ cannot be associated as a static scientific reference. Single-frame association checks the actual geometry.
 
-Save the latest project state before archiving; the archive uses the saved `.blend` and matching `.qcdata/`. Keep original calculation outputs separately. For research figures, retain method, basis, source identity, quantity/units, grid, isovalue and color range. The [current data notice](validation/shared/data/public/NOTICE.md) distinguishes owned public samples from historical restricted inputs; candidate checks and independent human/scientific acceptance are recorded separately in [Validation Status](docs/VALIDATION.md).
+Save the latest project state before archiving; the archive uses the saved `.blend` and matching `.qcdata/`. Keep original calculation outputs separately. Supported result-table, ALIE/RDG, and FMO imports also preserve their evidence files in `.qcdata/`; this does not imply that every legacy importer copies its raw sources. For research figures, retain method, basis, source identity, quantity/units, grid, isovalue and color range. The [current data notice](validation/shared/data/public/NOTICE.md) distinguishes owned public samples from historical restricted inputs; candidate checks and independent human/scientific acceptance are recorded separately in [Validation Status](docs/VALIDATION.md).
 
 ---
 
