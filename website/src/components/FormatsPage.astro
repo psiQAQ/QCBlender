@@ -1,5 +1,6 @@
 ---
 import ThemeInit from './ThemeInit.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import SiteFooter from './SiteFooter.astro';
 import english from '../data/formats.en.html?raw';
 import chinese from '../data/formats.zh.html?raw';
@@ -47,6 +48,7 @@ const canonical = new URL(en ? enPath : zhPath, site);
           <a href={path(en ? 'en/' : '')}>QCBlender</a>
           <a href={path(en ? 'en/downloads/' : 'downloads/')}>{en ? 'Downloads' : '下载'}</a>
           <a href={en ? zhPath : enPath} lang={en ? 'zh-CN' : 'en'} hreflang={en ? 'zh-CN' : 'en'}>{en ? '简体中文' : 'English'}</a>
+          <ThemeSelect locale={locale} />
         </nav>
         <h1>{title}</h1>
         <p>{description}</p>

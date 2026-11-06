@@ -18,6 +18,8 @@ npm run dev
 
 ```powershell
 npm run prepare:docs
+npm run check:formats
+npm run test:formats
 npm run check
 npm test
 npm run build
@@ -26,6 +28,16 @@ npm run preview
 ```
 
 搜索索引在生产构建时生成；搜索验收使用 `preview` 或线上网站，不以开发服务器中能看到搜索框为通过。
+
+## 文件格式参考
+
+中文 `/QCBlender/formats/` 与英文 `/QCBlender/en/formats/` 共用仓库根的 `docs/formats/formats.json`。README 只展示主输入矩阵与候选摘要，网站完整显示物理量、处理阶段、限制和来源；维护说明见[格式数据说明](../docs/formats/README.md)。
+
+修改数据后，在仓库根运行 `python tools/generate_format_docs.py --sync-readmes`，同时提交 JSON、README 与生成产物。在本目录可用 `npm run prepare:formats` 只生成格式产物；它不更新 README。随后运行 `npm run check:formats` 和 `npm run test:formats`。Astro 不保证监视仓库外层数据文件，开发期间修改后需显式重新生成并刷新。
+
+`predev`、`prebuild` 先生成格式产物再准备教程；CI 在准备教程前检查已提交产物，不自动更新 README。`verify` 要求两个语言页面、导航、主题选择、固定格式／能力 ID 和 SEO 地址完整，同时继续核对教程、样本许可和摘要。浏览器验收针对生产构建，包含 1440 px、390 px、深浅主题、语言切换与表格局部滚动。
+
+本地依赖已齐备时直接使用，不重复运行 `npm ci`。若正常准备流程因上游 Release 查询失败，可在本地显式设置 `QCB_RELEASE_OFFLINE=1` 后重试 `prepare:docs`，记录失败与离线身份；该模式不用于 CI 或发布，也不能证明线上版本和下载可用。
 
 ## 内容来源
 

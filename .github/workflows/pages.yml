@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'website/**'
+      - 'docs/formats/**'
+      - 'tools/generate_format_docs.py'
+      - 'tests/test_format_docs.py'
+      - 'README.md'
+      - 'README_zh.md'
       - 'validation/human/**'
       - 'validation/agent/packages/qcblender-public-tutorial-samples-v*.zip'
       - 'validation/agent/acceptance/tutorial-sample-delivery.json'
@@ -16,6 +21,11 @@ on:
   pull_request:
     paths:
       - 'website/**'
+      - 'docs/formats/**'
+      - 'tools/generate_format_docs.py'
+      - 'tests/test_format_docs.py'
+      - 'README.md'
+      - 'README_zh.md'
       - 'validation/human/**'
       - 'validation/agent/packages/qcblender-public-tutorial-samples-v*.zip'
       - 'validation/agent/acceptance/tutorial-sample-delivery.json'
@@ -66,6 +76,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QCB_RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          npm run check:formats
+          npm run test:formats
           npm run prepare:docs
           npm run check
           npm test

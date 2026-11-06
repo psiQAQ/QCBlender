@@ -11,6 +11,7 @@ const alternate = sitePath(locale === 'en' ? (page === 'downloads' ? 'downloads/
 const links = [
   { label: t.examples, href: `${home}#explore` },
   { label: t.tutorial, href: sitePath('docs/getting-started/') },
+  { label: t.formats, href: sitePath(locale === 'en' ? 'en/formats/' : 'formats/') },
   { label: t.downloads, href: downloads, active: page === 'downloads' },
 ];
 ---

@@ -4,7 +4,7 @@
 
 README 只生成通用输入主表、按建议优先级分组的候选摘要和详细页入口。专用协议、外部转换、输出与工程持久化的完整记录保留在网站及详细 Markdown 中。当前主表包括 Gaussian FCHK、Gaussian 日志、Cube、XYZ、ORCA OUT 和 HESS；OUT 与 HESS 沿用原交付数据中的稳定 ID。
 
-`validation-report.json` 与 `validation-tests.txt` 是原交付包的历史检查，不随生成器更新，也不代表当前源码或网站已经验收。本次本地集成结果见[现场报告](../../validation/agent/reports/2026-11-06/format-support/README.md)。固定提交的 GitHub 链接和新增网站路由在推送／部署之前可能尚不可用；本地可按证据路径和提交核对。
+`validation-report.json` 与 `validation-tests.txt` 是原交付包的历史检查，不随生成器更新，也不代表当前源码或网站已经验收。本次结果见[集成任务](../../.scratch/format-support-20261106/spec.md)；现场报告仅本机保留于 `validation/agent/reports/2026-11-06/format-support/README.md`。固定提交的 GitHub 链接和新增网站路由在推送／部署之前可能尚不可用；本地可按证据路径和提交核对。
 
 ## 记录含义
 

@@ -41,6 +41,51 @@ function textOf(node) {
   return (node.value ?? '') + (node.childNodes ?? []).map(textOf).join('');
 }
 
+export function formatPageViolations(html, registry) {
+  const errors = [];
+  const expectedFormats = registry.formats.map(format => format.id).sort();
+  const expectedCapabilities = registry.formats.flatMap(format => format.capabilities.map(capability => `${format.id}.${capability.id}`)).sort();
+  const routes = { 'zh-CN': `${mapping.base}/formats/`, en: `${mapping.base}/en/formats/` };
+  const same = (actual, expected) => JSON.stringify(actual.sort()) === JSON.stringify(expected);
+  for (const [lang, route] of Object.entries(routes)) {
+    const file = route.slice(mapping.base.length + 1) + 'index.html';
+    const document = html.get(file);
+    if (!document) { errors.push(`Missing format page: ${file}`); continue; }
+    const tree = parse(document.content);
+    const formats = [], capabilities = [], links = [], alternates = [];
+    let language, canonical, hasTheme = false;
+    visit(tree, node => {
+      const attrs = attributes(node);
+      if (node.tagName === 'html') language = attrs.lang;
+      if ((attrs.class ?? '').split(/\s+/).includes('format-card')) formats.push(attrs.id);
+      if (attrs['data-capability-id']) capabilities.push(attrs['data-capability-id']);
+      if (node.tagName === 'a') links.push(attrs.href);
+      if (node.tagName === 'select' && Object.hasOwn(attrs, 'data-qc-theme')) hasTheme = true;
+      if (node.tagName === 'link' && attrs.rel === 'canonical') canonical = attrs.href;
+      if (node.tagName === 'link' && attrs.rel === 'alternate') alternates.push(`${attrs.hreflang}:${attrs.href}`);
+    });
+    if (language !== lang) errors.push(`${file}: incorrect document language`);
+    if (canonical !== origin + route) errors.push(`${file}: incorrect canonical`);
+    if (!same(alternates, Object.entries({ ...routes, 'x-default': routes['zh-CN'] }).map(([locale, target]) => `${locale}:${origin}${target}`).sort())) errors.push(`${file}: incorrect hreflang alternates`);
+    if (!same(formats, expectedFormats)) errors.push(`${file}: format inventory differs from registry`);
+    if (!same(capabilities, expectedCapabilities)) errors.push(`${file}: capability inventory differs from registry`);
+    if (!links.includes(lang === 'en' ? routes['zh-CN'] : routes.en)) errors.push(`${file}: missing language switch`);
+    if (!hasTheme) errors.push(`${file}: missing theme selector`);
+    const prefix = lang === 'en' ? 'en/' : '';
+    for (const source of [`${prefix}index.html`, `${prefix}downloads/index.html`]) {
+      const landing = html.get(source);
+      let navigable = false;
+      if (landing) visit(parse(landing.content), node => {
+        if (node.tagName === 'nav') visit(node, link => {
+          if (link.tagName === 'a' && attributes(link).href === route) navigable = true;
+        });
+      });
+      if (!navigable) errors.push(`${source}: missing ${lang} format navigation`);
+    }
+  }
+  return errors;
+}
+
 export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
   const files = await filesBelow(dist);
   const fileSet = new Set(files);
@@ -145,6 +190,8 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
   for (const route of ['downloads/index.html', 'en/downloads/index.html']) {
     require(html.has(route), `Missing download status page: ${route}`);
   }
+  const formats = JSON.parse(await readFile(path.join(repositoryRoot, 'docs/formats/formats.json'), 'utf8'));
+  errors.push(...formatPageViolations(html, formats));
   if (errors.length) throw new Error(`Site verification failed (${errors.length}):\n${errors.join('\n')}`);
   console.log(`Passed: ${html.size} HTML pages, ${links} internal links/assets; ${totals.steps} steps, ${totals.images} images, ${totals.details} details, ${totals.appendices} appendix sections; ${permittedAssets.size} reviewed public files with matching SHA-256. Chinese search and visual interaction require browser verification.`);
   return { pages: html.size, links, ...totals };

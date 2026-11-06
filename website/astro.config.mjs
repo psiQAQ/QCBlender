@@ -26,6 +26,7 @@ export default defineConfig({
       { label: '安装与第一张轨道图', slug: 'docs/getting-started' },
       { label: '功能专题', items: [{ autogenerate: { directory: 'docs/topics' } }] },
       { label: '操作入口索引', slug: 'docs/reference' },
+      { label: '文件格式与科学数据', link: '/formats/' },
       { label: '版本与安装材料', link: '/downloads/' },
     ],
   })],
