@@ -99,7 +99,13 @@ def _apply(label, entry, anchor, body, leader=None):
     parts = leader if isinstance(leader, AnnotationParts) else AnnotationParts(
         {'LEADER': leader} if leader is not None else {})
     offset = Vector(entry['offset'])
-    label.location = Vector(anchor) + offset
+    layout = entry.get('label_layout', {})
+    if layout.get('fixed') and list(entry['offset']) == layout.get('offset'):
+        label.location = Vector(layout['fixed_location'])
+    else:
+        label.location = Vector(anchor) + offset
+        if layout.get('fixed'):
+            entry['label_layout'] = dict(layout, fixed_location=list(label.location), offset=list(entry['offset']))
     label.data.body = body
     label.data.size = entry['size']
     _visible(label, entry['visible'])

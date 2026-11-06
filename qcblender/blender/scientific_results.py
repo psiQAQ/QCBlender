@@ -160,6 +160,7 @@ def locate_result(context, obj, table, row, pin=False):
     points = [dict(position_angstrom=p) for p in positions]
     marker = point_view(bpy.path.abspath(obj['qc_dataset']), data, obj, points,
                         'QC pinned result' if pin else 'QC selected result', (1, .35, .05, 1), 'result_target')
+    marker.hide_render = not pin
     marker['qc_result_focus' if not pin else 'qc_result_pin'] = json.dumps(dict(table=table['id'], row=row,
         source=table['source'], reference=table.get('reference', {})), ensure_ascii=False)
     center = sum((Vector(p) for p in positions), Vector()) / len(positions)
@@ -171,6 +172,7 @@ def locate_result(context, obj, table, row, pin=False):
     context.collection.objects.link(label)
     label.parent = marker
     label['qc_result_label'] = True
+    label.hide_render = not pin
     label.location = center + Vector((.12, .12, .12))
     if context.scene.camera:
         label.rotation_euler = (obj.matrix_world.inverted().to_quaternion() @ context.scene.camera.matrix_world.to_quaternion()).to_euler()
@@ -187,11 +189,16 @@ class QCBLENDER_OT_result_row(bpy.types.Operator):
         try:
             obj = owner(context)
             table, row = chosen_row(obj, self.row_id or obj.qc_results.selected)
-            obj.qc_results.selected = row['id']
-            if self.action == 'SELECT' and 'mode_index' in row.get('target', {}):
-                obj.qc_settings.active_mode = row['target']['mode_index']
-            if self.action in ('LOCATE', 'PIN'):
-                locate_result(context, obj, table, row, self.action == 'PIN')
+            if (obj.get('qc_view_kind') == 'atoms' and self.action in ('SELECT', 'LOCATE')
+                    and any(key in row.get('target', {}) for key in ('atoms', 'mode_index', 'frame'))):
+                from .linked_selection import choose
+                choose(context, obj, table['id'], row['id'])
+            else:
+                obj.qc_results.selected = row['id']
+            if self.action == 'LOCATE' and (row.get('target', {}).get('position_angstrom') or obj.get('qc_view_kind') != 'atoms'):
+                locate_result(context, obj, table, row, False)
+            elif self.action == 'PIN':
+                locate_result(context, obj, table, row, True)
             elif self.action == 'ORBITAL':
                 orbital = row.get('target', {}).get('orbital')
                 if not orbital:

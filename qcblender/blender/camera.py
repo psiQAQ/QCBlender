@@ -11,7 +11,7 @@ from ..framing import fit_orthographic
 
 
 _DISPLAY_KINDS = {'atoms', 'field', 'slice', 'fog', 'dipole', 'spectrum',
-                  'scatter', 'nbo', 'analysis', 'profile'}
+                  'scatter', 'nbo', 'analysis', 'profile', 'aicd', 'projection', 'vdw_shell', 'atomic_result_legend'}
 
 
 def _render_collection_enabled(obj, layer_collection):
@@ -60,14 +60,14 @@ def _view_points(obj, depsgraph):
 
 
 def selected_views(context):
-    if context.area.type == 'PROPERTIES':
+    if getattr(context.area, 'type', None) == 'PROPERTIES':
         target = target_object(context)
         selected = [target] if (target is not None and target.get('qc_view_kind') in _DISPLAY_KINDS
                                 and _renderable(target, context)) else []
     else:
         selected = [obj for obj in context.selected_objects
                     if obj.get('qc_view_kind') in _DISPLAY_KINDS and _renderable(obj, context)]
-    if context.area.type == 'VIEW_3D' and not selected and context.view_layer.objects.active is not None:
+    if getattr(context.area, 'type', None) in ('VIEW_3D', None) and not selected and context.view_layer.objects.active is not None:
         active = context.view_layer.objects.active
         if active.get('qc_view_kind') in _DISPLAY_KINDS and _renderable(active, context):
             selected = [active]
@@ -185,7 +185,7 @@ def configure_camera(scene, location, scale, clip_end, rotation, camera=None):
 class QCBLENDER_OT_create_framed_camera(bpy.types.Operator):
     bl_idname = 'qcblender.create_framed_camera'
     bl_label = 'Create Framed QC Camera'
-    bl_description = 'Create an orthographic scene camera framing the selected renderable QC views from the current 3D viewing direction, with the chosen margin; the active view is used when no selected view qualifies'
+    bl_description = 'Arrange selected QC geometry, text and legends using an independent render camera; preserve the current projection and viewing direction unless explicitly changed'
     bl_options = {'REGISTER', 'UNDO'}
 
     margin: FloatProperty(name='Margin per side', default=0.05, min=0.0, max=0.49,
@@ -225,52 +225,10 @@ class QCBLENDER_OT_create_framed_camera(bpy.types.Operator):
         return True
 
     def execute(self, context):
+        from .camera_layout import arrange_camera
         try:
-            view = viewport_context(context).view
-            if context.area.type == 'PROPERTIES':
-                target = target_object(context)
-                selected = [target] if (target is not None and target.get('qc_view_kind') in _DISPLAY_KINDS
-                                        and _renderable(target, context)) else []
-            else:
-                selected = [obj for obj in context.selected_objects
-                            if obj.get('qc_view_kind') in _DISPLAY_KINDS and _renderable(obj, context)]
-            if context.area.type == 'VIEW_3D' and not selected and context.view_layer.objects.active is not None:
-                active = context.view_layer.objects.active
-                if active.get('qc_view_kind') in _DISPLAY_KINDS and _renderable(active, context):
-                    selected = [active]
-            if not selected:
-                raise ValueError('Select a renderable QC display view')
-            for obj in selected:
-                for modifier in obj.modifiers:
-                    if modifier.show_viewport != modifier.show_render:
-                        raise ValueError(f'{obj.name}: modifier {modifier.name} has different viewport/render visibility; match both before framing')
-            render = context.scene.render
-            aspect = (render.resolution_x * render.pixel_aspect_x /
-                      (render.resolution_y * render.pixel_aspect_y))
-            rotation = view.view_rotation.copy()
-            axes = rotation.to_matrix()
-            basis = np.array([tuple(axes.col[index]) for index in range(3)])
-            depsgraph = context.evaluated_depsgraph_get()
-            points = [point for obj in selected for point in _view_points(obj, depsgraph)]
-            message = ''
-            if getattr(self, 'direction', 'CURRENT') != 'CURRENT':
-                points, _, basis, rotation, message = framing_inputs(context, self.direction, aspect)
-            location, scale, clip_end = fit_orthographic(points, basis, aspect, self.margin)
-        except (ValueError, ZeroDivisionError, TypeError, ReferenceError) as error:
+            arrange_camera(context, selected_views(context), direction=self.direction, margin=self.margin)
+        except (ValueError, OSError, KeyError, TypeError, RuntimeError, ReferenceError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
-
-        camera_data = bpy.data.cameras.new('QC Framed Camera')
-        camera_data.type = 'ORTHO'
-        camera_data.ortho_scale = scale
-        camera_data.clip_end = clip_end
-        camera = bpy.data.objects.new('QC Framed Camera', camera_data)
-        camera['qc_camera'] = True
-        camera.location = location.tolist()
-        camera.rotation_mode = 'QUATERNION'
-        camera.rotation_quaternion = rotation
-        context.scene.collection.objects.link(camera)
-        context.scene.camera = camera
-        if message:
-            self.report({'INFO'}, error_text(message))
         return {'FINISHED'}

@@ -4,7 +4,7 @@ from .node_identity import socket_name
 import json
 
 import bpy
-from bpy.props import EnumProperty, StringProperty
+from bpy.props import EnumProperty, IntProperty, StringProperty
 
 
 def cache_step(root, data, step):
@@ -48,12 +48,50 @@ class QCBLENDER_OT_import_irc(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def set_irc_step(root, step, *, data=None):
+    """Preflight once, then update real source coordinates and all linked views."""
+    from ..data import load_dataset
+    from ..geometry import scientific_geometry
+    from .geometry import current_geometry
+    from .annotations import prepare_annotations, apply_annotations
+    from .association import prepare_association_invalidation, apply_association_invalidation
+    from .mayer import prepare_update, apply_update
+    if root.get('qc_display_only'):
+        raise ValueError('Static display snapshots cannot change path frames')
+    if data is None:
+        data = load_dataset(bpy.path.abspath(root['qc_dataset']))
+    current_geometry(root, data)
+    from .geometry import writable_atom_mesh
+    writable_atom_mesh(root)
+    if not 1 <= step <= len(data.arrays['irc_energies']):
+        raise ValueError('IRC step is outside the imported path')
+    positions, record = scientific_geometry(data, 'irc', step)
+    record['dataset_sha256'] = root['qc_dataset_sha256']
+    attr = root.data.attributes.get('qc_equilibrium_position')
+    if attr is None or attr.domain != 'POINT' or attr.data_type != 'FLOAT_VECTOR' or len(attr.data) != len(positions):
+        raise ValueError('IRC equilibrium positions are missing or invalid')
+    prepared = prepare_annotations(root, positions, record)
+    associations = prepare_association_invalidation(root, record)
+    mayer = prepare_update(root, data, step)
+    root.data.vertices.foreach_set('co', positions.ravel())
+    root.data.attributes['qc_equilibrium_position'].data.foreach_set('vector', positions.ravel())
+    root.data.update()
+    root['qc_irc_step'] = step
+    cache_step(root, data, step)
+    apply_update(mayer)
+    apply_annotations(prepared)
+    apply_association_invalidation(associations)
+    from .linked_selection import sync_source_selection
+    sync_source_selection(root, step=step)
+
+
 class QCBLENDER_OT_irc_step(bpy.types.Operator):
     bl_idname = 'qcblender.irc_step'
     bl_label = 'Change IRC Step'
     bl_description = 'Move the active IRC atom view to the previous or next imported step and refresh its energy and annotations; an independent atom mesh is required'
     bl_options = {'REGISTER', 'UNDO'}
-    direction: EnumProperty(items=[('PREV', 'Previous', ''), ('NEXT', 'Next', '')])
+    direction: EnumProperty(items=[('PREV', 'Previous', ''), ('NEXT', 'Next', ''), ('GOTO', 'Source step', '')])
+    step: IntProperty(name='Source step', default=1, min=1)
 
     @classmethod
     def description(cls, context, properties):
@@ -70,39 +108,10 @@ class QCBLENDER_OT_irc_step(bpy.types.Operator):
         return obj is not None and (obj.get('qc_irc') or (obj.parent and obj.parent.get('qc_irc')))
 
     def execute(self, context):
-        from ..data import load_dataset
-        from ..geometry import scientific_geometry
-        from .geometry import current_geometry
-        from .annotations import prepare_annotations, apply_annotations
-        from .association import prepare_association_invalidation, apply_association_invalidation
-        from .mayer import prepare_update, apply_update
         root = context.object if context.object.get('qc_irc') else context.object.parent
         try:
-            if root.get('qc_display_only'):
-                raise ValueError('Static display snapshots cannot change path frames')
-            data = load_dataset(bpy.path.abspath(root['qc_dataset']))
-            current_geometry(root, data)
-            from .geometry import writable_atom_mesh
-            writable_atom_mesh(root)
-            step = int(root['qc_irc_step']) + (1 if self.direction == 'NEXT' else -1)
-            if not 1 <= step <= len(data.arrays['irc_energies']):
-                raise ValueError('IRC step is outside the imported path')
-            positions, record = scientific_geometry(data, 'irc', step)
-            record['dataset_sha256'] = root['qc_dataset_sha256']
-            attr = root.data.attributes.get('qc_equilibrium_position')
-            if attr is None or attr.domain != 'POINT' or attr.data_type != 'FLOAT_VECTOR' or len(attr.data) != len(positions):
-                raise ValueError('IRC equilibrium positions are missing or invalid')
-            prepared = prepare_annotations(root, positions, record)
-            associations = prepare_association_invalidation(root, record)
-            mayer = prepare_update(root, data, step)
-            root.data.vertices.foreach_set('co', positions.ravel())
-            root.data.attributes['qc_equilibrium_position'].data.foreach_set('vector', positions.ravel())
-            root.data.update()
-            root['qc_irc_step'] = step
-            cache_step(root, data, step)
-            apply_update(mayer)
-            apply_annotations(prepared)
-            apply_association_invalidation(associations)
+            step = self.step if self.direction == 'GOTO' else int(root['qc_irc_step']) + (1 if self.direction == 'NEXT' else -1)
+            set_irc_step(root, step)
         except (ValueError, OSError, KeyError, TypeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
