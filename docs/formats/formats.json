@@ -3,9 +3,9 @@
   "audit": {
     "date": "2026-11-06",
     "repository": "https://github.com/psiQAQ/QCBlender",
-    "commit": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+    "commit": "658b686915686c0c0a034dc1473e308190800b34",
     "product_label": "0.1.0 Alpha Preview",
-    "scope": "Public main at the pinned commit; source review and selected test-source review, not a fresh scientific runtime qualification.",
+    "scope": "Local source review at the pinned commit; no new Blender/scientific runtime qualification. The commit is local and its GitHub links are not asserted to be published.",
     "runtime_validation": "not_run",
     "site": "https://notes.psiqaq.cn/QCBlender/",
     "languages": [
@@ -254,80 +254,80 @@
     },
     "qcb-readers": {
       "title": "QCBlender: qcblender/readers.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "read_source; read_fchk",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-external": {
-      "title": "QCBlender: docs/EXTERNAL_ANALYSIS_IMPORT.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "title": "QCBlender user guide: dedicated analysis and import/export routing",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "Dedicated profiles and CSV headers",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-results": {
       "title": "QCBlender: qcblender/external_results.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "PDB/TXT record syntax",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-export": {
       "title": "QCBlender: qcblender/data_export.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "available_exports; _tables",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-aicd": {
       "title": "QCBlender: qcblender/aicd.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "FORMAT; parse_dump; import_aicd",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-validation": {
       "title": "QCBlender: docs/VALIDATION.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "Input/scientific boundaries",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "qcb-project": {
       "title": "QCBlender: README.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/README.md",
       "authority": "project_contract",
-      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "version": "658b686915686c0c0a034dc1473e308190800b34",
       "sections": "Project Saving & Scientific Constraints",
       "accessed": "2026-11-06",
-      "access_status": "reviewed",
+      "access_status": "local_source_review",
       "snapshot_sha256": null,
-      "note": "Repository-specific semantics; not a general external standard."
+      "note": "Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard."
     },
     "mwfn-paper": {
       "title": "mwfn: A Strict, Concise and Extensible Format for Electronic Wavefunction Storage and Exchange",
@@ -339,35 +339,46 @@
       "access_status": "landing_page_reviewed",
       "snapshot_sha256": null,
       "note": "Original definition reference. Detailed fields in this audit were cross-checked against the separately linked IOData implementation; the full PDF and supplements were not analyzed here."
+    },
+    "orca-vibrations": {
+      "title": "ORCA 6.1: Vibrational spectroscopy",
+      "url": "https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/vibrations.html",
+      "authority": "producer_manual",
+      "version": "6.1",
+      "sections": "5.18.4 Raman spectra; 5.18.7 normal modes; 5.18.8 HESS sections",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Producer manual inspected 2026-11-06. Format content is distinct from the narrower QCBlender parser and unit gates."
     }
   },
   "evidence": {
     "readers": {
       "path": "qcblender/readers.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py",
       "symbols": [
         "read_source",
         "read_fchk"
       ],
-      "git_blob_sha1": "b97e18d32a76d1f08a335214a6887671183b3184",
+      "git_blob_sha1": "9cf9c3e4563da2ec46576e26fb08110d5ab50299",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "cube": {
       "path": "qcblender/cube.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py",
       "symbols": [
         "read_cube"
       ],
       "git_blob_sha1": "bca7d22f32c99d932e4c69a2891842159f34eeda",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "xyz": {
       "path": "qcblender/xyz.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/xyz.py",
       "symbols": [
         "read_xyz",
         "validate_trajectory"
@@ -375,11 +386,11 @@
       "git_blob_sha1": "82afa9856c73f76ebd3a77dc276dc61237c6aa98",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "log": {
       "path": "qcblender/gaussian_log.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py",
       "symbols": [
         "energy_events",
         "read_log"
@@ -387,22 +398,22 @@
       "git_blob_sha1": "35e96dda2e02c9cd92e627dca7de35d60e011017",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "evaluate": {
       "path": "qcblender/evaluate.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/evaluate.py",
       "symbols": [
         "prepare"
       ],
       "git_blob_sha1": "8188f9e9630c1b6fcaeace4976f614e146ed8827",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "results": {
       "path": "qcblender/external_results.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py",
       "symbols": [
         "pdb_rows",
         "esp_extrema",
@@ -416,11 +427,11 @@
       "git_blob_sha1": "28d117792592ac3e3cf8a33b54f9102e5f7f84b7",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "aicd": {
       "path": "qcblender/aicd.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py",
       "symbols": [
         "parse_dump",
         "import_aicd",
@@ -430,11 +441,11 @@
       "git_blob_sha1": "0286541216ef4b43c54b0a2da55548de5ab5669e",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "export": {
       "path": "qcblender/data_export.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py",
       "symbols": [
         "available_exports",
         "_tables"
@@ -442,44 +453,44 @@
       "git_blob_sha1": "fc88975dfb85a688cc06f22320a48f31ed40ecbc",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": "Reviewed lines 1–160: exact export kinds and several record layouts."
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "external-guide": {
-      "path": "docs/EXTERNAL_ANALYSIS_IMPORT.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "path": "docs/USER_GUIDE.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md",
       "symbols": [
-        "Dedicated import workflows; input identity"
+        "Import/export routing and dedicated scientific results"
       ],
-      "git_blob_sha1": null,
+      "git_blob_sha1": "b78768c38f1ea8227845427e6235b9c6a8b71f0d",
       "verification": "documentation_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "validation": {
       "path": "docs/VALIDATION.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md",
       "symbols": [
         "Input and scientific boundaries"
       ],
-      "git_blob_sha1": null,
+      "git_blob_sha1": "d10a78e64d285c890b621c9c8afed97a50cd0a67",
       "verification": "historical_validation_document_review",
       "runtime_tested_in_this_audit": false,
-      "note": "Historical Passed records belong to their stated commits, not to an execution in this audit."
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "readme": {
       "path": "README.md",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/README.md",
       "symbols": [
         "Capabilities; scientific constraints"
       ],
-      "git_blob_sha1": null,
+      "git_blob_sha1": "05f728ab933d2d915f922d7cae1aa75925761156",
       "verification": "documentation_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "cube-tests": {
       "path": "tests/test_science_cube.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/tests/test_science_cube.py",
       "symbols": [
         "test_sheared_non_cubic_multiple_orbitals",
         "test_unknown_quantity_units_and_malformed_values"
@@ -487,33 +498,33 @@
       "git_blob_sha1": "30262c9df40d580857fc653faec4be166a9c3a65",
       "verification": "test_source_review",
       "runtime_tested_in_this_audit": false,
-      "note": "Test source read; not executed here."
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "website": {
       "path": "website/astro.config.mjs",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/website/astro.config.mjs",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/website/astro.config.mjs",
       "symbols": [
         "site; base; locales"
       ],
-      "git_blob_sha1": null,
+      "git_blob_sha1": "5987cc7c7266fe7d3191fe5fc5b4d05f994ffa1d",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "pages": {
       "path": ".github/workflows/pages.yml",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/.github/workflows/pages.yml",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/.github/workflows/pages.yml",
       "symbols": [
         "build job; path filters"
       ],
       "git_blob_sha1": "2cdb16b0a7184a2fd926bdcefeaff44fd6613dd2",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": ""
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
     },
     "nbo": {
       "path": "qcblender/nbo.py",
-      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/nbo.py",
       "symbols": [
         "parse_nbo",
         "associated_nbo"
@@ -521,7 +532,78 @@
       "git_blob_sha1": "ce139dbb69557e80c4bd1145f51d24f59a9fcb1e",
       "verification": "source_review",
       "runtime_tested_in_this_audit": false,
-      "note": "No general NBO-to-canonical-MO mapping; selected Gaussian job and block only."
+      "note": "Local pinned source; GitHub availability is not verified. Historical runtime checks retain their own identity."
+    },
+    "orca": {
+      "path": "qcblender/orca_results.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py",
+      "symbols": [
+        "inspect_out",
+        "read_out",
+        "read_hess",
+        "_spectrum_arrays"
+      ],
+      "git_blob_sha1": "c7b764b8cc6a53bf8103eca7faba4699921a087a",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
+    },
+    "raman": {
+      "path": "qcblender/gaussian_raman.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_raman.py",
+      "symbols": [
+        "attach_gaussian_raman",
+        "raman_result_set"
+      ],
+      "git_blob_sha1": "3a907b42292b15c25f4570515acd5c68007d2245",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
+    },
+    "spectroscopy": {
+      "path": "qcblender/spectroscopy.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/spectroscopy.py",
+      "symbols": [
+        "spectrum",
+        "stokes_weight"
+      ],
+      "git_blob_sha1": "e5df721b63ec9f8e91b23d6d507d9328594683ff",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
+    },
+    "result-workflow": {
+      "path": "qcblender/result_workflow.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py",
+      "symbols": [
+        "export_results"
+      ],
+      "git_blob_sha1": "79def911af55b63e11e6c2803234f53a9d759d36",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
+    },
+    "result-tables": {
+      "path": "qcblender/result_tables.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py",
+      "symbols": [
+        "result_sets"
+      ],
+      "git_blob_sha1": "e37ef3d904def217e719e60d75f88f916222fc68",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
+    },
+    "scientific-svg": {
+      "path": "qcblender/scientific_svg.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/scientific_svg.py",
+      "symbols": [
+        "render_svg"
+      ],
+      "git_blob_sha1": "653c550437bacf5a7df3177b9bc5cfd86a078e03",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Local pinned source; no product runtime qualification in this documentation task."
     }
   },
   "formats": [
@@ -646,22 +728,26 @@
             "parse": "supported",
             "compute": "not_applicable",
             "visualize": "conditional",
-            "export": "unverified"
+            "export": "conditional"
           },
           "units": "energy hartree; charge e; dipole e·bohr",
           "evidence": [
             "readers",
-            "validation"
+            "validation",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "fchk"
           ],
           "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
+            "en": "Only when the relevant records are present and valid. Export is limited to the records adapted to scientific result tables; no source-format rewrite.",
+            "zh": "仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         },
         {
           "id": "orbital",
@@ -813,6 +899,39 @@
           },
           "summary": false,
           "export_targets": []
+        },
+        {
+          "id": "mo-summary",
+          "label": {
+            "en": "MO energies, occupations and spin labels",
+            "zh": "MO 能量、占据数与自旋标签"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "hartree; electron; spin channel",
+          "evidence": [
+            "readers",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "qcb-readers"
+          ],
+          "conditions": {
+            "en": "Scientific result tables export scalar orbital records, not basis functions or MO coefficient matrices.",
+            "zh": "科学结果表导出轨道标量记录，不导出基函数或 MO 系数矩阵。"
+          },
+          "summary": false,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         }
       ],
       "source_format_export": "not_implemented",
@@ -834,8 +953,8 @@
         "cclib"
       ],
       "notes": {
-        "en": "Gaussian-specific, selected job. No generic ORCA .out support. Multi-geometry jobs cannot silently bind per-atom properties to the final geometry.",
-        "zh": "仅 Gaussian 的选定计算段；不是通用 ORCA .out 入口。多构型任务不能把原子性质自动绑定到最后构型。"
+        "en": "Gaussian jobs use the Gaussian parser; ORCA headers route to a separate reader. Atomic properties require an unambiguous geometry association. Raman attachment checks source and mode identity.",
+        "zh": "Gaussian 计算段与 ORCA 文件头分别路由到各自读取器；原子性质要求明确构型关联，Raman 附加核对来源和模式身份。"
       },
       "capabilities": [
         {
@@ -913,22 +1032,26 @@
             "parse": "supported",
             "compute": "not_applicable",
             "visualize": "conditional",
-            "export": "unverified"
+            "export": "conditional"
           },
           "units": "e; Debye",
           "evidence": [
             "log",
-            "validation"
+            "validation",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "cclib"
           ],
           "conditions": {
-            "en": "Requires an unambiguous geometry association in the selected job.",
-            "zh": "要求选定计算段中构型关联明确。"
+            "en": "Requires an unambiguous geometry association in the selected job. Export is limited to the records adapted to scientific result tables; no source-format rewrite.",
+            "zh": "要求选定计算段中构型关联明确。 导出仅限已适配到科学结果表的记录，不回写源格式。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         },
         {
           "id": "ir",
@@ -1024,31 +1147,36 @@
         {
           "id": "raman",
           "label": {
-            "en": "Raman activities",
-            "zh": "Raman 活性"
+            "en": "Raman activities and depolarization ratios",
+            "zh": "Raman 活性与退偏比"
           },
           "domain": "vibrations",
           "storage": "native",
           "stages": {
-            "import": "unsupported",
-            "parse": "unsupported",
+            "import": "conditional",
+            "parse": "conditional",
             "compute": "not_applicable",
-            "visualize": "unsupported",
-            "export": "unsupported"
+            "visualize": "conditional",
+            "export": "conditional"
           },
-          "units": "producer convention",
+          "units": "angstrom^4/amu; dimensionless ratios",
           "evidence": [
-            "log"
+            "readers",
+            "raman",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "cclib"
           ],
           "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
+            "en": "Selected job, source checksum and frequency ordering must match. Missing printed fields remain missing; raw activities do not establish static response.",
+            "zh": "必须匹配计算段、来源摘要和频率顺序；缺失打印字段保持缺失，原始活性不证明静态响应。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         },
         {
           "id": "excited-properties",
@@ -1107,6 +1235,39 @@
           },
           "summary": false,
           "export_targets": []
+        },
+        {
+          "id": "spectra-derived",
+          "label": {
+            "en": "Broadened IR / non-resonant Stokes Raman spectra",
+            "zh": "展宽 IR／非共振 Stokes Raman 光谱"
+          },
+          "domain": "vibrations",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "IR source unit; relative Raman weight (common prefactor omitted)",
+          "evidence": [
+            "spectroscopy",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "IR requires explicit intensity units. Raman requires angstrom^4/amu activities and documented static response; unknown units/response block conversion. Laser wavelength, temperature, linewidth and frequency scaling stay explicit. No absolute cross section or new modes.",
+            "zh": "IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。"
+          },
+          "summary": false,
+          "export_targets": [
+            "csv_with_metadata",
+            "svg"
+          ]
         }
       ],
       "source_format_export": "not_implemented",
@@ -1395,6 +1556,383 @@
           },
           "summary": true,
           "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "orca-log",
+      "name": {
+        "en": "ORCA printed output",
+        "zh": "ORCA 文本输出"
+      },
+      "patterns": [
+        ".out",
+        ".log"
+      ],
+      "group": "current",
+      "standardization": "producer_output",
+      "sources": [
+        "orca-run",
+        "orca-vibrations"
+      ],
+      "notes": {
+        "en": "Selected ORCA job and its last explicit geometry; no optimization-frame importer. Qualified OUT fixtures: 4.0.1.2/5.0.0/6.0.1/6.1.0; other versions are flagged unverified. No MO/basis import.",
+        "zh": "读取选定 ORCA 计算段及其最后明确构型，不导入优化帧序列。已有 OUT 样例覆盖 4.0.1.2/5.0.0/6.0.1/6.1.0；其他版本标为未核实。不读取 MO／基组。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Last explicit atomic geometry",
+            "zh": "最后明确的原子构型"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "One selected job; properties preceding its final geometry are not rebound to it.",
+            "zh": "限一个选定计算段；最后构型之前的原子性质不会重新绑定到该构型。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "properties",
+          "label": {
+            "en": "Printed energies, charges, dipole and thermochemistry",
+            "zh": "已打印的能量、电荷、偶极与热化学记录"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "hartree; e; e*bohr or unknown; K; atm",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Only recognized records after the final geometry for atomic properties; energy events retain method/status and thermochemistry is not recomputed.",
+            "zh": "原子性质仅接收最后构型之后的已识别记录；能量事件保留方法与状态，热化学量不重新计算。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "vib",
+          "label": {
+            "en": "Normal modes, frequencies and IR records",
+            "zh": "简正模式、频率与 IR 记录"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "cm^-1; source-declared IR units",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Animation requires a complete normal-mode matrix; frequency-only records do not create modes. Native zero/imaginary modes remain recorded; display displacements are normalized without extra mass weighting.",
+            "zh": "动画需要完整模式矩阵；只有频率不生成模式。保留原生零频／虚频记录；显示位移归一化，不重复质量加权。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "raman",
+          "label": {
+            "en": "Raman activities and depolarization ratios",
+            "zh": "Raman 活性与退偏比"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "angstrom^4/amu only with documented units; otherwise unknown; ratios dimensionless",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Preserve printed values. Unlabeled Activity units are promoted only for documented 5.0.0/6.0.1 outputs; 6.1.0 numerical activities alone do not qualify Stokes conversion.",
+            "zh": "保留打印值。无单位 Activity 列只对已有文档依据的 5.0.0/6.0.1 输出赋予单位；6.1.0 的数值活性本身不足以放行 Stokes 换算。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "spectra-derived",
+          "label": {
+            "en": "Broadened IR / non-resonant Stokes Raman spectra",
+            "zh": "展宽 IR／非共振 Stokes Raman 光谱"
+          },
+          "domain": "vibrations",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "IR source unit; relative Raman weight (common prefactor omitted)",
+          "evidence": [
+            "spectroscopy",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "IR requires explicit intensity units. Raman requires angstrom^4/amu activities and documented static response; unknown units/response block conversion. Laser wavelength, temperature, linewidth and frequency scaling stay explicit. No absolute cross section or new modes.",
+            "zh": "IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。"
+          },
+          "summary": false,
+          "export_targets": [
+            "csv_with_metadata",
+            "svg"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "orca-hess",
+      "name": {
+        "en": "ORCA native HESS",
+        "zh": "ORCA 原生 HESS"
+      },
+      "patterns": [
+        ".hess"
+      ],
+      "group": "current",
+      "standardization": "producer_defined",
+      "sources": [
+        "orca-hess"
+      ],
+      "notes": {
+        "en": "Native sections; optional OUT must be chosen explicitly. Pairing checks ordered atoms, masses, coordinates up to translation, frequencies and normal modes. Qualified pairs: 4.0.1.2/6.1.0; legacy 3.0.2 Raman layout is separate.",
+        "zh": "原生分节读取；配套 OUT 须显式选择，核对原子顺序、质量、允许整体平移的坐标、频率及模式。已有配对样例为 4.0.1.2/6.1.0；旧版 3.0.2 Raman 布局单独处理。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Elements, coordinates and atomic masses",
+            "zh": "元素、坐标与原子质量"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "bohr input → Å; u",
+          "evidence": [
+            "readers",
+            "orca"
+          ],
+          "sources": [
+            "orca-hess",
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Required $atoms section; standalone HESS has no verified producer version.",
+            "zh": "要求 $atoms 分节；单独 HESS 的生成器版本未核实。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "vib",
+          "label": {
+            "en": "Native normal modes and frequencies",
+            "zh": "原生简正模式与频率"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "cm^-1; source Cartesian normal coordinates",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-hess",
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Require complete $vibrational_frequencies and $normal_modes. Preserve native zero/imaginary modes; no new diagonalization or mass weighting.",
+            "zh": "要求完整 $vibrational_frequencies 与 $normal_modes；保留原生零频／虚频，不重新对角化或质量加权。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "hessian",
+          "label": {
+            "en": "Cartesian Hessian matrix",
+            "zh": "笛卡尔 Hessian 矩阵"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unverified"
+          },
+          "units": "hartree/bohr^2",
+          "evidence": [
+            "orca"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Required complete $hessian matrix is retained; it is not a 3D tensor field or an implemented Hessian eigensolver.",
+            "zh": "要求完整 $hessian 矩阵并保留原值；它不是三维张量场，也不代表实现了 Hessian 本征求解器。"
+          },
+          "summary": false,
+          "export_targets": []
+        },
+        {
+          "id": "spectra",
+          "label": {
+            "en": "Optional IR and Raman tables",
+            "zh": "可选 IR 与 Raman 表"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "cm^-1; activity/intensity unknown unless verified; depolarization dimensionless",
+          "evidence": [
+            "readers",
+            "orca",
+            "result-tables",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "Modern IR units require matching OUT columns and values. Legacy IR T² and HESS Raman units remain unknown; missing units block the corresponding spectrum conversion.",
+            "zh": "现代 IR 单位需与配套 OUT 的列和值核对；旧 IR T² 与 HESS Raman 单位保持未知，缺单位阻止相应谱线换算。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "spectra-derived",
+          "label": {
+            "en": "Broadened IR / non-resonant Stokes Raman spectra",
+            "zh": "展宽 IR／非共振 Stokes Raman 光谱"
+          },
+          "domain": "vibrations",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "IR source unit; relative Raman weight (common prefactor omitted)",
+          "evidence": [
+            "spectroscopy",
+            "result-workflow"
+          ],
+          "sources": [
+            "orca-vibrations"
+          ],
+          "conditions": {
+            "en": "IR requires explicit intensity units. Raman requires angstrom^4/amu activities and documented static response; unknown units/response block conversion. Laser wavelength, temperature, linewidth and frequency scaling stay explicit. No absolute cross section or new modes.",
+            "zh": "IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。"
+          },
+          "summary": false,
+          "export_targets": [
+            "csv_with_metadata",
+            "svg"
+          ]
         }
       ],
       "source_format_export": "not_implemented",
@@ -1825,23 +2363,27 @@
             "parse": "conditional",
             "compute": "not_applicable",
             "visualize": "conditional",
-            "export": "unverified"
+            "export": "conditional"
           },
           "units": "occupation in electrons; orbital energy hartree",
           "evidence": [
             "nbo",
             "external-guide",
-            "validation"
+            "validation",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "qcb-external"
           ],
           "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
+            "en": "Only when the relevant records are present and valid. Export is limited to the records adapted to scientific result tables; no source-format rewrite.",
+            "zh": "仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         },
         {
           "id": "e2",
@@ -1856,23 +2398,27 @@
             "parse": "conditional",
             "compute": "not_applicable",
             "visualize": "conditional",
-            "export": "unverified"
+            "export": "conditional"
           },
           "units": "E(2) kcal/mol; ΔE and Fij hartree",
           "evidence": [
             "nbo",
             "external-guide",
-            "validation"
+            "validation",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "qcb-external"
           ],
           "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
+            "en": "Only when the relevant records are present and valid. Export is limited to the records adapted to scientific result tables; no source-format rewrite.",
+            "zh": "仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         }
       ],
       "source_format_export": "not_implemented",
@@ -2028,22 +2574,26 @@
             "parse": "conditional",
             "compute": "not_applicable",
             "visualize": "conditional",
-            "export": "unverified"
+            "export": "conditional"
           },
           "units": "declared kcal/mol or hartree; eigenvalues dimensionless",
           "evidence": [
             "results",
-            "external-guide"
+            "external-guide",
+            "result-tables",
+            "result-workflow"
           ],
           "sources": [
             "qcb-results"
           ],
           "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
+            "en": "Only when the relevant records are present and valid. Export is limited to the records adapted to scientific result tables; no source-format rewrite.",
+            "zh": "仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。"
           },
           "summary": true,
-          "export_targets": []
+          "export_targets": [
+            "csv_with_metadata"
+          ]
         }
       ],
       "source_format_export": "not_implemented",
@@ -2248,11 +2798,12 @@
     {
       "id": "result-csv",
       "name": {
-        "en": "Scientific CSV + metadata export",
-        "zh": "科学 CSV 与元数据导出"
+        "en": "Scientific CSV / SVG with metadata",
+        "zh": "科学 CSV／SVG 与元数据"
       },
       "patterns": [
-        ".csv + metadata.json"
+        ".csv + metadata.json",
+        ".svg"
       ],
       "group": "output",
       "standardization": "project_contract",
@@ -2295,6 +2846,40 @@
           "summary": true,
           "export_targets": [
             "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "scientific-plots",
+          "label": {
+            "en": "Filtered tables, spectra, curves and orbital-energy plots",
+            "zh": "筛选结果表、光谱、曲线与轨道能级图"
+          },
+          "domain": "properties",
+          "storage": "output",
+          "stages": {
+            "import": "unsupported",
+            "parse": "not_applicable",
+            "compute": "not_applicable",
+            "visualize": "not_applicable",
+            "export": "conditional"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "result-tables",
+            "result-workflow",
+            "scientific-svg"
+          ],
+          "sources": [
+            "qcb-export"
+          ],
+          "conditions": {
+            "en": "Export Scientific CSV / SVG uses the selected records or plot specification, retaining parameters, units and missing values in metadata. SVG is a static plot, not a molecular-geometry export.",
+            "zh": "导出科学 CSV／SVG 使用选中记录或图表定义，元数据保留参数、单位和缺值。SVG 是静态科学图，不是分子几何导出。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata",
+            "svg"
           ]
         }
       ],
@@ -2636,97 +3221,6 @@
           ],
           "sources": [
             "orca-json"
-          ],
-          "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
-          },
-          "summary": true,
-          "export_targets": []
-        }
-      ],
-      "source_format_export": "not_implemented",
-      "roadmap": {
-        "status": "proposed",
-        "priority": "P1",
-        "release": null
-      }
-    },
-    {
-      "id": "orca-log",
-      "name": {
-        "en": "ORCA output",
-        "zh": "ORCA 输出"
-      },
-      "patterns": [
-        ".out",
-        ".log"
-      ],
-      "group": "proposed",
-      "standardization": "producer_output",
-      "sources": [
-        "orca-run",
-        "orca-hess"
-      ],
-      "notes": {
-        "en": "Needs program detection and a new adapter; renaming an ORCA output to .log does not make it a Gaussian file. Start with geometry/energy/vibration records.",
-        "zh": "需要程序识别和新适配器；改名为 .log 不会使 ORCA 输出变成 Gaussian 文件。先接构型、能量与振动记录。"
-      },
-      "capabilities": [
-        {
-          "id": "geometry",
-          "label": {
-            "en": "Atomic coordinates and optimization frames",
-            "zh": "原子坐标与优化构型"
-          },
-          "domain": "structure",
-          "storage": "native",
-          "stages": {
-            "import": "unsupported",
-            "parse": "unsupported",
-            "compute": "not_applicable",
-            "visualize": "unsupported",
-            "export": "unsupported"
-          },
-          "units": "Å / producer convention",
-          "evidence": [
-            "readers",
-            "validation"
-          ],
-          "sources": [
-            "orca-run",
-            "orca-hess"
-          ],
-          "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
-          },
-          "summary": true,
-          "export_targets": []
-        },
-        {
-          "id": "properties",
-          "label": {
-            "en": "Printed energies, charges and vibrational results",
-            "zh": "已打印能量、电荷与振动结果"
-          },
-          "domain": "properties",
-          "storage": "native",
-          "stages": {
-            "import": "unsupported",
-            "parse": "unsupported",
-            "compute": "not_applicable",
-            "visualize": "unsupported",
-            "export": "unsupported"
-          },
-          "units": "per-property",
-          "evidence": [
-            "readers",
-            "validation"
-          ],
-          "sources": [
-            "orca-run",
-            "orca-hess"
           ],
           "conditions": {
             "en": "Only when the relevant records are present and valid.",
@@ -3112,93 +3606,6 @@
           ],
           "sources": [
             "wfn"
-          ],
-          "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
-          },
-          "summary": true,
-          "export_targets": []
-        }
-      ],
-      "source_format_export": "not_implemented",
-      "roadmap": {
-        "status": "proposed",
-        "priority": "P2",
-        "release": null
-      }
-    },
-    {
-      "id": "orca-hess",
-      "name": {
-        "en": "ORCA Hessian/frequency file",
-        "zh": "ORCA Hessian／频率文件"
-      },
-      "patterns": [
-        ".hess"
-      ],
-      "group": "proposed",
-      "standardization": "producer_defined",
-      "sources": [
-        "orca-hess"
-      ],
-      "notes": {
-        "en": "Separate vibrational contract and units; optional sections depend on the calculation.",
-        "zh": "采用独立振动数据契约及单位；可选段取决于计算。"
-      },
-      "capabilities": [
-        {
-          "id": "geometry",
-          "label": {
-            "en": "Atoms and coordinates",
-            "zh": "原子与坐标"
-          },
-          "domain": "structure",
-          "storage": "native",
-          "stages": {
-            "import": "unsupported",
-            "parse": "unsupported",
-            "compute": "not_applicable",
-            "visualize": "unsupported",
-            "export": "unsupported"
-          },
-          "units": "producer convention",
-          "evidence": [
-            "readers",
-            "validation"
-          ],
-          "sources": [
-            "orca-hess"
-          ],
-          "conditions": {
-            "en": "Only when the relevant records are present and valid.",
-            "zh": "仅在对应记录存在且有效时。"
-          },
-          "summary": true,
-          "export_targets": []
-        },
-        {
-          "id": "vib",
-          "label": {
-            "en": "Hessian, frequencies and normal modes",
-            "zh": "Hessian、频率与简正模式"
-          },
-          "domain": "vibrations",
-          "storage": "native",
-          "stages": {
-            "import": "unsupported",
-            "parse": "unsupported",
-            "compute": "not_applicable",
-            "visualize": "unsupported",
-            "export": "unsupported"
-          },
-          "units": "per-section",
-          "evidence": [
-            "readers",
-            "validation"
-          ],
-          "sources": [
-            "orca-hess"
           ],
           "conditions": {
             "en": "Only when the relevant records are present and valid.",

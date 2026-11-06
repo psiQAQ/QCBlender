@@ -17,10 +17,11 @@ spec.loader.exec_module(module)
 
 class Inspector(HTMLParser):
     def __init__(self):
-        super().__init__(); self.ids=[]; self.local=[]; self.tags=[]
+        super().__init__(); self.ids=[]; self.local=[]; self.tags=[]; self.capabilities=[]
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs); self.tags.append(tag)
         if 'id' in attrs:self.ids.append(attrs['id'])
+        if 'data-capability-id' in attrs:self.capabilities.append(attrs['data-capability-id'])
         if tag=='a' and attrs.get('href','').startswith('#'):self.local.append(attrs['href'][1:])
 
 class FormatDocumentation(unittest.TestCase):
@@ -31,7 +32,7 @@ class FormatDocumentation(unittest.TestCase):
     def format(self,fid):return next(f for f in self.data['formats'] if f['id']==fid)
     def test_valid_registry(self):module.validate(self.data)
     def test_source_count(self):self.assertGreaterEqual(len(self.data['sources']),25)
-    def test_core_entries(self):self.assertEqual({f['id'] for f in self.data['formats'] if f['group']=='current'},{'gaussian-fchk','gaussian-log','cube','xyz'})
+    def test_core_entries(self):self.assertEqual({f['id'] for f in self.data['formats'] if f['group']=='current'},{'gaussian-fchk','gaussian-log','cube','xyz','orca-log','orca-hess'})
     def test_no_candidate_support(self):
         for f in self.data['formats']:
             if f['group']=='proposed':
@@ -71,7 +72,48 @@ class FormatDocumentation(unittest.TestCase):
     def test_pdb_is_not_generic(self):
         f=self.format('aim-pdb');self.assertEqual(f['group'],'specialized')
         self.assertFalse(module.bold(next(c for c in f['capabilities'] if c['id']=='protein')))
-    def test_log_is_gaussian_specific(self):self.assertEqual(self.format('orca-log')['group'],'proposed')
+    def test_orca_input_does_not_imply_json_or_gbw_support(self):
+        for fid in ('orca-log','orca-hess'):
+            self.assertEqual(self.format(fid)['group'],'current')
+            self.assertIsNone(self.format(fid)['roadmap'])
+        for fid in ('orca-json','orca-gbw'):
+            self.assertEqual(self.format(fid)['group'],'proposed')
+            self.assertTrue(all(not module.bold(c) for c in self.format(fid)['capabilities']))
+        self.assertIn('no optimization-frame importer', self.format('orca-log')['notes']['en'])
+
+    def test_raman_parsing_and_stokes_conversion_are_separate(self):
+        for fid in ('gaussian-log','orca-log','orca-hess'):
+            derived=next(c for c in self.format(fid)['capabilities'] if c['id']=='spectra-derived')
+            self.assertEqual(derived['storage'],'derived')
+            self.assertEqual(derived['stages']['compute'],'conditional')
+            self.assertIn('static response',derived['conditions']['en'])
+        raman=next(c for c in self.format('gaussian-log')['capabilities'] if c['id']=='raman')
+        self.assertTrue(module.bold(raman))
+        self.assertEqual(raman['stages']['compute'],'not_applicable')
+        hess=next(c for c in self.format('orca-hess')['capabilities'] if c['id']=='spectra')
+        self.assertIn('remain unknown',hess['conditions']['en'])
+
+    def test_readme_is_main_matrix_and_candidate_summary(self):
+        for lang in ('en','zh'):
+            text=module.readme(self.data,lang)
+            self.assertNotIn('<details>',text)
+            self.assertEqual(len([line for line in text.splitlines() if line.startswith('| ')]),8)
+            for f in self.data['formats']:
+                if f['group']=='proposed': self.assertIn(f"#{f['id']})",text)
+            for group in ('specialized','conversion','output','project'):
+                self.assertIn(f'#group-{group}',text)
+
+    def test_all_capability_ids_reach_both_languages(self):
+        expected={f"{f['id']}.{c['id']}" for f in self.data['formats'] for c in f['capabilities']}
+        for lang in ('en','zh'):
+            parser=Inspector();parser.feed(module.detail_html(self.data,lang))
+            self.assertEqual(set(parser.capabilities),expected)
+            self.assertEqual(len(parser.capabilities),len(expected))
+
+    def test_generated_markdown_has_no_trailing_spaces(self):
+        for rel,text in module.outputs(self.data,ROOT).items():
+            if rel.endswith('.md'):
+                self.assertTrue(all(line==line.rstrip() for line in text.splitlines()),rel)
     def test_bilingual_html_same_format_ids(self):
         sets=[]
         for lang in ('en','zh'):

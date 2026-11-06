@@ -34,7 +34,7 @@ COPY = {
   'storages': {'native': 'Stored', 'derived': 'Derived', 'output': 'Output'},
   'domains': {'structure': 'Atomic structure', 'wavefunction': 'Wavefunction data', 'scalar_field': '3D scalar field', 'vector_field': '3D vector field', 'tensor_field': 'Tensor / multicomponent field', 'properties': 'Properties / records', 'vibrations': 'Vibrational data', 'trajectory': 'Geometry sequence', 'topology': 'Points / paths / topology', 'surface_data': '2D surface data', 'archive': 'Project state'},
   'legend': '**Bold** means implemented parsing (stored data), computation (derived data), or export (output profiles), within the stated conditions. Plain text means format-carried but unsupported/unverified data. Bold does not imply all pipeline stages, every producer version, or independent scientific validation.',
-  'audit': 'Audit baseline', 'audit_note': 'Source review, not a new Blender/scientific runtime qualification. Optional fields depend on the actual calculation and file contents.',
+  'audit': 'Audit baseline', 'audit_note': 'Source review, not a new Blender/scientific runtime qualification. Optional fields depend on the file contents. Pinned local commits and new site routes may not be published yet.',
   'details': 'Full bilingual format reference', 'spec': 'Format reference', 'evidence': 'QCBlender evidence',
   'export_note': 'Export here means the listed result outputs, not rewriting the original input format. “Not verified” does not mean “impossible”. Project persistence is documented separately.',
   'unit': 'Units', 'condition': 'Condition', 'targets': 'Result export targets',
@@ -57,7 +57,7 @@ COPY = {
   'storages': {'native': '直接存储', 'derived': '计算派生', 'output': '输出'},
   'domains': {'structure': '原子结构', 'wavefunction': '波函数数据', 'scalar_field': '三维标量场', 'vector_field': '三维矢量场', 'tensor_field': '张量／多分量场', 'properties': '性质／记录', 'vibrations': '振动数据', 'trajectory': '构型序列', 'topology': '点／路径／拓扑', 'surface_data': '二维表面数据', 'archive': '工程状态'},
   'legend': '**加粗**表示在所述条件下已实现解析（文件数据）、计算（派生数据）或导出（输出协议）；普通字表示格式可承载但未支持或未核实的内容。加粗不代表全部处理阶段、所有生成器版本或独立科研验收均已通过。',
-  'audit': '审阅基线', 'audit_note': '本次为源码审阅，不是重新完成 Blender／科学计算运行验收。可选字段取决于实际计算和文件内容。',
+  'audit': '审阅基线', 'audit_note': '本次为源码审阅，不是新的 Blender／科学计算运行验收。可选字段取决于文件内容；固定本地提交和新增网站路由可能尚未发布。',
   'details': '完整中英文格式参考', 'spec': '格式参考', 'evidence': 'QCBlender 证据',
   'export_note': '此处“导出”指列明的结果输出，不是回写原始输入格式。“未核实”不等于“不可能”。工程保存另列说明。',
   'unit': '单位', 'condition': '条件', 'targets': '结果导出目标',
@@ -184,10 +184,15 @@ def readme(data:dict,lang:str) -> str:
     lines=[f"## {t['title']}",'',t['legend'],'',
         f"{t['audit']}: [`{audit['commit'][:12]}`]({audit['repository']}/commit/{audit['commit']}) · {audit['date']}. {t['audit_note']}",'',matrix(data,lang,'current'),'',
         f"[{t['details']}]({url})",'']
-    for group in ('specialized','conversion','output','project','proposed'):
-        lines += ['<details>',f"<summary>{t[group]}</summary>",'']
-        if group=='proposed': lines += [t['roadmap'],'']
-        lines += [matrix(data,lang,group),'','</details>','']
+    lines += [' · '.join(f'[{t[group]}]({url}#group-{group})'
+                        for group in ('specialized','conversion','output','project')), '',
+              f"### {t['proposed']}", '', t['roadmap'], '']
+    candidates=[f for f in data['formats'] if f['group']=='proposed']
+    for priority in sorted({f['roadmap']['priority'] for f in candidates}):
+        entries=', '.join(f"[{mdesc(f['name'][lang])}]({url}#{f['id']})"
+                          for f in candidates if f['roadmap']['priority']==priority)
+        lines += [f'- {priority}: {entries}']
+    lines += ['']
     return '\n'.join(lines).rstrip()+'\n'
 
 def detail_md(data:dict,lang:str) -> str:
@@ -211,7 +216,7 @@ def detail_md(data:dict,lang:str) -> str:
                 lines += [f"{quantity(c,lang)} — {t['condition']}: {c['conditions'][lang]} {t['unit']}: `{c['units']}`. {t['spec']}: {refs}. {t['evidence']}: {evs}.",'']
     lines += [f"## {t['sources']}",'',t['source_note'],'']
     for rid,s in data['sources'].items():
-        lines += [f"- **{rid}** — [{s['title']}]({s['url']}); `{s['authority']}`; {s['version']}; {s['sections']}. {s['note']}"]
+        lines += [f"- **{rid}** — [{s['title']}]({s['url']}); `{s['authority']}`; {s['version']}; {s['sections']}. {s['note']}".rstrip()]
     return '\n'.join(lines)+'\n'
 
 def detail_html(data:dict,lang:str) -> str:
@@ -234,7 +239,7 @@ def detail_html(data:dict,lang:str) -> str:
                     '<div class="formats-scroll" role="region" tabindex="0" aria-label="'+e(f['name'][lang])+'"><table><thead><tr>']
             out += [''.join(f'<th scope="col">{e(x)}</th>' for x in [t['quantity'],t['storage']]+t['stages'])+'</tr></thead><tbody>']
             for c in f['capabilities']:
-                out += [f'<tr><th scope="row">{quantity(c,lang,"html")}<small>{e(t["domains"][c["domain"]])}</small></th><td>{e(t["storages"][c["storage"]])}</td>'+''.join(f'<td>{e(t["states"][c["stages"][s]])}</td>' for s in STAGES)+'</tr>']
+                out += [f'<tr data-capability-id="{f["id"]}.{c["id"]}"><th scope="row">{quantity(c,lang,"html")}<small>{e(t["domains"][c["domain"]])}</small></th><td>{e(t["storages"][c["storage"]])}</td>'+''.join(f'<td>{e(t["states"][c["stages"][s]])}</td>' for s in STAGES)+'</tr>']
             out += ['</tbody></table></div>','<dl class="format-notes">']
             for c in f['capabilities']:
                 evs=' · '.join(f'<a href="{e(data["evidence"][r]["url"],quote=True)}">{e(r)}</a>' for r in c['evidence']) or '—'

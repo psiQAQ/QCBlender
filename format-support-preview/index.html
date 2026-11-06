@@ -27,7 +27,7 @@
 @media print{.formats-page{max-width:none;padding:0}.formats-jumps,.formats-nav{display:none}.formats-scroll{overflow:visible}.formats-page table{min-width:0;font-size:8pt}.format-card{break-inside:avoid}.formats-page a{overflow-wrap:anywhere}}
 </style></head><body class="format-preview"><main class="formats-page"><header><a href="en.html">English</a><h1>文件格式与科学数据</h1></header><p class="formats-legend"><strong>加粗</strong>表示在所述条件下已实现解析（文件数据）、计算（派生数据）或导出（输出协议）；普通字表示格式可承载但未支持或未核实的内容。加粗不代表全部处理阶段、所有生成器版本或独立科研验收均已通过。</p>
 <p>此处“导出”指列明的结果输出，不是回写原始输入格式。“未核实”不等于“不可能”。工程保存另列说明。</p>
-<p class="formats-audit">审阅基线: <a href="https://github.com/psiQAQ/QCBlender/commit/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164"><code>ff7e32499fe3</code></a> · 2026-11-06. 本次为源码审阅，不是重新完成 Blender／科学计算运行验收。可选字段取决于实际计算和文件内容。</p>
+<p class="formats-audit">审阅基线: <a href="https://github.com/psiQAQ/QCBlender/commit/658b686915686c0c0a034dc1473e308190800b34"><code>658b68691568</code></a> · 2026-11-06. 本次为源码审阅，不是新的 Blender／科学计算运行验收。可选字段取决于文件内容；固定本地提交和新增网站路由可能尚未发布。</p>
 <nav class="formats-jumps" aria-label="文件格式与科学数据"><a href="#group-current">主导入格式</a><a href="#group-specialized">专用分析结果导入协议</a><a href="#group-conversion">外部转换路径</a><a href="#group-output">结果导出</a><a href="#group-project">工程持久化</a><a href="#group-proposed">候选格式：尚未实现</a></nav>
 <section id="group-current"><h2>主导入格式</h2>
 <details class="format-card" id="gaussian-fchk" open>
@@ -37,54 +37,58 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian FCHK"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>元素与原子坐标</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>基函数；轨道系数、占据数与轨道能量</strong><small>波函数数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>可用的 SCF 及其他一阶密度矩阵</strong><small>波函数数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>已存储的总能量、原子电荷与偶极矩</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>分子轨道振幅 ψᵢ(r)</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>总电子密度、α/β 电子密度及自旋密度</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>静电势（核与电子贡献）</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row">笛卡尔 Hessian／力常数与偶极导数<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">相关方法密度的空间场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.geometry"><th scope="row"><strong>元素与原子坐标</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.basis-mo"><th scope="row"><strong>基函数；轨道系数、占据数与轨道能量</strong><small>波函数数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.density-matrices"><th scope="row"><strong>可用的 SCF 及其他一阶密度矩阵</strong><small>波函数数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.properties"><th scope="row"><strong>已存储的总能量、原子电荷与偶极矩</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="gaussian-fchk.orbital"><th scope="row"><strong>分子轨道振幅 ψᵢ(r)</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.density"><th scope="row"><strong>总电子密度、α/β 电子密度及自旋密度</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.esp"><th scope="row"><strong>静电势（核与电子贡献）</strong><small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.hessian"><th scope="row">笛卡尔 Hessian／力常数与偶极导数<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-fchk.post-scf"><th scope="row">相关方法密度的空间场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-fchk.mo-summary"><th scope="row"><strong>MO 能量、占据数与自旋标签</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>元素与原子坐标</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source bohr; normalized Å</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>基函数；轨道系数、占据数与轨道能量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>atomic units; basis conventions retained</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
-<dt><strong>可用的 SCF 及其他一阶密度矩阵</strong></dt><dd>适配层保留可用矩阵；当前场求值仅使用通过资格检查的 SCF 矩阵。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
-<dt><strong>已存储的总能量、原子电荷与偶极矩</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>energy hartree; charge e; dipole e·bohr</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>分子轨道振幅 ψᵢ(r)</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>bohr^(-3/2)</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>总电子密度、α/β 电子密度及自旋密度</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>electron/bohr³</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>静电势（核与电子贡献）</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>hartree/e</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>笛卡尔 Hessian／力常数与偶极导数</dt><dd>FCHK 可含这些记录，但 read_fchk() 未转入数据模型；不得宣称已支持 FCHK 振动播放。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
-<dt>相关方法密度的空间场</dt><dd>保存相关密度矩阵不等于已支持相应场求值。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a>.</dd>
+<dt><strong>元素与原子坐标</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source bohr; normalized Å</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>基函数；轨道系数、占据数与轨道能量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>atomic units; basis conventions retained</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a>.</dd>
+<dt><strong>可用的 SCF 及其他一阶密度矩阵</strong></dt><dd>适配层保留可用矩阵；当前场求值仅使用通过资格检查的 SCF 矩阵。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a>.</dd>
+<dt><strong>已存储的总能量、原子电荷与偶极矩</strong></dt><dd>仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。 <span>单位: <code>energy hartree; charge e; dipole e·bohr</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>分子轨道振幅 ψᵢ(r)</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>bohr^(-3/2)</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>总电子密度、α/β 电子密度及自旋密度</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>electron/bohr³</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>静电势（核与电子贡献）</strong></dt><dd>限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。 <span>单位: <code>hartree/e</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>笛卡尔 Hessian／力常数与偶极导数</dt><dd>FCHK 可含这些记录，但 read_fchk() 未转入数据模型；不得宣称已支持 FCHK 振动播放。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a>.</dd>
+<dt>相关方法密度的空间场</dt><dd>保存相关密度矩阵不等于已支持相应场求值。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-fchk">fchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/evaluate.py">evaluate</a>.</dd>
+<dt><strong>MO 能量、占据数与自旋标签</strong></dt><dd>科学结果表导出轨道标量记录，不导出基函数或 MO 系数矩阵。 <span>单位: <code>hartree; electron; spin channel</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-readers">qcb-readers</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
 </dl></details>
 <details class="format-card" id="gaussian-log" open>
 <summary>Gaussian 输出<span>.log / .out</span></summary>
 <p>格式参考: <a href="https://cclib.github.io/data.html"><code>.log</code></a> / <a href="https://cclib.github.io/data.html"><code>.out</code></a> · <code>producer_output</code></p>
-<p>仅 Gaussian 的选定计算段；不是通用 ORCA .out 入口。多构型任务不能把原子性质自动绑定到最后构型。</p>
+<p>Gaussian 计算段与 ORCA 文件头分别路由到各自读取器；原子性质要求明确构型关联，Raman 附加核对来源和模式身份。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian 输出"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>原子坐标与已识别的优化构型序列</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>区分方法的能量与收敛记录</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
-<tr><th scope="row"><strong>原子电荷与偶极矩</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>简正模式位移、频率与 IR 强度</strong><small>振动数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
-<tr><th scope="row"><strong>已打印的激发能／选态能量</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
-<tr><th scope="row">按输出选项打印的轨道系数与基组记录<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">Raman 活性<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">振子强度与跃迁性质<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">NMR 屏蔽张量<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-log.geometry"><th scope="row"><strong>原子坐标与已识别的优化构型序列</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-log.energies"><th scope="row"><strong>区分方法的能量与收敛记录</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="gaussian-log.charges-dipole"><th scope="row"><strong>原子电荷与偶极矩</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="gaussian-log.ir"><th scope="row"><strong>简正模式位移、频率与 IR 强度</strong><small>振动数据</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="gaussian-log.td-energies"><th scope="row"><strong>已打印的激发能／选态能量</strong><small>性质／记录</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>未核实</td><td>未核实</td></tr>
+<tr data-capability-id="gaussian-log.printed-mo"><th scope="row">按输出选项打印的轨道系数与基组记录<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-log.raman"><th scope="row"><strong>Raman 活性与退偏比</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="gaussian-log.excited-properties"><th scope="row">振子强度与跃迁性质<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-log.nmr"><th scope="row">NMR 屏蔽张量<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-log.spectra-derived"><th scope="row"><strong>展宽 IR／非共振 Stokes Raman 光谱</strong><small>振动数据</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>原子坐标与已识别的优化构型序列</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>区分方法的能量与收敛记录</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>normalized hartree; original units retained</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>原子电荷与偶极矩</strong></dt><dd>要求选定计算段中构型关联明确。 <span>单位: <code>e; Debye</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>简正模式位移、频率与 IR 强度</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>cm⁻¹; km/mol; normalized display displacements</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>已打印的激发能／选态能量</strong></dt><dd>仅能量事件解析；不代表完整 TD 光谱、NTO 或电子—空穴分析。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
-<dt>按输出选项打印的轨道系数与基组记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
-<dt>Raman 活性</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
-<dt>振子强度与跃迁性质</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
-<dt>NMR 屏蔽张量</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+<dt><strong>原子坐标与已识别的优化构型序列</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>区分方法的能量与收敛记录</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>normalized hartree; original units retained</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>原子电荷与偶极矩</strong></dt><dd>要求选定计算段中构型关联明确。 导出仅限已适配到科学结果表的记录，不回写源格式。 <span>单位: <code>e; Debye</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>简正模式位移、频率与 IR 强度</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>cm⁻¹; km/mol; normalized display displacements</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>已打印的激发能／选态能量</strong></dt><dd>仅能量事件解析；不代表完整 TD 光谱、NTO 或电子—空穴分析。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>按输出选项打印的轨道系数与基组记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a>.</dd>
+<dt><strong>Raman 活性与退偏比</strong></dt><dd>必须匹配计算段、来源摘要和频率顺序；缺失打印字段保持缺失，原始活性不证明静态响应。 <span>单位: <code>angstrom^4/amu; dimensionless ratios</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_raman.py">raman</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt>振子强度与跃迁性质</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>NMR 屏蔽张量</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cclib">cclib</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/gaussian_log.py">log</a>.</dd>
+<dt><strong>展宽 IR／非共振 Stokes Raman 光谱</strong></dt><dd>IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。 <span>单位: <code>IR source unit; relative Raman weight (common prefactor omitted)</code>; 结果导出目标: csv_with_metadata, svg.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/spectroscopy.py">spectroscopy</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
 </dl></details>
 <details class="format-card" id="cube" open>
 <summary>Gaussian Cube／标量网格变体<span>.cube / .cub</span></summary>
@@ -93,20 +97,20 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian Cube／标量网格变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>原子坐标与仿射采样网格</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>已采样的轨道振幅（单／多轨道）</strong><small>三维标量场</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>电子／自旋／α／β 密度网格</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>静电势网格</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>其他外部计算的标量场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row">密度加梯度／张量专用组合布局<small>三维矢量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="cube.geometry"><th scope="row"><strong>原子坐标与仿射采样网格</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="cube.orbital-grid"><th scope="row"><strong>已采样的轨道振幅（单／多轨道）</strong><small>三维标量场</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="cube.density-grid"><th scope="row"><strong>电子／自旋／α／β 密度网格</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="cube.esp-grid"><th scope="row"><strong>静电势网格</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="cube.external-scalar"><th scope="row"><strong>其他外部计算的标量场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="cube.gradient-layout"><th scope="row">密度加梯度／张量专用组合布局<small>三维矢量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>原子坐标与仿射采样网格</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source bohr; all-negative voxel-count Å convention accepted</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>已采样的轨道振幅（单／多轨道）</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>bohr^(-3/2) for identified MO profile</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>电子／自旋／α／β 密度网格</strong></dt><dd>按标量数组读取；物理身份须由原计算及显式声明确定。 <span>单位: <code>explicitly assigned; commonly electron/bohr³</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>静电势网格</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>explicitly assigned; commonly hartree/e</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>其他外部计算的标量场</strong></dt><dd>支持带名称的通用标量显示，不代表验证或实现 ELF、IRI、QTAIM 等生成算法。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>密度加梯度／张量专用组合布局</dt><dd>多个数值通道不等于已具有矢量／张量语义；未发现专用解码器。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a>.</dd>
+<dt><strong>原子坐标与仿射采样网格</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source bohr; all-negative voxel-count Å convention accepted</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>已采样的轨道振幅（单／多轨道）</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>bohr^(-3/2) for identified MO profile</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>电子／自旋／α／β 密度网格</strong></dt><dd>按标量数组读取；物理身份须由原计算及显式声明确定。 <span>单位: <code>explicitly assigned; commonly electron/bohr³</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>静电势网格</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>explicitly assigned; commonly hartree/e</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>其他外部计算的标量场</strong></dt><dd>支持带名称的通用标量显示，不代表验证或实现 ELF、IRI、QTAIM 等生成算法。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>密度加梯度／张量专用组合布局</dt><dd>多个数值通道不等于已具有矢量／张量语义；未发现专用解码器。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/cube.py">cube</a>.</dd>
 </dl></details>
 <details class="format-card" id="xyz" open>
 <summary>标准 XYZ<span>.xyz</span></summary>
@@ -115,166 +119,206 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="标准 XYZ"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>元素与笛卡尔坐标</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>多帧构型</strong><small>构型序列</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="xyz.geometry"><th scope="row"><strong>元素与笛卡尔坐标</strong><small>原子结构</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="xyz.frames"><th scope="row"><strong>多帧构型</strong><small>构型序列</small></th><td>直接存储</td><td>已实现</td><td>已实现</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>元素与笛卡尔坐标</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-xyz">xyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>多帧构型</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; no required physical time</code>.</span><br>格式参考: <a href="#source-xyz">xyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>元素与笛卡尔坐标</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-xyz">xyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>多帧构型</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; no required physical time</code>.</span><br>格式参考: <a href="#source-xyz">xyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-log" open>
+<summary>ORCA 文本输出<span>.out / .log</span></summary>
+<p>格式参考: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.out</code></a> / <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.log</code></a> · <code>producer_output</code></p>
+<p>读取选定 ORCA 计算段及其最后明确构型，不导入优化帧序列。已有 OUT 样例覆盖 4.0.1.2/5.0.0/6.0.1/6.1.0；其他版本标为未核实。不读取 MO／基组。</p>
+<p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA 文本输出"><table><thead><tr>
+<th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
+<tr data-capability-id="orca-log.geometry"><th scope="row"><strong>最后明确的原子构型</strong><small>原子结构</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="orca-log.properties"><th scope="row"><strong>已打印的能量、电荷、偶极与热化学记录</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="orca-log.vib"><th scope="row"><strong>简正模式、频率与 IR 记录</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="orca-log.raman"><th scope="row"><strong>Raman 活性与退偏比</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="orca-log.spectra-derived"><th scope="row"><strong>展宽 IR／非共振 Stokes Raman 光谱</strong><small>振动数据</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>有条件</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>最后明确的原子构型</strong></dt><dd>限一个选定计算段；最后构型之前的原子性质不会重新绑定到该构型。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>已打印的能量、电荷、偶极与热化学记录</strong></dt><dd>原子性质仅接收最后构型之后的已识别记录；能量事件保留方法与状态，热化学量不重新计算。 <span>单位: <code>hartree; e; e*bohr or unknown; K; atm</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>简正模式、频率与 IR 记录</strong></dt><dd>动画需要完整模式矩阵；只有频率不生成模式。保留原生零频／虚频记录；显示位移归一化，不重复质量加权。 <span>单位: <code>cm^-1; source-declared IR units</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>Raman 活性与退偏比</strong></dt><dd>保留打印值。无单位 Activity 列只对已有文档依据的 5.0.0/6.0.1 输出赋予单位；6.1.0 的数值活性本身不足以放行 Stokes 换算。 <span>单位: <code>angstrom^4/amu only with documented units; otherwise unknown; ratios dimensionless</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>展宽 IR／非共振 Stokes Raman 光谱</strong></dt><dd>IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。 <span>单位: <code>IR source unit; relative Raman weight (common prefactor omitted)</code>; 结果导出目标: csv_with_metadata, svg.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/spectroscopy.py">spectroscopy</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-hess" open>
+<summary>ORCA 原生 HESS<span>.hess</span></summary>
+<p>格式参考: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html"><code>.hess</code></a> · <code>producer_defined</code></p>
+<p>原生分节读取；配套 OUT 须显式选择，核对原子顺序、质量、允许整体平移的坐标、频率及模式。已有配对样例为 4.0.1.2/6.1.0；旧版 3.0.2 Raman 布局单独处理。</p>
+<p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA 原生 HESS"><table><thead><tr>
+<th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
+<tr data-capability-id="orca-hess.geometry"><th scope="row"><strong>元素、坐标与原子质量</strong><small>原子结构</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="orca-hess.vib"><th scope="row"><strong>原生简正模式与频率</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="orca-hess.hessian"><th scope="row"><strong>笛卡尔 Hessian 矩阵</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>不支持</td><td>未核实</td></tr>
+<tr data-capability-id="orca-hess.spectra"><th scope="row"><strong>可选 IR 与 Raman 表</strong><small>振动数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="orca-hess.spectra-derived"><th scope="row"><strong>展宽 IR／非共振 Stokes Raman 光谱</strong><small>振动数据</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>有条件</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>元素、坐标与原子质量</strong></dt><dd>要求 $atoms 分节；单独 HESS 的生成器版本未核实。 <span>单位: <code>bohr input → Å; u</code>.</span><br>格式参考: <a href="#source-orca-hess">orca-hess</a> · <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a>.</dd>
+<dt><strong>原生简正模式与频率</strong></dt><dd>要求完整 $vibrational_frequencies 与 $normal_modes；保留原生零频／虚频，不重新对角化或质量加权。 <span>单位: <code>cm^-1; source Cartesian normal coordinates</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-orca-hess">orca-hess</a> · <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>笛卡尔 Hessian 矩阵</strong></dt><dd>要求完整 $hessian 矩阵并保留原值；它不是三维张量场，也不代表实现了 Hessian 本征求解器。 <span>单位: <code>hartree/bohr^2</code>.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a>.</dd>
+<dt><strong>可选 IR 与 Raman 表</strong></dt><dd>现代 IR 单位需与配套 OUT 的列和值核对；旧 IR T² 与 HESS Raman 单位保持未知，缺单位阻止相应谱线换算。 <span>单位: <code>cm^-1; activity/intensity unknown unless verified; depolarization dimensionless</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/orca_results.py">orca</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>展宽 IR／非共振 Stokes Raman 光谱</strong></dt><dd>IR 要求明确强度单位；Raman 要求 angstrom^4/amu 活性与已证明的静态响应，未知单位或响应拒绝换算。激光波长、温度、线宽及频率缩放显式保留；不是绝对散射截面，也不生成新模式。 <span>单位: <code>IR source unit; relative Raman weight (common prefactor omitted)</code>; 结果导出目标: csv_with_metadata, svg.</span><br>格式参考: <a href="#source-orca-vibrations">orca-vibrations</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/spectroscopy.py">spectroscopy</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
 </dl></details>
 </section>
 <section id="group-specialized"><h2>专用分析结果导入协议</h2>
 <details class="format-card" id="paired-cube">
 <summary>IGMH／IRI 配对 Cube<span>two .cube/.cub</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>two .cube/.cub</code></a> · <code>application_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md"><code>two .cube/.cub</code></a> · <code>application_profile</code></p>
 <p>要求静态参考、相同原子顺序、构型与网格；分量／片段身份由用户声明而非软件推导。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="IGMH／IRI 配对 Cube"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>外部 δg 或 IRI 标量场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
-<tr><th scope="row"><strong>外部 sign(λ₂)ρ 着色场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="paired-cube.geometry-field"><th scope="row"><strong>外部 δg 或 IRI 标量场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="paired-cube.color-field"><th scope="row"><strong>外部 sign(λ₂)ρ 着色场</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>外部 δg 或 IRI 标量场</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>外部 sign(λ₂)ρ 着色场</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>外部 δg 或 IRI 标量场</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>外部 sign(λ₂)ρ 着色场</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="nocv-cube">
 <summary>ETS-NOCV 通道 Cube<span>.cube/.cub + pair table</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>.cube/.cub + pair table</code></a> · <code>application_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md"><code>.cube/.cub + pair table</code></a> · <code>application_profile</code></p>
 <p>通道／自旋及静态参考须与 ETS-NOCV 表匹配；不是 NTO 导入器。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ETS-NOCV 通道 Cube"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>通道形变密度 Δρₖ(r)</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="nocv-cube.deformation"><th scope="row"><strong>通道形变密度 Δρₖ(r)</strong><small>三维标量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>通道形变密度 Δρₖ(r)</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>declared density unit</code>.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>通道形变密度 Δρₖ(r)</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>declared density unit</code>.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="esp-pdb">
 <summary>ESP 极值 PDB 变体<span>.pdb</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.pdb</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>.pdb</code></a> · <code>producer_profile</code></p>
 <p>生成器以 C/O 标签标记极大／极小点，并借用 B-factor 栏存储 ESP；不采用普通 PDB 温度因子的语义。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ESP 极值 PDB 变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>ESP 极值位置、类型与数值</strong><small>点／路径／拓扑</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="esp-pdb.extrema"><th scope="row"><strong>ESP 极值位置、类型与数值</strong><small>点／路径／拓扑</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>ESP 极值位置、类型与数值</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; explicitly declared ESP convention</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
+<dt><strong>ESP 极值位置、类型与数值</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; explicitly declared ESP convention</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a>.</dd>
 </dl></details>
 <details class="format-card" id="aim-pdb">
 <summary>QTAIM 临界点／路径 PDB 变体<span>CPs.pdb / paths.pdb</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>CPs.pdb</code></a> / <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>paths.pdb</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>CPs.pdb</code></a> / <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>paths.pdb</code></a> · <code>producer_profile</code></p>
 <p>使用专用临界点标签与路径分组；此入口不代表支持普通蛋白质、残基和晶体模型。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="QTAIM 临界点／路径 PDB 变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>临界点位置／类型与已采样拓扑路径</strong><small>点／路径／拓扑</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row">通用分子／残基模型与 PDB 注释<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="aim-pdb.points-paths"><th scope="row"><strong>临界点位置／类型与已采样拓扑路径</strong><small>点／路径／拓扑</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="aim-pdb.protein"><th scope="row">通用分子／残基模型与 PDB 注释<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>临界点位置／类型与已采样拓扑路径</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
-<dt>通用分子／残基模型与 PDB 注释</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+<dt><strong>临界点位置／类型与已采样拓扑路径</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a>.</dd>
+<dt>通用分子／残基模型与 PDB 注释</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a>.</dd>
 </dl></details>
 <details class="format-card" id="aim-properties">
 <summary>QTAIM 性质文本变体<span>CPprop.txt</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>CPprop.txt</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>CPprop.txt</code></a> · <code>producer_profile</code></p>
 <p>读取已知临界点编号对应的键值记录；数值标签不保证所有单位和理论定义均已归一化。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="QTAIM 性质文本变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>已输出的临界点性质记录</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="aim-properties.cp-properties"><th scope="row"><strong>已输出的临界点性质记录</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>已输出的临界点性质记录</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source-specific; retain labels</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a>.</dd>
+<dt><strong>已输出的临界点性质记录</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source-specific; retain labels</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a>.</dd>
 </dl></details>
 <details class="format-card" id="esp-area">
 <summary>ESP 面积分布表变体<span>.txt</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
 <p>要求识别 Center/Area 表头及有效分箱；不是通用 TXT 解析器，也不重新计算表面。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ESP 面积分布表变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>ESP 区间、表面积与百分比</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="esp-area.area"><th scope="row"><strong>ESP 区间、表面积与百分比</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>ESP 区间、表面积与百分比</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>declared potential / area units; %</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>ESP 区间、表面积与百分比</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>declared potential / area units; %</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
 </dl></details>
 <details class="format-card" id="nbo-log">
 <summary>Gaussian 输出中的 NBO 块<span>Gaussian .log/.out</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>Gaussian .log/.out</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md"><code>Gaussian .log/.out</code></a> · <code>producer_profile</code></p>
 <p>须显式选择 Gaussian 计算段及 NBO 块；NBO 编号不是正则分子轨道索引。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian 输出中的 NBO 块"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>NBO 占据数、能量与原子／类型身份</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
-<tr><th scope="row"><strong>给体—受体二阶稳定化能 E(2)</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="nbo-log.nbo"><th scope="row"><strong>NBO 占据数、能量与原子／类型身份</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="nbo-log.e2"><th scope="row"><strong>给体—受体二阶稳定化能 E(2)</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>NBO 占据数、能量与原子／类型身份</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>occupation in electrons; orbital energy hartree</code>.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt><strong>给体—受体二阶稳定化能 E(2)</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>E(2) kcal/mol; ΔE and Fij hartree</code>.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>NBO 占据数、能量与原子／类型身份</strong></dt><dd>仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。 <span>单位: <code>occupation in electrons; orbital energy hartree</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
+<dt><strong>给体—受体二阶稳定化能 E(2)</strong></dt><dd>仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。 <span>单位: <code>E(2) kcal/mol; ΔE and Fij hartree</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
 </dl></details>
 <details class="format-card" id="irc-manifest">
 <summary>有序 IRC FCHK 清单<span>.csv + .fchk/.fch</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>.csv + .fchk/.fch</code></a> · <code>project_contract</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md"><code>.csv + .fchk/.fch</code></a> · <code>project_contract</code></p>
 <p>UTF-8，step,fchk 两列；步号从 1 连续，文件唯一。清单引用数据，本身不保存波函数。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="有序 IRC FCHK 清单"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>有序 IRC 构型与逐步能量</strong><small>构型序列</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="irc-manifest.path"><th scope="row"><strong>有序 IRC 构型与逐步能量</strong><small>构型序列</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>有序 IRC 构型与逐步能量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; hartree</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>有序 IRC 构型与逐步能量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; hartree</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
 </dl></details>
 <details class="format-card" id="mayer-profile">
 <summary>Mayer 文本与步序清单<span>.txt + .csv</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt + .csv</code></a> · <code>project_contract</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>.txt + .csv</code></a> · <code>project_contract</code></p>
 <p>读取已识别的 Mayer 文本块；step,mayer_output 清单须与 IRC 步序及原子对集合匹配。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Mayer 文本与步序清单"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>Mayer 键级与逐步变化</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="mayer-profile.bond-orders"><th scope="row"><strong>Mayer 键级与逐步变化</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>Mayer 键级与逐步变化</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>dimensionless</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>Mayer 键级与逐步变化</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>dimensionless</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
 </dl></details>
 <details class="format-card" id="ets-table">
 <summary>ETS-NOCV 通道表变体<span>.txt</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
 <p>要求已识别的 Pair/Energy/Orbital 表、显式自旋和能量单位；拒绝占位或冲突记录。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ETS-NOCV 通道表变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>通道能量、NOCV 本征值与轨道能量</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>未核实</td></tr>
+<tr data-capability-id="ets-table.pair-properties"><th scope="row"><strong>通道能量、NOCV 本征值与轨道能量</strong><small>性质／记录</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>通道能量、NOCV 本征值与轨道能量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>declared kcal/mol or hartree; eigenvalues dimensionless</code>.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
+<dt><strong>通道能量、NOCV 本征值与轨道能量</strong></dt><dd>仅在对应记录存在且有效时。 导出仅限已适配到科学结果表的记录，不回写源格式。 <span>单位: <code>declared kcal/mol or hartree; eigenvalues dimensionless</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-results">qcb-results</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a>.</dd>
 </dl></details>
 <details class="format-card" id="aicd-bundle">
 <summary>Gaussian CSGT／AICD 来源包<span>JSON declaration + tensor dump + input + log</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py"><code>JSON declaration + tensor dump + input + log</code></a> · <code>project_contract</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py"><code>JSON declaration + tensor dump + input + log</code></a> · <code>project_contract</code></p>
 <p>限闭壳层单重态、固定匹配构型，并核对 CSGT 路由与张量来源。有限网格重映射用于显示，不重新求解量子响应。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian CSGT／AICD 来源包"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>采样电流响应张量与积分权重</strong><small>张量／多分量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
-<tr><th scope="row"><strong>AICD 各向异性与选定磁场方向响应矢量</strong><small>三维矢量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="aicd-bundle.tensor"><th scope="row"><strong>采样电流响应张量与积分权重</strong><small>张量／多分量场</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="aicd-bundle.aniso-current"><th scope="row"><strong>AICD 各向异性与选定磁场方向响应矢量</strong><small>三维矢量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>有条件</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>采样电流响应张量与积分权重</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>tensors: atomic current-density / atomic field; weights: original quadrature convention</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
-<dt><strong>AICD 各向异性与选定磁场方向响应矢量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>response per unit field; normalized direction</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>采样电流响应张量与积分权重</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>tensors: atomic current-density / atomic field; weights: original quadrature convention</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>AICD 各向异性与选定磁场方向响应矢量</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>response per unit field; normalized direction</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
 </dl></details>
 <details class="format-card" id="surface-projection">
 <summary>表面距离投影变体<span>three-column data + scan declaration/log</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md"><code>three-column data + scan declaration/log</code></a> · <code>project_contract</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md"><code>three-column data + scan declaration/log</code></a> · <code>project_contract</code></p>
 <p>二维深度图，不是三维体数据；要求未缩放 Å 输入、已定向静态参考，并保留有效／未命中／未知三态。</p>
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="表面距离投影变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>二维表面距离采样与有效性状态</strong><small>二维表面数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="surface-projection.depth"><th scope="row"><strong>二维表面距离采样与有效性状态</strong><small>二维表面数据</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>二维表面距离采样与有效性状态</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; depth = z_hit − z_start</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-validation">qcb-validation</a> · <a href="#source-qcb-export">qcb-export</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>二维表面距离采样与有效性状态</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å; depth = z_hit − z_start</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-validation">qcb-validation</a> · <a href="#source-qcb-export">qcb-export</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
 </dl></details>
 </section>
 <section id="group-conversion"><h2>外部转换路径</h2>
@@ -285,38 +329,40 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian 二进制检查点（仅转换路径）"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">构型与检查点波函数／性质记录<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="gaussian-chk.checkpoint"><th scope="row">构型与检查点波函数／性质记录<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>构型与检查点波函数／性质记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-formchk">formchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+<dt>构型与检查点波函数／性质记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>.</span><br>格式参考: <a href="#source-formchk">formchk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a>.</dd>
 </dl></details>
 </section>
 <section id="group-output"><h2>结果导出</h2>
 <details class="format-card" id="result-csv">
-<summary>科学 CSV 与元数据导出<span>.csv + metadata.json</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py"><code>.csv + metadata.json</code></a> · <code>project_contract</code></p>
+<summary>科学 CSV／SVG 与元数据<span>.csv + metadata.json / .svg</span></summary>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py"><code>.csv + metadata.json</code></a> / <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py"><code>.svg</code></a> · <code>project_contract</code></p>
 <p>列模式按输出类型定义；不是 FCHK/Cube 回写，也不是通用 CSV 导入。视图摘要另导出 Markdown 与 metadata.json。</p>
 <p class="formats-subtle">原格式回写: 仅对应协议的保存／输出</p>
-<div class="formats-scroll" role="region" tabindex="0" aria-label="科学 CSV 与元数据导出"><table><thead><tr>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="科学 CSV／SVG 与元数据"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>IR、优化、IRC、Mayer、剖面、配对体素、ESP 面积、投影与 AICD 数据表</strong><small>性质／记录</small></th><td>输出</td><td>不支持</td><td>不适用</td><td>不适用</td><td>不适用</td><td>有条件</td></tr>
+<tr data-capability-id="result-csv.result-tables"><th scope="row"><strong>IR、优化、IRC、Mayer、剖面、配对体素、ESP 面积、投影与 AICD 数据表</strong><small>性质／记录</small></th><td>输出</td><td>不支持</td><td>不适用</td><td>不适用</td><td>不适用</td><td>有条件</td></tr>
+<tr data-capability-id="result-csv.scientific-plots"><th scope="row"><strong>筛选结果表、光谱、曲线与轨道能级图</strong><small>性质／记录</small></th><td>输出</td><td>不支持</td><td>不适用</td><td>不适用</td><td>不适用</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>IR、优化、IRC、Mayer、剖面、配对体素、ESP 面积、投影与 AICD 数据表</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-export">qcb-export</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>IR、优化、IRC、Mayer、剖面、配对体素、ESP 面积、投影与 AICD 数据表</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer/quantity dependent</code>; 结果导出目标: csv_with_metadata.</span><br>格式参考: <a href="#source-qcb-export">qcb-export</a> · <a href="#source-csv">csv</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>筛选结果表、光谱、曲线与轨道能级图</strong></dt><dd>导出科学 CSV／SVG 使用选中记录或图表定义，元数据保留参数、单位和缺值。SVG 是静态科学图，不是分子几何导出。 <span>单位: <code>quantity-dependent</code>; 结果导出目标: csv_with_metadata, svg.</span><br>格式参考: <a href="#source-qcb-export">qcb-export</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_tables.py">result-tables</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/result_workflow.py">result-workflow</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/scientific_svg.py">scientific-svg</a>.</dd>
 </dl></details>
 </section>
 <section id="group-project"><h2>工程持久化</h2>
 <details class="format-card" id="project-pair">
 <summary>QCBlender 工程配套文件<span>.blend + .qcdata/</span></summary>
-<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md"><code>.blend + .qcdata/</code></a> · <code>project_contract</code></p>
+<p>格式参考: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/README.md"><code>.blend + .qcdata/</code></a> · <code>project_contract</code></p>
 <p>场景与科学数组／来源分别存储，必须一同移动。这是工程持久化，不是新的通用量子化学交换格式；原计算输出须另行归档。</p>
 <p class="formats-subtle">原格式回写: 仅对应协议的保存／输出</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="QCBlender 工程配套文件"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row"><strong>场景、缓存数组与来源信息</strong><small>工程状态</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
+<tr data-capability-id="project-pair.project"><th scope="row"><strong>场景、缓存数组与来源信息</strong><small>工程状态</small></th><td>直接存储</td><td>有条件</td><td>有条件</td><td>不适用</td><td>有条件</td><td>有条件</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt><strong>场景、缓存数组与来源信息</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>per-record scientific units</code>; 结果导出目标: blend_scene, qcdata_cache.</span><br>格式参考: <a href="#source-qcb-project">qcb-project</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md">readme</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>场景、缓存数组与来源信息</strong></dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>per-record scientific units</code>; 结果导出目标: blend_scene, qcdata_cache.</span><br>格式参考: <a href="#source-qcb-project">qcb-project</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/README.md">readme</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 </section>
 <section id="group-proposed"><h2>候选格式：尚未实现</h2>
@@ -329,16 +375,16 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Molden"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">可选模式、频率及 IR/Raman 强度<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="molden.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="molden.wf"><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="molden.fields"><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="molden.vib"><th scope="row">可选模式、频率及 IR/Raman 强度<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>可选模式、频率及 IR/Raman 强度</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>section-dependent</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>可选模式、频率及 IR/Raman 强度</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>section-dependent</code>.</span><br>格式参考: <a href="#source-molden">molden</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="orca-json">
 <summary>ORCA JSON（orca_2json）<span>.json</span></summary>
@@ -348,31 +394,16 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA JSON（orca_2json）"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">可选密度矩阵与积分<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-json.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-json.wf"><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-json.fields"><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-json.dm"><th scope="row">可选密度矩阵与积分<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>可选密度矩阵与积分</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>ORCA convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-</dl></details>
-<details class="format-card" id="orca-log">
-<summary>ORCA 输出<span>.out / .log</span></summary>
-<p>格式参考: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.out</code></a> / <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.log</code></a> · <code>producer_output</code></p>
-<p>需要程序识别和新适配器；改名为 .log 不会使 ORCA 输出变成 Gaussian 文件。先接构型、能量与振动记录。</p>
-<p>建议优先级: P1 · 不直接支持导入</p>
-<p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
-<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA 输出"><table><thead><tr>
-<th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标与优化构型<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">已打印能量、电荷与振动结果<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-</tbody></table></div>
-<dl class="format-notes">
-<dt>原子坐标与优化构型</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>Å / producer convention</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-hess">orca-hess</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>已打印能量、电荷与振动结果</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>per-property</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-hess">orca-hess</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>可选密度矩阵与积分</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>ORCA convention</code>.</span><br>格式参考: <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="mwfn">
 <summary>Multiwfn MWFN<span>.mwfn</span></summary>
@@ -382,14 +413,14 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="Multiwfn MWFN"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="mwfn.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="mwfn.wf"><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="mwfn.fields"><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="wfx">
 <summary>AIM WFX<span>.wfx</span></summary>
@@ -399,16 +430,16 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="AIM WFX"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">原始高斯函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">可选附加电子密度函数 EDF<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfx.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfx.wf"><th scope="row">原始高斯函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfx.fields"><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfx.edf"><th scope="row">可选附加电子密度函数 EDF<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>原始高斯函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>可选附加电子密度函数 EDF</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>atomic units</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原始高斯函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>可选附加电子密度函数 EDF</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>atomic units</code>.</span><br>格式参考: <a href="#source-wfx">wfx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="wfn">
 <summary>AIM WFN<span>.wfn</span></summary>
@@ -418,29 +449,14 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="AIM WFN"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">原始高斯函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfn.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfn.wf"><th scope="row">原始高斯函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="wfn.fields"><th scope="row">由完整且受支持记录求得的轨道与密度场<small>三维标量场</small></th><td>计算派生</td><td>不适用</td><td>不适用</td><td>不支持</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>原始高斯函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-</dl></details>
-<details class="format-card" id="orca-hess">
-<summary>ORCA Hessian／频率文件<span>.hess</span></summary>
-<p>格式参考: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html"><code>.hess</code></a> · <code>producer_defined</code></p>
-<p>采用独立振动数据契约及单位；可选段取决于计算。</p>
-<p>建议优先级: P2 · 不直接支持导入</p>
-<p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
-<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA Hessian／频率文件"><table><thead><tr>
-<th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子与坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">Hessian、频率与简正模式<small>振动数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-</tbody></table></div>
-<dl class="format-notes">
-<dt>原子与坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-orca-hess">orca-hess</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>Hessian、频率与简正模式</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>per-section</code>.</span><br>格式参考: <a href="#source-orca-hess">orca-hess</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原始高斯函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>由完整且受支持记录求得的轨道与密度场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>quantity-dependent</code>.</span><br>格式参考: <a href="#source-wfn">wfn</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="extxyz">
 <summary>扩展 XYZ（libAtoms 变体）<span>.xyz / .extxyz</span></summary>
@@ -450,14 +466,14 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="扩展 XYZ（libAtoms 变体）"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标与多帧构型<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">晶格与周期边界标记<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">力、电荷等命名原子性质及帧元数据<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="extxyz.geometry"><th scope="row">原子坐标与多帧构型<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="extxyz.lattice"><th scope="row">晶格与周期边界标记<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="extxyz.atom-properties"><th scope="row">力、电荷等命名原子性质及帧元数据<small>性质／记录</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标与多帧构型</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>晶格与周期边界标记</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>力、电荷等命名原子性质及帧元数据</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标与多帧构型</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>晶格与周期边界标记</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>力、电荷等命名原子性质及帧元数据</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer convention</code>.</span><br>格式参考: <a href="#source-extxyz">extxyz</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="apbs-dx">
 <summary>APBS OpenDX 标量变体<span>.dx</span></summary>
@@ -467,10 +483,10 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="APBS OpenDX 标量变体"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">已采样的势或其他已声明标量场<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="apbs-dx.scalar"><th scope="row">已采样的势或其他已声明标量场<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>已采样的势或其他已声明标量场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer-declared</code>.</span><br>格式参考: <a href="#source-dx">dx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>已采样的势或其他已声明标量场</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>producer-declared</code>.</span><br>格式参考: <a href="#source-dx">dx</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="vtk-vti">
 <summary>VTK ImageData<span>.vti</span></summary>
@@ -480,12 +496,12 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="VTK ImageData"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">命名标量网格（声明后可表示密度等）<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">命名矢量或张量数组<small>张量／多分量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vtk-vti.scalar"><th scope="row">命名标量网格（声明后可表示密度等）<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vtk-vti.vector-tensor"><th scope="row">命名矢量或张量数组<small>张量／多分量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>命名标量网格（声明后可表示密度等）</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>application-defined</code>.</span><br>格式参考: <a href="#source-vtk">vtk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>命名矢量或张量数组</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>application-defined</code>.</span><br>格式参考: <a href="#source-vtk">vtk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>命名标量网格（声明后可表示密度等）</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>application-defined</code>.</span><br>格式参考: <a href="#source-vtk">vtk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>命名矢量或张量数组</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>application-defined</code>.</span><br>格式参考: <a href="#source-vtk">vtk</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="orca-gbw">
 <summary>ORCA 二进制波函数<span>.gbw</span></summary>
@@ -495,12 +511,12 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA 二进制波函数"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-gbw.geometry"><th scope="row">原子坐标<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="orca-gbw.wf"><th scope="row">基函数／原始函数、轨道系数与占据数<small>波函数数据</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>原子坐标</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>基函数／原始函数、轨道系数与占据数</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>source convention</code>.</span><br>格式参考: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="vasp-chgcar">
 <summary>VASP CHGCAR／CHG<span>CHGCAR / CHG</span></summary>
@@ -510,12 +526,12 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="VASP CHGCAR／CHG"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">周期结构与晶格<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
-<tr><th scope="row">电荷密度与磁化网格记录<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vasp-chgcar.cell"><th scope="row">周期结构与晶格<small>原子结构</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vasp-chgcar.density"><th scope="row">电荷密度与磁化网格记录<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>周期结构与晶格</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>VASP convention</code>.</span><br>格式参考: <a href="#source-chgcar">chgcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
-<dt>电荷密度与磁化网格记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>VASP stored normalization</code>.</span><br>格式参考: <a href="#source-chgcar">chgcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>周期结构与晶格</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>VASP convention</code>.</span><br>格式参考: <a href="#source-chgcar">chgcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
+<dt>电荷密度与磁化网格记录</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>VASP stored normalization</code>.</span><br>格式参考: <a href="#source-chgcar">chgcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="vasp-locpot">
 <summary>VASP LOCPOT<span>LOCPOT</span></summary>
@@ -525,10 +541,10 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="VASP LOCPOT"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">周期局域势网格<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vasp-locpot.potential"><th scope="row">周期局域势网格<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>周期局域势网格</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>eV; generating settings determine meaning</code>.</span><br>格式参考: <a href="#source-locpot">locpot</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>周期局域势网格</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>eV; generating settings determine meaning</code>.</span><br>格式参考: <a href="#source-locpot">locpot</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 <details class="format-card" id="vasp-elfcar">
 <summary>VASP ELFCAR<span>ELFCAR</span></summary>
@@ -538,10 +554,10 @@
 <p class="formats-subtle">原格式回写: 在审阅的导入／导出路径中未实现</p>
 <div class="formats-scroll" role="region" tabindex="0" aria-label="VASP ELFCAR"><table><thead><tr>
 <th scope="col">物理量／数据</th><th scope="col">表示方式</th><th scope="col">导入</th><th scope="col">解析</th><th scope="col">计算</th><th scope="col">可视化</th><th scope="col">导出</th></tr></thead><tbody>
-<tr><th scope="row">电子定域化函数 ELF<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
+<tr data-capability-id="vasp-elfcar.elf"><th scope="row">电子定域化函数 ELF<small>三维标量场</small></th><td>直接存储</td><td>不支持</td><td>不支持</td><td>不适用</td><td>不支持</td><td>不支持</td></tr>
 </tbody></table></div>
 <dl class="format-notes">
-<dt>电子定域化函数 ELF</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>dimensionless</code>.</span><br>格式参考: <a href="#source-elfcar">elfcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>电子定域化函数 ELF</dt><dd>仅在对应记录存在且有效时。 <span>单位: <code>dimensionless</code>.</span><br>格式参考: <a href="#source-elfcar">elfcar</a>. QCBlender 证据: <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">validation</a>.</dd>
 </dl></details>
 </section>
 <section id="source-registry"><h2>来源与权威性索引</h2><p>原厂手册镜像与实现文档均明确标注；不附第三方手册副本，不虚构原件字节快照的哈希值。</p><ol>
@@ -566,13 +582,14 @@
 <li id="source-chgcar"><a href="https://vasp.at/wiki/CHGCAR">VASP CHGCAR</a> — <code>producer_manual</code>; online VASP wiki; Charge density; spin blocks; PAW data. VASP grid normalization and periodic-cell semantics must be retained.</li>
 <li id="source-locpot"><a href="https://vasp.at/wiki/LOCPOT">VASP LOCPOT</a> — <code>producer_manual</code>; online VASP wiki; Local-potential file. Potential definition depends on generating settings; not automatically molecular ESP.</li>
 <li id="source-elfcar"><a href="https://vasp.at/wiki/ELFCAR">VASP ELFCAR</a> — <code>producer_manual</code>; online VASP wiki; Electron localization function grid. </li>
-<li id="source-qcb-readers"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">QCBlender: qcblender/readers.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; read_source; read_fchk. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-external"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">QCBlender: docs/EXTERNAL_ANALYSIS_IMPORT.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Dedicated profiles and CSV headers. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-results"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">QCBlender: qcblender/external_results.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; PDB/TXT record syntax. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-export"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">QCBlender: qcblender/data_export.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; available_exports; _tables. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-aicd"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">QCBlender: qcblender/aicd.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; FORMAT; parse_dump; import_aicd. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-validation"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">QCBlender: docs/VALIDATION.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Input/scientific boundaries. Repository-specific semantics; not a general external standard.</li>
-<li id="source-qcb-project"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md">QCBlender: README.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Project Saving &amp; Scientific Constraints. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-readers"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/readers.py">QCBlender: qcblender/readers.py</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; read_source; read_fchk. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-external"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/USER_GUIDE.md">QCBlender user guide: dedicated analysis and import/export routing</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; Dedicated profiles and CSV headers. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-results"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/external_results.py">QCBlender: qcblender/external_results.py</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; PDB/TXT record syntax. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-export"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/data_export.py">QCBlender: qcblender/data_export.py</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; available_exports; _tables. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-aicd"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/qcblender/aicd.py">QCBlender: qcblender/aicd.py</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; FORMAT; parse_dump; import_aicd. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-validation"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/docs/VALIDATION.md">QCBlender: docs/VALIDATION.md</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; Input/scientific boundaries. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
+<li id="source-qcb-project"><a href="https://github.com/psiQAQ/QCBlender/blob/658b686915686c0c0a034dc1473e308190800b34/README.md">QCBlender: README.md</a> — <code>project_contract</code>; 658b686915686c0c0a034dc1473e308190800b34; Project Saving &amp; Scientific Constraints. Pinned local source reviewed; remote availability is not asserted. Repository-specific semantics, not a general external standard.</li>
 <li id="source-mwfn-paper"><a href="https://www.cambridge.org/engage/chemrxiv/article-details/62d2a74c468933e3ac5b49aa">mwfn: A Strict, Concise and Extensible Format for Electronic Wavefunction Storage and Exchange</a> — <code>creator_preprint</code>; Version 6, 2022-07-18; DOI 10.26434/chemrxiv-2021-lt04f-v6; Abstract, version history and supplementary-material entry. Original definition reference. Detailed fields in this audit were cross-checked against the separately linked IOData implementation; the full PDF and supplements were not analyzed here.</li>
+<li id="source-orca-vibrations"><a href="https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/vibrations.html">ORCA 6.1: Vibrational spectroscopy</a> — <code>producer_manual</code>; 6.1; 5.18.4 Raman spectra; 5.18.7 normal modes; 5.18.8 HESS sections. Producer manual inspected 2026-11-06. Format content is distinct from the narrower QCBlender parser and unit gates.</li>
 </ol></section>
 </main></body></html>

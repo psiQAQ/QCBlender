@@ -2,6 +2,10 @@
 
 唯一业务源为 `formats.json`。`generated/`、`website/src/data/formats.*.html` 和独立预览由生成器生成，不手工修改。双语业务事实位于同一记录的 `en`／`zh` 字段，不以复制两份 JSON 实现翻译。
 
+README 只生成通用输入主表、按建议优先级分组的候选摘要和详细页入口。专用协议、外部转换、输出与工程持久化的完整记录保留在网站及详细 Markdown 中。当前主表包括 Gaussian FCHK、Gaussian 日志、Cube、XYZ、ORCA OUT 和 HESS；OUT 与 HESS 沿用原交付数据中的稳定 ID。
+
+`validation-report.json` 与 `validation-tests.txt` 是原交付包的历史检查，不随生成器更新，也不代表当前源码或网站已经验收。本次本地集成结果见[现场报告](../../validation/agent/reports/2026-11-06/format-support/README.md)。固定提交的 GitHub 链接和新增网站路由在推送／部署之前可能尚不可用；本地可按证据路径和提交核对。
+
 ## 记录含义
 
 | 字段 | 定义 |
@@ -34,4 +38,6 @@
 
 修改 JSON → 运行生成器 → 运行文档测试 → 核验支持状态与当前代码 → 更新 README 标记区块 → 按站点既有流程构建。来源内容变化或解释不确定时，先收窄条件，不能凭扩展名或第三方库能力升级支持。
 
-文档范围测试不替代数值、单位、自旋、波函数约定、Blender GUI 或独立科学参考验收。真正新增格式入口时，应同时更新本数据源与基线回归测试中明确绑定当前四入口的检查。
+文档范围测试不替代数值、单位、自旋、波函数约定、Blender GUI 或独立科学参考验收。真正新增格式入口时，应同时更新本数据源与主入口回归检查，不能只修改格式列表或将第三方库的支持范围作为本项目证据。
+
+在仓库根目录运行 `python tools/generate_format_docs.py --sync-readmes`，随后运行 `python tools/generate_format_docs.py --check --check-readmes` 和 `python -m unittest discover -s tests -p test_format_docs.py`。缺少 README 标记时先在目标位置添加，不默认把表追加到文件尾。
