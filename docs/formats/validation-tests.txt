@@ -1,0 +1,43 @@
+test_astrolocale_routes_exist (test_format_docs.FormatDocumentation.test_astrolocale_routes_exist) ... ok
+test_bilingual_html_same_format_ids (test_format_docs.FormatDocumentation.test_bilingual_html_same_format_ids) ... ok
+test_candidate_false_support_rejected (test_format_docs.FormatDocumentation.test_candidate_false_support_rejected) ... ok
+test_core_entries (test_format_docs.FormatDocumentation.test_core_entries) ... ok
+test_derived_is_not_stored (test_format_docs.FormatDocumentation.test_derived_is_not_stored) ... ok
+test_duplicate_capability_rejected (test_format_docs.FormatDocumentation.test_duplicate_capability_rejected) ... ok
+test_duplicate_format_rejected (test_format_docs.FormatDocumentation.test_duplicate_format_rejected) ... ok
+test_explicit_marker_initialization (test_format_docs.FormatDocumentation.test_explicit_marker_initialization) ... ok
+test_extensions_link_to_primary_reference (test_format_docs.FormatDocumentation.test_extensions_link_to_primary_reference) ... ok
+test_extxyz_separate (test_format_docs.FormatDocumentation.test_extxyz_separate) ... ok
+test_fchk_vibrations_not_bold (test_format_docs.FormatDocumentation.test_fchk_vibrations_not_bold) ... ok
+test_generated_outputs_are_current (test_format_docs.FormatDocumentation.test_generated_outputs_are_current) ... ok
+test_generator_deterministic (test_format_docs.FormatDocumentation.test_generator_deterministic) ... ok
+test_html_escapes_data (test_format_docs.FormatDocumentation.test_html_escapes_data) ... ok
+test_https_only (test_format_docs.FormatDocumentation.test_https_only) ... ok
+test_log_is_gaussian_specific (test_format_docs.FormatDocumentation.test_log_is_gaussian_specific) ... ok
+test_marker_duplicate_refuses (test_format_docs.FormatDocumentation.test_marker_duplicate_refuses) ... ok
+test_marker_missing_refuses (test_format_docs.FormatDocumentation.test_marker_missing_refuses) ... ok
+test_marker_partial_refuses (test_format_docs.FormatDocumentation.test_marker_partial_refuses) ... ok
+test_marker_replacement_preserves_surroundings (test_format_docs.FormatDocumentation.test_marker_replacement_preserves_surroundings) ... ok
+test_missing_source_rejected (test_format_docs.FormatDocumentation.test_missing_source_rejected) ... ok
+test_missing_translation_rejected (test_format_docs.FormatDocumentation.test_missing_translation_rejected) ... ok
+test_nbo_scope_does_not_claim_mo_mapping (test_format_docs.FormatDocumentation.test_nbo_scope_does_not_claim_mo_mapping) ... ok
+test_no_candidate_bold_in_detail (test_format_docs.FormatDocumentation.test_no_candidate_bold_in_detail) ... ok
+test_no_candidate_support (test_format_docs.FormatDocumentation.test_no_candidate_support) ... ok
+test_no_executable_html_in_generated_fragments (test_format_docs.FormatDocumentation.test_no_executable_html_in_generated_fragments) ... ok
+test_no_unpinned_code_evidence (test_format_docs.FormatDocumentation.test_no_unpinned_code_evidence) ... ok
+test_pdb_is_not_generic (test_format_docs.FormatDocumentation.test_pdb_is_not_generic) ... ok
+test_project_export_is_not_csv (test_format_docs.FormatDocumentation.test_project_export_is_not_csv) ... ok
+test_readme_cli_preserves_crlf_and_check_is_readonly (test_format_docs.FormatDocumentation.test_readme_cli_preserves_crlf_and_check_is_readonly) ... ok
+test_readme_preflight_prevents_partial_write (test_format_docs.FormatDocumentation.test_readme_preflight_prevents_partial_write) ... ok
+test_runtime_claim_rejected (test_format_docs.FormatDocumentation.test_runtime_claim_rejected) ... ok
+test_source_count (test_format_docs.FormatDocumentation.test_source_count) ... ok
+test_support_requires_evidence (test_format_docs.FormatDocumentation.test_support_requires_evidence) ... ok
+test_unknown_stage_rejected (test_format_docs.FormatDocumentation.test_unknown_stage_rejected) ... ok
+test_valid_registry (test_format_docs.FormatDocumentation.test_valid_registry) ... ok
+test_wfn_primitive_representation (test_format_docs.FormatDocumentation.test_wfn_primitive_representation) ... ok
+test_xyz_is_not_field (test_format_docs.FormatDocumentation.test_xyz_is_not_field) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.090s
+
+OK

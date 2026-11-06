@@ -1,0 +1,481 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "product_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime_validation": {
+          "const": "not_run"
+        },
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "languages": {
+          "const": [
+            "en",
+            "zh"
+          ]
+        },
+        "source_snapshot_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "date",
+        "repository",
+        "commit",
+        "product_label",
+        "scope",
+        "runtime_validation",
+        "site",
+        "languages",
+        "source_snapshot_policy"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/format"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "audit",
+    "policy",
+    "sources",
+    "evidence",
+    "formats"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QCBlender bilingual format capability registry",
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "zh"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sections": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date"
+        },
+        "access_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_sha256": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url",
+        "authority",
+        "version",
+        "sections",
+        "accessed",
+        "access_status",
+        "snapshot_sha256",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://github.com/psiQAQ/QCBlender/blob/[a-f0-9]{40}/"
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "git_blob_sha1": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          ]
+        },
+        "verification": {
+          "enum": [
+            "source_review",
+            "documentation_review",
+            "historical_validation_document_review",
+            "test_source_review"
+          ]
+        },
+        "runtime_tested_in_this_audit": {
+          "const": false
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "url",
+        "symbols",
+        "git_blob_sha1",
+        "verification",
+        "runtime_tested_in_this_audit",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "label": {
+          "$ref": "#/$defs/bi"
+        },
+        "domain": {
+          "enum": [
+            "structure",
+            "wavefunction",
+            "scalar_field",
+            "vector_field",
+            "tensor_field",
+            "properties",
+            "vibrations",
+            "trajectory",
+            "topology",
+            "surface_data",
+            "archive"
+          ]
+        },
+        "storage": {
+          "enum": [
+            "native",
+            "derived",
+            "output"
+          ]
+        },
+        "stages": {
+          "type": "object",
+          "properties": {
+            "import": {
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "unverified",
+                "not_applicable"
+              ]
+            },
+            "parse": {
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "unverified",
+                "not_applicable"
+              ]
+            },
+            "compute": {
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "unverified",
+                "not_applicable"
+              ]
+            },
+            "visualize": {
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "unverified",
+                "not_applicable"
+              ]
+            },
+            "export": {
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "unverified",
+                "not_applicable"
+              ]
+            }
+          },
+          "required": [
+            "import",
+            "parse",
+            "compute",
+            "visualize",
+            "export"
+          ],
+          "additionalProperties": false
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "conditions": {
+          "$ref": "#/$defs/bi"
+        },
+        "summary": {
+          "type": "boolean"
+        },
+        "export_targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "domain",
+        "storage",
+        "stages",
+        "units",
+        "evidence",
+        "sources",
+        "conditions",
+        "summary",
+        "export_targets"
+      ],
+      "additionalProperties": false
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "$ref": "#/$defs/bi"
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "group": {
+          "enum": [
+            "current",
+            "specialized",
+            "conversion",
+            "output",
+            "project",
+            "proposed"
+          ]
+        },
+        "standardization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "notes": {
+          "$ref": "#/$defs/bi"
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "source_format_export": {
+          "enum": [
+            "not_implemented",
+            "profile_specific"
+          ]
+        },
+        "roadmap": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "proposed"
+                },
+                "priority": {
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3"
+                  ]
+                },
+                "release": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "status",
+                "priority",
+                "release"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "patterns",
+        "group",
+        "standardization",
+        "sources",
+        "notes",
+        "capabilities",
+        "source_format_export",
+        "roadmap"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

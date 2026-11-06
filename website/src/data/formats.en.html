@@ -1,0 +1,550 @@
+<p class="formats-legend"><strong>Bold</strong> means implemented parsing (stored data), computation (derived data), or export (output profiles), within the stated conditions. Plain text means format-carried but unsupported/unverified data. Bold does not imply all pipeline stages, every producer version, or independent scientific validation.</p>
+<p>Export here means the listed result outputs, not rewriting the original input format. “Not verified” does not mean “impossible”. Project persistence is documented separately.</p>
+<p class="formats-audit">Audit baseline: <a href="https://github.com/psiQAQ/QCBlender/commit/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164"><code>ff7e32499fe3</code></a> · 2026-11-06. Source review, not a new Blender/scientific runtime qualification. Optional fields depend on the actual calculation and file contents.</p>
+<nav class="formats-jumps" aria-label="File formats and scientific data"><a href="#group-current">Main import formats</a><a href="#group-specialized">Dedicated analysis-input profiles</a><a href="#group-conversion">External conversion</a><a href="#group-output">Result export</a><a href="#group-project">Project persistence</a><a href="#group-proposed">Candidate formats — not implemented</a></nav>
+<section id="group-current"><h2>Main import formats</h2>
+<details class="format-card" id="gaussian-fchk" open>
+<summary>Gaussian FCHK<span>.fchk / .fch</span></summary>
+<p>Format reference: <a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/f_formchk.htm"><code>.fchk</code></a> / <a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/f_formchk.htm"><code>.fch</code></a> · <code>producer_defined</code></p>
+<p>Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian FCHK"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Elements and atomic coordinates</strong><small>Atomic structure</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Basis functions; MO coefficients, occupations and energies</strong><small>Wavefunction data</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Available SCF and other one-particle density matrices</strong><small>Wavefunction data</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Printed total energy, atomic charges and dipole</strong><small>Properties / records</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Molecular orbital amplitude ψᵢ(r)</strong><small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Total, α, β and spin electron densities</strong><small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Electrostatic potential (nuclear + electronic)</strong><small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row">Cartesian Hessian / force constants and dipole derivatives<small>Vibrational data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Correlated-density spatial fields<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Elements and atomic coordinates</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source bohr; normalized Å</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Basis functions; MO coefficients, occupations and energies</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>atomic units; basis conventions retained</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+<dt><strong>Available SCF and other one-particle density matrices</strong></dt><dd>The adapter retains available matrices. Only qualified SCF matrices participate in the current field evaluator. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+<dt><strong>Printed total energy, atomic charges and dipole</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>energy hartree; charge e; dipole e·bohr</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Molecular orbital amplitude ψᵢ(r)</strong></dt><dd>Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence. <span>Units: <code>bohr^(-3/2)</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Total, α, β and spin electron densities</strong></dt><dd>Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence. <span>Units: <code>electron/bohr³</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Electrostatic potential (nuclear + electronic)</strong></dt><dd>Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence. <span>Units: <code>hartree/e</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Cartesian Hessian / force constants and dipole derivatives</dt><dd>Possible FCHK records are not transferred by read_fchk(); do not advertise FCHK vibration playback. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+<dt>Correlated-density spatial fields</dt><dd>Storing a correlated density matrix does not qualify its field evaluation. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-fchk">fchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py">evaluate</a>.</dd>
+</dl></details>
+<details class="format-card" id="gaussian-log" open>
+<summary>Gaussian output<span>.log / .out</span></summary>
+<p>Format reference: <a href="https://cclib.github.io/data.html"><code>.log</code></a> / <a href="https://cclib.github.io/data.html"><code>.out</code></a> · <code>producer_output</code></p>
+<p>Gaussian-specific, selected job. No generic ORCA .out support. Multi-geometry jobs cannot silently bind per-atom properties to the final geometry.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian output"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Atomic coordinates; qualified optimization frames</strong><small>Atomic structure</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Method-resolved energies and convergence records</strong><small>Properties / records</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+<tr><th scope="row"><strong>Atomic charges and dipole</strong><small>Properties / records</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Normal-mode displacements, frequencies and IR intensities</strong><small>Vibrational data</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+<tr><th scope="row"><strong>Printed excitation/state-selected energies</strong><small>Properties / records</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">Printed MO coefficients and basis records<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Raman activities<small>Vibrational data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Oscillator strengths and transition properties<small>Properties / records</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">NMR shielding tensors<small>Properties / records</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Atomic coordinates; qualified optimization frames</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Method-resolved energies and convergence records</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>normalized hartree; original units retained</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Atomic charges and dipole</strong></dt><dd>Requires an unambiguous geometry association in the selected job. <span>Units: <code>e; Debye</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Normal-mode displacements, frequencies and IR intensities</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>cm⁻¹; km/mol; normalized display displacements</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Printed excitation/state-selected energies</strong></dt><dd>Energy-event parsing only; not full TD spectra, NTO or hole–electron analysis. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>Printed MO coefficients and basis records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>Raman activities</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer convention</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>Oscillator strengths and transition properties</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+<dt>NMR shielding tensors</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cclib">cclib</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py">log</a>.</dd>
+</dl></details>
+<details class="format-card" id="cube" open>
+<summary>Gaussian Cube / scalar-grid profiles<span>.cube / .cub</span></summary>
+<p>Format reference: <a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_cubegen.htm"><code>.cube</code></a> / <a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_cubegen.htm"><code>.cub</code></a> · <code>producer_defined_with_variants</code></p>
+<p>Single or interleaved multiple scalar datasets, including indexed MO cubes; full affine grids. Positive-count scalar files remain unknown until quantity/unit assignment. No automatic unit conversion.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian Cube / scalar-grid profiles"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Atomic coordinates and affine sampling grid</strong><small>Atomic structure</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Sampled MO amplitudes (single / multiple)</strong><small>3D scalar field</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Electron / spin / α / β density grids</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Electrostatic-potential grids</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Other externally computed scalar fields</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row">Density-plus-gradient / tensor-specific combined layouts<small>3D vector field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Atomic coordinates and affine sampling grid</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source bohr; all-negative voxel-count Å convention accepted</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Sampled MO amplitudes (single / multiple)</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>bohr^(-3/2) for identified MO profile</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py">cube-tests</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Electron / spin / α / β density grids</strong></dt><dd>Read as scalar values; semantic identity must come from the calculation and explicit declaration. <span>Units: <code>explicitly assigned; commonly electron/bohr³</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Electrostatic-potential grids</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>explicitly assigned; commonly hartree/e</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Other externally computed scalar fields</strong></dt><dd>Generic named scalar display is not validation or implementation of ELF, IRI, QTAIM or their generating algorithms. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Density-plus-gradient / tensor-specific combined layouts</dt><dd>Multiple numeric channels do not establish vector/tensor semantics; no dedicated decoder was found. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py">cube</a>.</dd>
+</dl></details>
+<details class="format-card" id="xyz" open>
+<summary>Standard XYZ<span>.xyz</span></summary>
+<p>Format reference: <a href="https://openbabel.org/docs/FileFormats/XYZ_cartesian_coordinates_format.html"><code>.xyz</code></a> · <code>de_facto</code></p>
+<p>Exactly element/atomic number + three finite Å coordinates. Same atom count/order in all frames; discrete navigation. No extxyz, extra columns, lattice/PBC or implicit energies.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Standard XYZ"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Elements and Cartesian coordinates</strong><small>Atomic structure</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Multiple geometry frames</strong><small>Geometry sequence</small></th><td>Stored</td><td>Implemented</td><td>Implemented</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Elements and Cartesian coordinates</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å</code>.</span><br>Format reference: <a href="#source-xyz">xyz</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Multiple geometry frames</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å; no required physical time</code>.</span><br>Format reference: <a href="#source-xyz">xyz</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py">xyz</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+</section>
+<section id="group-specialized"><h2>Dedicated analysis-input profiles</h2>
+<details class="format-card" id="paired-cube">
+<summary>IGMH / IRI paired Cube<span>two .cube/.cub</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>two .cube/.cub</code></a> · <code>application_profile</code></p>
+<p>Static reference and identical atom order, geometry and grid required. Component/fragment identity is declared, not derived.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="IGMH / IRI paired Cube"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>External δg or IRI scalar field</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+<tr><th scope="row"><strong>External sign(λ₂)ρ color field</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>External δg or IRI scalar field</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>External sign(λ₂)ρ color field</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="nocv-cube">
+<summary>ETS-NOCV pair Cube<span>.cube/.cub + pair table</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>.cube/.cub + pair table</code></a> · <code>application_profile</code></p>
+<p>Pair/spin and static reference must match the imported ETS-NOCV table; not an NTO importer.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ETS-NOCV pair Cube"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Channel deformation density Δρₖ(r)</strong><small>3D scalar field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Channel deformation density Δρₖ(r)</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>declared density unit</code>.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-cube">cube</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="esp-pdb">
+<summary>ESP extrema PDB profile<span>.pdb</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.pdb</code></a> · <code>producer_profile</code></p>
+<p>Producer-specific C/O labels indicate maxima/minima; the B-factor field carries ESP values. This is not ordinary PDB temperature-factor semantics.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ESP extrema PDB profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>ESP extrema positions, kinds and values</strong><small>Points / paths / topology</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>ESP extrema positions, kinds and values</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å; explicitly declared ESP convention</code>.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
+</dl></details>
+<details class="format-card" id="aim-pdb">
+<summary>QTAIM CP / path PDB profiles<span>CPs.pdb / paths.pdb</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>CPs.pdb</code></a> / <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>paths.pdb</code></a> · <code>producer_profile</code></p>
+<p>Specialized CP labels/path grouping; generic proteins, residues and crystallographic models are not supported through this entry.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="QTAIM CP / path PDB profiles"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Critical-point positions/types and sampled topological paths</strong><small>Points / paths / topology</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row">Generic molecular/residue models and PDB annotations<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Critical-point positions/types and sampled topological paths</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å</code>.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
+<dt>Generic molecular/residue models and PDB annotations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-pdb">pdb</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+</dl></details>
+<details class="format-card" id="aim-properties">
+<summary>QTAIM property-text profile<span>CPprop.txt</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>CPprop.txt</code></a> · <code>producer_profile</code></p>
+<p>Reads key/value records for known CP identifiers. A numeric label is not a guarantee that all units or theoretical definitions have been normalized.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="QTAIM property-text profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Printed critical-point property records</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Printed critical-point property records</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source-specific; retain labels</code>.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a>.</dd>
+</dl></details>
+<details class="format-card" id="esp-area">
+<summary>ESP area-table profile<span>.txt</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
+<p>Requires recognized Center/Area header and valid bins; no generic TXT parser or automatic new surface calculation.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ESP area-table profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>ESP intervals, surface areas and percentages</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>ESP intervals, surface areas and percentages</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>declared potential / area units; %</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+<details class="format-card" id="nbo-log">
+<summary>NBO blocks in Gaussian output<span>Gaussian .log/.out</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>Gaussian .log/.out</code></a> · <code>producer_profile</code></p>
+<p>Explicit Gaussian job and NBO block selection; NBO identifiers are not canonical MO indices.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="NBO blocks in Gaussian output"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>NBO occupations, energies and atom/type identities</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+<tr><th scope="row"><strong>Donor–acceptor second-order stabilization E(2)</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>NBO occupations, energies and atom/type identities</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>occupation in electrons; orbital energy hartree</code>.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt><strong>Donor–acceptor second-order stabilization E(2)</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>E(2) kcal/mol; ΔE and Fij hartree</code>.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py">nbo</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="irc-manifest">
+<summary>Ordered IRC FCHK manifest<span>.csv + .fchk/.fch</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md"><code>.csv + .fchk/.fch</code></a> · <code>project_contract</code></p>
+<p>UTF-8 step,fchk columns, contiguous 1-based steps, unique files. The manifest references data; it does not itself contain wavefunctions.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Ordered IRC FCHK manifest"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Ordered IRC geometries and per-step energies</strong><small>Geometry sequence</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Ordered IRC geometries and per-step energies</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å; hartree</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+<details class="format-card" id="mayer-profile">
+<summary>Mayer text + step manifest<span>.txt + .csv</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt + .csv</code></a> · <code>project_contract</code></p>
+<p>Recognized Mayer text blocks; step,mayer_output manifest must match the IRC steps and atom-pair set.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Mayer text + step manifest"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Mayer bond orders and stepwise evolution</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Mayer bond orders and stepwise evolution</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>dimensionless</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a> · <a href="#source-qcb-external">qcb-external</a> · <a href="#source-csv">csv</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+<details class="format-card" id="ets-table">
+<summary>ETS-NOCV pair-table profile<span>.txt</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py"><code>.txt</code></a> · <code>producer_profile</code></p>
+<p>Recognized Pair/Energy/Orbital table, explicit spin and energy units; placeholder or conflicting records are rejected.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ETS-NOCV pair-table profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Pair energies, NOCV eigenvalues and orbital energies</strong><small>Properties / records</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Not verified</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Pair energies, NOCV eigenvalues and orbital energies</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>declared kcal/mol or hartree; eigenvalues dimensionless</code>.</span><br>Format reference: <a href="#source-qcb-results">qcb-results</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">results</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">external-guide</a>.</dd>
+</dl></details>
+<details class="format-card" id="aicd-bundle">
+<summary>Gaussian CSGT/AICD source bundle<span>JSON declaration + tensor dump + input + log</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py"><code>JSON declaration + tensor dump + input + log</code></a> · <code>project_contract</code></p>
+<p>Closed-shell singlet, fixed matching geometry, verified CSGT route and tensor source identity. Finite-grid remapping is for display; it does not recompute the quantum response.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian CSGT/AICD source bundle"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Sampled current-response tensors and quadrature weights</strong><small>Tensor / multicomponent field</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+<tr><th scope="row"><strong>AICD anisotropy and selected-direction response vectors</strong><small>3D vector field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Sampled current-response tensors and quadrature weights</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>tensors: atomic current-density / atomic field; weights: original quadrature convention</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+<dt><strong>AICD anisotropy and selected-direction response vectors</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>response per unit field; normalized direction</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-aicd">qcb-aicd</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">aicd</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+<details class="format-card" id="surface-projection">
+<summary>Surface-distance projection profile<span>three-column data + scan declaration/log</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md"><code>three-column data + scan declaration/log</code></a> · <code>project_contract</code></p>
+<p>Two-dimensional depth map, not a three-dimensional volume. Unscaled Å source, oriented static reference, valid/missed/unknown states.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Surface-distance projection profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>2D surface-distance samples and validity states</strong><small>2D surface data</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>2D surface-distance samples and validity states</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å; depth = z_hit − z_start</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-validation">qcb-validation</a> · <a href="#source-qcb-export">qcb-export</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+</section>
+<section id="group-conversion"><h2>External conversion</h2>
+<details class="format-card" id="gaussian-chk">
+<summary>Gaussian binary checkpoint (conversion only)<span>.chk</span></summary>
+<p>Format reference: <a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_formchk.htm"><code>.chk</code></a> · <code>producer_binary</code></p>
+<p>Run Gaussian formchk externally, then import the resulting FCHK. QCBlender does not directly read CHK or automatically invoke formchk in the audited path.</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Gaussian binary checkpoint (conversion only)"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Geometry and checkpoint wavefunction/property records<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Geometry and checkpoint wavefunction/property records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>.</span><br>Format reference: <a href="#source-formchk">formchk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a>.</dd>
+</dl></details>
+</section>
+<section id="group-output"><h2>Result export</h2>
+<details class="format-card" id="result-csv">
+<summary>Scientific CSV + metadata export<span>.csv + metadata.json</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py"><code>.csv + metadata.json</code></a> · <code>project_contract</code></p>
+<p>Output-specific column schemas. Not round-trip FCHK/Cube export and not a universal CSV importer. Summary export is Markdown + metadata.json.</p>
+<p class="formats-subtle">Original-format writing: Profile-specific persistence / output only</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Scientific CSV + metadata export"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>IR, optimization, IRC, Mayer, profiles, paired voxels, ESP area, projection and AICD tables</strong><small>Properties / records</small></th><td>Output</td><td>Not supported</td><td>Not applicable</td><td>Not applicable</td><td>Not applicable</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>IR, optimization, IRC, Mayer, profiles, paired voxels, ESP area, projection and AICD tables</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer/quantity dependent</code>; Result export targets: csv_with_metadata.</span><br>Format reference: <a href="#source-qcb-export">qcb-export</a> · <a href="#source-csv">csv</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">export</a>.</dd>
+</dl></details>
+</section>
+<section id="group-project"><h2>Project persistence</h2>
+<details class="format-card" id="project-pair">
+<summary>QCBlender project pair<span>.blend + .qcdata/</span></summary>
+<p>Format reference: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md"><code>.blend + .qcdata/</code></a> · <code>project_contract</code></p>
+<p>Scene and scientific arrays/provenance are separate but must move together. This is project persistence, not a new general-purpose quantum-chemistry exchange format. Original source outputs should be archived separately.</p>
+<p class="formats-subtle">Original-format writing: Profile-specific persistence / output only</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="QCBlender project pair"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Scene, cached arrays and provenance</strong><small>Project state</small></th><td>Stored</td><td>Conditional</td><td>Conditional</td><td>Not applicable</td><td>Conditional</td><td>Conditional</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt><strong>Scene, cached arrays and provenance</strong></dt><dd>Only when the relevant records are present and valid. <span>Units: <code>per-record scientific units</code>; Result export targets: blend_scene, qcdata_cache.</span><br>Format reference: <a href="#source-qcb-project">qcb-project</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md">readme</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+</section>
+<section id="group-proposed"><h2>Candidate formats — not implemented</h2>
+<p>P1/P2/P3 are recommendations from this audit, not accepted milestones or release dates. All candidate importers remain unsupported.</p>
+<details class="format-card" id="molden">
+<summary>Molden<span>.molden / .molden.input</span></summary>
+<p>Format reference: <a href="https://www.theochem.ru.nl/molden/molden_format.html"><code>.molden</code></a> / <a href="https://www.theochem.ru.nl/molden/molden_format.html"><code>.molden.input</code></a> · <code>creator_defined</code></p>
+<p>Prioritize Gaussian-type basis/MO interchange. Validate spherical/Cartesian ordering and normalization per producer; optional frequency sections require separate acceptance.</p>
+<p>Suggested priority: P1 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Molden"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Basis/primitive functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Orbital and density fields from complete supported records<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Optional modes, frequencies and IR/Raman intensities<small>Vibrational data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-molden">molden</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Basis/primitive functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-molden">molden</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Orbital and density fields from complete supported records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>quantity-dependent</code>.</span><br>Format reference: <a href="#source-molden">molden</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Optional modes, frequencies and IR/Raman intensities</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>section-dependent</code>.</span><br>Format reference: <a href="#source-molden">molden</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-json">
+<summary>ORCA JSON (orca_2json)<span>.json</span></summary>
+<p>Format reference: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/orca_2json.html"><code>.json</code></a> · <code>producer_schema</code></p>
+<p>Prefer a versioned documented schema over reverse engineering GBW. Presence of densities requires the exporter input/settings; not every JSON is ORCA data.</p>
+<p>Suggested priority: P1 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA JSON (orca_2json)"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Basis/primitive functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Orbital and density fields from complete supported records<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Optional density matrices and integrals<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Basis/primitive functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Orbital and density fields from complete supported records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>quantity-dependent</code>.</span><br>Format reference: <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Optional density matrices and integrals</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>ORCA convention</code>.</span><br>Format reference: <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-log">
+<summary>ORCA output<span>.out / .log</span></summary>
+<p>Format reference: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.out</code></a> / <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.log</code></a> · <code>producer_output</code></p>
+<p>Needs program detection and a new adapter; renaming an ORCA output to .log does not make it a Gaussian file. Start with geometry/energy/vibration records.</p>
+<p>Suggested priority: P1 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA output"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates and optimization frames<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Printed energies, charges and vibrational results<small>Properties / records</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates and optimization frames</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>Å / producer convention</code>.</span><br>Format reference: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-hess">orca-hess</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Printed energies, charges and vibrational results</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>per-property</code>.</span><br>Format reference: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-hess">orca-hess</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="mwfn">
+<summary>Multiwfn MWFN<span>.mwfn</span></summary>
+<p>Format reference: <a href="https://www.cambridge.org/engage/chemrxiv/article-details/62d2a74c468933e3ac5b49aa"><code>.mwfn</code></a> · <code>creator_defined</code></p>
+<p>Promising contracted-basis interchange; confirm current producer specification and spin/matrix conventions before implementation. Imported MWFN is not execution of all Multiwfn analyses.</p>
+<p>Suggested priority: P1 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Multiwfn MWFN"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Basis/primitive functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Orbital and density fields from complete supported records<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Basis/primitive functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Orbital and density fields from complete supported records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>quantity-dependent</code>.</span><br>Format reference: <a href="#source-mwfn-paper">mwfn-paper</a> · <a href="#source-mwfn">mwfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="wfx">
+<summary>AIM WFX<span>.wfx</span></summary>
+<p>Format reference: <a href="https://aim.tkgristmill.com/wfxformat.html"><code>.wfx</code></a> · <code>creator_defined</code></p>
+<p>XML-like, not well-formed XML. EDF/ECP, spin and fractional occupations need explicit policies; first-order data is not a complete many-electron wavefunction.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="AIM WFX"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Primitive Gaussian functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Orbital and density fields from complete supported records<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Optional additional electron-density functions<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-wfx">wfx</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Primitive Gaussian functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-wfx">wfx</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Orbital and density fields from complete supported records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>quantity-dependent</code>.</span><br>Format reference: <a href="#source-wfx">wfx</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Optional additional electron-density functions</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>atomic units</code>.</span><br>Format reference: <a href="#source-wfx">wfx</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="wfn">
+<summary>AIM WFN<span>.wfn</span></summary>
+<p>Format reference: <a href="https://iodata.readthedocs.io/en/latest/_modules/iodata/formats/wfn.html"><code>.wfn</code></a> · <code>de_facto</code></p>
+<p>Primitive, decontracted expansion; virtual orbitals and spin information are not guaranteed. Do not promise LUMO display for occupied-only files.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="AIM WFN"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Primitive Gaussian functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Orbital and density fields from complete supported records<small>3D scalar field</small></th><td>Derived</td><td>Not applicable</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-wfn">wfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Primitive Gaussian functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-wfn">wfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Orbital and density fields from complete supported records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>quantity-dependent</code>.</span><br>Format reference: <a href="#source-wfn">wfn</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-hess">
+<summary>ORCA Hessian/frequency file<span>.hess</span></summary>
+<p>Format reference: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html"><code>.hess</code></a> · <code>producer_defined</code></p>
+<p>Separate vibrational contract and units; optional sections depend on the calculation.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA Hessian/frequency file"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atoms and coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Hessian, frequencies and normal modes<small>Vibrational data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atoms and coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer convention</code>.</span><br>Format reference: <a href="#source-orca-hess">orca-hess</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Hessian, frequencies and normal modes</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>per-section</code>.</span><br>Format reference: <a href="#source-orca-hess">orca-hess</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="extxyz">
+<summary>Extended XYZ (libAtoms profile)<span>.xyz / .extxyz</span></summary>
+<p>Format reference: <a href="https://github.com/libAtoms/extxyz"><code>.xyz</code></a> / <a href="https://github.com/libAtoms/extxyz"><code>.extxyz</code></a> · <code>creator_defined</code></p>
+<p>Must remain a separate parser from standard XYZ. Lattice/PBC, additional properties and force/energy units need explicit semantics.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="Extended XYZ (libAtoms profile)"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates and frames<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Lattice and periodic-boundary flags<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Named per-atom values such as forces or charges; frame metadata<small>Properties / records</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates and frames</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer convention</code>.</span><br>Format reference: <a href="#source-extxyz">extxyz</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Lattice and periodic-boundary flags</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer convention</code>.</span><br>Format reference: <a href="#source-extxyz">extxyz</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Named per-atom values such as forces or charges; frame metadata</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer convention</code>.</span><br>Format reference: <a href="#source-extxyz">extxyz</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="apbs-dx">
+<summary>APBS OpenDX scalar profile<span>.dx</span></summary>
+<p>Format reference: <a href="https://apbs.readthedocs.io/en/latest/formats/opendx.html"><code>.dx</code></a> · <code>producer_profile</code></p>
+<p>Useful for external scalar potentials. Preserve generator-defined units and origin/delta ordering; support of all OpenDX types is not implied.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="APBS OpenDX scalar profile"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Sampled potential or other declared scalar fields<small>3D scalar field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Sampled potential or other declared scalar fields</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>producer-declared</code>.</span><br>Format reference: <a href="#source-dx">dx</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="vtk-vti">
+<summary>VTK ImageData<span>.vti</span></summary>
+<p>Format reference: <a href="https://docs.vtk.org/en/latest/vtk_file_formats/vtkxml_file_format.html"><code>.vti</code></a> · <code>maintainer_defined</code></p>
+<p>General structured data arrays: physical quantities and units are application metadata, not guaranteed by the .vti suffix. Distinguish point versus cell association.</p>
+<p>Suggested priority: P2 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="VTK ImageData"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Named scalar grids (e.g. density when declared)<small>3D scalar field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Named vector or tensor arrays<small>Tensor / multicomponent field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Named scalar grids (e.g. density when declared)</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>application-defined</code>.</span><br>Format reference: <a href="#source-vtk">vtk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Named vector or tensor arrays</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>application-defined</code>.</span><br>Format reference: <a href="#source-vtk">vtk</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="orca-gbw">
+<summary>ORCA binary wavefunction<span>.gbw</span></summary>
+<p>Format reference: <a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html"><code>.gbw</code></a> · <code>producer_binary</code></p>
+<p>Prefer external orca_2json / orca_2mkl conversion initially; direct parsing requires version-specific binary validation. A converted Cube is Cube support, not GBW support.</p>
+<p>Suggested priority: P3 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="ORCA binary wavefunction"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Atomic coordinates<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Basis/primitive functions, MO coefficients and occupations<small>Wavefunction data</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Atomic coordinates</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Basis/primitive functions, MO coefficients and occupations</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>source convention</code>.</span><br>Format reference: <a href="#source-orca-run">orca-run</a> · <a href="#source-orca-tools">orca-tools</a> · <a href="#source-orca-json">orca-json</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="vasp-chgcar">
+<summary>VASP CHGCAR / CHG<span>CHGCAR / CHG</span></summary>
+<p>Format reference: <a href="https://vasp.at/wiki/CHGCAR"><code>CHGCAR</code></a> / <a href="https://vasp.at/wiki/CHGCAR"><code>CHG</code></a> · <code>producer_defined</code></p>
+<p>Requires periodic-cell data model, VASP normalization and spin-block handling; copying numbers into Cube does not resolve these semantics.</p>
+<p>Suggested priority: P3 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="VASP CHGCAR / CHG"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Periodic structure and lattice<small>Atomic structure</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+<tr><th scope="row">Charge-density and magnetization grid records<small>3D scalar field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Periodic structure and lattice</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>VASP convention</code>.</span><br>Format reference: <a href="#source-chgcar">chgcar</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+<dt>Charge-density and magnetization grid records</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>VASP stored normalization</code>.</span><br>Format reference: <a href="#source-chgcar">chgcar</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="vasp-locpot">
+<summary>VASP LOCPOT<span>LOCPOT</span></summary>
+<p>Format reference: <a href="https://vasp.at/wiki/LOCPOT"><code>LOCPOT</code></a> · <code>producer_defined</code></p>
+<p>Keep generating flags and potential reference. Local effective potential is not automatically electrostatic potential.</p>
+<p>Suggested priority: P3 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="VASP LOCPOT"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Periodic local-potential grids<small>3D scalar field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Periodic local-potential grids</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>eV; generating settings determine meaning</code>.</span><br>Format reference: <a href="#source-locpot">locpot</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+<details class="format-card" id="vasp-elfcar">
+<summary>VASP ELFCAR<span>ELFCAR</span></summary>
+<p>Format reference: <a href="https://vasp.at/wiki/ELFCAR"><code>ELFCAR</code></a> · <code>producer_defined</code></p>
+<p>Periodic ELF grids, not density or MO amplitudes. Preserve cell and spin conventions.</p>
+<p>Suggested priority: P3 · No direct input support</p>
+<p class="formats-subtle">Original-format writing: Not implemented in the audited import/export paths</p>
+<div class="formats-scroll" role="region" tabindex="0" aria-label="VASP ELFCAR"><table><thead><tr>
+<th scope="col">Physical quantity / data</th><th scope="col">Representation</th><th scope="col">Import</th><th scope="col">Parse</th><th scope="col">Compute</th><th scope="col">Visualize</th><th scope="col">Export</th></tr></thead><tbody>
+<tr><th scope="row">Electron localization function<small>3D scalar field</small></th><td>Stored</td><td>Not supported</td><td>Not supported</td><td>Not applicable</td><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<dl class="format-notes">
+<dt>Electron localization function</dt><dd>Only when the relevant records are present and valid. <span>Units: <code>dimensionless</code>.</span><br>Format reference: <a href="#source-elfcar">elfcar</a>. QCBlender evidence: <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">readers</a> · <a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">validation</a>.</dd>
+</dl></details>
+</section>
+<section id="source-registry"><h2>Source registry and authority</h2><p>Original-manual mirrors and implementation documentation are labeled explicitly. No third-party manual snapshots are redistributed; no byte-level source snapshot hashes are claimed.</p><ol>
+<li id="source-xyz"><a href="https://openbabel.org/docs/FileFormats/XYZ_cartesian_coordinates_format.html">Open Babel: XYZ Cartesian coordinates</a> — <code>primary_implementation_documentation</code>; online documentation; Format definition. De facto description, not an official universal XYZ specification.</li>
+<li id="source-fchk"><a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/f_formchk.htm">Gaussian 09: Structure of the Formatted Checkpoint File</a> — <code>original_manual_mirror</code>; Gaussian 09; FCHK version 3; Basis set data; labels; units. Original producer manual hosted by a university. The current gaussian.com/formchk/ endpoint could not be retrieved; do not label this a freshly verified G16 specification.</li>
+<li id="source-formchk"><a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_formchk.htm">Gaussian 09: formchk utility</a> — <code>original_manual_mirror</code>; Gaussian 09; Invocation; version selection. </li>
+<li id="source-cube"><a href="https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_cubegen.htm">Gaussian 09: cubegen utility and output layouts</a> — <code>original_manual_mirror</code>; Gaussian 09; kind; output file formats. Producer profile; variants are not all interchangeable. Current gaussian.com/cubegen/ could not be retrieved.</li>
+<li id="source-cclib"><a href="https://cclib.github.io/data.html">cclib parsed data</a> — <code>primary_implementation_documentation</code>; 1.8.1; atomcoords; atomcharges; moments; vibrational and electronic properties. Describes parser data, not a universal log-file schema or QCBlender coverage.</li>
+<li id="source-molden"><a href="https://www.theochem.ru.nl/molden/molden_format.html">The Molden Format</a> — <code>creator_specification</code>; online specification; includes Molden 4.4 conventions; Atoms; GTO; MO; geometries; vibrations. </li>
+<li id="source-wfx"><a href="https://aim.tkgristmill.com/wfxformat.html">WFX file format specification</a> — <code>creator_specification</code>; 1.0.4c; Required tags; primitive functions; MO data; EDF. WFX is XML-like but is not well-formed XML.</li>
+<li id="source-wfn"><a href="https://iodata.readthedocs.io/en/latest/_modules/iodata/formats/wfn.html">IOData WFN reader/writer</a> — <code>primary_implementation_documentation</code>; online IOData source; load_one; primitive expansion. Implementation reference, not an asserted universal original WFN standard.</li>
+<li id="source-mwfn"><a href="https://iodata.readthedocs.io/en/stable/_modules/iodata/formats/mwfn.html">IOData MWFN reader and original-format reference</a> — <code>primary_implementation_documentation</code>; online IOData source; MWFN convention and load_one. Primary implementation cross-check for the separately linked original MWFN definition. Producer website was not retrievable; current-format extensions need confirmation before reader implementation.</li>
+<li id="source-extxyz"><a href="https://github.com/libAtoms/extxyz">libAtoms Extended XYZ specification</a> — <code>creator_specification</code>; main README as inspected; Extended XYZ specification; key/value metadata; Properties; Lattice. Separate profile from strict four-column XYZ. Force/energy meanings require producer conventions.</li>
+<li id="source-orca-json"><a href="https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/orca_2json.html">ORCA: orca_2json</a> — <code>producer_manual</code>; 6.1; Invocation; MOs; basis sets; densities. Density export requires corresponding .densities data; JSON is a container, this is an ORCA-specific schema.</li>
+<li id="source-orca-tools"><a href="https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/utilities.html">ORCA utility programs</a> — <code>producer_manual</code>; 6.1; orca_2mkl; interchange utilities. </li>
+<li id="source-orca-run"><a href="https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html">ORCA running and generated files</a> — <code>producer_manual</code>; 6.1; Output files; GBW. Documents user-level contents, not a stable public binary byte layout.</li>
+<li id="source-orca-hess"><a href="https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html">ORCA vibrational frequencies</a> — <code>producer_manual</code>; 6.1; Hessian files; frequency calculations. </li>
+<li id="source-pdb"><a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html">wwPDB coordinate format</a> — <code>maintainer_specification</code>; 3.3; ATOM; HETATM; MODEL. Defines the PDB container. Multiwfn CP/ESP conventions are separate producer profiles.</li>
+<li id="source-csv"><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180: CSV</a> — <code>informational_rfc</code>; 4180; Section 2. Informational RFC, not a chemistry schema; QCBlender requires specific headers and meanings.</li>
+<li id="source-dx"><a href="https://apbs.readthedocs.io/en/latest/formats/opendx.html">APBS OpenDX scalar-data profile</a> — <code>producer_manual</code>; online APBS documentation; Regular-grid scalar data. Only the APBS scalar profile is assessed here, not every OpenDX object type.</li>
+<li id="source-vtk"><a href="https://docs.vtk.org/en/latest/vtk_file_formats/vtkxml_file_format.html">VTK XML file formats</a> — <code>maintainer_specification</code>; online VTK documentation; ImageData; PointData; CellData; DataArray. Named arrays need an independent physical-quantity/unit contract.</li>
+<li id="source-chgcar"><a href="https://vasp.at/wiki/CHGCAR">VASP CHGCAR</a> — <code>producer_manual</code>; online VASP wiki; Charge density; spin blocks; PAW data. VASP grid normalization and periodic-cell semantics must be retained.</li>
+<li id="source-locpot"><a href="https://vasp.at/wiki/LOCPOT">VASP LOCPOT</a> — <code>producer_manual</code>; online VASP wiki; Local-potential file. Potential definition depends on generating settings; not automatically molecular ESP.</li>
+<li id="source-elfcar"><a href="https://vasp.at/wiki/ELFCAR">VASP ELFCAR</a> — <code>producer_manual</code>; online VASP wiki; Electron localization function grid. </li>
+<li id="source-qcb-readers"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py">QCBlender: qcblender/readers.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; read_source; read_fchk. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-external"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md">QCBlender: docs/EXTERNAL_ANALYSIS_IMPORT.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Dedicated profiles and CSV headers. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-results"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py">QCBlender: qcblender/external_results.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; PDB/TXT record syntax. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-export"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py">QCBlender: qcblender/data_export.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; available_exports; _tables. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-aicd"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py">QCBlender: qcblender/aicd.py</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; FORMAT; parse_dump; import_aicd. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-validation"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md">QCBlender: docs/VALIDATION.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Input/scientific boundaries. Repository-specific semantics; not a general external standard.</li>
+<li id="source-qcb-project"><a href="https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md">QCBlender: README.md</a> — <code>project_contract</code>; ff7e32499fe3073d0d7ff1ab35078dc9ab01e164; Project Saving &amp; Scientific Constraints. Repository-specific semantics; not a general external standard.</li>
+<li id="source-mwfn-paper"><a href="https://www.cambridge.org/engage/chemrxiv/article-details/62d2a74c468933e3ac5b49aa">mwfn: A Strict, Concise and Extensible Format for Electronic Wavefunction Storage and Exchange</a> — <code>creator_preprint</code>; Version 6, 2022-07-18; DOI 10.26434/chemrxiv-2021-lt04f-v6; Abstract, version history and supplementary-material entry. Original definition reference. Detailed fields in this audit were cross-checked against the separately linked IOData implementation; the full PDF and supplements were not analyzed here.</li>
+</ol></section>

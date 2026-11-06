@@ -1,0 +1,26 @@
+/* Scoped format reference styles; no changes to the site's global theme contract. */
+.formats-page{max-width:1280px;margin:0 auto;padding:2rem 1.25rem 4rem;line-height:1.65;overflow-wrap:anywhere}
+.formats-page h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;letter-spacing:-.03em}
+.formats-page h2{margin:2.5rem 0 1rem;font-size:1.5rem;line-height:1.3}
+.formats-page a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.formats-nav,.formats-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;margin:1.25rem 0}
+.formats-legend{padding:1rem 1.25rem;border-inline-start:4px solid currentColor;background:color-mix(in srgb,currentColor 5%,transparent)}
+.formats-audit,.formats-subtle{font-size:.88rem;opacity:.8}
+.format-card{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}
+.format-card summary{font-size:1.1rem;cursor:pointer;line-height:1.4}
+.format-card summary span{display:block;font-size:.82rem;opacity:.75;font-family:ui-monospace,monospace;margin:.3rem 0 0 1rem}
+.formats-scroll{overflow-x:auto;overscroll-behavior-x:contain;margin:1rem 0;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:.3rem}
+.formats-page table{border-collapse:collapse;width:100%;min-width:820px;font-size:.86rem}
+.formats-page th,.formats-page td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.formats-page th[scope=row]{font-weight:400;min-width:220px;width:30%}
+.formats-page thead{background:color-mix(in srgb,currentColor 7%,transparent)}
+.formats-page small{display:block;font-size:.75rem;opacity:.75}
+.format-notes{font-size:.85rem;margin-top:1.25rem}
+.format-notes dt{margin-top:1rem}
+.format-notes dd{margin:.25rem 0 0;opacity:.9}
+.formats-page code{font-family:ui-monospace,monospace;font-size:.85em;white-space:normal}
+.formats-page #source-registry li{margin-bottom:.8rem;font-size:.86rem}
+.format-preview{margin:0;background:#f7f7f2;color:#202a2d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){.format-preview{background:#171b1c;color:#e6e9e9}}
+@media(max-width:600px){.formats-page{padding:1.2rem .8rem 2rem}.format-card{padding:.8rem}.formats-page h2{font-size:1.3rem}}
+@media print{.formats-page{max-width:none;padding:0}.formats-jumps,.formats-nav{display:none}.formats-scroll{overflow:visible}.formats-page table{min-width:0;font-size:8pt}.format-card{break-inside:avoid}.formats-page a{overflow-wrap:anywhere}}

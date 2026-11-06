@@ -1,0 +1,130 @@
+{
+  "audit_date": "2026-11-06",
+  "repository_baseline": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+  "data_sha256": "93922fd38bddca54118e0152913de01c852cef05bc797d7c27f773caf14ead7b",
+  "counts": {
+    "profiles": 33,
+    "capabilities": 79,
+    "sources": 29,
+    "evidence_records": 15,
+    "groups": {
+      "current": 4,
+      "specialized": 12,
+      "conversion": 1,
+      "output": 1,
+      "project": 1,
+      "proposed": 14
+    }
+  },
+  "python_version": "3.13.5",
+  "checks": [
+    {
+      "name": "documentation unit tests",
+      "command": "python -m unittest discover -s tests -p test_format_docs.py -v",
+      "status": "passed",
+      "tests": 38,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "deterministic generated-output freshness",
+      "command": "python tools/generate_format_docs.py --check",
+      "status": "passed",
+      "outputs": 8
+    },
+    {
+      "name": "JSON Schema Draft 2020-12 validation",
+      "status": "passed",
+      "note": "Executed with the environment-provided jsonschema package; this is not a required generator dependency."
+    },
+    {
+      "name": "isolated README update/preflight/CRLF/read-only checks",
+      "status": "passed",
+      "note": "Synthetic temporary workspace tests, not modifications to the actual repository READMEs."
+    },
+    {
+      "name": "standalone HTML browser layout",
+      "status": "passed",
+      "cases": [
+        {
+          "locale": "zh",
+          "viewport": "1440x1000",
+          "theme": "light",
+          "status": "passed",
+          "metrics": {
+            "documentWidth": 1440,
+            "viewport": 1440,
+            "cards": 33,
+            "tables": 33,
+            "overflowRegions": 0,
+            "language": "zh-CN"
+          },
+          "language_switch": "target file and opposite html lang verified; navigation not executed",
+          "javascript_errors": []
+        },
+        {
+          "locale": "zh",
+          "viewport": "390x844",
+          "theme": "dark",
+          "status": "passed",
+          "metrics": {
+            "documentWidth": 390,
+            "viewport": 390,
+            "cards": 33,
+            "tables": 33,
+            "overflowRegions": 33,
+            "language": "zh-CN"
+          },
+          "language_switch": "target file and opposite html lang verified; navigation not executed",
+          "javascript_errors": []
+        },
+        {
+          "locale": "en",
+          "viewport": "1440x1000",
+          "theme": "light",
+          "status": "passed",
+          "metrics": {
+            "documentWidth": 1440,
+            "viewport": 1440,
+            "cards": 33,
+            "tables": 33,
+            "overflowRegions": 0,
+            "language": "en"
+          },
+          "language_switch": "target file and opposite html lang verified; navigation not executed",
+          "javascript_errors": []
+        },
+        {
+          "locale": "en",
+          "viewport": "390x844",
+          "theme": "dark",
+          "status": "passed",
+          "metrics": {
+            "documentWidth": 390,
+            "viewport": 390,
+            "cards": 33,
+            "tables": 33,
+            "overflowRegions": 33,
+            "language": "en"
+          },
+          "language_switch": "target file and opposite html lang verified; navigation not executed",
+          "javascript_errors": []
+        }
+      ],
+      "note": "Chromium file:// navigation was blocked by environment policy. Layout was rendered from generated HTML using page.set_content. Language targets and opposite html lang were verified statically; browser navigation, HTTP serving and actual Astro routing were not exercised."
+    }
+  ],
+  "not_run": [
+    "Full QCBlender upstream test suite",
+    "Blender GUI and independent scientific numerical validation",
+    "Actual Astro/npm installation, build and existing website verification suite",
+    "Integration into actual repository README files or navigation",
+    "Remote write, commit, push, Release or Pages deployment",
+    "Byte-for-byte archival of third-party primary documents"
+  ],
+  "limitations": [
+    "Product support claims are source/documentation review at the pinned commit, not a new product runtime qualification.",
+    "The package adds source files; existing website navigation, npm scripts and CI require the supplied Codex integration steps.",
+    "The generated preview uses standalone CSS; successful preview rendering is not proof of full-site theme integration."
+  ]
+}

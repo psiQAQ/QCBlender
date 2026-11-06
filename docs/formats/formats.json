@@ -1,0 +1,3776 @@
+{
+  "schema_version": 1,
+  "audit": {
+    "date": "2026-11-06",
+    "repository": "https://github.com/psiQAQ/QCBlender",
+    "commit": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+    "product_label": "0.1.0 Alpha Preview",
+    "scope": "Public main at the pinned commit; source review and selected test-source review, not a fresh scientific runtime qualification.",
+    "runtime_validation": "not_run",
+    "site": "https://notes.psiqaq.cn/QCBlender/",
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "source_snapshot_policy": "No third-party manual copies included. snapshot_sha256=null means no byte snapshot was archived; Git blob SHA-1 is explicitly named and is not SHA-256."
+  },
+  "policy": {
+    "bold_rule": "For native/profile input: parse is supported/conditional. For derived: compute is supported/conditional. For output: export is supported/conditional. Bold never implies every stage or scientific acceptance.",
+    "source_format_export_definition": "Export of original FCHK/Cube/XYZ/etc. is distinct from exporting selected scientific result tables or a Blender project.",
+    "roadmap_definition": "Proposed priorities from this audit, not accepted maintainer commitments or release dates.",
+    "coverage": "Representative chemistry-relevant quantities and explicit unsupported records; not an exhaustive list of every arbitrary extension field."
+  },
+  "sources": {
+    "xyz": {
+      "title": "Open Babel: XYZ Cartesian coordinates",
+      "url": "https://openbabel.org/docs/FileFormats/XYZ_cartesian_coordinates_format.html",
+      "authority": "primary_implementation_documentation",
+      "version": "online documentation",
+      "sections": "Format definition",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "De facto description, not an official universal XYZ specification."
+    },
+    "fchk": {
+      "title": "Gaussian 09: Structure of the Formatted Checkpoint File",
+      "url": "https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/f_formchk.htm",
+      "authority": "original_manual_mirror",
+      "version": "Gaussian 09; FCHK version 3",
+      "sections": "Basis set data; labels; units",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Original producer manual hosted by a university. The current gaussian.com/formchk/ endpoint could not be retrieved; do not label this a freshly verified G16 specification."
+    },
+    "formchk": {
+      "title": "Gaussian 09: formchk utility",
+      "url": "https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_formchk.htm",
+      "authority": "original_manual_mirror",
+      "version": "Gaussian 09",
+      "sections": "Invocation; version selection",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": ""
+    },
+    "cube": {
+      "title": "Gaussian 09: cubegen utility and output layouts",
+      "url": "https://tungsten.ch.uj.edu.pl/doc/g09doc/g09ur/u_cubegen.htm",
+      "authority": "original_manual_mirror",
+      "version": "Gaussian 09",
+      "sections": "kind; output file formats",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Producer profile; variants are not all interchangeable. Current gaussian.com/cubegen/ could not be retrieved."
+    },
+    "cclib": {
+      "title": "cclib parsed data",
+      "url": "https://cclib.github.io/data.html",
+      "authority": "primary_implementation_documentation",
+      "version": "1.8.1",
+      "sections": "atomcoords; atomcharges; moments; vibrational and electronic properties",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Describes parser data, not a universal log-file schema or QCBlender coverage."
+    },
+    "molden": {
+      "title": "The Molden Format",
+      "url": "https://www.theochem.ru.nl/molden/molden_format.html",
+      "authority": "creator_specification",
+      "version": "online specification; includes Molden 4.4 conventions",
+      "sections": "Atoms; GTO; MO; geometries; vibrations",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": ""
+    },
+    "wfx": {
+      "title": "WFX file format specification",
+      "url": "https://aim.tkgristmill.com/wfxformat.html",
+      "authority": "creator_specification",
+      "version": "1.0.4c",
+      "sections": "Required tags; primitive functions; MO data; EDF",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "WFX is XML-like but is not well-formed XML."
+    },
+    "wfn": {
+      "title": "IOData WFN reader/writer",
+      "url": "https://iodata.readthedocs.io/en/latest/_modules/iodata/formats/wfn.html",
+      "authority": "primary_implementation_documentation",
+      "version": "online IOData source",
+      "sections": "load_one; primitive expansion",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Implementation reference, not an asserted universal original WFN standard."
+    },
+    "mwfn": {
+      "title": "IOData MWFN reader and original-format reference",
+      "url": "https://iodata.readthedocs.io/en/stable/_modules/iodata/formats/mwfn.html",
+      "authority": "primary_implementation_documentation",
+      "version": "online IOData source",
+      "sections": "MWFN convention and load_one",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Primary implementation cross-check for the separately linked original MWFN definition. Producer website was not retrievable; current-format extensions need confirmation before reader implementation."
+    },
+    "extxyz": {
+      "title": "libAtoms Extended XYZ specification",
+      "url": "https://github.com/libAtoms/extxyz",
+      "authority": "creator_specification",
+      "version": "main README as inspected",
+      "sections": "Extended XYZ specification; key/value metadata; Properties; Lattice",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Separate profile from strict four-column XYZ. Force/energy meanings require producer conventions."
+    },
+    "orca-json": {
+      "title": "ORCA: orca_2json",
+      "url": "https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/orca_2json.html",
+      "authority": "producer_manual",
+      "version": "6.1",
+      "sections": "Invocation; MOs; basis sets; densities",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Density export requires corresponding .densities data; JSON is a container, this is an ORCA-specific schema."
+    },
+    "orca-tools": {
+      "title": "ORCA utility programs",
+      "url": "https://www.faccts.de/docs/orca/6.1/manual/contents/utilitiesvisualization/utilities.html",
+      "authority": "producer_manual",
+      "version": "6.1",
+      "sections": "orca_2mkl; interchange utilities",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": ""
+    },
+    "orca-run": {
+      "title": "ORCA running and generated files",
+      "url": "https://www.faccts.de/docs/orca/6.1/manual/contents/quickstartguide/running.html",
+      "authority": "producer_manual",
+      "version": "6.1",
+      "sections": "Output files; GBW",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Documents user-level contents, not a stable public binary byte layout."
+    },
+    "orca-hess": {
+      "title": "ORCA vibrational frequencies",
+      "url": "https://www.faccts.de/docs/orca/6.1/manual/contents/structurereactivity/frequencies.html",
+      "authority": "producer_manual",
+      "version": "6.1",
+      "sections": "Hessian files; frequency calculations",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": ""
+    },
+    "pdb": {
+      "title": "wwPDB coordinate format",
+      "url": "https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html",
+      "authority": "maintainer_specification",
+      "version": "3.3",
+      "sections": "ATOM; HETATM; MODEL",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Defines the PDB container. Multiwfn CP/ESP conventions are separate producer profiles."
+    },
+    "csv": {
+      "title": "RFC 4180: CSV",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180",
+      "authority": "informational_rfc",
+      "version": "4180",
+      "sections": "Section 2",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Informational RFC, not a chemistry schema; QCBlender requires specific headers and meanings."
+    },
+    "dx": {
+      "title": "APBS OpenDX scalar-data profile",
+      "url": "https://apbs.readthedocs.io/en/latest/formats/opendx.html",
+      "authority": "producer_manual",
+      "version": "online APBS documentation",
+      "sections": "Regular-grid scalar data",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Only the APBS scalar profile is assessed here, not every OpenDX object type."
+    },
+    "vtk": {
+      "title": "VTK XML file formats",
+      "url": "https://docs.vtk.org/en/latest/vtk_file_formats/vtkxml_file_format.html",
+      "authority": "maintainer_specification",
+      "version": "online VTK documentation",
+      "sections": "ImageData; PointData; CellData; DataArray",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Named arrays need an independent physical-quantity/unit contract."
+    },
+    "chgcar": {
+      "title": "VASP CHGCAR",
+      "url": "https://vasp.at/wiki/CHGCAR",
+      "authority": "producer_manual",
+      "version": "online VASP wiki",
+      "sections": "Charge density; spin blocks; PAW data",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "VASP grid normalization and periodic-cell semantics must be retained."
+    },
+    "locpot": {
+      "title": "VASP LOCPOT",
+      "url": "https://vasp.at/wiki/LOCPOT",
+      "authority": "producer_manual",
+      "version": "online VASP wiki",
+      "sections": "Local-potential file",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Potential definition depends on generating settings; not automatically molecular ESP."
+    },
+    "elfcar": {
+      "title": "VASP ELFCAR",
+      "url": "https://vasp.at/wiki/ELFCAR",
+      "authority": "producer_manual",
+      "version": "online VASP wiki",
+      "sections": "Electron localization function grid",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": ""
+    },
+    "qcb-readers": {
+      "title": "QCBlender: qcblender/readers.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "read_source; read_fchk",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-external": {
+      "title": "QCBlender: docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "Dedicated profiles and CSV headers",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-results": {
+      "title": "QCBlender: qcblender/external_results.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "PDB/TXT record syntax",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-export": {
+      "title": "QCBlender: qcblender/data_export.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "available_exports; _tables",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-aicd": {
+      "title": "QCBlender: qcblender/aicd.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "FORMAT; parse_dump; import_aicd",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-validation": {
+      "title": "QCBlender: docs/VALIDATION.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "Input/scientific boundaries",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "qcb-project": {
+      "title": "QCBlender: README.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md",
+      "authority": "project_contract",
+      "version": "ff7e32499fe3073d0d7ff1ab35078dc9ab01e164",
+      "sections": "Project Saving & Scientific Constraints",
+      "accessed": "2026-11-06",
+      "access_status": "reviewed",
+      "snapshot_sha256": null,
+      "note": "Repository-specific semantics; not a general external standard."
+    },
+    "mwfn-paper": {
+      "title": "mwfn: A Strict, Concise and Extensible Format for Electronic Wavefunction Storage and Exchange",
+      "url": "https://www.cambridge.org/engage/chemrxiv/article-details/62d2a74c468933e3ac5b49aa",
+      "authority": "creator_preprint",
+      "version": "Version 6, 2022-07-18; DOI 10.26434/chemrxiv-2021-lt04f-v6",
+      "sections": "Abstract, version history and supplementary-material entry",
+      "accessed": "2026-11-06",
+      "access_status": "landing_page_reviewed",
+      "snapshot_sha256": null,
+      "note": "Original definition reference. Detailed fields in this audit were cross-checked against the separately linked IOData implementation; the full PDF and supplements were not analyzed here."
+    }
+  },
+  "evidence": {
+    "readers": {
+      "path": "qcblender/readers.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/readers.py",
+      "symbols": [
+        "read_source",
+        "read_fchk"
+      ],
+      "git_blob_sha1": "b97e18d32a76d1f08a335214a6887671183b3184",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "cube": {
+      "path": "qcblender/cube.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/cube.py",
+      "symbols": [
+        "read_cube"
+      ],
+      "git_blob_sha1": "bca7d22f32c99d932e4c69a2891842159f34eeda",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "xyz": {
+      "path": "qcblender/xyz.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/xyz.py",
+      "symbols": [
+        "read_xyz",
+        "validate_trajectory"
+      ],
+      "git_blob_sha1": "82afa9856c73f76ebd3a77dc276dc61237c6aa98",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "log": {
+      "path": "qcblender/gaussian_log.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/gaussian_log.py",
+      "symbols": [
+        "energy_events",
+        "read_log"
+      ],
+      "git_blob_sha1": "35e96dda2e02c9cd92e627dca7de35d60e011017",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "evaluate": {
+      "path": "qcblender/evaluate.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/evaluate.py",
+      "symbols": [
+        "prepare"
+      ],
+      "git_blob_sha1": "8188f9e9630c1b6fcaeace4976f614e146ed8827",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "results": {
+      "path": "qcblender/external_results.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/external_results.py",
+      "symbols": [
+        "pdb_rows",
+        "esp_extrema",
+        "esp_area",
+        "aim_points",
+        "aim_paths",
+        "aim_properties",
+        "mayer_orders",
+        "ets_nocv_pairs"
+      ],
+      "git_blob_sha1": "28d117792592ac3e3cf8a33b54f9102e5f7f84b7",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "aicd": {
+      "path": "qcblender/aicd.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/aicd.py",
+      "symbols": [
+        "parse_dump",
+        "import_aicd",
+        "anisotropy",
+        "current"
+      ],
+      "git_blob_sha1": "0286541216ef4b43c54b0a2da55548de5ab5669e",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "export": {
+      "path": "qcblender/data_export.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/data_export.py",
+      "symbols": [
+        "available_exports",
+        "_tables"
+      ],
+      "git_blob_sha1": "fc88975dfb85a688cc06f22320a48f31ed40ecbc",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Reviewed lines 1–160: exact export kinds and several record layouts."
+    },
+    "external-guide": {
+      "path": "docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/EXTERNAL_ANALYSIS_IMPORT.md",
+      "symbols": [
+        "Dedicated import workflows; input identity"
+      ],
+      "git_blob_sha1": null,
+      "verification": "documentation_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "validation": {
+      "path": "docs/VALIDATION.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/docs/VALIDATION.md",
+      "symbols": [
+        "Input and scientific boundaries"
+      ],
+      "git_blob_sha1": null,
+      "verification": "historical_validation_document_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Historical Passed records belong to their stated commits, not to an execution in this audit."
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/README.md",
+      "symbols": [
+        "Capabilities; scientific constraints"
+      ],
+      "git_blob_sha1": null,
+      "verification": "documentation_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "cube-tests": {
+      "path": "tests/test_science_cube.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/tests/test_science_cube.py",
+      "symbols": [
+        "test_sheared_non_cubic_multiple_orbitals",
+        "test_unknown_quantity_units_and_malformed_values"
+      ],
+      "git_blob_sha1": "30262c9df40d580857fc653faec4be166a9c3a65",
+      "verification": "test_source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "Test source read; not executed here."
+    },
+    "website": {
+      "path": "website/astro.config.mjs",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/website/astro.config.mjs",
+      "symbols": [
+        "site; base; locales"
+      ],
+      "git_blob_sha1": null,
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "pages": {
+      "path": ".github/workflows/pages.yml",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/.github/workflows/pages.yml",
+      "symbols": [
+        "build job; path filters"
+      ],
+      "git_blob_sha1": "2cdb16b0a7184a2fd926bdcefeaff44fd6613dd2",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": ""
+    },
+    "nbo": {
+      "path": "qcblender/nbo.py",
+      "url": "https://github.com/psiQAQ/QCBlender/blob/ff7e32499fe3073d0d7ff1ab35078dc9ab01e164/qcblender/nbo.py",
+      "symbols": [
+        "parse_nbo",
+        "associated_nbo"
+      ],
+      "git_blob_sha1": "ce139dbb69557e80c4bd1145f51d24f59a9fcb1e",
+      "verification": "source_review",
+      "runtime_tested_in_this_audit": false,
+      "note": "No general NBO-to-canonical-MO mapping; selected Gaussian job and block only."
+    }
+  },
+  "formats": [
+    {
+      "id": "gaussian-fchk",
+      "name": {
+        "en": "Gaussian FCHK",
+        "zh": "Gaussian FCHK"
+      },
+      "patterns": [
+        ".fchk",
+        ".fch"
+      ],
+      "group": "current",
+      "standardization": "producer_defined",
+      "sources": [
+        "fchk"
+      ],
+      "notes": {
+        "en": "Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence.",
+        "zh": "限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Elements and atomic coordinates",
+            "zh": "元素与原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "source bohr; normalized Å",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "basis-mo",
+          "label": {
+            "en": "Basis functions; MO coefficients, occupations and energies",
+            "zh": "基函数；轨道系数、占据数与轨道能量"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "unverified",
+            "export": "unverified"
+          },
+          "units": "atomic units; basis conventions retained",
+          "evidence": [
+            "readers"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "density-matrices",
+          "label": {
+            "en": "Available SCF and other one-particle density matrices",
+            "zh": "可用的 SCF 及其他一阶密度矩阵"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "unverified",
+            "export": "unverified"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "readers"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "The adapter retains available matrices. Only qualified SCF matrices participate in the current field evaluator.",
+            "zh": "适配层保留可用矩阵；当前场求值仅使用通过资格检查的 SCF 矩阵。"
+          },
+          "summary": false,
+          "export_targets": []
+        },
+        {
+          "id": "properties",
+          "label": {
+            "en": "Printed total energy, atomic charges and dipole",
+            "zh": "已存储的总能量、原子电荷与偶极矩"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "energy hartree; charge e; dipole e·bohr",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "orbital",
+          "label": {
+            "en": "Molecular orbital amplitude ψᵢ(r)",
+            "zh": "分子轨道振幅 ψᵢ(r)"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "bohr^(-3/2)",
+          "evidence": [
+            "readers",
+            "evaluate",
+            "validation"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence.",
+            "zh": "限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "density",
+          "label": {
+            "en": "Total, α, β and spin electron densities",
+            "zh": "总电子密度、α/β 电子密度及自旋密度"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "electron/bohr³",
+          "evidence": [
+            "readers",
+            "evaluate",
+            "validation"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence.",
+            "zh": "限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "esp",
+          "label": {
+            "en": "Electrostatic potential (nuclear + electronic)",
+            "zh": "静电势（核与电子贡献）"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "hartree/e",
+          "evidence": [
+            "readers",
+            "evaluate",
+            "validation"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Real, non-periodic, all-electron HF/DFT within evaluate.prepare() gates; a parsed file is not proof of convergence.",
+            "zh": "限 evaluate.prepare() 放行的实值、非周期、全电子 HF/DFT；文件可解析不代表计算已收敛。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "hessian",
+          "label": {
+            "en": "Cartesian Hessian / force constants and dipole derivatives",
+            "zh": "笛卡尔 Hessian／力常数与偶极导数"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "readers"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Possible FCHK records are not transferred by read_fchk(); do not advertise FCHK vibration playback.",
+            "zh": "FCHK 可含这些记录，但 read_fchk() 未转入数据模型；不得宣称已支持 FCHK 振动播放。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "post-scf",
+          "label": {
+            "en": "Correlated-density spatial fields",
+            "zh": "相关方法密度的空间场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unverified"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "evaluate"
+          ],
+          "sources": [
+            "fchk"
+          ],
+          "conditions": {
+            "en": "Storing a correlated density matrix does not qualify its field evaluation.",
+            "zh": "保存相关密度矩阵不等于已支持相应场求值。"
+          },
+          "summary": false,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "gaussian-log",
+      "name": {
+        "en": "Gaussian output",
+        "zh": "Gaussian 输出"
+      },
+      "patterns": [
+        ".log",
+        ".out"
+      ],
+      "group": "current",
+      "standardization": "producer_output",
+      "sources": [
+        "cclib"
+      ],
+      "notes": {
+        "en": "Gaussian-specific, selected job. No generic ORCA .out support. Multi-geometry jobs cannot silently bind per-atom properties to the final geometry.",
+        "zh": "仅 Gaussian 的选定计算段；不是通用 ORCA .out 入口。多构型任务不能把原子性质自动绑定到最后构型。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates; qualified optimization frames",
+            "zh": "原子坐标与已识别的优化构型序列"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å",
+          "evidence": [
+            "log",
+            "validation"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "energies",
+          "label": {
+            "en": "Method-resolved energies and convergence records",
+            "zh": "区分方法的能量与收敛记录"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "normalized hartree; original units retained",
+          "evidence": [
+            "log",
+            "validation"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "charges-dipole",
+          "label": {
+            "en": "Atomic charges and dipole",
+            "zh": "原子电荷与偶极矩"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "e; Debye",
+          "evidence": [
+            "log",
+            "validation"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Requires an unambiguous geometry association in the selected job.",
+            "zh": "要求选定计算段中构型关联明确。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "ir",
+          "label": {
+            "en": "Normal-mode displacements, frequencies and IR intensities",
+            "zh": "简正模式位移、频率与 IR 强度"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "cm⁻¹; km/mol; normalized display displacements",
+          "evidence": [
+            "log",
+            "export",
+            "validation"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "td-energies",
+          "label": {
+            "en": "Printed excitation/state-selected energies",
+            "zh": "已打印的激发能／选态能量"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "unverified",
+            "export": "unverified"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "log"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Energy-event parsing only; not full TD spectra, NTO or hole–electron analysis.",
+            "zh": "仅能量事件解析；不代表完整 TD 光谱、NTO 或电子—空穴分析。"
+          },
+          "summary": false,
+          "export_targets": []
+        },
+        {
+          "id": "printed-mo",
+          "label": {
+            "en": "Printed MO coefficients and basis records",
+            "zh": "按输出选项打印的轨道系数与基组记录"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "log"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": false,
+          "export_targets": []
+        },
+        {
+          "id": "raman",
+          "label": {
+            "en": "Raman activities",
+            "zh": "Raman 活性"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer convention",
+          "evidence": [
+            "log"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "excited-properties",
+          "label": {
+            "en": "Oscillator strengths and transition properties",
+            "zh": "振子强度与跃迁性质"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "log"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "nmr",
+          "label": {
+            "en": "NMR shielding tensors",
+            "zh": "NMR 屏蔽张量"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "log"
+          ],
+          "sources": [
+            "cclib"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": false,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "cube",
+      "name": {
+        "en": "Gaussian Cube / scalar-grid profiles",
+        "zh": "Gaussian Cube／标量网格变体"
+      },
+      "patterns": [
+        ".cube",
+        ".cub"
+      ],
+      "group": "current",
+      "standardization": "producer_defined_with_variants",
+      "sources": [
+        "cube"
+      ],
+      "notes": {
+        "en": "Single or interleaved multiple scalar datasets, including indexed MO cubes; full affine grids. Positive-count scalar files remain unknown until quantity/unit assignment. No automatic unit conversion.",
+        "zh": "支持单／多交错标量数据集及带编号的轨道 Cube，保留完整仿射网格。普通标量须声明物理量和单位；声明不触发数值换算。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates and affine sampling grid",
+            "zh": "原子坐标与仿射采样网格"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "source bohr; all-negative voxel-count Å convention accepted",
+          "evidence": [
+            "cube",
+            "cube-tests",
+            "validation"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "orbital-grid",
+          "label": {
+            "en": "Sampled MO amplitudes (single / multiple)",
+            "zh": "已采样的轨道振幅（单／多轨道）"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "bohr^(-3/2) for identified MO profile",
+          "evidence": [
+            "cube",
+            "cube-tests",
+            "validation"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "density-grid",
+          "label": {
+            "en": "Electron / spin / α / β density grids",
+            "zh": "电子／自旋／α／β 密度网格"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "explicitly assigned; commonly electron/bohr³",
+          "evidence": [
+            "cube",
+            "validation"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Read as scalar values; semantic identity must come from the calculation and explicit declaration.",
+            "zh": "按标量数组读取；物理身份须由原计算及显式声明确定。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "esp-grid",
+          "label": {
+            "en": "Electrostatic-potential grids",
+            "zh": "静电势网格"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "explicitly assigned; commonly hartree/e",
+          "evidence": [
+            "cube",
+            "validation"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "external-scalar",
+          "label": {
+            "en": "Other externally computed scalar fields",
+            "zh": "其他外部计算的标量场"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "cube",
+            "validation"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Generic named scalar display is not validation or implementation of ELF, IRI, QTAIM or their generating algorithms.",
+            "zh": "支持带名称的通用标量显示，不代表验证或实现 ELF、IRI、QTAIM 等生成算法。"
+          },
+          "summary": false,
+          "export_targets": []
+        },
+        {
+          "id": "gradient-layout",
+          "label": {
+            "en": "Density-plus-gradient / tensor-specific combined layouts",
+            "zh": "密度加梯度／张量专用组合布局"
+          },
+          "domain": "vector_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "cube"
+          ],
+          "sources": [
+            "cube"
+          ],
+          "conditions": {
+            "en": "Multiple numeric channels do not establish vector/tensor semantics; no dedicated decoder was found.",
+            "zh": "多个数值通道不等于已具有矢量／张量语义；未发现专用解码器。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "xyz",
+      "name": {
+        "en": "Standard XYZ",
+        "zh": "标准 XYZ"
+      },
+      "patterns": [
+        ".xyz"
+      ],
+      "group": "current",
+      "standardization": "de_facto",
+      "sources": [
+        "xyz"
+      ],
+      "notes": {
+        "en": "Exactly element/atomic number + three finite Å coordinates. Same atom count/order in all frames; discrete navigation. No extxyz, extra columns, lattice/PBC or implicit energies.",
+        "zh": "严格为元素／原子序数与三个有限 Å 坐标；多帧原子数及元素顺序须相同，仅离散切帧。不支持 extxyz、额外列、晶胞/PBC 或隐式能量。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Elements and Cartesian coordinates",
+            "zh": "元素与笛卡尔坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å",
+          "evidence": [
+            "xyz",
+            "validation"
+          ],
+          "sources": [
+            "xyz"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "frames",
+          "label": {
+            "en": "Multiple geometry frames",
+            "zh": "多帧构型"
+          },
+          "domain": "trajectory",
+          "storage": "native",
+          "stages": {
+            "import": "supported",
+            "parse": "supported",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å; no required physical time",
+          "evidence": [
+            "xyz",
+            "validation"
+          ],
+          "sources": [
+            "xyz"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "paired-cube",
+      "name": {
+        "en": "IGMH / IRI paired Cube",
+        "zh": "IGMH／IRI 配对 Cube"
+      },
+      "patterns": [
+        "two .cube/.cub"
+      ],
+      "group": "specialized",
+      "standardization": "application_profile",
+      "sources": [
+        "qcb-external",
+        "cube"
+      ],
+      "notes": {
+        "en": "Static reference and identical atom order, geometry and grid required. Component/fragment identity is declared, not derived.",
+        "zh": "要求静态参考、相同原子顺序、构型与网格；分量／片段身份由用户声明而非软件推导。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry-field",
+          "label": {
+            "en": "External δg or IRI scalar field",
+            "zh": "外部 δg 或 IRI 标量场"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "external-guide",
+            "validation"
+          ],
+          "sources": [
+            "qcb-external",
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "color-field",
+          "label": {
+            "en": "External sign(λ₂)ρ color field",
+            "zh": "外部 sign(λ₂)ρ 着色场"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "external-guide",
+            "validation"
+          ],
+          "sources": [
+            "qcb-external",
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "nocv-cube",
+      "name": {
+        "en": "ETS-NOCV pair Cube",
+        "zh": "ETS-NOCV 通道 Cube"
+      },
+      "patterns": [
+        ".cube/.cub + pair table"
+      ],
+      "group": "specialized",
+      "standardization": "application_profile",
+      "sources": [
+        "qcb-external",
+        "cube"
+      ],
+      "notes": {
+        "en": "Pair/spin and static reference must match the imported ETS-NOCV table; not an NTO importer.",
+        "zh": "通道／自旋及静态参考须与 ETS-NOCV 表匹配；不是 NTO 导入器。"
+      },
+      "capabilities": [
+        {
+          "id": "deformation",
+          "label": {
+            "en": "Channel deformation density Δρₖ(r)",
+            "zh": "通道形变密度 Δρₖ(r)"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "declared density unit",
+          "evidence": [
+            "external-guide",
+            "validation"
+          ],
+          "sources": [
+            "qcb-external",
+            "cube"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "esp-pdb",
+      "name": {
+        "en": "ESP extrema PDB profile",
+        "zh": "ESP 极值 PDB 变体"
+      },
+      "patterns": [
+        ".pdb"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-results",
+        "pdb"
+      ],
+      "notes": {
+        "en": "Producer-specific C/O labels indicate maxima/minima; the B-factor field carries ESP values. This is not ordinary PDB temperature-factor semantics.",
+        "zh": "生成器以 C/O 标签标记极大／极小点，并借用 B-factor 栏存储 ESP；不采用普通 PDB 温度因子的语义。"
+      },
+      "capabilities": [
+        {
+          "id": "extrema",
+          "label": {
+            "en": "ESP extrema positions, kinds and values",
+            "zh": "ESP 极值位置、类型与数值"
+          },
+          "domain": "topology",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å; explicitly declared ESP convention",
+          "evidence": [
+            "results",
+            "external-guide"
+          ],
+          "sources": [
+            "qcb-results",
+            "pdb"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "aim-pdb",
+      "name": {
+        "en": "QTAIM CP / path PDB profiles",
+        "zh": "QTAIM 临界点／路径 PDB 变体"
+      },
+      "patterns": [
+        "CPs.pdb",
+        "paths.pdb"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-results",
+        "pdb"
+      ],
+      "notes": {
+        "en": "Specialized CP labels/path grouping; generic proteins, residues and crystallographic models are not supported through this entry.",
+        "zh": "使用专用临界点标签与路径分组；此入口不代表支持普通蛋白质、残基和晶体模型。"
+      },
+      "capabilities": [
+        {
+          "id": "points-paths",
+          "label": {
+            "en": "Critical-point positions/types and sampled topological paths",
+            "zh": "临界点位置／类型与已采样拓扑路径"
+          },
+          "domain": "topology",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "Å",
+          "evidence": [
+            "results",
+            "external-guide"
+          ],
+          "sources": [
+            "qcb-results",
+            "pdb"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "protein",
+          "label": {
+            "en": "Generic molecular/residue models and PDB annotations",
+            "zh": "通用分子／残基模型与 PDB 注释"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "readers"
+          ],
+          "sources": [
+            "qcb-results",
+            "pdb"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": false,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "aim-properties",
+      "name": {
+        "en": "QTAIM property-text profile",
+        "zh": "QTAIM 性质文本变体"
+      },
+      "patterns": [
+        "CPprop.txt"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-results"
+      ],
+      "notes": {
+        "en": "Reads key/value records for known CP identifiers. A numeric label is not a guarantee that all units or theoretical definitions have been normalized.",
+        "zh": "读取已知临界点编号对应的键值记录；数值标签不保证所有单位和理论定义均已归一化。"
+      },
+      "capabilities": [
+        {
+          "id": "cp-properties",
+          "label": {
+            "en": "Printed critical-point property records",
+            "zh": "已输出的临界点性质记录"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "source-specific; retain labels",
+          "evidence": [
+            "results"
+          ],
+          "sources": [
+            "qcb-results"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "esp-area",
+      "name": {
+        "en": "ESP area-table profile",
+        "zh": "ESP 面积分布表变体"
+      },
+      "patterns": [
+        ".txt"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-results"
+      ],
+      "notes": {
+        "en": "Requires recognized Center/Area header and valid bins; no generic TXT parser or automatic new surface calculation.",
+        "zh": "要求识别 Center/Area 表头及有效分箱；不是通用 TXT 解析器，也不重新计算表面。"
+      },
+      "capabilities": [
+        {
+          "id": "area",
+          "label": {
+            "en": "ESP intervals, surface areas and percentages",
+            "zh": "ESP 区间、表面积与百分比"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "declared potential / area units; %",
+          "evidence": [
+            "results",
+            "export"
+          ],
+          "sources": [
+            "qcb-results"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "nbo-log",
+      "name": {
+        "en": "NBO blocks in Gaussian output",
+        "zh": "Gaussian 输出中的 NBO 块"
+      },
+      "patterns": [
+        "Gaussian .log/.out"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-external"
+      ],
+      "notes": {
+        "en": "Explicit Gaussian job and NBO block selection; NBO identifiers are not canonical MO indices.",
+        "zh": "须显式选择 Gaussian 计算段及 NBO 块；NBO 编号不是正则分子轨道索引。"
+      },
+      "capabilities": [
+        {
+          "id": "nbo",
+          "label": {
+            "en": "NBO occupations, energies and atom/type identities",
+            "zh": "NBO 占据数、能量与原子／类型身份"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "occupation in electrons; orbital energy hartree",
+          "evidence": [
+            "nbo",
+            "external-guide",
+            "validation"
+          ],
+          "sources": [
+            "qcb-external"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "e2",
+          "label": {
+            "en": "Donor–acceptor second-order stabilization E(2)",
+            "zh": "给体—受体二阶稳定化能 E(2)"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "E(2) kcal/mol; ΔE and Fij hartree",
+          "evidence": [
+            "nbo",
+            "external-guide",
+            "validation"
+          ],
+          "sources": [
+            "qcb-external"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "irc-manifest",
+      "name": {
+        "en": "Ordered IRC FCHK manifest",
+        "zh": "有序 IRC FCHK 清单"
+      },
+      "patterns": [
+        ".csv + .fchk/.fch"
+      ],
+      "group": "specialized",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-external",
+        "csv"
+      ],
+      "notes": {
+        "en": "UTF-8 step,fchk columns, contiguous 1-based steps, unique files. The manifest references data; it does not itself contain wavefunctions.",
+        "zh": "UTF-8，step,fchk 两列；步号从 1 连续，文件唯一。清单引用数据，本身不保存波函数。"
+      },
+      "capabilities": [
+        {
+          "id": "path",
+          "label": {
+            "en": "Ordered IRC geometries and per-step energies",
+            "zh": "有序 IRC 构型与逐步能量"
+          },
+          "domain": "trajectory",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "Å; hartree",
+          "evidence": [
+            "external-guide",
+            "validation",
+            "export"
+          ],
+          "sources": [
+            "qcb-external",
+            "csv"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "mayer-profile",
+      "name": {
+        "en": "Mayer text + step manifest",
+        "zh": "Mayer 文本与步序清单"
+      },
+      "patterns": [
+        ".txt + .csv"
+      ],
+      "group": "specialized",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-results",
+        "qcb-external",
+        "csv"
+      ],
+      "notes": {
+        "en": "Recognized Mayer text blocks; step,mayer_output manifest must match the IRC steps and atom-pair set.",
+        "zh": "读取已识别的 Mayer 文本块；step,mayer_output 清单须与 IRC 步序及原子对集合匹配。"
+      },
+      "capabilities": [
+        {
+          "id": "bond-orders",
+          "label": {
+            "en": "Mayer bond orders and stepwise evolution",
+            "zh": "Mayer 键级与逐步变化"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "dimensionless",
+          "evidence": [
+            "results",
+            "external-guide",
+            "export"
+          ],
+          "sources": [
+            "qcb-results",
+            "qcb-external",
+            "csv"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "ets-table",
+      "name": {
+        "en": "ETS-NOCV pair-table profile",
+        "zh": "ETS-NOCV 通道表变体"
+      },
+      "patterns": [
+        ".txt"
+      ],
+      "group": "specialized",
+      "standardization": "producer_profile",
+      "sources": [
+        "qcb-results"
+      ],
+      "notes": {
+        "en": "Recognized Pair/Energy/Orbital table, explicit spin and energy units; placeholder or conflicting records are rejected.",
+        "zh": "要求已识别的 Pair/Energy/Orbital 表、显式自旋和能量单位；拒绝占位或冲突记录。"
+      },
+      "capabilities": [
+        {
+          "id": "pair-properties",
+          "label": {
+            "en": "Pair energies, NOCV eigenvalues and orbital energies",
+            "zh": "通道能量、NOCV 本征值与轨道能量"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "unverified"
+          },
+          "units": "declared kcal/mol or hartree; eigenvalues dimensionless",
+          "evidence": [
+            "results",
+            "external-guide"
+          ],
+          "sources": [
+            "qcb-results"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "aicd-bundle",
+      "name": {
+        "en": "Gaussian CSGT/AICD source bundle",
+        "zh": "Gaussian CSGT／AICD 来源包"
+      },
+      "patterns": [
+        "JSON declaration + tensor dump + input + log"
+      ],
+      "group": "specialized",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-aicd"
+      ],
+      "notes": {
+        "en": "Closed-shell singlet, fixed matching geometry, verified CSGT route and tensor source identity. Finite-grid remapping is for display; it does not recompute the quantum response.",
+        "zh": "限闭壳层单重态、固定匹配构型，并核对 CSGT 路由与张量来源。有限网格重映射用于显示，不重新求解量子响应。"
+      },
+      "capabilities": [
+        {
+          "id": "tensor",
+          "label": {
+            "en": "Sampled current-response tensors and quadrature weights",
+            "zh": "采样电流响应张量与积分权重"
+          },
+          "domain": "tensor_field",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "tensors: atomic current-density / atomic field; weights: original quadrature convention",
+          "evidence": [
+            "aicd",
+            "export"
+          ],
+          "sources": [
+            "qcb-aicd"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        },
+        {
+          "id": "aniso-current",
+          "label": {
+            "en": "AICD anisotropy and selected-direction response vectors",
+            "zh": "AICD 各向异性与选定磁场方向响应矢量"
+          },
+          "domain": "vector_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "conditional",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "response per unit field; normalized direction",
+          "evidence": [
+            "aicd",
+            "export"
+          ],
+          "sources": [
+            "qcb-aicd"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "surface-projection",
+      "name": {
+        "en": "Surface-distance projection profile",
+        "zh": "表面距离投影变体"
+      },
+      "patterns": [
+        "three-column data + scan declaration/log"
+      ],
+      "group": "specialized",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-validation",
+        "qcb-export"
+      ],
+      "notes": {
+        "en": "Two-dimensional depth map, not a three-dimensional volume. Unscaled Å source, oriented static reference, valid/missed/unknown states.",
+        "zh": "二维深度图，不是三维体数据；要求未缩放 Å 输入、已定向静态参考，并保留有效／未命中／未知三态。"
+      },
+      "capabilities": [
+        {
+          "id": "depth",
+          "label": {
+            "en": "2D surface-distance samples and validity states",
+            "zh": "二维表面距离采样与有效性状态"
+          },
+          "domain": "surface_data",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "Å; depth = z_hit − z_start",
+          "evidence": [
+            "validation",
+            "export"
+          ],
+          "sources": [
+            "qcb-validation",
+            "qcb-export"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "gaussian-chk",
+      "name": {
+        "en": "Gaussian binary checkpoint (conversion only)",
+        "zh": "Gaussian 二进制检查点（仅转换路径）"
+      },
+      "patterns": [
+        ".chk"
+      ],
+      "group": "conversion",
+      "standardization": "producer_binary",
+      "sources": [
+        "formchk"
+      ],
+      "notes": {
+        "en": "Run Gaussian formchk externally, then import the resulting FCHK. QCBlender does not directly read CHK or automatically invoke formchk in the audited path.",
+        "zh": "先在外部使用 Gaussian formchk 生成 FCHK，再导入；审阅入口不直接读取 CHK，也不自动调用 formchk。"
+      },
+      "capabilities": [
+        {
+          "id": "checkpoint",
+          "label": {
+            "en": "Geometry and checkpoint wavefunction/property records",
+            "zh": "构型与检查点波函数／性质记录"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "readers"
+          ],
+          "sources": [
+            "formchk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": null
+    },
+    {
+      "id": "result-csv",
+      "name": {
+        "en": "Scientific CSV + metadata export",
+        "zh": "科学 CSV 与元数据导出"
+      },
+      "patterns": [
+        ".csv + metadata.json"
+      ],
+      "group": "output",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-export",
+        "csv"
+      ],
+      "notes": {
+        "en": "Output-specific column schemas. Not round-trip FCHK/Cube export and not a universal CSV importer. Summary export is Markdown + metadata.json.",
+        "zh": "列模式按输出类型定义；不是 FCHK/Cube 回写，也不是通用 CSV 导入。视图摘要另导出 Markdown 与 metadata.json。"
+      },
+      "capabilities": [
+        {
+          "id": "result-tables",
+          "label": {
+            "en": "IR, optimization, IRC, Mayer, profiles, paired voxels, ESP area, projection and AICD tables",
+            "zh": "IR、优化、IRC、Mayer、剖面、配对体素、ESP 面积、投影与 AICD 数据表"
+          },
+          "domain": "properties",
+          "storage": "output",
+          "stages": {
+            "import": "unsupported",
+            "parse": "not_applicable",
+            "compute": "not_applicable",
+            "visualize": "not_applicable",
+            "export": "conditional"
+          },
+          "units": "producer/quantity dependent",
+          "evidence": [
+            "export"
+          ],
+          "sources": [
+            "qcb-export",
+            "csv"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "csv_with_metadata"
+          ]
+        }
+      ],
+      "source_format_export": "profile_specific",
+      "roadmap": null
+    },
+    {
+      "id": "project-pair",
+      "name": {
+        "en": "QCBlender project pair",
+        "zh": "QCBlender 工程配套文件"
+      },
+      "patterns": [
+        ".blend + .qcdata/"
+      ],
+      "group": "project",
+      "standardization": "project_contract",
+      "sources": [
+        "qcb-project"
+      ],
+      "notes": {
+        "en": "Scene and scientific arrays/provenance are separate but must move together. This is project persistence, not a new general-purpose quantum-chemistry exchange format. Original source outputs should be archived separately.",
+        "zh": "场景与科学数组／来源分别存储，必须一同移动。这是工程持久化，不是新的通用量子化学交换格式；原计算输出须另行归档。"
+      },
+      "capabilities": [
+        {
+          "id": "project",
+          "label": {
+            "en": "Scene, cached arrays and provenance",
+            "zh": "场景、缓存数组与来源信息"
+          },
+          "domain": "archive",
+          "storage": "native",
+          "stages": {
+            "import": "conditional",
+            "parse": "conditional",
+            "compute": "not_applicable",
+            "visualize": "conditional",
+            "export": "conditional"
+          },
+          "units": "per-record scientific units",
+          "evidence": [
+            "readme",
+            "validation"
+          ],
+          "sources": [
+            "qcb-project"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": [
+            "blend_scene",
+            "qcdata_cache"
+          ]
+        }
+      ],
+      "source_format_export": "profile_specific",
+      "roadmap": null
+    },
+    {
+      "id": "molden",
+      "name": {
+        "en": "Molden",
+        "zh": "Molden"
+      },
+      "patterns": [
+        ".molden",
+        ".molden.input"
+      ],
+      "group": "proposed",
+      "standardization": "creator_defined",
+      "sources": [
+        "molden"
+      ],
+      "notes": {
+        "en": "Prioritize Gaussian-type basis/MO interchange. Validate spherical/Cartesian ordering and normalization per producer; optional frequency sections require separate acceptance.",
+        "zh": "优先接入高斯基组／轨道交换；逐生成器验证球谐／笛卡尔顺序及归一化；可选振动段另行验收。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "molden"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Basis/primitive functions, MO coefficients and occupations",
+            "zh": "基函数／原始函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "molden"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "Orbital and density fields from complete supported records",
+            "zh": "由完整且受支持记录求得的轨道与密度场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "molden"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "vib",
+          "label": {
+            "en": "Optional modes, frequencies and IR/Raman intensities",
+            "zh": "可选模式、频率及 IR/Raman 强度"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "section-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "molden"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P1",
+        "release": null
+      }
+    },
+    {
+      "id": "orca-json",
+      "name": {
+        "en": "ORCA JSON (orca_2json)",
+        "zh": "ORCA JSON（orca_2json）"
+      },
+      "patterns": [
+        ".json"
+      ],
+      "group": "proposed",
+      "standardization": "producer_schema",
+      "sources": [
+        "orca-json"
+      ],
+      "notes": {
+        "en": "Prefer a versioned documented schema over reverse engineering GBW. Presence of densities requires the exporter input/settings; not every JSON is ORCA data.",
+        "zh": "优先采用有版本文档的模式，而非逆向 GBW；密度依赖导出输入与设置，不能把任意 JSON 当 ORCA 数据。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Basis/primitive functions, MO coefficients and occupations",
+            "zh": "基函数／原始函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "Orbital and density fields from complete supported records",
+            "zh": "由完整且受支持记录求得的轨道与密度场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "dm",
+          "label": {
+            "en": "Optional density matrices and integrals",
+            "zh": "可选密度矩阵与积分"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "ORCA convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P1",
+        "release": null
+      }
+    },
+    {
+      "id": "orca-log",
+      "name": {
+        "en": "ORCA output",
+        "zh": "ORCA 输出"
+      },
+      "patterns": [
+        ".out",
+        ".log"
+      ],
+      "group": "proposed",
+      "standardization": "producer_output",
+      "sources": [
+        "orca-run",
+        "orca-hess"
+      ],
+      "notes": {
+        "en": "Needs program detection and a new adapter; renaming an ORCA output to .log does not make it a Gaussian file. Start with geometry/energy/vibration records.",
+        "zh": "需要程序识别和新适配器；改名为 .log 不会使 ORCA 输出变成 Gaussian 文件。先接构型、能量与振动记录。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates and optimization frames",
+            "zh": "原子坐标与优化构型"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "Å / producer convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-run",
+            "orca-hess"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "properties",
+          "label": {
+            "en": "Printed energies, charges and vibrational results",
+            "zh": "已打印能量、电荷与振动结果"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "per-property",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-run",
+            "orca-hess"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P1",
+        "release": null
+      }
+    },
+    {
+      "id": "mwfn",
+      "name": {
+        "en": "Multiwfn MWFN",
+        "zh": "Multiwfn MWFN"
+      },
+      "patterns": [
+        ".mwfn"
+      ],
+      "group": "proposed",
+      "standardization": "creator_defined",
+      "sources": [
+        "mwfn-paper",
+        "mwfn"
+      ],
+      "notes": {
+        "en": "Promising contracted-basis interchange; confirm current producer specification and spin/matrix conventions before implementation. Imported MWFN is not execution of all Multiwfn analyses.",
+        "zh": "适合收缩基组交换；实现前复核生成器当前规范及自旋／矩阵约定。导入 MWFN 不代表执行全部 Multiwfn 分析。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "mwfn-paper",
+            "mwfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Basis/primitive functions, MO coefficients and occupations",
+            "zh": "基函数／原始函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "mwfn-paper",
+            "mwfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "Orbital and density fields from complete supported records",
+            "zh": "由完整且受支持记录求得的轨道与密度场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "mwfn-paper",
+            "mwfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P1",
+        "release": null
+      }
+    },
+    {
+      "id": "wfx",
+      "name": {
+        "en": "AIM WFX",
+        "zh": "AIM WFX"
+      },
+      "patterns": [
+        ".wfx"
+      ],
+      "group": "proposed",
+      "standardization": "creator_defined",
+      "sources": [
+        "wfx"
+      ],
+      "notes": {
+        "en": "XML-like, not well-formed XML. EDF/ECP, spin and fractional occupations need explicit policies; first-order data is not a complete many-electron wavefunction.",
+        "zh": "类似 XML 但并非合法 XML；须明确 EDF/ECP、自旋与分数占据策略；一阶信息不是完整多电子波函数。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfx"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Primitive Gaussian functions, MO coefficients and occupations",
+            "zh": "原始高斯函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfx"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "Orbital and density fields from complete supported records",
+            "zh": "由完整且受支持记录求得的轨道与密度场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfx"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "edf",
+          "label": {
+            "en": "Optional additional electron-density functions",
+            "zh": "可选附加电子密度函数 EDF"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "atomic units",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfx"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "wfn",
+      "name": {
+        "en": "AIM WFN",
+        "zh": "AIM WFN"
+      },
+      "patterns": [
+        ".wfn"
+      ],
+      "group": "proposed",
+      "standardization": "de_facto",
+      "sources": [
+        "wfn"
+      ],
+      "notes": {
+        "en": "Primitive, decontracted expansion; virtual orbitals and spin information are not guaranteed. Do not promise LUMO display for occupied-only files.",
+        "zh": "采用解收缩原始函数展开；不保证虚轨道与自旋信息。仅有占据轨道时不能承诺 LUMO 显示。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Primitive Gaussian functions, MO coefficients and occupations",
+            "zh": "原始高斯函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "Orbital and density fields from complete supported records",
+            "zh": "由完整且受支持记录求得的轨道与密度场"
+          },
+          "domain": "scalar_field",
+          "storage": "derived",
+          "stages": {
+            "import": "not_applicable",
+            "parse": "not_applicable",
+            "compute": "unsupported",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "quantity-dependent",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "wfn"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "orca-hess",
+      "name": {
+        "en": "ORCA Hessian/frequency file",
+        "zh": "ORCA Hessian／频率文件"
+      },
+      "patterns": [
+        ".hess"
+      ],
+      "group": "proposed",
+      "standardization": "producer_defined",
+      "sources": [
+        "orca-hess"
+      ],
+      "notes": {
+        "en": "Separate vibrational contract and units; optional sections depend on the calculation.",
+        "zh": "采用独立振动数据契约及单位；可选段取决于计算。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atoms and coordinates",
+            "zh": "原子与坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-hess"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "vib",
+          "label": {
+            "en": "Hessian, frequencies and normal modes",
+            "zh": "Hessian、频率与简正模式"
+          },
+          "domain": "vibrations",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "per-section",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-hess"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "extxyz",
+      "name": {
+        "en": "Extended XYZ (libAtoms profile)",
+        "zh": "扩展 XYZ（libAtoms 变体）"
+      },
+      "patterns": [
+        ".xyz",
+        ".extxyz"
+      ],
+      "group": "proposed",
+      "standardization": "creator_defined",
+      "sources": [
+        "extxyz"
+      ],
+      "notes": {
+        "en": "Must remain a separate parser from standard XYZ. Lattice/PBC, additional properties and force/energy units need explicit semantics.",
+        "zh": "须与标准 XYZ 使用独立解析器；晶胞/PBC、附加性质与力／能量单位须明确约定。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates and frames",
+            "zh": "原子坐标与多帧构型"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "extxyz"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "lattice",
+          "label": {
+            "en": "Lattice and periodic-boundary flags",
+            "zh": "晶格与周期边界标记"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "extxyz"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "atom-properties",
+          "label": {
+            "en": "Named per-atom values such as forces or charges; frame metadata",
+            "zh": "力、电荷等命名原子性质及帧元数据"
+          },
+          "domain": "properties",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "extxyz"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "apbs-dx",
+      "name": {
+        "en": "APBS OpenDX scalar profile",
+        "zh": "APBS OpenDX 标量变体"
+      },
+      "patterns": [
+        ".dx"
+      ],
+      "group": "proposed",
+      "standardization": "producer_profile",
+      "sources": [
+        "dx"
+      ],
+      "notes": {
+        "en": "Useful for external scalar potentials. Preserve generator-defined units and origin/delta ordering; support of all OpenDX types is not implied.",
+        "zh": "适合外部标量势数据；须保留生成器单位及 origin/delta 顺序；不推定支持所有 OpenDX 类型。"
+      },
+      "capabilities": [
+        {
+          "id": "scalar",
+          "label": {
+            "en": "Sampled potential or other declared scalar fields",
+            "zh": "已采样的势或其他已声明标量场"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "producer-declared",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "dx"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "vtk-vti",
+      "name": {
+        "en": "VTK ImageData",
+        "zh": "VTK ImageData"
+      },
+      "patterns": [
+        ".vti"
+      ],
+      "group": "proposed",
+      "standardization": "maintainer_defined",
+      "sources": [
+        "vtk"
+      ],
+      "notes": {
+        "en": "General structured data arrays: physical quantities and units are application metadata, not guaranteed by the .vti suffix. Distinguish point versus cell association.",
+        "zh": "通用结构化数组；物理量及单位由应用元数据定义，.vti 后缀并不保证。须区分点数据与单元数据。"
+      },
+      "capabilities": [
+        {
+          "id": "scalar",
+          "label": {
+            "en": "Named scalar grids (e.g. density when declared)",
+            "zh": "命名标量网格（声明后可表示密度等）"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "application-defined",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "vtk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "vector-tensor",
+          "label": {
+            "en": "Named vector or tensor arrays",
+            "zh": "命名矢量或张量数组"
+          },
+          "domain": "tensor_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "application-defined",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "vtk"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P2",
+        "release": null
+      }
+    },
+    {
+      "id": "orca-gbw",
+      "name": {
+        "en": "ORCA binary wavefunction",
+        "zh": "ORCA 二进制波函数"
+      },
+      "patterns": [
+        ".gbw"
+      ],
+      "group": "proposed",
+      "standardization": "producer_binary",
+      "sources": [
+        "orca-run",
+        "orca-tools",
+        "orca-json"
+      ],
+      "notes": {
+        "en": "Prefer external orca_2json / orca_2mkl conversion initially; direct parsing requires version-specific binary validation. A converted Cube is Cube support, not GBW support.",
+        "zh": "初期优先外部 orca_2json／orca_2mkl 转换；直接读取须验证各版本二进制布局。可读转换后的 Cube 不等于可读 GBW。"
+      },
+      "capabilities": [
+        {
+          "id": "geometry",
+          "label": {
+            "en": "Atomic coordinates",
+            "zh": "原子坐标"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-run",
+            "orca-tools",
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "wf",
+          "label": {
+            "en": "Basis/primitive functions, MO coefficients and occupations",
+            "zh": "基函数／原始函数、轨道系数与占据数"
+          },
+          "domain": "wavefunction",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "source convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "orca-run",
+            "orca-tools",
+            "orca-json"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P3",
+        "release": null
+      }
+    },
+    {
+      "id": "vasp-chgcar",
+      "name": {
+        "en": "VASP CHGCAR / CHG",
+        "zh": "VASP CHGCAR／CHG"
+      },
+      "patterns": [
+        "CHGCAR",
+        "CHG"
+      ],
+      "group": "proposed",
+      "standardization": "producer_defined",
+      "sources": [
+        "chgcar"
+      ],
+      "notes": {
+        "en": "Requires periodic-cell data model, VASP normalization and spin-block handling; copying numbers into Cube does not resolve these semantics.",
+        "zh": "依赖周期晶胞模型、VASP 归一化和自旋数据块处理；把数值写入 Cube 不能自动解决这些语义。"
+      },
+      "capabilities": [
+        {
+          "id": "cell",
+          "label": {
+            "en": "Periodic structure and lattice",
+            "zh": "周期结构与晶格"
+          },
+          "domain": "structure",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "VASP convention",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "chgcar"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        },
+        {
+          "id": "density",
+          "label": {
+            "en": "Charge-density and magnetization grid records",
+            "zh": "电荷密度与磁化网格记录"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "VASP stored normalization",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "chgcar"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P3",
+        "release": null
+      }
+    },
+    {
+      "id": "vasp-locpot",
+      "name": {
+        "en": "VASP LOCPOT",
+        "zh": "VASP LOCPOT"
+      },
+      "patterns": [
+        "LOCPOT"
+      ],
+      "group": "proposed",
+      "standardization": "producer_defined",
+      "sources": [
+        "locpot"
+      ],
+      "notes": {
+        "en": "Keep generating flags and potential reference. Local effective potential is not automatically electrostatic potential.",
+        "zh": "须保留生成选项与势能参考；局域有效势不必然等同于静电势。"
+      },
+      "capabilities": [
+        {
+          "id": "potential",
+          "label": {
+            "en": "Periodic local-potential grids",
+            "zh": "周期局域势网格"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "eV; generating settings determine meaning",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "locpot"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P3",
+        "release": null
+      }
+    },
+    {
+      "id": "vasp-elfcar",
+      "name": {
+        "en": "VASP ELFCAR",
+        "zh": "VASP ELFCAR"
+      },
+      "patterns": [
+        "ELFCAR"
+      ],
+      "group": "proposed",
+      "standardization": "producer_defined",
+      "sources": [
+        "elfcar"
+      ],
+      "notes": {
+        "en": "Periodic ELF grids, not density or MO amplitudes. Preserve cell and spin conventions.",
+        "zh": "周期 ELF 网格，不是密度或轨道振幅；保留晶胞与自旋约定。"
+      },
+      "capabilities": [
+        {
+          "id": "elf",
+          "label": {
+            "en": "Electron localization function",
+            "zh": "电子定域化函数 ELF"
+          },
+          "domain": "scalar_field",
+          "storage": "native",
+          "stages": {
+            "import": "unsupported",
+            "parse": "unsupported",
+            "compute": "not_applicable",
+            "visualize": "unsupported",
+            "export": "unsupported"
+          },
+          "units": "dimensionless",
+          "evidence": [
+            "readers",
+            "validation"
+          ],
+          "sources": [
+            "elfcar"
+          ],
+          "conditions": {
+            "en": "Only when the relevant records are present and valid.",
+            "zh": "仅在对应记录存在且有效时。"
+          },
+          "summary": true,
+          "export_targets": []
+        }
+      ],
+      "source_format_export": "not_implemented",
+      "roadmap": {
+        "status": "proposed",
+        "priority": "P3",
+        "release": null
+      }
+    }
+  ]
+}
