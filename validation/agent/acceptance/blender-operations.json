@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-10-23",
+  "updated": "2026-11-07",
   "rules": "docs/agents/blender-interaction.md",
   "operation_ids_are_stable": true,
   "history_is_not_current_batch_pass": true,
@@ -9598,6 +9598,278 @@
           "scope": "Actual Computer Use changed field from negative Z to (0,0,3), normalized to +Z; arrow limit 400; original sample 23456 immediately displayed"
         }
       ]
+    },
+    {
+      "id": "linked-analysis-spectra",
+      "title": "IR/Raman 源峰与三维模式联动",
+      "query_keywords": [
+        "spectra",
+        "Raman",
+        "linked",
+        "光谱",
+        "振动"
+      ],
+      "gui_validation": {
+        "status": "Passed",
+        "date": "2026-11-07",
+        "method": "Agent Computer Use with real local HTTP MCP preparation and read-only assertions",
+        "blender": "5.1.1",
+        "locale": "zh_HANS",
+        "visible_entry": "N 侧栏 → 联动分析 → 绑定当前对象 → IR/Raman → 打开联动分析",
+        "validated_scope": "Gaussian P02 modes2/3、缩放0.98、IR/Raman原值单位、重叠峰候选、缩放/复位/折叠/关闭；最终候选另复验清除旧悬浮读数。",
+        "source_commit": "87dbf96",
+        "candidate_sha256": "6cdbaed5a4e63ab43a239a97baf808f22639c1ca87f9490ecbff5b5c61b56cce",
+        "candidate_binding": "Main GUI recordings precede only the hover-clear change. Current installed candidate source is e262949; final IR/Raman switch was replayed on it. Per-event provenance and reuse limits remain in the linked tutorial production records.",
+        "reports": [
+          {
+            "path": "validation/agent/acceptance/linked-analysis-camera.md",
+            "status": "Passed"
+          }
+        ]
+      },
+      "implementation_fingerprints": {
+        "qcblender/linked_analysis.py": "55a5036c7b9f8132cdf340070312ffeb4844fe552c30a61dd1929ee8098013f4",
+        "qcblender/blender/analysis_overlay.py": "9e6398af422e521a5a2d3ffdefb57a40ea192da6c33635be78cf8c2f419cf2ed",
+        "qcblender/blender/linked_selection.py": "d33746bc73bc69923dec29d195cec836b770af56c2ac613c39cd5913c5e8d22d",
+        "qcblender/blender/properties.py": "48d24922d9587641b9e606c94746ed8089c2969a56e1d97bba0bfc9136e0662c",
+        "qcblender/blender/scientific_results.py": "b15b238765325d13023a2b0e3b304fb2a0ce3486d4fd205f3a5b7ebe5406f20e"
+      },
+      "fingerprint_review": "Fingerprints locate the current implementation; inspect transitive helpers, Dataset identity, display settings and per-case provenance before reusing results.",
+      "reuse": {
+        "preferred_order": [
+          "MCP",
+          "CLI",
+          "Computer Use"
+        ],
+        "requires_current_result_assertions": true,
+        "coverage": "Use current registered controls or native tests/blender_linked_analysis.py, tests/blender_camera_layout.py and tests/blender_irc_media.py as applicable; changed visible input/layout requires GUI.",
+        "batch_replays": [
+          {
+            "date": "2026-11-07",
+            "source_commit": "e2629497d1ebe8712a4a725b56c66159aabfa3a6",
+            "candidate_sha256": "281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6",
+            "report": "validation/agent/reports/2026-11-07/linked-analysis-camera/execution/lac/final-installed.result.json",
+            "scope": "Exact installed code and cold read; final hover correction GUI additionally in 13-spectra/records/linked-hover-fix."
+          }
+        ]
+      }
+    },
+    {
+      "id": "linked-analysis-atoms",
+      "title": "原子结果柱图、源原子拾取与清除",
+      "query_keywords": [
+        "linked",
+        "atom",
+        "charge",
+        "原子",
+        "拾取"
+      ],
+      "gui_validation": {
+        "status": "Passed",
+        "date": "2026-11-07",
+        "method": "Agent Computer Use with real local HTTP MCP preparation and read-only assertions",
+        "blender": "5.1.1",
+        "locale": "zh_HANS",
+        "visible_entry": "N 侧栏 → 联动分析 → 原子属性 → 拾取原子",
+        "validated_scope": "P02氧原子1和氢原子2、表格和柱图/高亮联动、清除和退出；不覆盖电荷颜色。Shift状态逻辑原生Passed，物理修饰键点击Not Run。",
+        "source_commit": "87dbf96",
+        "candidate_sha256": "6cdbaed5a4e63ab43a239a97baf808f22639c1ca87f9490ecbff5b5c61b56cce",
+        "candidate_binding": "Main GUI recordings precede only the hover-clear change. Current installed candidate source is e262949; final IR/Raman switch was replayed on it. Per-event provenance and reuse limits remain in the linked tutorial production records.",
+        "reports": [
+          {
+            "path": "validation/agent/acceptance/linked-analysis-camera.md",
+            "status": "Passed"
+          }
+        ]
+      },
+      "implementation_fingerprints": {
+        "qcblender/linked_analysis.py": "55a5036c7b9f8132cdf340070312ffeb4844fe552c30a61dd1929ee8098013f4",
+        "qcblender/blender/analysis_overlay.py": "9e6398af422e521a5a2d3ffdefb57a40ea192da6c33635be78cf8c2f419cf2ed",
+        "qcblender/blender/linked_selection.py": "d33746bc73bc69923dec29d195cec836b770af56c2ac613c39cd5913c5e8d22d",
+        "qcblender/blender/scientific_results.py": "b15b238765325d13023a2b0e3b304fb2a0ce3486d4fd205f3a5b7ebe5406f20e"
+      },
+      "fingerprint_review": "Fingerprints locate the current implementation; inspect transitive helpers, Dataset identity, display settings and per-case provenance before reusing results.",
+      "reuse": {
+        "preferred_order": [
+          "MCP",
+          "CLI",
+          "Computer Use"
+        ],
+        "requires_current_result_assertions": true,
+        "coverage": "Use current registered controls or native tests/blender_linked_analysis.py, tests/blender_camera_layout.py and tests/blender_irc_media.py as applicable; changed visible input/layout requires GUI.",
+        "batch_replays": [
+          {
+            "date": "2026-11-07",
+            "source_commit": "e2629497d1ebe8712a4a725b56c66159aabfa3a6",
+            "candidate_sha256": "281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6",
+            "report": "validation/agent/reports/2026-11-07/linked-analysis-camera/execution/lac/final-installed.result.json",
+            "scope": "Exact installed code and cold read; final hover correction GUI additionally in 13-spectra/records/linked-hover-fix."
+          }
+        ]
+      }
+    },
+    {
+      "id": "linked-analysis-irc",
+      "title": "IRC 曲线拖动与源步联动",
+      "query_keywords": [
+        "linked",
+        "irc",
+        "path",
+        "曲线"
+      ],
+      "gui_validation": {
+        "status": "Passed",
+        "date": "2026-11-07",
+        "method": "Agent Computer Use with real local HTTP MCP preparation and read-only assertions",
+        "blender": "5.1.1",
+        "locale": "zh_HANS",
+        "visible_entry": "N 侧栏 → 联动分析 → IRC → 打开联动分析",
+        "validated_scope": "53步路径点击26、拖动53、回27；能量和Mayer分轴，原切步入口同步，编辑器切换清理浮层。",
+        "source_commit": "87dbf96",
+        "candidate_sha256": "6cdbaed5a4e63ab43a239a97baf808f22639c1ca87f9490ecbff5b5c61b56cce",
+        "candidate_binding": "Main GUI recordings precede only the hover-clear change. Current installed candidate source is e262949; final IR/Raman switch was replayed on it. Per-event provenance and reuse limits remain in the linked tutorial production records.",
+        "reports": [
+          {
+            "path": "validation/agent/acceptance/linked-analysis-camera.md",
+            "status": "Passed"
+          }
+        ]
+      },
+      "implementation_fingerprints": {
+        "qcblender/linked_analysis.py": "55a5036c7b9f8132cdf340070312ffeb4844fe552c30a61dd1929ee8098013f4",
+        "qcblender/blender/analysis_overlay.py": "9e6398af422e521a5a2d3ffdefb57a40ea192da6c33635be78cf8c2f419cf2ed",
+        "qcblender/blender/linked_selection.py": "d33746bc73bc69923dec29d195cec836b770af56c2ac613c39cd5913c5e8d22d",
+        "qcblender/blender/irc.py": "40bf96bc1ca3b77ab9d660206532109ae892528bf41598c79d10a2258afc2a76"
+      },
+      "fingerprint_review": "Fingerprints locate the current implementation; inspect transitive helpers, Dataset identity, display settings and per-case provenance before reusing results.",
+      "reuse": {
+        "preferred_order": [
+          "MCP",
+          "CLI",
+          "Computer Use"
+        ],
+        "requires_current_result_assertions": true,
+        "coverage": "Use current registered controls or native tests/blender_linked_analysis.py, tests/blender_camera_layout.py and tests/blender_irc_media.py as applicable; changed visible input/layout requires GUI.",
+        "batch_replays": [
+          {
+            "date": "2026-11-07",
+            "source_commit": "e2629497d1ebe8712a4a725b56c66159aabfa3a6",
+            "candidate_sha256": "281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6",
+            "report": "validation/agent/reports/2026-11-07/linked-analysis-camera/execution/lac/final-installed.result.json",
+            "scope": "Exact installed code and cold read; final hover correction GUI additionally in 13-spectra/records/linked-hover-fix."
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-camera-layout",
+      "title": "按渲染相机排版与恢复",
+      "query_keywords": [
+        "camera",
+        "render",
+        "layout",
+        "排版",
+        "相机"
+      ],
+      "gui_validation": {
+        "status": "Passed",
+        "date": "2026-11-07",
+        "method": "Agent Computer Use with real local HTTP MCP preparation and read-only assertions",
+        "blender": "5.1.1",
+        "locale": "zh_HANS",
+        "visible_entry": "渲染属性 → QC 出图 → 按渲染相机排版",
+        "validated_scope": "当前/完整振动/源路径范围输入、应用和恢复、撤销重做；三画幅、图例像素尺寸与六类实际场景适配器由原生渲染复核。",
+        "source_commit": "87dbf96",
+        "candidate_sha256": "6cdbaed5a4e63ab43a239a97baf808f22639c1ca87f9490ecbff5b5c61b56cce",
+        "candidate_binding": "Main GUI recordings precede only the hover-clear change. Current installed candidate source is e262949; final IR/Raman switch was replayed on it. Per-event provenance and reuse limits remain in the linked tutorial production records.",
+        "reports": [
+          {
+            "path": "validation/agent/acceptance/linked-analysis-camera.md",
+            "status": "Passed"
+          }
+        ]
+      },
+      "implementation_fingerprints": {
+        "qcblender/camera_layout.py": "72b2a028928d0cb84ff4db97286223732f5ea7c218f25d1a2e019bcd4597eef9",
+        "qcblender/blender/camera_layout.py": "81414f893a209a82581cbe453f867f57b13f5e8894415ece28f49af6a6b58561",
+        "qcblender/blender/camera.py": "6f10221fab64fe34af57989be9acc11c1bd2786243480678143a005ee86eb09c",
+        "qcblender/blender/output_ui.py": "2268ceaa1e1fbffef09876fbd3233983b352ddcabab326f6eac9ca03d675b4df",
+        "qcblender/blender/annotations.py": "23b37b194cf902e320512f3bc786c8dd861c8b31fd8f8776b0bcf6dd7a06f9af"
+      },
+      "fingerprint_review": "Fingerprints locate the current implementation; inspect transitive helpers, Dataset identity, display settings and per-case provenance before reusing results.",
+      "reuse": {
+        "preferred_order": [
+          "MCP",
+          "CLI",
+          "Computer Use"
+        ],
+        "requires_current_result_assertions": true,
+        "coverage": "Use current registered controls or native tests/blender_linked_analysis.py, tests/blender_camera_layout.py and tests/blender_irc_media.py as applicable; changed visible input/layout requires GUI.",
+        "batch_replays": [
+          {
+            "date": "2026-11-07",
+            "source_commit": "e2629497d1ebe8712a4a725b56c66159aabfa3a6",
+            "candidate_sha256": "281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6",
+            "report": "validation/agent/reports/2026-11-07/linked-analysis-camera/execution/lac/final-installed.result.json",
+            "scope": "Exact installed code and cold read; final hover correction GUI additionally in 13-spectra/records/linked-hover-fix."
+          }
+        ]
+      }
+    },
+    {
+      "id": "irc-media-export",
+      "title": "IRC 离散源步 PNG/MP4 输出",
+      "query_keywords": [
+        "irc",
+        "media",
+        "png",
+        "mp4",
+        "export",
+        "导出"
+      ],
+      "gui_validation": {
+        "status": "Passed",
+        "date": "2026-11-07",
+        "method": "Agent Computer Use with real local HTTP MCP preparation and read-only assertions",
+        "blender": "5.1.1",
+        "locale": "zh_HANS",
+        "visible_entry": "渲染属性 → 图像、振动与 IRC 输出 → 导出三维图、振动或 IRC",
+        "validated_scope": "真实第26–28步，1920x1080、24fps、hold4，3PNG/12视频帧；独立场景输出后源步仍27，取消/失败恢复原生回归Passed。",
+        "source_commit": "87dbf96",
+        "candidate_sha256": "6cdbaed5a4e63ab43a239a97baf808f22639c1ca87f9490ecbff5b5c61b56cce",
+        "candidate_binding": "Main GUI recordings precede only the hover-clear change. Current installed candidate source is e262949; final IR/Raman switch was replayed on it. Per-event provenance and reuse limits remain in the linked tutorial production records.",
+        "reports": [
+          {
+            "path": "validation/agent/acceptance/linked-analysis-camera.md",
+            "status": "Passed"
+          }
+        ]
+      },
+      "implementation_fingerprints": {
+        "qcblender/blender/irc_media.py": "a1cd8e0afb7784c3f2e5fc978b8a415e02e7bc0a3ea11457629341cb6633e1e4",
+        "qcblender/blender/display_scene.py": "3da839ad075ec1da58e70a57bf0beee2b973af41b6eefdf6d864cab80da62bf4",
+        "qcblender/blender/media_export.py": "e50439c8a4b9249e2c885d834a47bfdae3603c42b5616dc934c1b0e0f90ebe1e",
+        "qcblender/blender/camera_layout.py": "81414f893a209a82581cbe453f867f57b13f5e8894415ece28f49af6a6b58561"
+      },
+      "fingerprint_review": "Fingerprints locate the current implementation; inspect transitive helpers, Dataset identity, display settings and per-case provenance before reusing results.",
+      "reuse": {
+        "preferred_order": [
+          "MCP",
+          "CLI",
+          "Computer Use"
+        ],
+        "requires_current_result_assertions": true,
+        "coverage": "Use current registered controls or native tests/blender_linked_analysis.py, tests/blender_camera_layout.py and tests/blender_irc_media.py as applicable; changed visible input/layout requires GUI.",
+        "batch_replays": [
+          {
+            "date": "2026-11-07",
+            "source_commit": "e2629497d1ebe8712a4a725b56c66159aabfa3a6",
+            "candidate_sha256": "281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6",
+            "report": "validation/agent/reports/2026-11-07/linked-analysis-camera/execution/lac/final-installed.result.json",
+            "scope": "Exact installed code and cold read; final hover correction GUI additionally in 13-spectra/records/linked-hover-fix."
+          }
+        ]
+      }
     }
   ]
 }

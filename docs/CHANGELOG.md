@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-11-07：完成 IR/Raman、原子属性及 IRC 的源记录双向联动、可折叠视口分析图、保持方向的相机排版，以及离散 IRC PNG/MP4 输出。47 项定向测试、原生案例、真实 GUI、代表性渲染、完整候选隔离安装与冷读 Passed；修复实际发现的图例取景和旧悬浮值问题。更新 SOP 与五个专题，并替换六部本地教程的固定 MP4/SRT，检查 120 个新增编码画面状态及音轨位置。连续观看、实际试听、物理 Shift+点击和独立科研验收 Not Run；未合入 main、更新日常安装或发布。产品源码 `e262949`，详情见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。
+
 - 2026-11-06：经用户授权恢复遗留审阅工作树 12 个目录的权限继承，未更改所有者；按确认清单将全量归档从 908.2 MB 精简为 62.4 MB，保留 1,043 项并逐成员校验。标准 Git 移除失败后的残留经逐文件身份复核，以普通 PowerShell 删除收尾，随后正常删除已合并分支，现仅余 main；阶段 04 改为 resolved。原失败保留，独立人工验收状态不变。证据见本机 `validation/agent/reports/2026-11-06/format-support/branch-archive/completion.json`。
 
 - 2026-11-06：推送本地 main，Pages `42161596899` 构建／部署成功，线上中英文格式页面、导航和双向语言切换 Passed。遗留审阅分支技术任务已完成，但归档计划仍因 12 个数据目录权限拒绝受阻；分支、工作树和原始数据保留，未修改 ACL 或所有权。证据见本机 `validation/agent/reports/2026-11-06/format-support/online-verification.json` 及 `branch-archive/blocker.json`。

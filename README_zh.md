@@ -44,11 +44,12 @@ QCBlender/
 | ALIE 与 RDG/NCI | 外部计算的成对场 | 显式物理量角色、单位、密度有效域掩码与定量表面记录；不提供内置 ALIE/RDG 求解器 |
 | 冻结前线轨道反应性（FMO） | 同源闭壳层 canonical FCHK、SCF 日志及身份记录 | 全局指标及可选 Hirshfeld 前线组成；属于冻结轨道近似，不等同 ΔSCF，见 [FMO 专题](validation/human/topics/15-fmo-reactivity.md) |
 | 光谱与静态科学图 | 已有模式、结果表、路径能量或剖面 | IR/非共振 Raman 展宽、轨道能级、IRC/Mayer/剖面曲线，导出 CSV、metadata 与 SVG，见[光谱专题](validation/human/topics/13-spectra.md) |
+| 二维与三维联动分析 | 有源身份的模式、原子结果或 IRC 步 | 可折叠视口图将峰、原子和路径选择关联到结果表与三维视图；图表及瞬时选择高亮不进入渲染 |
 | 文献核对单 | 实际解析与求值的来源证据 | JSON/文字清单区分 verified/candidate/unmapped；BibTeX/RIS 仅输出已核对条目 |
 | 外观与零点锚定配色 | 具有受支持材质的 QC 视图 | 外观预设、自由或零点锚定色域及旧映射升级；不改科学数组 |
 | vdW 外壳与标签 | 原子视图及标注 | 独立半透明 vdW 外壳、结果驱动原子着色、定位/固定及按视角整理标签一次 |
 | 显示叠合与关键帧副本 | 明确原子对应或优化/IRC/XYZ 原始帧 | 刚体显示叠合与 RMSD、仅含几何的副本；均不建立科学来源关联 |
-| 图像与振动媒体 | 现有相机、灯光及选定模式 | 三维 PNG、单周期振动 PNG 序列或 MP4；导出后恢复输出设置 |
+| 相机排版与媒体 | QC 视图、相机和灯光；动画另需模式或 IRC 范围 | 独立 QC 相机纳入主体、标注与物理图例；导出 PNG、振动或 IRC PNG 序列及 MP4，结束后恢复源场景，见[相机排版](validation/human/SOP.md#camera-layout) |
 | 工程来源恢复 | 自包含 `.blend` 与 `.qcdata/` | 按来源分组诊断证据及缓存、重新定位数据、重建显示缓存 |
 
 > [!NOTE]
@@ -133,7 +134,7 @@ P1/P2/P3 是本次调研的建议优先级，不是已接受的里程碑或发�
 <details>
 <summary>导出计算数据与参数摘要</summary>
 
-选中包含目标记录的 QC 对象，点击 **N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要**。可选数据类型随对象已有记录变化：原始 IR、优化能量与收敛记录、IRC、Mayer 键级、采样线剖面、成对场体素及 ESP 面积均可导出为 UTF-8 CSV 和 `metadata.json`；**当前视图参数摘要**则生成 `view-summary.md` 与 `metadata.json`。筛选表格、光谱、静态 SVG 和文献清单使用 **科学结果 → 导出科学 CSV / SVG**；图像与振动媒体使用 **渲染属性 → 图像与振动输出**。见[导入导出分流](docs/USER_GUIDE.md#import-export-routing)及[共同导出步骤](validation/human/SOP.md#export)。
+选中包含目标记录的 QC 对象，点击 **N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要**。可选数据类型随对象已有记录变化：原始 IR、优化能量与收敛记录、IRC、Mayer 键级、采样线剖面、成对场体素及 ESP 面积均可导出为 UTF-8 CSV 和 `metadata.json`；**当前视图参数摘要**则生成 `view-summary.md` 与 `metadata.json`。筛选表格、光谱、静态 SVG 和文献清单使用 **科学结果 → 导出科学 CSV / SVG**；图像、振动与 IRC 媒体使用 **渲染属性 → 图像、振动与 IRC 输出**。见[导入导出分流](docs/USER_GUIDE.md#import-export-routing)及[共同导出步骤](validation/human/SOP.md#export)。
 
 每次导出会自动在工程所在目录（未保存时为用户文档目录）生成独立文件夹，亦可在插件偏好设置中指定全局默认导出路径。
 

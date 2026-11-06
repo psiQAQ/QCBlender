@@ -44,11 +44,12 @@ Local checkouts may also contain ignored research, historical records, and inter
 | ALIE & RDG/NCI | Externally generated field pairs | Explicit quantity roles, units, density-domain masks, and quantitative surface records; no built-in ALIE/RDG solver |
 | Frozen-frontier reactivity (FMO) | Same-source closed-shell canonical FCHK, SCF log, and provenance receipt | Global indices and optional Hirshfeld frontier contributions; a frozen-orbital approximation, distinct from ΔSCF ([FMO guide](validation/human/topics/15-fmo-reactivity.md)) |
 | Spectra & static scientific plots | Existing modes, tables, path energies, or profiles | IR/non-resonant Raman broadening, orbital energy levels, IRC/Mayer/profile plots, CSV/metadata and SVG ([spectra guide](validation/human/topics/13-spectra.md)) |
+| Linked 2D and 3D analysis | Source-identified modes, atomic results, or IRC steps | Collapsible viewport charts link peak, atom and path selection to the result table and 3D view; charts and selection highlights stay out of renders |
 | Citation checklist | Evidence of actual source parsing/evaluation | JSON/text checklist with verified/candidate/unmapped entries; verified references in BibTeX/RIS |
 | Appearance & zero-anchored colors | QC views with supported materials | Appearance presets, free or zero-anchored ranges, and upgrades for older color mappings; scientific arrays remain unchanged |
 | vdW shell & labels | Atom views and annotations | Independent translucent vdW shells, result-driven atom colors, locate/pin, and one-time label layout |
 | Display comparison & keyframe copies | Explicit atom pairs or original optimization/IRC/XYZ frames | Rigid display alignment with RMSD and geometry-only copies; neither establishes scientific source association |
-| Images & vibration media | Existing camera, lights, and a selected mode | 3D PNG, one-cycle vibration PNG sequence or MP4; output settings restored after export |
+| Camera layout and media | QC views, camera and lighting; a selected mode or IRC range for animation | Frame geometry, labels and physical legends with a separate QC camera; export PNG or vibration/IRC PNG sequences and MP4, restoring the source scene afterwards ([camera layout](validation/human/SOP.md#camera-layout)) |
 | Project source recovery | Self-contained `.blend` + `.qcdata/` | Grouped source/evidence/cache diagnostics, data relocation, and display-cache rebuilding |
 
 > [!NOTE]
@@ -133,7 +134,7 @@ Try the [P01 oxygen molecule example](validation/shared/data/public/gaussian-v2/
 <details>
 <summary>Exporting Data & Parameter Summaries</summary>
 
-Select the QC object containing the target records and navigate to **N sidebar → Import and Export → Export → Export Data and Parameter Summary**. The available data types depend on that object. Export original IR frequencies, optimization energy/convergence records, IRC records, Mayer bond orders, line-profile samples, paired-field voxels, or ESP area records as UTF-8 CSV files with `metadata.json`. **Current View Parameter Summary** instead exports `view-summary.md` and `metadata.json`. For filtered tables, spectra, static SVG, and citations use **Scientific Results → Export Scientific CSV / SVG**. For rendered images or vibration media use **Render Properties → Image and Vibration Output**. See the [import/export routing guide](docs/USER_GUIDE.md#import-export-routing) and [shared export steps](validation/human/SOP.md#export).
+Select the QC object containing the target records and navigate to **N sidebar → Import and Export → Export → Export Data and Parameter Summary**. The available data types depend on that object. Export original IR frequencies, optimization energy/convergence records, IRC records, Mayer bond orders, line-profile samples, paired-field voxels, or ESP area records as UTF-8 CSV files with `metadata.json`. **Current View Parameter Summary** instead exports `view-summary.md` and `metadata.json`. For filtered tables, spectra, static SVG, and citations use **Scientific Results → Export Scientific CSV / SVG**. For rendered images, vibration or IRC media use **Render Properties → Image, Vibration and IRC Output**. See the [import/export routing guide](docs/USER_GUIDE.md#import-export-routing) and [shared export steps](validation/human/SOP.md#export).
 
 Export files are saved to a dedicated subfolder within your project directory (or the system Documents folder if unsaved). You can set a global default path in add-on preferences.
 

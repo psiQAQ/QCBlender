@@ -1,10 +1,14 @@
 # 支持范围与验证入口
 
-更新：2026-11-01。本页描述当前仓库支持范围，并分别保留各候选的实际验证身份。公开 **0.1.0 Alpha Preview** 包与后续本地候选不能仅凭相同版本号视为相同产物；公开下载入口不变，见 [README](../README_zh.md)。教程材料从 [validation](../validation/README.md) 进入，安装记录由 [current-install.json](../validation/agent/current-install.json) 定位；保留候选及工程以 [ARTIFACTS](ARTIFACTS.md) 为准。
+更新：2026-11-07。本页描述当前仓库支持范围，并分别保留各候选的实际验证身份。公开 **0.1.0 Alpha Preview** 包与后续本地候选不能仅凭相同版本号视为相同产物；公开下载入口不变，见 [README](../README_zh.md)。教程材料从 [validation](../validation/README.md) 进入，安装记录由 [current-install.json](../validation/agent/current-install.json) 定位；保留候选及工程以 [ARTIFACTS](ARTIFACTS.md) 为准。
 
 技术环境为 Windows x64、Blender 5.1.1、CPython 3.13.9、NumPy 2.3.4、OpenVDB 13。其他版本和平台没有由本页取得验证资格。技术流程见 [Agent 校验](../validation/agent/README.md)，独立使用者与科研接受另行记录。
 
 ## 本轮候选与已知限制
+
+2026-11-07 的本地候选来自 `e262949`，加入振动/原子/IRC 双向联动、保持方向的相机排版及离散源步媒体导出。完整包、隔离安装、真实 GUI、定向测试、代表性渲染和新进程冷读 **Passed**；六部相关教程已更新。身份及检查范围见[数据联动与相机验收](../validation/agent/acceptance/linked-analysis-camera.md)，候选与材料位置见 [ARTIFACTS](ARTIFACTS.md)。物理 Shift+点击、视频连续观看/实际试听及独立科研验收仍 **Not Run**，原因见验收记录；未合入 main、替换日常安装或发布。
+
+### 2026-11-01 审阅改进候选（历史）
 
 2026-11-01 的本地候选 **5**：`outputs/candidates/review-improvements-20261101/5/qcblender-0.1.0.zip`，构建源码 `76e244d1f9df16a34c31fbd60f20b7dd8f39007e`，SHA-256 `4d5a1b407e56111153ccf472ed99445d64e7180a09e377e26c05132e4b2f1c15`。完整构建、隔离安装、实际 GUI 和自包含媒体工程冷读 Passed；科学数组、着色/恢复、标签回滚与相机隔离回归复用对应候选的有效记录。后续两次修正只涉及对话框宽度和面板即时重绘，未把旧科学检查改写为新包重跑。详细范围和原始证据见[本轮验收](../validation/agent/acceptance/review-improvements.md)。
 
@@ -30,8 +34,9 @@ Blender 保存重开仍有 `VFont → Node` 警告（**Failed／上游限制**�
 | 外部 ALIE / RDG | 完整成对 Cube、使用者声明及有效域掩码；ALIE 默认 ρ≥1e-8 electron/bohr³，RDG 默认 \|sign(λ₂)ρ\|<0.05 electron/bohr³ 并排除原生哨兵 100。不内置求解，不把完整顶点直方图冒充面积分布 |
 | 冻结前线轨道反应性 | 有同源 FCHK、SCF 日志及身份凭据的闭壳层 canonical 模型；I≈−εH、A≈−εL、η=I−A、S=1/η。可用同源 Hirshfeld 组成构造局部指标；开壳层、分数占据、前线简并不任取单轨道。不是 ΔSCF；缺同方法参考不提供 NNu |
 | IR / Raman 与静态 SVG | 原始峰、展宽曲线、轨道能级、IRC/Mayer 和剖面保留 CSV/metadata，静态 SVG 采用同一快照。Raman 活性与非共振 Stokes 相对强度分开；换算用未缩放频率，排除非正频率和不低于激光波数的模式，静态响应依据未知时不假定可换算 |
+| 二维与三维联动 | 按 Dataset、计算段和源编号关联模式、原子及 IRC 步；重叠峰列出候选，原子多记录保留明细，不以排序后的行号或空间邻近猜测来源。浮层和瞬时高亮不进入渲染 |
 | 文献核对单 | 依据实际解析/求值证据区分 verified、candidate、unmapped；BibTeX/RIS 仅含已核对条目，不由库已安装推断使用，也不证明文献完整性 |
-| 显示与媒体 | 零点锚定或自由中心配色、外观预设、独立 vdW 壳、定位/固定和标签整理；刚体叠合只改显示，关键帧副本只含几何，不建立静态科学关联。图像与振动媒体使用现有相机/灯光，结束后恢复设置 |
+| 显示与媒体 | 零点锚定或自由中心配色、外观预设、独立 vdW 壳、定位/固定和标签整理；刚体叠合只改显示，关键帧副本只含几何，不建立静态科学关联。相机排版纳入完整运动与可渲染辅助对象；振动和 IRC 媒体保留源场景，IRC 只输出连续真实源步，不插值、不赋予物理时间 |
 | 未支持及受限范围 | B2PLYP 目标规则仍为候选；CASSCF、复合方法等不宣称完整解析。相关方法密度实时求值、WFN/WFX、ORCA 二进制波函数 `.gbw`、ORCA NEB/Molden 轨道求值、`.mwfn` 及周期体系不属于当前支持范围；外部 IRC FCHK 路径已通过 C10 真实结果技术验收 |
 
 GBasis 来源固定在 `science-sources.lock.json`，当前 wheel 为 `0.1.0+qcblender.071969c.pure1`，只打包 Python 数值路径。SciPy 等随包 wheels 固定 SHA-256，NumPy/OpenVDB 使用 Blender 自带版本；运行时不调用外部 Python/pip。

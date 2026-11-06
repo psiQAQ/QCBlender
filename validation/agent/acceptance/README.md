@@ -2,7 +2,7 @@
 
 当前安装候选由 [current-install.json](../current-install.json) 定位，执行步骤见 [Agent 校验](../README.md)，支持范围见 [VALIDATION](../../../docs/VALIDATION.md)。本目录记录具名候选的结果；各报告的 Passed / Failed / Not Run 只属于其源码、安装包和输入。
 
-最新本地候选见 [ORCA 6.1.0 HESS 配对验收](orca-modern-hess.md)；此前功能增强、真实分析、图文与归档状态由 [Ester 参考功能验收](ester-adoption.md)定位。公开旧安装入口不随本地候选变化。
+最新本地候选见[数据联动、相机排版与 IRC 媒体验收](linked-analysis-camera.md)；此前记录见[审阅改进](review-improvements.md)、[ORCA 6.1.0 HESS 配对](orca-modern-hess.md)和 [Ester 参考功能](ester-adoption.md)。公开旧安装入口不随本地候选变化。
 
 ## 持续使用的方法与登记
 

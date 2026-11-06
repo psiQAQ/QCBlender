@@ -162,9 +162,9 @@
 
 详细说明见[附录 A8：显示周期、取景与媒体恢复](#appendix-step-09)。
 
-1. 保持本页 **P02-frequency** 活动并选中源模式 3，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光。
-2. 进入 **渲染属性 → 图像与振动输出（Image and Vibration Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
-3. 点击 **导出三维图像或振动（Export 3D Image or Vibration）**，将 **输出（Output）** 设为 **振动 PNG 序列（Vibration PNG sequence）**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要设置 **透明背景（PNG）（Transparent background (PNG)）**、**包含可见 QC 标注（Include visible QC annotations）** 和 **图注（可选）（Caption (optional)）**。核对振动极值处的相机越框预检；**按振动包络调整临时相机（Fit temporary camera to vibration bounds）** 默认关闭，只有需要时才开启，导出使用相机副本并在结束后恢复原相机。在 **新建输出文件夹（New output folder）** 选择尚不存在的目录，如 `work/human/ester-adoption/P02/vibration-png/`。截图保存至 `human/screenshots/P02-vibration-export.png`。
+1. 保持本页 **P02-frequency** 活动并选中源模式 3，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光，再按[相机排版](../SOP.md#camera-layout)选择完整振动周期，纳入可见位移箭头和标注。
+2. 进入 **渲染属性 → 图像、振动与 IRC 输出（Image, Vibration and IRC Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
+3. 点击 **导出三维图、振动或 IRC（Export 3D Image, Vibration or IRC）**，将 **输出（Output）** 设为 **振动 PNG 序列（Vibration PNG sequence）**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要设置 **透明背景（PNG）（Transparent background (PNG)）**、**包含可见 QC 标注（Include visible QC annotations）** 和 **图注（可选）（Caption (optional)）**。核对振动极值处的相机越框预检；**按完整运动范围和标注调整临时相机（Fit temporary camera to full motion and labels）** 默认关闭，只有需要时才开启，导出使用相机副本并在结束后恢复原相机。在 **新建输出文件夹（New output folder）** 选择尚不存在的目录，如 `work/human/ester-adoption/P02/vibration-png/`。截图保存至 `human/screenshots/P02-vibration-export.png`。
 
 ![P02 源模式 3 的单周期范围、PNG 序列与统一输出配置](../screenshots/P02-vibration-export.png)
 
@@ -173,7 +173,7 @@
 
 > 周期帧数、显示帧率和显示振幅只控制画面，不把厘米倒数的科学频率换算成真实时间轴。虚频若用于往复位移演示，也不能因此当作稳定的物理振动。
 
-导出不覆盖旧输出目录；失败后保留错误记录与已有部分文件，先按错误修正，再选择新的目录。对象已有动画或驱动器时，使用独立视图准备振动，避免覆盖现有动画控制。IR/Raman 原始峰、展宽与静态 SVG 见[专题 13](13-spectra.md)。
+导出不覆盖旧输出目录；失败后保留错误记录与已有部分文件，先按错误修正，再选择新的目录。对象已有动画或驱动器时，使用独立视图准备振动，避免覆盖现有动画控制。IR/Raman 原始峰、展宽与静态 SVG 见[专题 13](13-spectra.md)；[点击峰棒联动模式](13-spectra.md#step-04)使用同一源模式身份，浮层不进入三维成品。
 
 ---
 
