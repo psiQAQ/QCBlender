@@ -1,6 +1,7 @@
 """Linked selection assertions in an owned Blender session, using real inputs."""
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import bpy
 import numpy as np
@@ -10,7 +11,7 @@ def check_linked_analysis(context, input_root, output):
     from qcblender.data import save_dataset, load_dataset
     from qcblender.readers import read_source
     from qcblender.blender import scientific_results as results
-    from qcblender.blender.analysis_overlay import prepare_model, display_atoms
+    from qcblender.blender.analysis_overlay import prepare_model, display_atoms, QCBLENDER_OT_analysis_overlay
     from qcblender.blender.linked_selection import choose, selected_atoms
     from qcblender.blender.views import atom_view
     from qcblender.blender.irc import cache_step
@@ -33,6 +34,11 @@ def check_linked_analysis(context, input_root, output):
     atom.qc_settings.active_mode = 0
     assert atom.qc_results.selected == model['records'][0]['row']
     context.scene.qc_analysis.kind = 'RAMAN'
+    probe = SimpleNamespace(_closed=False, _signature=None, _hover='old IR intensity', _picking=False,
+        _scene=context.scene, _viewport=SimpleNamespace(validate=lambda: None,
+        window=SimpleNamespace(scene=context.scene), area=SimpleNamespace(tag_redraw=lambda: None)))
+    assert QCBLENDER_OT_analysis_overlay.modal(probe, context, SimpleNamespace(type='TIMER')) == {'PASS_THROUGH'}
+    assert probe._hover == '' and probe._error == '', 'Changing plots retained stale source readout'
     raman = prepare_model(context.scene)
     assert len(raman['records']) == len(model['records'])
     before = {key: value.copy() for key, value in data.arrays.items()}
@@ -83,6 +89,7 @@ def check_linked_analysis(context, input_root, output):
     assert model['plots'][0]['ranges'] == prepare_model(context.scene)['plots'][0]['ranges']
     report = dict(status='Passed', gaussian_modes=len(raman['records']), atom_selection='Passed',
         source_mismatch='Passed', irc_previous_and_goto='Passed', source_arrays_unchanged=True,
+        changed_plot_clears_hover='Passed',
         atom_object=atom.name, irc_object=root.name)
     (output / 'selection.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     return report

@@ -442,6 +442,7 @@ class QCBLENDER_OT_analysis_overlay(bpy.types.Operator):
                 signature = _signature(self._scene)
                 if signature != self._signature:
                     self._signature = signature
+                    self._hover = ''
                     if self._scene.qc_analysis.kind != 'ATOMS' and self._picking:
                         self._picking = False
                         self._viewport.window.cursor_modal_restore()
