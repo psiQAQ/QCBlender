@@ -10,6 +10,8 @@
 
 主仓库 `.local/tutorial-video/` 中的 **00-SOP、07-irc-mayer、12-gaussian-log、13-spectra、14-atomic-results、16-orca-results** 已更新固定 MP4/SRT。统一入口仍为 `delivery.json`，本次实际检查及替换收据为 `_shared/records/linked-update.json`；120 个新增编码画面状态、完整解码、字幕绑定和音轨位置检查 Passed。连续观看、实际试听、物理 Shift+点击及独立科研验收 Not Run，原因和影响见本批验收。其他专题沿用既有成片；没有推广 SOP 的字幕试改。
 
+同日按用户要求，以 ASR 与字幕核对替代这六部的人工试听门禁。全片一次识别及差异复核 Passed；专题 13、14 的两句旁白已修正并重新编码、替换，当前视频身份及两段定向 ASR 结果从 `_shared/records/linked-asr-summary.json` 的 `final_delivery` 查找，说明见 `linked-asr-review.md`。旧识别、未修改句子的身份和四处识别歧义保留，未宣称实际试听或逐词时间戳对齐。133 个派生音频切片的清理及两处原冲突音频保留见 `asr-temp-cleanup.json`。
+
 教程源文档和制作工具目前通过 `_shared/config.json` 绑定本任务工作树。合并及移除工作树前须切回主仓库入口并验证引用；当前工作树、完整工程与必要素材继续保留。缓存范围、占用和处理建议见本批 `storage.json`，不据目录名称自动清理历史材料。
 
 ### 双语格式能力表与网站（2026-11-06）
