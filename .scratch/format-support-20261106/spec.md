@@ -31,3 +31,7 @@ Status: resolved
 - 修复验收发现的实际旧文案：首页仍笼统排除 ORCA 原生格式，现明确 OUT/HESS 与 GBW/JSON 的区别；重新构建及静态校验通过，浏览器核对最终文案。
 - Not Run：独立 JSON Schema 验证（现有解释器缺少 jsonschema，未安装）；Blender GUI、科学重验、独立人工科研验收、远端 CI 与线上部署（均不在本次范围）。标准库语义校验已执行，不能冒充 JSON Schema 验证。
 - 原 ZIP、研究报告和原包验证文件原位保留。既有 `review/improvements-20261101` 分支／工作树不在本次清理范围，仍保留；没有新增工作树。
+
+## Comments
+
+2026-11-06 后续授权：正常推送本地提交并等待 Pages，验证线上双语格式页、导航和语言切换，同时检查遗留分支。部署提交 `e1c721a` 的 Pages build/deploy、五页 HTTP 核验和双语实际浏览器导航 Passed；证据见本批报告 `online-verification.json`。遗留分支归档结果仍由其阶段 04 和 `branch-archive/blocker.json` 维护。

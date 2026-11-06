@@ -8,7 +8,7 @@
 
 当前格式数据与维护入口见[格式数据说明](formats/README.md)，实施与验证摘要见[集成任务](../.scratch/format-support-20261106/spec.md)。README 为六种通用输入的精炼矩阵与候选摘要；网站详细页保留 33 个格式／协议、88 项能力。产品代码基线为 `658b686`，本次未改科学实现。
 
-本机当前构建在 `website/dist/`；命令、实际浏览器截图与最终身份清单在 `validation/agent/reports/2026-11-06/format-support/`。该构建包含中英文格式页面，文档与网站测试、实际构建、样本摘要及响应式浏览器检查 Passed；线上部署、Blender 与科学重验 Not Run。此前 `outputs/website/review-improvements/` 仍是其原批次离线网站，不是本次格式集成的验证对象。重建遵循[网站说明](../website/README.md)，原始交付 ZIP 保留在 `.local/`。
+本机当前构建在 `website/dist/`；命令、实际浏览器截图与最终身份清单在 `validation/agent/reports/2026-11-06/format-support/`。该构建包含中英文格式页面，文档与网站测试、实际构建、样本摘要及响应式浏览器检查 Passed；后续授权推送后，Pages 部署及线上双语页面／导航验收 Passed，证据为同目录 `online-verification.json`；Blender 与科学重验 Not Run。此前 `outputs/website/review-improvements/` 仍是其原批次离线网站，不是本次格式集成的验证对象。重建遵循[网站说明](../website/README.md)，原始交付 ZIP 保留在 `.local/`。
 
 ### 审阅改进候选与教程材料（2026-11-01）
 

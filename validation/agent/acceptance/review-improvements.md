@@ -36,6 +36,4 @@
 
 交付记录已提交并快进合入 main；三个子任务已按流程归档。集成任务工作树 `.worktrees/review-improvements-20261101` 的归档为 **Failed／权限阻塞**：`finish --apply` 枚举 `candidate/smoke`、`candidate3/smoke`、`legacy` 和 `render-colors` 中部分 `.qcdata/datasets/` 时返回 `Permission denied`，未完成全量保全。工作树和 `review/improvements-20261101` 分支原位保留，未更改 ACL、取得所有权或强制删除；当前可用交付物与 main 不受影响。具体入口见报告根目录 `archive/integration-blocker.json`。本轮 Blender 和临时 TTS 实例已退出。
 
-## 本地收尾
-
-交付记录已提交并快进合入 main；三个子任务已按流程归档。集成任务工作树 `.worktrees/review-improvements-20261101` 的归档为 **Failed／权限阻塞**：`finish --apply` 枚举 `candidate/smoke`、`candidate3/smoke`、`legacy` 和 `render-colors` 中部分 `.qcdata/datasets/` 时返回 `Permission denied`，未完成全量保全。工作树和 `review/improvements-20261101` 分支原位保留，未更改 ACL、取得所有权或强制删除；当前可用交付物与 main 不受影响。具体入口见报告根目录 `archive/integration-blocker.json`。本轮 Blender 和临时 TTS 实例已退出。
+2026-11-06 复核：技术任务已交付；当前源码已推送，格式网站已完成线上验收。集成工作树归档仍因 12 个数据目录权限拒绝而失败，继续原位保留。最新证据为 `validation/agent/reports/2026-11-06/format-support/branch-archive/blocker.json`，不覆盖上述历史失败记录或独立人工验收状态。
