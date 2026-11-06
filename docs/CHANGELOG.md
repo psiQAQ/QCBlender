@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-11-06：经用户授权恢复遗留审阅工作树 12 个目录的权限继承，未更改所有者；按确认清单将全量归档从 908.2 MB 精简为 62.4 MB，保留 1,043 项并逐成员校验。标准 Git 移除失败后的残留经逐文件身份复核，以普通 PowerShell 删除收尾，随后正常删除已合并分支，现仅余 main；阶段 04 改为 resolved。原失败保留，独立人工验收状态不变。证据见本机 `validation/agent/reports/2026-11-06/format-support/branch-archive/completion.json`。
+
 - 2026-11-06：推送本地 main，Pages `42161596899` 构建／部署成功，线上中英文格式页面、导航和双向语言切换 Passed。遗留审阅分支技术任务已完成，但归档计划仍因 12 个数据目录权限拒绝受阻；分支、工作树和原始数据保留，未修改 ACL 或所有权。证据见本机 `validation/agent/reports/2026-11-06/format-support/online-verification.json` 及 `branch-archive/blocker.json`。
 
 - 2026-11-06：完成单一 JSON 驱动的双语格式能力表，校正 ORCA OUT/HESS、Gaussian Raman 及已有结果导出边界；README 使用六种主输入精炼矩阵与候选摘要，网站保留 33 个格式／协议和 88 项能力。接入导航、主题选择及 Pages 一致性检查，并修正首页笼统排除 ORCA 的旧文案。42 项文档测试、23 项站点测试、Astro 检查、26 页构建／静态校验及桌面／手机双语深浅主题验收 Passed；独立 JSON Schema 验证因未安装 jsonschema 为 Not Run，未新增依赖、推送或部署。详情见[集成任务](../.scratch/format-support-20261106/spec.md)。

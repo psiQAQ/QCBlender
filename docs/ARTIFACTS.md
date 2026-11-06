@@ -18,6 +18,8 @@
 
 17 部视频已完成本轮技术修订和固定路径替换，当前入口与未完成人工验收见下一节。浏览器交互、实际在线附件核验、发布和独立人工/科研验收尚未完成；五类 P2 新科学能力仅登记，不属于已实现能力。
 
+集成任务于 2026-11-06 完成归档，工作树残留及分支已删除，原注释归档标签 `archive/2026-11-01/review/improvements-20261101` 保留。经用户确认，908,246,034 bytes 全量 ZIP 已替换为 62,417,406 bytes 精简包，保留 1,043 项科学工程、数组、独有配置与证据；重复依赖、生成资源与缓存按清单退役。精简包及完成收据分别为 `validation/agent/reports/2026-11-06/format-support/branch-archive/review-improvements-20261101-preserved.zip`、同目录 `completion.json`。
+
 ### 本地教程视频（2026-11-01）
 
 最新交付为 **00-SOP 字幕与配音一致性修订试片（2026-11-02）**：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。用户认可前不推广。
