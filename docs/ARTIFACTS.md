@@ -22,6 +22,8 @@
 
 ### 本地教程视频（2026-11-01）
 
+2026-11-11 新增 **P03 ESP 成图样板**，入口为 `.local/tutorial-video/03-density-esp/records/render-pilot/README.md`：三版 1920×1080 PNG、并列对照、可编辑 `.blend + .qcdata` 与复现脚本。实际 MCP 科学数据核对、渲染及新进程冷重开 Passed；用户风格认可和独立科研验收尚未进行。本批仅试制成图，没有替换下述教材或视频。任务见 [P03 样板](../.scratch/p03-render-pilot/issues/01-render.md)。
+
 最新交付为 **00-SOP 字幕与配音一致性修订试片（2026-11-02）**：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。用户认可前不推广。
 
 其余 16 部保持此前居中版的 MP4、SRT 和分镜身份。本次试改前的 17 部居中修订及 2020 个字幕状态检查属于历史证据，保留于各专题 `records/caption-centering.json` 和[字幕居中任务](../.scratch/tutorial-video-update-20261031/issues/04-centered-subtitles.md)。
