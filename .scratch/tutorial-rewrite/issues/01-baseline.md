@@ -1,5 +1,5 @@
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 # 整合并冻结录制候选
@@ -9,3 +9,13 @@ Blocked by: none
 ## Comments
 
 2026-11-11：main `dd2320c` 与功能工作树 `904f58a` 均干净。主要重叠为 ARTIFACTS/CHANGELOG；P03 教材、截图和数据入口必须保留。
+
+## Answer
+
+2026-11-12：增强分支已更新并以 `f2f941f` 快进合入 main。两个文档冲突保留双方交付记录；产品、测试、工具和技能内容与已验证功能版本一致，原47项测试与GUI证据按其原身份复用。
+
+本次完整构建、171文件隔离安装、P03工程新进程冷重开 Passed。录制候选和全部收据由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 定位，日常安装不变。制作工具的源码/技能入口已切回main，受影响的七部现有媒体在新入口下核对Passed，未重编码。
+
+冷重开首次发现P03两套模板各缺13个manifest声明的原始证据文件；已从现有公开输入按原摘要补齐26份、45,075,228字节，没有修改数组、manifest、blend或视频。首次Failed及修复收据保留，后续冷重开Passed。既有数组/副本比对未验证这些引用的范围缺口已追加说明。
+
+旧增强工作树仍含本机候选和证据，归档移除转至06统一保全处理；工具不再依赖该工作树。后续完整新UI采集在04进行，不将本阶段CLI核对写成新GUI操作。
