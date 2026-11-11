@@ -18,7 +18,6 @@ from qcblender.association import compare_sources
 from qcblender.cube import read_cube
 from qcblender.data import BOHR_ANGSTROM, orbital_selection
 from qcblender.external_fields import pair_cubes
-from qcblender.nbo import ORBITAL
 from qcblender.nocv import import_nocv
 from qcblender.quantitative_analysis import parse_multiwfn
 from qcblender.reactivity import canonical_fchk_evidence, composition_run_evidence, fmo_analysis
@@ -104,7 +103,7 @@ def pna_analysis(executable, canonical, work, destination):
 
 
 def phenol_stationary(source, destination):
-    wave, _, summary = stationary(source, FORMULA, 0)
+    wave, _, summary = stationary(source, FORMULA, 0, nbo=True)
     positions = wave.arrays["positions"]
     atoms = wave.arrays["atomic_numbers"]
     require(np.array_equal(atoms[:13], atoms[13:]) and atoms[0] == atoms[13] == 8,
@@ -114,6 +113,10 @@ def phenol_stationary(source, destination):
     centroids = [xyz.mean(axis=0) for xyz in carbons]
     normals = [np.linalg.svd(xyz - center, full_matrices=False)[2][-1] for xyz, center in zip(carbons, centroids, strict=True)]
     ohs = [next(b for a, b in wave.arrays["bonds"] if a == start and atoms[b] == 1) for start in (0, 13)]
+    native_nbo = (source / "output.log").read_text(encoding="ascii", errors="replace").split("Natural Bond Orbitals (Summary)")[1]
+    units = re.findall(r"(?m)^\s*Total unit\s+(\d+)\s+", native_nbo)
+    require(units == ["1", "2"], "Expected both native phenol NBO molecular units")
+    summary["nbo"].update(producer="Gaussian NBO 3.1", molecular_units=len(units), frequency_job_number=2)
     summary.pop("total_energy_hartree")  # No dimer energy ranking or inferred binding energy.
     summary.update(fragments_1based=FRAGMENTS,
                    ring_plane_angle_degrees=float(np.degrees(np.arccos(np.clip(abs(normals[0] @ normals[1]), 0, 1)))),
@@ -121,7 +124,6 @@ def phenol_stationary(source, destination):
                    o_to_other_oh_h_angstrom=[float(np.linalg.norm(positions[0] - positions[ohs[1]])),
                                             float(np.linalg.norm(positions[13] - positions[ohs[0]]))],
                    oh_hydrogen_atom_numbers_1based=[int(h) + 1 for h in ohs],
-                   nbo=native_dimer_nbo(source / "output.log"),
                    scope="Gas-phase local structures; qualitative interaction analysis")
     destination.mkdir(parents=True, exist_ok=False)
     for name in ("input.gjf", "output.log", "result.fchk"):
@@ -132,24 +134,6 @@ def phenol_stationary(source, destination):
             stream.write(f"{elements[int(number)].symbol:2} {x:.10f} {y:.10f} {z:.10f}\n")
     write_report(destination / "manifest.json", summary)
     return wave, summary
-
-
-def native_dimer_nbo(path):
-    text = path.read_text(encoding="ascii", errors="replace")
-    require(text.count("Natural Bond Orbitals (Summary)") == 1, "Expected one native NBO summary")
-    before, after = text.split("Natural Bond Orbitals (Summary)")
-    unit_ends = list(re.finditer(r"(?m)^\s*Total unit\s+(\d+)\s+", after))
-    require([int(match[1]) for match in unit_ends] == [1, 2], "Expected two native phenol NBO molecular units")
-    known = {int(match[1]) for line in after[:unit_ends[-1].start()].splitlines() if (match := ORBITAL.match(line))}
-    e2 = before.split("Second Order Perturbation Theory Analysis of Fock Matrix in NBO Basis")[-1]
-    interactions = []
-    for line in e2.splitlines():
-        if "/" in line and (donor := ORBITAL.match(line)) and (acceptor := ORBITAL.match(line.split("/", 1)[1])):
-            interactions.append((int(donor[1]), int(acceptor[1])))
-    require(interactions and all(donor in known and acceptor in known for donor, acceptor in interactions),
-            "Native NBO E(2) references are inconsistent with the two molecular summaries")
-    return {"producer": "Gaussian NBO 3.1", "frequency_job_number": 2, "molecular_units": 2,
-            "orbitals": len(known), "second_order_interactions": len(interactions)}
 
 
 def prepare_fragments(dimer, destination):
