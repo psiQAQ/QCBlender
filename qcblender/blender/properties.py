@@ -35,6 +35,8 @@ def select_mode(settings, context):
     elif 'qc_mode_ir_km_mol' in obj:
         del obj['qc_mode_ir_km_mol']
     obj.data.update()
+    from .linked_selection import sync_source_selection
+    sync_source_selection(obj, mode_index=index)
 
 
 class QCModeItem(bpy.types.PropertyGroup):

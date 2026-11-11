@@ -1,5 +1,11 @@
 # QCBlender 安装与实操教程 (SOP)
 
+先做一组同尺度的对硝基苯胺 HOMO / LUMO 对照图。在相同取向、等值阈值和相位色约定下，观察两个轨道主要分布在哪些部位。图注保留方法、轨道身份和等值条件。出图后保存工程与科学数据，退出 Blender 再重开核对。
+
+![对硝基苯胺 HOMO/LUMO 同尺度科研图](renders/U00-pna-paper.png)
+
+这张图使用本教程的新计算结果，两个面板采用相同取向、尺度和 ±0.035 bohr^-3/2 等值阈值。蓝色和红色分别表示轨道的正、负相位。可编辑的双场景模板同时保留[同源封面](renders/U00-pna-cover.png)；迁移到其他分子时，需重新指定科学输入、轨道、图注和取景。
+
 ## 目录
 
 - [安装与环境配置](#install)
@@ -41,21 +47,22 @@
   - [A13. 了解工程归档](#appendix-step-15)
   - [A14. 结果快照、颜色与引用范围](#appendix-scientific-results)
   - [A15. 来源健康检查与身份恢复](#appendix-source-recovery)
+  - [补充练习：氧分子的自旋通道](#o2-spin)
 
 ---
 
 <a id="version-scope"></a>
 ### 说明与前置要求
 
-- **适用范围**：Windows x64、Blender 5.1.1。基础主线保留 QCBlender 0.1.0 的操作；专题 13–16 及本轮增补步骤需要本次本地候选，已发布旧包不包含这些新增功能。
-- **本地候选**：本轮为 2026-11-01 候选 3（构建源码 `edd2747fbc91f442ebaf2d4898f9095e45aa2c1f`），使用随交付说明提供的 `qcblender-0.1.0.zip`，并在已准备的隔离 Blender 配置中操作。当前候选尚未发布，未替换日常安装；公开 Release 与网站仓库仍提供各自已发布版本。
-- **旧视频**：既有视频保留各自录制版本的适用范围，不覆盖本次候选新增功能。入口有差异时以本版图文步骤为准；本轮视频更新的实际完成范围以交付清单为准；图文、截图及视频各自保留对应候选身份。
+- **适用范围**：Windows x64、Blender 5.1.1。本教程使用本地候选中的科研图、联动分析和统一出图功能。已发布 QCBlender 0.1.0 可用于安装、导入和轨道等值面的基础练习。
+- **本地候选**：使用随教程提供的候选 ZIP，在已准备的隔离 Blender 配置中安装。版本及构建身份以该批交付说明为准。
+- **图文与视频**：P03 专题沿用其对应教材和成片。遇到历史练习截图时，核对图注明确标注的样例，再按当前案例的输入和参数操作。
 - **界面双语标注**：文中以“中文名称（English name）”形式注明，便于对照中英文界面。内部科学字段（如 `coordinate_unit`、`electron/bohr^3`、`qc_*`）均保持原样，无需翻译。
 - **文件路径基准**：所有相对路径均相对于**教程根目录**（即同时包含 `human/` 和 `shared/` 的文件夹）。QCBlender 已内置计算库，无需配置外部 Python 环境或安装 Gaussian、Multiwfn。
 - **截图与产物说明**：
-  - 过程截图位于 `human/screenshots/`（以 `P01-` 开头）。
+  - 过程截图位于 `human/screenshots/`。氧分子练习图以 `P01-` 开头。
   - 渲染成品保存于 `human/renders/`。
-  - 本主线工程与导出产物置于 `work/human/gaussian-v1/P01/`。专题 P04 原生 53 帧及 P06 三帧 XYZ 使用 `work/human/gaussian-v2/`；其余未变化工程沿用 `gaussian-v1/`。当前科学输入统一使用 `shared/data/public/gaussian-v2/`，旧工程与历史截图不能作为不同输入的数值依据。
+  - 主线输入为 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.fchk`，以配套 `manifest.json` 核对计算来源。工程和导出写入 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/`。使用仅含公开数据的材料包时，可按[氧分子练习](#o2-spin)完成同一套导入、出图与重开流程。
 
 ---
 
@@ -88,7 +95,7 @@
 1. 在 3D 视图按 `N` 打开侧边栏，切换到 **QCBlender** 标签。
 2. 展开 **工程与维护（Project and Maintenance） → 诊断信息（Diagnostics）**，点击 **检查科学运行环境（Check Scientific Runtime）**。底部状态栏会提示检查结果。
 3. 若需查看各项依赖详情，打开 **偏好设置 → 插件 → QCBlender**，展开后确认各模块的状态文本均显示通过。
-4. 截图保存至 `human/screenshots/P01-install.png`。
+4. 对照下方偏好设置截图，核对科学依赖的状态。
 
 ![偏好设置中的环境检测结果](screenshots/P01-install.png)
 
@@ -114,52 +121,32 @@
 <a id="step-04"></a>
 ### 4. 导入分子结构并核对来源
 
-详细说明见[附录 A4：了解 FCHK、数据集与坐标单位](#appendix-step-04)。
+详细说明见[附录 A4](#appendix-step-04)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择样例文件 [shared/data/public/gaussian-v2/P01/o2-uhf.fchk](../shared/data/public/gaussian-v2/P01/o2-uhf.fchk)。视口中将出现两个氧原子。
-2. 在大纲视图中选中该对象，按 `F2` 重命名为 **P01-atoms**。
-3. 在 N 侧栏 **当前 QC 对象** 面板确认原子总数为 **2**。点击 **打开对象属性**，再在属性面板点击 **来源详情（Source Details）**，核对文件名 `o2-uhf.fchk` 与单位 `angstrom`。
-4. 截图保存至 `human/screenshots/P01-sidebar-summary.png`。
-
-![侧边栏中的对象信息与来源详情](screenshots/P01-sidebar-summary.png)
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.fchk`。
+2. 在大纲视图选中生成的分子对象，按 `F2` 命名为 **pNA-atoms**。
+3. 在 **当前 QC 对象** 中确认有 **16** 个原子，点击 **打开对象属性 → 来源详情（Source Details）** 核对文件名和坐标单位 `angstrom`。图注使用源计算的气相、中性单重态、B3LYP-D3(BJ)/def2-SVP 条件。
 
 <a id="step-05"></a>
 ### 5. 选择轨道并配置网格
 
-详细说明见[附录 A5：物理量、轨道选项与网格参数](#appendix-step-05)。
+详细说明见[附录 A5](#appendix-step-05)。
 
-1. 保持选中 **P01-atoms**，在属性面板进入 **创建视图与工具（Create Views and Tools） → 计算（Compute） → 生成量子化学场（Generate Quantum Field）**。
-2. 等待独立科学预检通过，再在参数对话框中配置以下参数；若预检失败，先按提示核对输入及科学运行环境。
+1. 选中 **pNA-atoms**，打开对象属性。进入 **创建视图与工具（Create Views and Tools） → 计算（Compute） → 生成量子化学场（Generate Quantum Field）**。
+2. 等待独立科学预检通过，设置 **物理量（Quantity）= 分子轨道（Molecular orbital）**，在 **轨道（Orbital）** 选 **HOMO**。保留该闭壳层数据的 Alpha 通道。设置 **网格间距（Grid spacing）= 0.15 Å**、**网格边距（Grid margin）= 3.0 Å**、**内存预算（Memory budget）= 512 MiB**。
+3. 点击 **确定（OK）**，等到场对象出现。按 `F2` 将新场对象命名为 **pNA-HOMO**。
+4. 重新选中原子层，按同一网格参数再生成 **LUMO**，命名为 **pNA-LUMO**。科学记录应分别对应源编号 **36** 和 **37**。若预检失败，按提示核对输入和[科学运行环境](#step-02)。
 
-| 参数项 | 设置值 | 说明 |
-| --- | --- | --- |
-| 物理量（Quantity） | 分子轨道（Molecular orbital） | 计算选定轨道的波函数振幅 |
-| 自旋（Spin） | Alpha | 观察 Alpha 自旋通道 |
-| 轨道（Orbital） | 源编号（Source number） | 使用源文件中的原始轨道序号 |
-| 轨道编号（Orbital number） | 9 | Alpha 第 9 号轨道（能量约为 −0.4155 hartree） |
-| 网格间距（Grid spacing） | 0.2 Å | 空间网格离散采样步长 |
-| 网格边距（Grid margin） | 3.0 Å | 分子边界外延的采样区域 |
-| 内存预算（Memory budget） | 512 MiB | 供求值程序估算需求与分批计算的预算，不是 Blender 总内存硬上限 |
-
-3. 截图保存至 `human/screenshots/P01-orbital-dialog.png`。
-4. 点击 **确定（OK）**，等待后台网格计算完成。
-
-![轨道计算参数配置对话框](screenshots/P01-orbital-dialog.png)
+内存预算用于估算和分批计算。更细网格会增加求值成本，可在检查预览后再调整。
 
 <a id="step-06"></a>
 ### 6. 调节轨道等值面
 
-详细说明见[附录 A6：了解等值面、正负相位与科学记录](#appendix-step-06)。
+详细说明见[附录 A6](#appendix-step-06)。
 
-正负表面表示轨道相位，不表示正负电荷。
-
-1. 选中视口中新生成的场对象 **QC orbital_amplitude**，按 `F2` 重命名为 **P01-alpha-MO9**。
-2. 点击 N 侧栏的 **打开对象属性**，进入 **几何表示（Geometry Representation）** 面板。
-3. 勾选 **联动正负阈值（Link Thresholds）**，将 **正值阈值（Positive Isovalue）** 改为 **0.045**。视口中将同步显示正相位与负相位两个闭合曲面。
-4. 在 **科学记录与振动模式** 面板核对 `spin: alpha`、`source_number: 9` 以及物理量单位 `bohr^-3/2`。
-5. 截图保存至 `human/screenshots/P01-orbital.png`。
-
-![氧分子 Alpha 9号轨道双相位等值面](screenshots/P01-orbital.png)
+1. 选中 **pNA-HOMO**，进入 **几何表示（Geometry Representation）**。开启 **联动正负阈值（Link Thresholds）**，将 **正值阈值（Positive Isovalue）** 设为 **0.035**；启用两个相位。
+2. 在 **科学记录与振动模式** 中核对源编号 **36** 和振幅单位 `bohr^-3/2`。
+3. 切换到 **pNA-LUMO**，重新打开对象属性，用同一阈值，核对源编号 **37**。在两个轨道材质中统一正相位为蓝色、负相位为红色。交替显示两个轨道，检查结构与视角对齐。颜色表示轨道振幅的相位，与电荷符号无关。轨道整体乘以 −1 只会交换两个相位颜色。
 
 <a id="step-07"></a>
 ### 7. 切换相位显示与材质透明度
@@ -168,10 +155,10 @@
 
 1. 在 **几何表示** 面板中取消勾选 **显示负相位（Show Negative Phase）**，确认负相曲面隐藏；随后重新勾选恢复。
 2. 切换至 Blender 右侧 **材质属性（Material Properties） → QCBlender · 节点材质** 面板，将 **正值不透明度（Positive Opacity）** 调整为 **0.4**。观察正相位呈现半透明状态。
-3. 截图保存至 `human/screenshots/P01-phase-opacity.png`。
-4. 截图完成后，将正值不透明度改回 **1.0**，准备出图。
+3. 参考下方氧分子练习截图，核对正相位变为半透明。
+4. 核对完成后，将正值不透明度改回 **1.0**，准备出图。
 
-![半透明正相位曲面与不透明负相位曲面对比](screenshots/P01-phase-opacity.png)
+![氧分子练习的半透明正相位曲面与不透明负相位曲面对比](screenshots/P01-phase-opacity.png)
 
 ---
 
@@ -183,29 +170,43 @@
 
 详细说明见[附录 A8：选择观察方向、出图质量与透明背景](#appendix-step-08)。
 
-1. 在本地工作区预先建立输出文件夹 `work/human/gaussian-v1/P01/exports/`。
-2. 选中 **P01-alpha-MO9**，在属性面板进入 **创建视图与工具 → 相机（Camera） → 应用 QC 出图方案（Apply QC Output）**。
+1. 在本地工作区预先建立输出文件夹 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/exports/`。
+2. 选中 **pNA-HOMO**，在属性面板进入 **创建视图与工具 → 相机（Camera） → 应用 QC 出图方案（Apply QC Output）**。
 3. 在设置弹窗中填入以下参数：
    - **观察方向**：主轴取景（Principal Axes）
    - **每侧边距**：0.05
    - **出图质量**：预览（EEVEE，64 采样）
    - **图像尺寸**：1280 × 720，分辨率 100%
    - **背景颜色**：白色（White）
-4. 截取弹窗设置，保存至 `human/screenshots/P01-output.png`。
-5. 点击确认应用。系统将自动生成正交取景相机，并调整三点柔光与中性环境照明。按小键盘 `0` 可预览相机画面。
+4. 对照下方氧分子练习的配置图，核对弹窗参数。
+5. 点击确认应用。系统在独立的 QC 相机上构图，保留当前相机的正交或透视投影类型；没有相机时创建正交相机。随后调整三点柔光与中性环境照明。按小键盘 `0` 预览相机画面，将分子调到硝基朝上的取向，分别检查两幅图都完整入画。
 
 ![出图方案参数配置对话框](screenshots/P01-output.png)
+
+<a id="camera-layout"></a>
+### 按渲染相机排版
+
+需要保留现有灯光、背景和观察方向时，选中要出图的 QC 视图，在 **渲染属性 → QC 出图 → 按渲染相机排版（Arrange for Render Camera）** 打开排版设置。
+
+- 静态图用 **取景范围（Framing range）=当前构型（Current geometry）**；振动用 **完整振动周期（Complete vibration cycle）**；IRC、XYZ 或优化路径用 **源路径范围（Source path range）**，末步 `0` 表示全部源步。
+- 默认 **观察方向（Viewing direction）=当前相机 / 视图（Current camera / view）**。只选一个切片或距离投影时，可改选 **正视所选平面（Face selected plane）**。
+- **文字尺寸（输出像素）（Text size (output pixels)）** 默认 `20`，**每侧边距（Margin per side）** 默认 `0.05`。确认后，主体、辅助几何、文字和右侧物理色标一起排版；按小键盘 `0` 检查实际相机画面。
+
+![相机排版中的取景范围、方向和文字尺寸](screenshots/linked-camera-layout.jpg)
+
+切换源记录或路径步骤不会自动重构图。动画先按完整范围排版，随后文字更新内容并保留槽位。改动相机、输出画幅或显示设置后，按界面提示重新排版。点击 **恢复相机排版（Restore Camera Layout）** 可恢复原相机和标签位置；排版与恢复支持撤销、重做。
+
+取景按渲染可见性判断：大纲的“眼睛”只影响视口，需关闭“相机”图标才会从成品中移除对象。选择范围外的其他对象仍按 Blender 的渲染设置输出，出图前一并核对。排版沿用文字材质，浅色文字应配深色背景。若文字或图例放不下，操作会报出对象及尺寸并保留原布局；可增大输出尺寸、减少同时显示的标签，或在排版时调小文字尺寸后重试，不会自动删标签或缩改科学几何。
 
 <a id="step-09"></a>
 ### 9. 执行渲染并保存图片
 
 详细说明见[附录 A9：了解 PNG 与可编辑工程的用途](#appendix-step-09)。
 
-1. 按快捷键 `F12` 开始渲染。
+1. 保留原子层与 **pNA-HOMO** 的渲染可见性，在大纲视图关闭 **pNA-LUMO** 的相机图标，按 `F12` 渲染。
 2. 渲染完成后，在弹出的窗口菜单点击 **图像（Image） → 另存为（Save As）**。
-3. 保存为 `human/renders/P01-final.png`，格式选择 PNG。
-
-![最终渲染成品：氧分子双相位分子轨道](renders/P01-final.png)
+3. 保存 PNG 到 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/exports/`。交换 HOMO 与 LUMO 的渲染可见性，用同一台相机、色彩、等值阈值、图像尺寸和样式输出第二张。
+4. 并排排版两幅图，图注分别注明 HOMO 36 和 LUMO 37、等值阈值 `±0.035 bohr^-3/2` 与计算条件。用这组科学视图另存封面版，调整画幅、灯光或背景后复核两相位和分子结构仍然可辨。
 
 ---
 
@@ -219,10 +220,10 @@
 
 先创建输出目录，再用文件浏览器选中它，让控件填入实际绝对路径。专题导出 CSV 时，先选包含相应记录的对象，并将 **数据（Data）** 改为专题指定类型；支持筛选的类型还须选择 **行（Rows）**。
 
-1. 按 `F11` 关闭渲染窗口，选中 **P01-alpha-MO9**。
+1. 按 `F11` 关闭渲染窗口，选中 **pNA-HOMO**。
 2. 进入 **N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要**。
-3. 将 **数据（Data）** 设置为 **当前视图参数摘要（Current View Parameter Summary）**，在 **输出目录** 中选择 `work/human/gaussian-v1/P01/exports/`。
-4. 截图保存至 `human/screenshots/P01-summary.png`，随后点击确定导出。
+3. 将 **数据（Data）** 设置为 **当前视图参数摘要（Current View Parameter Summary）**，在 **输出目录** 中选择 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/exports/`。
+4. 核对设置后点击确定导出。下方参考图使用氧分子练习。
 
 ![参数摘要导出对话框](screenshots/P01-summary.png)
 
@@ -232,8 +233,8 @@
 详细说明见[附录 A11：了解参数摘要、元数据与 CSV](#appendix-step-11)。
 
 1. 导出完成后，进入刚才生成的子文件夹，确认生成了 `view-summary.md` 与 `metadata.json`。
-2. 在 Blender 中将任意窗口切至 **文本编辑器（Text Editor）**，打开新导出的 `view-summary.md`，确认包含 Alpha 自旋、源轨道 9、0.2 Å 间距与 0.045 阈值等参数。
-3. 截图保存至 `human/screenshots/P01-summary-preview.png`。
+2. 在 Blender 中将任意窗口切至 **文本编辑器（Text Editor）**，打开新导出的 `view-summary.md`，确认包含 Alpha 通道、HOMO 源轨道 36、0.15 Å 间距与 0.035 阈值。另选 LUMO 导出时核对源轨道 37。
+3. 参考图位于 `human/screenshots/P01-summary-preview.png`，图中使用氧分子练习。
 
 ![Blender 文本编辑器中查看导出的参数摘要](screenshots/P01-summary-preview.png)
 
@@ -246,15 +247,15 @@
 
 > 结果表保留来源记录、方法和单位；排序、筛选、选中与固定显示不修改源数据。表中的原子、轨道和模式号沿用各自源编号，不用当前页的行位置替代。
 
-1. 选中需要查看的 QC 对象，展开 **N 侧栏 → QCBlender → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。主线可选 **P01-atoms** 的 **分子轨道（Molecular orbitals）** 表；其它专题选择其指定结果表。
+1. 选中需要查看的 QC 对象，展开 **N 侧栏 → QCBlender → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。主线可选 **pNA-atoms** 的 **分子轨道（Molecular orbitals）** 表；其它专题选择其指定结果表。
 2. 在 **结果表（Result）** 选择表，按需要设置 **查找文字（Find text）**、**排序列（Sort by）** 和 **降序（Descending）**。数值筛选先选 **数值筛选 / 着色列（Numeric column / color）**，再开启需要的最小值或最大值；按当前列的真实单位填写范围。
 3. 查看“符合条件 / 原始记录”总数；**页码（Page）** 只改变当前显示的行。点击一行，在 **选中记录完整值（Selected source row）** 阅读该行各列；展开 **来源、参数与质量（Source, parameters and quality）** 核对来源和适用条件。
-4. 有可信空间关联的行可点击 **定位（Locate）** 或 **固定显示（Pin）**；有轨道关联的行可点击 **轨道（Orbital）**，当前选中行的源自旋和轨道编号会传入生成参数；确认前仍核对 **自旋（Spin）** 与 **轨道编号（Orbital number）**，例如主线 Alpha MO9。原子着色须先把筛选限定为一原子一数值，再点 **原子着色（Color atoms）**；用 **元素配色（Element colors）** 恢复后，可在同一会话重新选择结果列并再次着色，无需重开工程。着色对话框的 **色标范围模式（Color range mode）** 可选 **零点锚定（Zero anchored）** 或 **自由中心（Free center）**；核对所选列单位、上下限和图例。没有关联的汇总数值只作表格读取，不猜测三维位置。
+4. 有可信空间关联的行可点击 **定位（Locate）** 或 **固定显示（Pin）**；有轨道关联的行可点击 **轨道（Orbital）**，当前选中行的源自旋和轨道编号会传入生成参数；确认前仍核对 **自旋（Spin）** 与 **轨道编号（Orbital number）**，例如主线 Alpha 通道 HOMO 36。原子着色须先把筛选限定为一原子一数值，再点 **原子着色（Color atoms）**；用 **元素配色（Element colors）** 恢复后，可在同一会话重新选择结果列并再次着色，无需重开工程。着色对话框的 **色标范围模式（Color range mode）** 可选 **零点锚定（Zero anchored）** 或 **自由中心（Free center）**；核对所选列单位、上下限和图例。没有关联的汇总数值只作表格读取，不猜测三维位置。
 5. 点击 **导出科学 CSV / SVG（Export Scientific CSV / SVG）**，选择 **筛选后的结果表（Filtered table）** 和输出目录，例如 `work/human/ester-adoption/exports/`。需要全表时先清空文字和数值筛选；导出包含所有符合条件的行，不限当前页。
 6. 需要静态图时开启 **同时导出 SVG（Also export SVG）**，选择本专题指定的 X、Y 列及 **折线 / 柱图 / 能级（Line / Bars / Levels）**。原子或片段类别图启用 **X 为类别（X contains categories）**；纵轴保留实际物理量与单位，不把百分比改称电子数。
 7. 在新建的 `qc-results-…/` 子目录中查看 `table.csv`、`metadata.json`；启用绘图时另有 `plot.svg`。缺值在 CSV 中为空，并保留缺失原因；`metadata.json` 保存来源、方法、筛选条件和导出范围。
 
-分子轨道能级图优先将 **导出（Export）** 设为 **轨道能级（Orbital energy levels）**；通用表格的 **能级（Levels）** 使用所选 X/Y 列，仍须核对单位和列身份。**轨道标签（Orbital labels）** 可选全部轨道或 HOMO/LUMO 及两侧相邻轨道；需要时启用 **限制 SVG 能量窗口（Limit SVG energy window）**，上下限按纵轴能量单位填写。IR/Raman、IRC 能量、Mayer 路径和空间取样曲线也在同一对话框选择专用类型，各自参数见专题。光谱另含 `peaks.csv`、`curve.csv`；其它曲线含 `curve.csv`。本轮二维输出为 **CSV＋SVG**；三维 PNG、振动 PNG 序列和 MP4 见[主线出图](#render)及[振动输出专题](topics/12-gaussian-log.md#vibration-output)。
+分子轨道能级图优先将 **导出（Export）** 设为 **轨道能级（Orbital energy levels）**；通用表格的 **能级（Levels）** 使用所选 X/Y 列，仍须核对单位和列身份。**轨道标签（Orbital labels）** 可选全部轨道或 HOMO/LUMO 及两侧相邻轨道；需要时启用 **限制 SVG 能量窗口（Limit SVG energy window）**，上下限按纵轴能量单位填写。IR/Raman、IRC 能量、Mayer 路径和空间取样曲线也在同一对话框选择专用类型，各自参数见专题。光谱另含 `peaks.csv`、`curve.csv`；其它曲线含 `curve.csv`。本轮二维输出为 **CSV＋SVG**；三维 PNG、振动 PNG 序列和 MP4 见[主线出图](#render)及[振动输出专题](topics/18-vibration.md#vibration-output)。
 
 需要整理工程引用时，在同一导出对话框选择 **工程文献核对单 / BibTeX / RIS**。它汇总当前场景中全部绑定来源；先阅读 `citations-checklist.json` 或 `.txt`，再使用 `references.bib`、`references.ris`。默认书目只包含已核对（verified）的条目，候选与未映射项继续留在核对单中，不表示所有方法文献已经齐全。
 
@@ -270,11 +271,11 @@
 详细说明见[附录 A12：了解自包含工程与配套数据](#appendix-step-12)。
 
 1. 进入 **N 侧栏 → 工程与维护 → 保存与归档 → 保存自包含工程**。
-2. 选择路径并保存为 `work/human/gaussian-v1/P01/P01.blend`。
-3. 打开文件管理器或 Blender 文件浏览器，确认当前目录下同时存在 **P01.blend** 文件与同名数据目录 **P01.qcdata/**。
-4. 截图保存至 `human/screenshots/P01-project-sidecar.png`。
+2. 选择路径并保存为 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/p-nitroaniline-orbitals.blend`。
+3. 打开文件管理器或 Blender 文件浏览器，确认当前目录下同时存在 **p-nitroaniline-orbitals.blend** 文件与同名数据目录 **p-nitroaniline-orbitals.qcdata/**。
+4. 参考图位于 `human/screenshots/P01-project-sidecar.png`，图中使用氧分子练习。
 
-![P01.blend 与 P01.qcdata 数据目录结构](screenshots/P01-project-sidecar.png)
+![氧分子练习的 P01.blend 与 P01.qcdata 数据目录结构](screenshots/P01-project-sidecar.png)
 
 > [!IMPORTANT]
 > `.blend` 仅存储场景节点与材质；`.qcdata/` 存储网格数组和科学元数据。迁移工程时必须将两者一同拷贝，切勿单独重命名或删除 `.qcdata/`。
@@ -283,13 +284,13 @@
 ### 13. 退出并重开验证
 
 1. 点击 **文件（File） → 退出（Quit）** 关闭 Blender。
-2. 重新启动 Blender，通过 **文件 → 打开（Open）** 加载 `work/human/gaussian-v1/P01/P01.blend`。
+2. 重新启动 Blender，通过 **文件 → 打开（Open）** 加载 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/p-nitroaniline-orbitals.blend`。
 
 <a id="step-14"></a>
 ### 14. 核对恢复状态
 
-1. 选中 **P01-alpha-MO9** 并切换为 **材质预览** 模式。
-2. 确认双相位等值面正常可见，阈值保持为 0.045；按小键盘 `0` 确认相机取景完好。
+1. 选中 **pNA-HOMO** 并切换为 **材质预览** 模式。
+2. 确认双相位等值面正常可见，阈值保持为 0.035。切换到 **pNA-LUMO**，核对源编号 37，再按小键盘 `0` 检查相机取景。
 
 <a id="step-15"></a>
 ### 15. 打包归档工程
@@ -299,9 +300,9 @@
 若归档前修改过场景，先再次执行 **保存自包含工程**。归档读取磁盘上已保存的工程，不自动收录另行导出的 PNG、CSV 或参数摘要；分享时按需附上。
 
 1. 进入 **N 侧栏 → 工程与维护 → 保存与归档 → 归档工程（Archive Project）**。
-2. 归档保存为 `work/human/gaussian-v1/P01/P01-project.zip`。
+2. 归档保存为 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/p-nitroaniline-orbitals.zip`。
 3. 核对目录下已完整生成包含工程与数据的 ZIP 文件。
-4. 截图保存至 `human/screenshots/P01-project-archive.png`。
+4. 参考图位于 `human/screenshots/P01-project-archive.png`，图中使用氧分子练习。
 
 ![工程与其归档 ZIP 文件](screenshots/P01-project-archive.png)
 
@@ -333,26 +334,26 @@
 <a id="topics"></a>
 ## 专题教程导航
 
-完成基础入门流程后，可按需选择专题。接续专题须先完成其列明的前置步骤，其余从[准备新工程](#new-scene)开始。渲染、保存与导出沿用上述方法，并将 P01 对象名和路径替换为当前案例名称，避免覆盖主线工程：
+完成主线后按下表选题。接续专题须先完成其列明的前置步骤，其余从[准备新工程](#new-scene)开始。渲染、保存与导出沿用主线方法，为每个案例使用独立的工程名和输出路径。
 
-| 研究需求 | 对应专题文档 |
-| --- | --- |
-| 球棍模型、显示层控制、测量标注与多帧 XYZ 原始帧播放与显示叠合 | [01. 分子结构与 XYZ 帧浏览](topics/01-molecule-xyz.md) |
-| Cube 标量场导入、物理量声明、多场叠加与跨场映射 | [02. Cube 空间场管理](topics/02-cube.md) |
-| 电子密度曲面按静电势（ESP）着色、图例色条、电荷与偶极 | [03. 电子密度与静电势分析](topics/03-density-esp.md) |
-| 空间剖面切片、等值线轮廓、空间点探针与 CSV 数据提取 | [04. 空间观测工具与剖面导出](topics/04-spatial-tools.md) |
-| IGMH / IRI 弱相互作用区域识别与成对场过滤 | [05. IGMH 与 IRI 分析](topics/05-igmh-iri.md) |
-| ESP 表面极值点定位、面积统计与 AIM 拓扑分析（临界点与键径） | [06. 外部 ESP 极值与 AIM 分析](topics/06-esp-aim.md) |
-| IRC 反应路径演化追踪、沿步构型标注与 Mayer 键级矩阵 | [07. IRC 路径与 Mayer 键级](topics/07-irc-mayer.md) |
-| ETS-NOCV 电荷转移通道表与形变密度等值面 | [08. ETS-NOCV 相互作用分析](topics/08-ets-nocv.md) |
-| 深入利用原生 Geometry Nodes 组合自定义可视化管线 | [09. 几何节点管线定制](topics/09-nodes.md) |
-| 分子表面距离投影图、原子投影与等值线映射 | [10. 表面距离投影分析](topics/10-surface-projection.md) |
-| AICD 电流响应张量、Aniso 等值面与单位磁场响应 | [11. AICD 张量与电流响应](topics/11-aicd.md) |
-| Gaussian 日志解析：几何优化历程、简正振动模式与 NBO / E(2) | [12. Gaussian 优化、振动与 NBO](topics/12-gaussian-log.md) |
-| IR/Raman 原始峰、线型展宽及激光/温度条件下的静态 SVG | [13. IR 与 Raman 光谱](topics/13-spectra.md) |
-| 原子电荷、静态多方法键级与 Hirshfeld 轨道组成 | [14. 原子电荷、静态键级与轨道组成](topics/14-atomic-results.md) |
-| 冻结前线轨道近似的全局与局部反应性指标 | [15. 前线轨道近似下的反应性指标](topics/15-fmo-reactivity.md) |
-| 已验证版本范围内的 ORCA OUT 与 HESS 结果 | [16. ORCA OUT 与 HESS 结果](topics/16-orca-results.md) |
+| 单元 | 科研任务 | 教程 |
+| --- | --- | --- |
+| U00 | 安装、前线轨道对照与公共出图 | [安装与第一幅科研图](#install) |
+| U01 | 比较构型、标注距离与控制显示层 | [分子结构与 XYZ](topics/01-molecule-xyz.md) |
+| U02 | 显示正负等值面并区分几何与着色场 | [Cube 与多场叠加](topics/02-cube.md) |
+| U03 | 按 ESP 为密度曲面着色，显示电荷和偶极 | [电子密度与静电势](topics/03-density-esp.md) |
+| U04 | 定位 ESP 极值，读取面积与区域统计 | [ESP 表面定量](topics/06-esp-aim.md) |
+| U05 | 定位密度临界点和路径，核对盆积分表 | [AIM 与 Bader](topics/17-aim-bader.md) |
+| U06 | 在切片、等值线、剖面与体积中查看场 | [空间采样与导出](topics/04-spatial-tools.md) |
+| U07 | 比较 IGMH / IRI 区域及片段贡献 | [IGMH 与 IRI](topics/05-igmh-iri.md) |
+| U08 | 比较原子电荷、静态键级和轨道组成 | [原子与轨道结果](topics/14-atomic-results.md) |
+| U09 | 查看冻结前线轨道的全局与局部指标 | [前线轨道近似](topics/15-fmo-reactivity.md) |
+| U10 | 绘制 NOCV 变形密度，查阅 NBO 供受体记录 | [成键分析](topics/08-ets-nocv.md) |
+| U11 | 对比优化构型，跟踪 IRC 能量、结构与键级 | [优化](topics/12-gaussian-log.md) · [IRC 与 Mayer](topics/07-irc-mayer.md) |
+| U12 | 比较全电子和 π 轨道的电流响应 | [AICD 张量](topics/11-aicd.md) |
+| U13 | 对照振动模式与光谱，并读取 ORCA 原生记录 | [振动](topics/18-vibration.md) · [IR / Raman](topics/13-spectra.md) · [ORCA 兼容性](topics/16-orca-results.md) |
+| U14 | 实际连线并核对节点求值几何 | [公共几何节点](topics/09-nodes.md) |
+| U15 | 按扫描方向读取表面几何深度 | [表面距离投影](topics/10-surface-projection.md) |
 
 ---
 
@@ -432,7 +433,7 @@ N 侧栏依次包含下列五区；**当前 QC 对象（Current QC Object）** �
 - **LUMO**：自动选择该通道中能量最低的未占据轨道。
 - **源编号（Source number）**：使用源文件里的轨道编号，填写源文件中从 1 开始的轨道编号（Orbital number）。本例固定使用 Alpha 轨道 9，便于核对同一结果。
 
-本文件中 Alpha 轨道 8/9 的能量同为 **−0.415470439 hartree**，Beta 轨道 6/7 同为 **−0.438746226 hartree**（按 FCHK 打印精度）。因此，本例 HOMO 预览定位的 8/6 与固定源编号练习中的 9 都是已占据轨道；编号不同不表示固定源轨道 9 未占据。
+[氧分子练习](#o2-spin)的文件中 Alpha 轨道 8/9 的能量同为 **−0.415470439 hartree**，Beta 轨道 6/7 同为 **−0.438746226 hartree**（按 FCHK 打印精度）。因此，本例 HOMO 预览定位的 8/6 与固定源编号练习中的 9 都是已占据轨道；编号不同不表示固定源轨道 9 未占据。
 
 > MiB 是内存容量单位，1 MiB = 1024² 字节；这里的预算用于本次数值计算，不是 Blender 总内存的硬限制。本文参数用于学习显示操作。
 
@@ -490,7 +491,7 @@ N 侧栏依次包含下列五区；**当前 QC 对象（Current QC Object）** �
 <a id="appendix-step-09"></a>
 ### A9. 了解 PNG 与可编辑工程的用途
 
-这张 PNG 是可直接用于教程、报告或演示的静态图片。需要调整视角、表面或材质时，使用后面保存的工程继续编辑，再重新渲染。原有 [P01-mo.png](renders/P01-mo.png) 保留为历史渲染，本轮 Gaussian 输入对应 `P01-final.png`。
+这张 PNG 是可直接用于教程、报告或演示的静态图片。需要调整视角、表面或材质时，使用后面保存的工程继续编辑，再重新渲染。氧分子练习的既有渲染见 [P01-mo.png](renders/P01-mo.png) 和 [P01-final.png](renders/P01-final.png)。
 
 <a id="appendix-step-10"></a>
 ### A10. 了解导出内容与记录范围
@@ -548,3 +549,57 @@ N 侧栏依次包含下列五区；**当前 QC 对象（Current QC Object）** �
 ### A15. 来源健康检查与身份恢复
 
 工程按数据身份分组检查元数据、数组、保存的证据和显示缓存。重新定位只接受匹配的完整数据集，不用相似几何或同名文件替换；显示缓存可由原数组重建，原科学数组或证据缺失则需要从原备份恢复。保留 `.blend` 与 `.qcdata/` 的相对关系，修复后再检查、保存与重开。
+
+<a id="o2-spin"></a>
+### 补充练习：氧分子的自旋通道
+
+另建工程练习开放壳层轨道。比较 Alpha、Beta 时先核对通道和源编号。需要观察 Alpha − Beta 自旋密度时，接续 [P03 自旋密度练习](topics/03-density-esp.md#step-11)。
+
+#### 导入分子结构并核对来源
+
+详细说明见[附录 A4：了解 FCHK、数据集与坐标单位](#appendix-step-04)。
+
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择样例文件 [shared/data/public/gaussian-v2/P01/o2-uhf.fchk](../shared/data/public/gaussian-v2/P01/o2-uhf.fchk)。视口中将出现两个氧原子。
+2. 在大纲视图中选中该对象，按 `F2` 重命名为 **P01-atoms**。
+3. 在 N 侧栏 **当前 QC 对象** 面板确认原子总数为 **2**。点击 **打开对象属性**，再在属性面板点击 **来源详情（Source Details）**，核对文件名 `o2-uhf.fchk` 与单位 `angstrom`。
+4. 本练习的参考截图位于 `human/screenshots/P01-sidebar-summary.png`。
+
+![侧边栏中的对象信息与来源详情](screenshots/P01-sidebar-summary.png)
+
+#### 选择轨道并配置网格
+
+详细说明见[附录 A5：物理量、轨道选项与网格参数](#appendix-step-05)。
+
+1. 保持选中 **P01-atoms**，在属性面板进入 **创建视图与工具（Create Views and Tools） → 计算（Compute） → 生成量子化学场（Generate Quantum Field）**。
+2. 等待独立科学预检通过，再在参数对话框中配置以下参数；若预检失败，先按提示核对输入及科学运行环境。
+
+| 参数项 | 设置值 | 说明 |
+| --- | --- | --- |
+| 物理量（Quantity） | 分子轨道（Molecular orbital） | 计算选定轨道的波函数振幅 |
+| 自旋（Spin） | Alpha | 观察 Alpha 自旋通道 |
+| 轨道（Orbital） | 源编号（Source number） | 使用源文件中的原始轨道序号 |
+| 轨道编号（Orbital number） | 9 | Alpha 第 9 号轨道（能量约为 −0.4155 hartree） |
+| 网格间距（Grid spacing） | 0.2 Å | 空间网格离散采样步长 |
+| 网格边距（Grid margin） | 3.0 Å | 分子边界外延的采样区域 |
+| 内存预算（Memory budget） | 512 MiB | 供求值程序估算需求与分批计算的预算，不是 Blender 总内存硬上限 |
+
+3. 本练习的参考截图位于 `human/screenshots/P01-orbital-dialog.png`。
+4. 点击 **确定（OK）**，等待后台网格计算完成。
+
+![轨道计算参数配置对话框](screenshots/P01-orbital-dialog.png)
+
+#### 调节轨道等值面
+
+详细说明见[附录 A6：了解等值面、正负相位与科学记录](#appendix-step-06)。
+
+正负表面表示轨道相位，不表示正负电荷。
+
+1. 选中视口中新生成的场对象 **QC orbital_amplitude**，按 `F2` 重命名为 **P01-alpha-MO9**。
+2. 点击 N 侧栏的 **打开对象属性**，进入 **几何表示（Geometry Representation）** 面板。
+3. 勾选 **联动正负阈值（Link Thresholds）**，将 **正值阈值（Positive Isovalue）** 改为 **0.045**。视口中将同步显示正相位与负相位两个闭合曲面。
+4. 在 **科学记录与振动模式** 面板核对 `spin: alpha`、`source_number: 9` 以及物理量单位 `bohr^-3/2`。
+5. 本练习的参考截图位于 `human/screenshots/P01-orbital.png`。
+
+![氧分子 Alpha 9号轨道双相位等值面](screenshots/P01-orbital.png)
+
+继续出图时用 **P01-alpha-MO9** 和 `work/human/gaussian-v1/P01/exports/`。参考渲染为 [P01-final.png](renders/P01-final.png)。参数摘要核对 Alpha 自旋、源轨道 9、0.2 Å 间距和 0.045 阈值。按[工程保存与归档](#save)可保存为 `work/human/gaussian-v1/P01/P01.blend`，退出重开时核对 `P01.qcdata/`；归档可写入同目录的 `P01-project.zip`。

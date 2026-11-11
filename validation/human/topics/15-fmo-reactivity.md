@@ -2,12 +2,17 @@
 
 [返回教程目录](../SOP.md#topics)
 
+制作标出局部前线轨道反应性近似的结构图，配一张同源全局指标表。先[核对轨道和原子组成来源](#step-01)，再读[全局](#step-02)和[局部](#step-03)指标，用带零点的色标定位 Δf。这里的局部指标取冻结 HOMO/LUMO 的 Hirshfeld 组成。有限差分 Fukui 需要相应电子数的独立计算。
+
+结合[全局指标定义](#appendix-step-02)及[局部显示范围](#appendix-step-03)核对单位、归一化和选中的颜色列。
+
 ## 目录
 
 - [操作步骤](#operations)
   - [1. 核对同一静态波函数的来源](#step-01)
   - [2. 阅读全局指标](#step-02)
   - [3. 阅读局部原子指标](#step-03)
+- [出图与重开](#figure-output)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. canonical 来源与自动候选核对](#appendix-step-01)
   - [A2. 全局指标约定](#appendix-step-02)
@@ -85,6 +90,11 @@ P03 的 HOMO 为源轨道 **10**，LUMO 为 **11**，限制性占据数分别为
 
 ---
 
+<a id="figure-output"></a>
+## 出图与重开
+
+图注注明冻结前线轨道模型、轨道来源和局部指标色域。按[统一结果导出](../SOP.md#scientific-results)保存全局和局部表。按[共同保存方法](../SOP.md#save)重开后核对两张表、来源状态和色标。
+
 <a id="appendix"></a>
 ## 附录：参数、原理与输入规范
 
@@ -124,4 +134,4 @@ $$
 
 ---
 
-[返回主流程](../SOP.md) · [上一专题](14-atomic-results.md) · [下一专题](16-orca-results.md)
+[返回主流程](../SOP.md) · [上一专题](14-atomic-results.md) · [下一专题](08-ets-nocv.md)

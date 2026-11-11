@@ -41,9 +41,18 @@ def parse_nbo(path, job_index, block_index):
     complete = False
     for index in range(summary + 1, next_summary):
         line = section[index]
-        if 'Total unit' in line:
+        label = line.lstrip()
+        if complete:
+            # A subtotal can be followed by a charge and another molecular unit.
+            if not label or label.startswith('Charge unit '):
+                continue
+            if not label.startswith('Molecular unit '):
+                break
+            complete = False
+            continue
+        if label.startswith('Total unit '):
             complete = True
-            break
+            continue
         if not ORBITAL.match(line):
             continue
         record, offset = orbital_prefix(line)

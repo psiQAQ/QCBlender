@@ -40,9 +40,11 @@
 | 浏览、筛选及定位科学记录 | 含原生或导入结果的 QC 视图 | N 侧栏 → 科学结果（Scientific Results） | 刷新、结果表、查找文字、排序、页码、定位、固定显示、原子着色、元素配色 |
 | 导入定量分析或 FMO | 对应同源静态原子视图 | N 侧栏 → 科学结果 | 导入分析（Import analysis）、冻结前线轨道反应性（Frozen-Frontier Reactivity） |
 | 导出筛选表、光谱、SVG 或文献 | 含对应记录的 QC 视图 | N 侧栏 → 科学结果 | 导出科学 CSV / SVG（Export Scientific CSV / SVG） |
+| 二维图与三维选择联动 | 含模式、原子结果或 IRC 记录的 QC 视图 | N 侧栏 → 联动分析（Linked Analysis） | 绑定当前对象、分析类型、打开联动分析；峰、原子及源步选择同步结果表和三维视图 |
+| 按渲染相机排版 | 要出图的 QC 视图 | 渲染属性 → QC 出图 | 按渲染相机排版（Arrange for Render Camera）、恢复相机排版；可选完整振动周期或源路径范围 |
 | 外观、零点锚定、vdW 壳与标签 | 支持的原子、场、切片或标签对象；控件随对象变化 | N 侧栏 → 外观与标签（Appearance and Labels） | 应用外观预设、将颜色中心锚定于零点、使用自由颜色中心、升级零点锚定颜色映射、创建或更新 vdW 外壳、按当前视角整理标签一次 |
 | 叠合构型或创建关键帧副本 | 原子视图；叠合最后选活动参考 | 对象属性 → 构型显示比较（Display Comparison） | 将所选视图叠合到活动视图、恢复显示变换、创建关键帧显示副本（Create Keyframe Display Copies） |
-| 图像与单周期振动输出 | 现有相机及 QC 视图；振动需选定模式 | Properties → Render → 图像与振动输出（Image and Vibration Output） | 设置单个振动周期（Set One Vibration Cycle）、导出三维图像或振动（Export 3D Image or Vibration） |
+| 图像、单周期振动与 IRC 输出 | 现有相机及 QC 视图；振动需模式，IRC 需连续源步范围 | Properties → Render → 图像、振动与 IRC 输出（Image, Vibration and IRC Output） | 设置单个振动周期（Set One Vibration Cycle）、导出三维图、振动或 IRC（Export 3D Image, Vibration or IRC） |
 | 分组检查来源与恢复 | 当前工程；修复时选受影响对象 | N 侧栏 → 工程来源恢复（Project Source Recovery） | 检查工程来源（Check Project Sources）、受影响对象、重新定位数据、重建显示缓存 |
 
 界面名称随 Blender 所选语言显示；中英文对照见 [人工 SOP](../validation/human/SOP.md)。后文英文名称用于辨认控件或日志。
@@ -70,7 +72,7 @@
 | --- | --- | --- |
 | 既有记录及视图参数 | N 侧栏 → 导入与导出 → 导出 → 导出数据与参数摘要 | IR、优化/收敛、IRC/Mayer、剖面、成对体素、ESP 面积、投影及 AICD 等 CSV；当前视图参数摘要生成 Markdown 与 JSON |
 | 筛选快照、二维科学图与文献 | N 侧栏 → 科学结果 → 导出科学 CSV / SVG | 导出全部符合筛选条件的行，包含当前页以外的行；光谱、轨道能级、IRC/Mayer/剖面 CSV、metadata 及静态 SVG；工程文献核对单和已核对 BibTeX/RIS |
-| 渲染媒体 | 渲染属性 → 图像与振动输出 → 导出三维图像或振动 | 三维 PNG、振动 PNG 序列或 MP4，使用场景相机和灯光；可检查极值越框并使用临时相机取景，结束后恢复输出设置 |
+| 渲染媒体 | 渲染属性 → 图像、振动与 IRC 输出 → 导出三维图、振动或 IRC | 三维 PNG、振动或 IRC PNG 序列及 MP4；纳入完整运动范围和标注，结束后恢复源场景。IRC 每个真实源步一张 PNG，视频默认 24 fps、每步 4 帧，无插值或物理时间含义 |
 
 上述导出不替代 **保存自包含工程**。`.blend` 与同名 `.qcdata/` 仍需一起保留。
 
@@ -86,7 +88,7 @@
 | 氢显隐、局部选择、标签整理、显示层、XYZ 播放与显示叠合 | [分子显示专题](../validation/human/topics/01-molecule-xyz.md) |
 | IGMH/IRI、空间积分及片段/原子对贡献 | [成对场专题](../validation/human/topics/05-igmh-iri.md) |
 | ESP 极值、全表面/分区统计、AIM 与 Bader 双重收敛 | [点、路径和分析记录](../validation/human/topics/06-esp-aim.md) |
-| IRC/Mayer、关键帧显示副本与静态 SVG | [反应路径专题](../validation/human/topics/07-irc-mayer.md) |
+| IRC/Mayer、曲线切步、PNG/MP4 与静态 SVG | [反应路径专题](../validation/human/topics/07-irc-mayer.md) |
 | ETS-NOCV 和 pair Cube | [NOCV 专题](../validation/human/topics/08-ets-nocv.md) |
 | 公共几何节点 | [节点专题](../validation/human/topics/09-nodes.md) |
 | 表面距离图、原子投影、三态与等值线 | [距离投影专题（本机限定案例）](../validation/human/topics/10-surface-projection.md) |

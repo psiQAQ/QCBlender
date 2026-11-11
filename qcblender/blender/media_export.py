@@ -112,7 +112,8 @@ def _vibration_bounds(scene, obj, camera):
 
 
 def check_vibration_framing(scene, obj, *, width=None, height=None, camera=None):
-    """Read-only full-cycle bound for the chosen export aspect and display radii."""
+    """Read-only full cycle, including visible vectors, labels and legends."""
+    from .camera_layout import display_objects, source_motion, visible_points
     if scene.camera is None:
         raise ValueError('Choose a scene camera before exporting')
     camera = camera if camera is not None else scene.camera.evaluated_get(bpy.context.evaluated_depsgraph_get())
@@ -121,21 +122,33 @@ def check_vibration_framing(scene, obj, *, width=None, height=None, camera=None)
     frame = _camera_frame(scene, camera, width, height)
     bounds = _vibration_bounds(scene, obj, camera)
     result = camera_bounds_check(bounds, camera.data.type, frame, camera.data.clip_start, camera.data.clip_end)
+    envelope, _ = source_motion(obj, 'VIBRATION')
+    groups = [('source motion envelope', envelope)]
+    for item in display_objects(bpy.context, [obj]):
+        if item.type in ('MESH', 'CURVE', 'SURFACE', 'FONT', 'VOLUME', 'META'):
+            groups.append((item.name, visible_points(item, bpy.context.evaluated_depsgraph_get())))
+    inverse = np.asarray(camera.matrix_world.normalized().inverted())
+    outside = []
+    for name, points in groups:
+        if not len(points):
+            continue
+        local = np.asarray(points) @ inverse[:3, :3].T + inverse[:3, 3]
+        check = camera_bounds_check(local.reshape(1, 1, -1, 3), camera.data.type, frame,
+                                    camera.data.clip_start, camera.data.clip_end)
+        if not check['fits']:
+            outside.append(name)
+    result.update(fits=result['fits'] and not outside, outside_objects=outside)
+    result['status'] = 'Passed' if result['fits'] else 'Warning'
     result.update(resolution=[width, height], camera=_camera_record(camera),
-                  scope='all source atoms, conservative transformed sphere bounds; annotations excluded')
+                  scope='full source cycle, visible arrows, auxiliary geometry, labels and legends')
     return result
 
 
 def _fit_vibration_camera(scene, obj, width, height):
     """Fit only the independent, unconstrained output camera, then verify it."""
+    from .camera_layout import arrange_camera
     camera = scene.camera
-    bounds = _vibration_bounds(scene, obj, camera)
-    frame = _camera_frame(scene, camera, width, height)
-    plan = camera_fit_plan(bounds, camera.data.type, frame, camera.data.clip_start, camera.data.clip_end)
-    if camera.data.type == 'ORTHO':
-        camera.data.ortho_scale *= plan['ortho_scale_factor']
-    camera.matrix_world.translation += camera.matrix_world.to_quaternion() @ Vector(plan['local_offset'])
-    camera.data.clip_start, camera.data.clip_end = plan['clip_start'], plan['clip_end']
+    arrange_camera(bpy.context, [obj], motion='VIBRATION', owned_camera=True, remember=False)
     result = check_vibration_framing(scene, obj, width=width, height=height, camera=camera)
     return result
 
@@ -175,12 +188,18 @@ def set_single_cycle(scene, obj, *, frame_count=48, fps=24, start_frame=1, recor
 
 
 def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1920, height=1080,
-                 transparent=False, include_annotations=True, caption='', frame_count=48, fps=24, fit_camera_margin=False):
+                 transparent=False, include_annotations=True, caption='', frame_count=48, fps=24, fit_camera_margin=False,
+                 first_step=1, last_step=0, step_hold=4):
     """Synchronously export into a new directory, restoring scene state even on failure.
 
     Use the existing scene camera, lighting and render engine. H.264 MP4 has no
     alpha channel. Failed/partial outputs remain with an explicit failure record.
     """
+    if kind in ('IRC_PNG', 'IRC_MP4'):
+        from .irc_media import export_irc
+        return export_irc(scene, output_directory, kind=kind, obj=obj, width=width, height=height,
+            transparent=transparent, include_annotations=include_annotations, caption=caption,
+            first=first_step, last=last_step, hold=step_hold, fps=fps, fit_camera_margin=fit_camera_margin)
     if kind not in ('STILL_PNG', 'VIBRATION_PNG', 'VIBRATION_MP4'):
         raise ValueError('Choose static PNG, vibration PNG sequence or vibration MP4')
     output_plan(resolution_x=width, resolution_y=height, background='TRANSPARENT' if transparent else 'WHITE')
@@ -215,21 +234,34 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
     from .trajectory_playback import stop_all_playback
     stop_all_playback('Stopped for independent render export')
     try:
-        with temporary_media_settings(scene) as output_scene:
+        if kind == 'STILL_PNG':
+            manager = temporary_media_settings(scene)
+        else:
+            from .display_scene import independent_display_scene
+            manager = independent_display_scene(scene)
+        with manager as output:
+            output_scene, output_obj = (output, obj) if kind == 'STILL_PNG' else (output[0], output[1][obj])
             render = output_scene.render
             render.resolution_x, render.resolution_y, render.resolution_percentage = width, height, 100
+            if not include_annotations:
+                for item in output_scene.objects:
+                    if item.get('qc_annotation'):
+                        item.hide_render = True
             if kind != 'STILL_PNG':
-                before = check_vibration_framing(output_scene, obj, width=width, height=height, camera=output_scene.camera)
+                before = check_vibration_framing(output_scene, output_obj, width=width, height=height, camera=output_scene.camera)
                 report['framing'] = dict(before=before, fit_requested=bool(fit_camera_margin), adjusted=False, after=before)
                 if fit_camera_margin and not before['fits']:
                     report['framing']['after'] = None
                     try:
-                        report['framing']['after'] = _fit_vibration_camera(output_scene, obj, width, height)
+                        report['framing']['after'] = _fit_vibration_camera(output_scene, output_obj, width, height)
                     finally:
                         report['framing']['camera_after'] = _camera_record(output_scene.camera)
                         report['framing']['adjusted'] = report['framing']['camera_after'] != before['camera']
                     if not report['framing']['after']['fits']:
                         raise ValueError('Temporary camera fit did not include the complete vibration bounds')
+                if not fit_camera_margin:
+                    from .camera_layout import arrange_camera
+                    arrange_camera(bpy.context, [output_obj], motion='VIBRATION', owned_camera=True, remember=False, fit=False)
             render.film_transparent = transparent
             render.use_file_extension, render.use_sequencer = True, False
             # Change the format before setting its constrained color/depth enums
@@ -239,10 +271,6 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
             render.image_settings.file_format = 'FFMPEG' if kind == 'VIBRATION_MP4' else 'PNG'
             render.image_settings.color_mode = 'RGBA' if transparent else 'RGB'
             render.image_settings.color_depth = '8'
-            if not include_annotations:
-                for item in scene.objects:
-                    if item.get('qc_annotation'):
-                        item.hide_render = True
             render.use_stamp = bool(caption)
             render.use_stamp_note, render.stamp_note_text = bool(caption), caption
             if caption:
@@ -255,7 +283,7 @@ def export_media(scene, output_directory, *, kind='STILL_PNG', obj=None, width=1
                 render.filepath = str(directory / 'render.png')
                 status = bpy.ops.render.render(write_still=True, scene=output_scene.name)
             else:
-                report['cycle'] = set_single_cycle(output_scene, obj, frame_count=frame_count, fps=fps, record=False)
+                report['cycle'] = set_single_cycle(output_scene, output_obj, frame_count=frame_count, fps=fps, record=False)
                 if kind == 'VIBRATION_PNG':
                     render.image_settings.file_format = 'PNG'
                     render.filepath = str(directory / 'frame-')
@@ -314,11 +342,12 @@ class QCBLENDER_OT_single_vibration_cycle(bpy.types.Operator):
 
 class QCBLENDER_OT_export_media(bpy.types.Operator):
     bl_idname = 'qcblender.export_media'
-    bl_label = 'Export 3D Image or Vibration'
-    bl_description = 'Render from the existing camera to a new output folder; export PNG, one vibration PNG sequence or native H.264 MP4, then restore scene output and mode settings'
+    bl_label = 'Export 3D Image, Vibration or IRC'
+    bl_description = 'Render PNG or native H.264 MP4 from the scene camera; use one vibration cycle or discrete IRC source steps and preserve the original scene'
     output_directory: StringProperty(name='New output folder', subtype='DIR_PATH')
     kind: EnumProperty(name='Output', items=[('STILL_PNG', '3D PNG', ''),
-        ('VIBRATION_PNG', 'Vibration PNG sequence', ''), ('VIBRATION_MP4', 'Vibration MP4', '')])
+        ('VIBRATION_PNG', 'Vibration PNG sequence', ''), ('VIBRATION_MP4', 'Vibration MP4', ''),
+        ('IRC_PNG', 'IRC PNG sequence', ''), ('IRC_MP4', 'IRC MP4', '')])
     width: IntProperty(name='Width (pixels)', default=1920, min=1, max=65536)
     height: IntProperty(name='Height (pixels)', default=1080, min=1, max=65536)
     transparent: BoolProperty(name='Transparent background (PNG)', default=False)
@@ -326,8 +355,10 @@ class QCBLENDER_OT_export_media(bpy.types.Operator):
     caption: StringProperty(name='Caption (optional)')
     frames: IntProperty(name='Frames per vibration cycle', default=48, min=4, max=10000)
     fps: IntProperty(name='Display frames per second', default=24, min=1, max=240)
-
-    fit_camera_margin: BoolProperty(name='Fit temporary camera to vibration bounds', default=False)
+    first_step: IntProperty(name='First source step', default=1, min=1)
+    last_step: IntProperty(name='Last source step (0 = all)', default=0, min=0)
+    step_hold: IntProperty(name='Display frames per source step', default=4, min=1, max=10000)
+    fit_camera_margin: BoolProperty(name='Fit temporary camera to full motion and labels', default=False)
 
     def invoke(self, context, event):
         from ..data_export import default_output_directory
@@ -340,14 +371,18 @@ class QCBLENDER_OT_export_media(bpy.types.Operator):
         layout = ui_layout(self.layout)
         for key in ('output_directory', 'kind', 'width', 'height', 'transparent', 'annotations', 'caption'):
             layout.prop(self, key)
-        if self.kind != 'STILL_PNG':
+        if self.kind.startswith('IRC_'):
+            for key in ('first_step', 'last_step', 'step_hold', 'fps', 'fit_camera_margin'):
+                layout.prop(self, key)
+            layout.label(text='Source steps only; display speed is not physical time')
+        elif self.kind != 'STILL_PNG':
             layout.prop(self, 'frames')
             layout.prop(self, 'fps')
             layout.prop(self, 'fit_camera_margin')
             try:
                 check = check_vibration_framing(context.scene, context.view_layer.objects.active, width=self.width, height=self.height)
                 layout.label(text=iface('Camera framing check: Passed') if check['fits'] else
-                             iface('Warning: {count} atoms leave camera frame at vibration extrema', count=check['outside_atom_count']),
+                             iface('Warning: motion or auxiliary objects leave camera frame'),
                              icon='CHECKMARK' if check['fits'] else 'ERROR')
             except (ValueError, KeyError, TypeError, RuntimeError, AttributeError) as error:
                 layout.label(text=error_text(error), icon='ERROR')
@@ -360,7 +395,9 @@ class QCBLENDER_OT_export_media(bpy.types.Operator):
             export_media(context.scene, bpy.path.abspath(self.output_directory), kind=self.kind, obj=context.view_layer.objects.active,
                          width=self.width, height=self.height, transparent=self.transparent,
                          include_annotations=self.annotations, caption=self.caption, frame_count=self.frames, fps=self.fps,
-                         fit_camera_margin=self.fit_camera_margin)
+                         fit_camera_margin=self.fit_camera_margin,
+                         **(dict(first_step=self.first_step, last_step=self.last_step, step_hold=self.step_hold)
+                            if self.kind.startswith('IRC_') else {}))
         except (ValueError, OSError, KeyError, RuntimeError, TypeError) as error:
             self.report({'ERROR'}, error_text(error))
             return {'CANCELLED'}
@@ -369,7 +406,7 @@ class QCBLENDER_OT_export_media(bpy.types.Operator):
 
 
 class QCBLENDER_PT_media_export(bpy.types.Panel):
-    bl_label = 'Image and Vibration Output'
+    bl_label = 'Image, Vibration and IRC Output'
     bl_idname = 'QCBLENDER_PT_media_export'
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'

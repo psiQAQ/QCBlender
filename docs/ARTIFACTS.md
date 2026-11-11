@@ -1,8 +1,26 @@
 # 产物查找入口
 
-更新：2026-11-06。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-11-07。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
+
+### 全套教程重组候选（2026-11-12）
+
+按[已批准规格](../.scratch/tutorial-rewrite/spec.md)推进16单元、19视频；P03保留，另外18部重新录制。增强功能已以 `f2f941f` 合入main，当前录制候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，完整构建、隔离安装与P03冷重开Passed。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed；日常安装、公开入口和当前视频仍保持原身份。自有新计算、教材和新视频尚在实施，不能将候选准备视为重录完成。
+
+教材结构阶段已以 `e4767a7` 合入 main，旧内容映射及待换例入口见 [逐视频交接](../.scratch/tutorial-rewrite/curriculum-readiness.md)。U00 的新[科研图](../validation/human/renders/U00-pna-paper.png)及[同源封面](../validation/human/renders/U00-pna-cover.png)已经真实渲染、保存和冷重开核对；可编辑双场景工程为本机 `.local/tutorial-video/00-SOP/projects/pna-frontier/pna-frontier.blend`，必须连同同名 `.qcdata/` 使用，检查与重建脚本由该专题 `records/pna-figure.json`、`scripts/build_pna_figure.py` 定位。新计算原件位于 `validation/shared/data/local/tutorial-rewrite/`。桌面异常提示已关闭，GUI 实录正在进行；现有固定视频仍为旧版本。
+
+U13 的[振动三联图](../validation/human/renders/U13-pna-mode-paper.png)、[同源封面](../validation/human/renders/U13-pna-mode-cover.png)、[IR/Raman 双面板](../validation/human/renders/U13-pna-spectra-paper.png)及其[封面](../validation/human/renders/U13-pna-spectra-cover.png)、[SVG](../validation/human/renders/U13-pna-spectra.svg)已生成并核对。振动工程冷重开与论文图像素一致，原生 PNG/MP4 均为48帧、24fps、2秒；光谱曲线已从原始模式复算，分别按自身采样峰值归一化。振动完整工程及输出为本机 `.local/tutorial-video/18-vibration/projects/pna-mode-30/`，图件和验证入口为18与13专题各自的 `records/pna-figure.json`。教材回写提交 `44444bb`；图件验收不代表教程视频已重录完成。
+
+### 数据联动、相机排版与 IRC 媒体（2026-11-07）
+
+本地候选为 `outputs/candidates/linked-analysis-camera/qcblender-0.1.0.zip`，产品源码 `e262949`；候选身份、原生测试、实际 GUI、渲染、完整构建/隔离安装及冷读范围见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。自包含工程在 `outputs/projects/linked-analysis-camera/`，代表性图像和 IRC 输出在 `outputs/renders/linked-analysis-camera/`。原始收据从 `validation/agent/reports/2026-11-07/linked-analysis-camera/preservation.json` 查找；重建使用[开发流程](agents/development-workflow.md)。本批分支 `feat/linked-analysis-camera` 保留待合并，日常安装及公开入口保持原身份。
+
+主仓库 `.local/tutorial-video/` 中的 **00-SOP、07-irc-mayer、12-gaussian-log、13-spectra、14-atomic-results、16-orca-results** 已更新固定 MP4/SRT。统一入口仍为 `delivery.json`，本次实际检查及替换收据为 `_shared/records/linked-update.json`；120 个新增编码画面状态、完整解码、字幕绑定和音轨位置检查 Passed。连续观看、实际试听、物理 Shift+点击及独立科研验收 Not Run，原因和影响见本批验收。其他专题沿用既有成片；没有推广 SOP 的字幕试改。
+
+同日按用户要求，以 ASR 与字幕核对替代这六部的人工试听门禁。全片一次识别及差异复核 Passed；专题 13、14 的两句旁白已修正并重新编码、替换，当前视频身份及两段定向 ASR 结果从 `_shared/records/linked-asr-summary.json` 的 `final_delivery` 查找，说明见 `linked-asr-review.md`。旧识别、未修改句子的身份和四处识别歧义保留，未宣称实际试听或逐词时间戳对齐。133 个派生音频切片的清理及两处原冲突音频保留见 `asr-temp-cleanup.json`。
+
+教程源文档和制作工具目前通过 `_shared/config.json` 绑定本任务工作树。合并及移除工作树前须切回主仓库入口并验证引用；当前工作树、完整工程与必要素材继续保留。缓存范围、占用和处理建议见本批 `storage.json`，不据目录名称自动清理历史材料。
 
 ### 双语格式能力表与网站（2026-11-06）
 
@@ -26,9 +44,9 @@
 
 本轮真实 UI 科学场生成、保存、冷重开及论文图渲染 Passed；3 个数据集的 130 个数组与保存清单一致。完整解码、16 节操作覆盖、354 个编码字幕状态、1059 个音轨波形窗口、新增 125 条旁白的 TTS/ASR 核对 Passed；连续观看、实际试听与独立科研验收 Not Run。当前身份和证据入口为 `.local/tutorial-video/03-density-esp/records/cu-replay.json`；任务见 [P03 教材与视频](../.scratch/p03-render-pilot/issues/02-cu-tutorial.md)。原三版样板、MCP 渲染与网格核对仍从 `records/render-pilot/README.md` 追溯，不能计为本轮 UI 点击。用户批准的编码、审阅与重复配音缓存已清理，当前成品与素材引用复核 Passed；逐文件收据为该专题 `records/cu-cache-cleanup.json`，保留原始素材、工程及配套数据。
 
-**00-SOP 字幕与配音一致性修订试片（2026-11-02）**保持其原交付：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。本轮只按 P03 授权使用新字幕样式，不推广其他专题。
+2026-11-02 的历史试片为 **00-SOP 字幕与配音一致性修订**：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。该批只按 P03 授权使用新字幕样式；2026-11-07 六部视频后续更新的身份见上节。
 
-除上述 P03 和 00-SOP 外，其余 15 部保持各自此前的 MP4、SRT 和分镜身份。此前 17 部居中修订及 2020 个字幕状态检查属于历史证据，保留于各专题 `records/caption-centering.json` 和[字幕居中任务](../.scratch/tutorial-video-update-20261031/issues/04-centered-subtitles.md)。
+P03 更新没有修改其他专题的 MP4、SRT 和分镜；各专题的最新身份以交付清单及上方后续记录为准。此前 17 部居中修订及 2020 个字幕状态检查属于历史证据，保留于各专题 `records/caption-centering.json` 和[字幕居中任务](../.scratch/tutorial-video-update-20261031/issues/04-centered-subtitles.md)。
 
 主 SOP 与专题 01–16 共 17 部修订候选由本机 `.local/tutorial-video/README.md` 定位；当前身份、时长、镜头与讲解组数量，以 `.local/tutorial-video/delivery.json` 为准。本轮合并碎片讲解、维护说明卡编辑源，补齐当前候选的控件与结果画面，并修正字幕遮挡、结果时序、制作措辞及错误弹窗画面。完整解码、字幕绑定、实际音轨波形、严格步骤覆盖和受影响编码画面审阅 Passed；连续播放、实际试听、节奏、独立完整观看及科研验收 Not Run，仍为待验收候选。
 

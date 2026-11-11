@@ -19,7 +19,7 @@ def register():
     from .blender.ui import clear_qualifications, clear_qualification_handoffs
     from bpy.app.handlers import persistent
     from .blender.editor_ui import object_context_menu
-    from .blender import asset_library, charts, fog, interaction, result_browser, localization, custom_properties, scientific_results
+    from .blender import asset_library, charts, fog, interaction, result_browser, localization, custom_properties, scientific_results, analysis_overlay, camera_layout
     try:
         asset_library.register()
         interaction.register_tool()
@@ -27,6 +27,8 @@ def register():
         fog.register()
         result_browser.attach_properties()
         scientific_results.attach_properties()
+        analysis_overlay.register()
+        camera_layout.register()
         from .blender.trajectory_playback import register_playback_handlers
         register_playback_handlers()
         custom_properties.register()
@@ -72,10 +74,12 @@ def unregister():
         bpy.types.VIEW3D_MT_object_context_menu.remove(object_context_menu)
         bpy.types.VIEW3D_MT_object.remove(object_context_menu)
         _hooks_registered = False
-    from .blender import asset_library, charts, fog, interaction, result_browser, localization, custom_properties, scientific_results
+    from .blender import asset_library, charts, fog, interaction, result_browser, localization, custom_properties, scientific_results, analysis_overlay, camera_layout
     localization.unregister()
     custom_properties.unregister()
     result_browser.detach_properties()
+    camera_layout.unregister()
+    analysis_overlay.unregister()
     scientific_results.detach_properties()
     charts.unregister()
     fog.unregister()
