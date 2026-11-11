@@ -8,6 +8,8 @@
 
 按[已批准规格](../.scratch/tutorial-rewrite/spec.md)推进16单元、19视频；P03保留，另外18部重新录制。增强功能已以 `f2f941f` 合入main，当前录制候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，完整构建、隔离安装与P03冷重开Passed。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed；日常安装、公开入口和当前视频仍保持原身份。自有新计算、教材和新视频尚在实施，不能将候选准备视为重录完成。
 
+教材结构阶段已以 `e4767a7` 合入 main，旧内容映射及待换例入口见 [逐视频交接](../.scratch/tutorial-rewrite/curriculum-readiness.md)。U00 的新[科研图](../validation/human/renders/U00-pna-paper.png)及[同源封面](../validation/human/renders/U00-pna-cover.png)已经真实渲染、保存和冷重开核对；可编辑双场景工程为本机 `.local/tutorial-video/00-SOP/projects/pna-frontier/pna-frontier.blend`，必须连同同名 `.qcdata/` 使用，检查与重建脚本由该专题 `records/pna-figure.json`、`scripts/build_pna_figure.py` 定位。新计算原件位于 `validation/shared/data/local/tutorial-rewrite/`。GUI 实录暂受桌面已有异常框阻挡，已请求手动关闭；现有固定视频仍为旧版本。
+
 ### 数据联动、相机排版与 IRC 媒体（2026-11-07）
 
 本地候选为 `outputs/candidates/linked-analysis-camera/qcblender-0.1.0.zip`，产品源码 `e262949`；候选身份、原生测试、实际 GUI、渲染、完整构建/隔离安装及冷读范围见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。自包含工程在 `outputs/projects/linked-analysis-camera/`，代表性图像和 IRC 输出在 `outputs/renders/linked-analysis-camera/`。原始收据从 `validation/agent/reports/2026-11-07/linked-analysis-camera/preservation.json` 查找；重建使用[开发流程](agents/development-workflow.md)。本批分支 `feat/linked-analysis-camera` 保留待合并，日常安装及公开入口保持原身份。
