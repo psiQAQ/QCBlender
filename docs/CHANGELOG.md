@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-11-11：按用户明确批准的 P03 缓存清单完成清理；逐文件核对与删除后成品身份、素材引用、教材覆盖检查 Passed。当前 MP4/SRT、原始素材、完整工程及配套数据保留，人工验收状态不变。清单与空间统计统一见本机 `.local/tutorial-video/03-density-esp/records/cu-cache-cleanup.json`，交付入口见 [ARTIFACTS](ARTIFACTS.md)。
+
 - 2026-11-06：经用户授权恢复遗留审阅工作树 12 个目录的权限继承，未更改所有者；按确认清单将全量归档从 908.2 MB 精简为 62.4 MB，保留 1,043 项并逐成员校验。标准 Git 移除失败后的残留经逐文件身份复核，以普通 PowerShell 删除收尾，随后正常删除已合并分支，现仅余 main；阶段 04 改为 resolved。原失败保留，独立人工验收状态不变。证据见本机 `validation/agent/reports/2026-11-06/format-support/branch-archive/completion.json`。
 
 - 2026-11-06：推送本地 main，Pages `42161596899` 构建／部署成功，线上中英文格式页面、导航和双向语言切换 Passed。遗留审阅分支技术任务已完成，但归档计划仍因 12 个数据目录权限拒绝受阻；分支、工作树和原始数据保留，未修改 ACL 或所有权。证据见本机 `validation/agent/reports/2026-11-06/format-support/online-verification.json` 及 `branch-archive/blocker.json`。
