@@ -11,6 +11,7 @@
 | **`public/gaussian-v2/`** | 当前主要教程（P01–P06）使用的 270 个公开输入文件。包含单点波函数、原生 53 帧 IRC 轨迹以及多帧演示构型。 | 采用 CC BY 4.0 许可，完整打包随教程发布。 |
 | **`public/gaussian-v1/`**、**`public/gaussian-native-irc-v1/`** | 分别为早期 69 帧全套算例与原生 53 帧补充原件。 | 保留原字节及历史身份，旧包不作为当前教程入口。 |
 | **`local/`** | 包含受限知识产权的 Gaussian 计算日志、本地真实科研输入以及计算原件。 | **Git 忽略**；严禁打包进公开教程或 Releases。 |
+| **`local/tutorials/P03-render-pilot/`** | P03 本机教材配套的水二聚体排版工程；`.blend` 与完整同名 `.qcdata/` 一起使用。输入来源仍为公开 `gaussian-v2/P03/water-dimer.fchk`，不是新增计算原件。 | 本轮仅作为本机配套材料提供，源码下载与现有公开教程包不含此工程；操作见 [P03 步骤 16](../../human/topics/03-density-esp.md#step-16)。 |
 | **`regression/`** | 针对 cclib、ChemTools、GBasis、IOData 等解析器的小型基准样例与视觉金样。 | 跟踪原始文件字节，用于代码仓库的自动化回归测试。 |
 
 ---

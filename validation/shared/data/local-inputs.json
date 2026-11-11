@@ -3065,6 +3065,42 @@
         "SOP topics 10/11"
       ],
       "data_license_status": "Local provenance retained; public distribution governed by tutorial-public-extras.json"
+    },
+    "tutorials/P03-render-pilot/P03-render-pilot.blend": {
+      "id": "P03-paper-template-project",
+      "path": "validation/shared/data/local/tutorials/P03-render-pilot/P03-render-pilot.blend",
+      "sha256": "4dc2218042cd13efdccdc54d11839bfe520e0b779fbbb6cdf98ea95bc2ffa52b",
+      "bytes": 7714111,
+      "role": "Local tutorial layout project; retain the complete sibling P03-render-pilot.qcdata directory",
+      "used_by": [
+        "validation/human/topics/03-density-esp.md#step-16"
+      ],
+      "source": "Local CU-verified tutorial template derived from public gaussian-v2/P03/water-dimer.fchk",
+      "verification": ".local/tutorial-video/03-density-esp/records/cu-resource-verification.json"
+    },
+    "tutorials/P03-render-pilot/P03-render-pilot.qcdata/manifest.json": {
+      "id": "P03-paper-template-manifest",
+      "path": "validation/shared/data/local/tutorials/P03-render-pilot/P03-render-pilot.qcdata/manifest.json",
+      "sha256": "91606ed62925e221033a1c326b2e4376244b60fc523f67828f246480a3c02035",
+      "bytes": 815,
+      "role": "Local tutorial layout project; retain the complete sibling P03-render-pilot.qcdata directory",
+      "used_by": [
+        "validation/human/topics/03-density-esp.md#step-16"
+      ],
+      "source": "Local CU-verified tutorial template derived from public gaussian-v2/P03/water-dimer.fchk",
+      "verification": ".local/tutorial-video/03-density-esp/records/cu-resource-verification.json"
+    },
+    "tutorials/P03-render-pilot/README.md": {
+      "id": "P03-paper-template-readme",
+      "path": "validation/shared/data/local/tutorials/P03-render-pilot/README.md",
+      "sha256": "55137a0d6b7641e12bf9fe2542a5c6b1ded11ecd15906de4f0562167401649e6",
+      "bytes": 919,
+      "role": "Local tutorial layout project; retain the complete sibling P03-render-pilot.qcdata directory",
+      "used_by": [
+        "validation/human/topics/03-density-esp.md#step-16"
+      ],
+      "source": "Local CU-verified tutorial template derived from public gaussian-v2/P03/water-dimer.fchk",
+      "verification": ".local/tutorial-video/03-density-esp/records/cu-resource-verification.json"
     }
   },
   "documentation": "docs/v1-acceptance/SOURCES.md"
