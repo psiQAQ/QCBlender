@@ -13,6 +13,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import time
 
 
@@ -106,6 +107,20 @@ def status():
             "remote_allocated_bytes": remote_sizes(), "active_gaussian_pids": gaussian_pids()}
 
 
+def link_checkpoints(source):
+    result = []
+    for link in source.split("--Link1--"):
+        headers = {line.split("=", 1)[0].lower(): line.split("=", 1)[1]
+                   for line in link.strip().splitlines() if line.startswith("%") and "=" in line}
+        checkpoint = headers.get("%chk", "")
+        if headers.get("%nprocshared") != "8" or headers.get("%mem", "").upper() != "8GB":
+            raise ValueError("Every Link1 must use 8 shared threads and 8 GB")
+        if not re.fullmatch(r"result\.chk|step-\d{3}\.chk", checkpoint):
+            raise ValueError("Every Link1 must write an owned checkpoint basename")
+        result.append(checkpoint)
+    return result
+
+
 def remote_launch(name, source, checkpoint, runner_source):
     import fcntl
 
@@ -129,14 +144,10 @@ def remote_launch(name, source, checkpoint, runner_source):
             raise RuntimeError("Insufficient free disk or remote science storage budget exhausted")
         if not (gaussian_root() / "g16" / "g16").is_file():
             raise RuntimeError("Existing Gaussian binary unavailable")
-        links = source.split("--Link1--")
-        for link in links:
-            headers = {line.split("=", 1)[0].lower(): line.split("=", 1)[1]
-                       for line in link.strip().splitlines() if line.startswith("%") and "=" in line}
-            if (headers.get("%nprocshared") != "8" or headers.get("%mem", "").upper() != "8GB"
-                    or headers.get("%chk") != "result.chk"):
-                raise ValueError("Every Link1 must use 8 shared threads, 8 GB and the owned result.chk")
+        checkpoints = link_checkpoints(source)
         if checkpoint:
+            if set(checkpoints) != {"result.chk"}:
+                raise ValueError("Checkpoint-seeded jobs must use result.chk")
             old_work = root / job_name(checkpoint)
             if json.loads(receipt_path(old_work).read_text())["state"] != "completed":
                 raise ValueError(f"Checkpoint source job did not complete: {checkpoint}")
@@ -197,20 +208,25 @@ def run_job(name):
         receipt["normal_terminations"] = output.count(NORMAL_END)
         if receipt["gaussian_exit_code"] != 0 or NORMAL_END not in output[-6000:]:
             raise RuntimeError("Gaussian did not terminate normally")
-        if receipt["normal_terminations"] != (work / "input.gjf").read_text().count("--Link1--") + 1:
+        checkpoints = link_checkpoints((work / "input.gjf").read_text())
+        if receipt["normal_terminations"] != len(checkpoints):
             raise RuntimeError("Gaussian did not finish every Link1 job")
         receipt["state"] = "formatting"
         save(work, receipt)
-        fmt = GAUSSIAN_ENV + 'exec "$g16root/g16/formchk" result.chk result.fchk'
-        remaining = receipt["wall_limit_seconds"] - (time.monotonic() - started)
-        if remaining <= 0:
-            raise RuntimeError("No wall time remains for formchk")
+        fmt = GAUSSIAN_ENV + 'exec "$g16root/g16/formchk" "$1" "$2"'
         with (work / "formchk.log").open("wb") as log:
-            result = subprocess.run([*bash, fmt], cwd=work, env=env, stdin=subprocess.DEVNULL,
-                                    stdout=log, stderr=subprocess.STDOUT, timeout=min(120, remaining))
-        receipt["formchk_exit_code"] = result.returncode
-        if result.returncode or not (work / "result.fchk").is_file():
-            raise RuntimeError("formchk did not produce the requested FCHK")
+            for native in dict.fromkeys(checkpoints):
+                fchk = Path(native).with_suffix(".fchk").name
+                remaining = receipt["wall_limit_seconds"] - (time.monotonic() - started)
+                if remaining <= 0:
+                    raise RuntimeError("No wall time remains for formchk")
+                if remote_sizes() >= REMOTE_BYTES:
+                    raise RuntimeError("No remote storage remains for formchk")
+                result = subprocess.run([*bash, fmt, "formchk", native, fchk], cwd=work, env=env, stdin=subprocess.DEVNULL,
+                                        stdout=log, stderr=subprocess.STDOUT, timeout=min(120, remaining))
+                receipt["formchk_exit_code"] = result.returncode
+                if result.returncode or not (work / fchk).is_file():
+                    raise RuntimeError(f"formchk did not produce {fchk}")
         receipt["state"] = "completed"
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
         receipt.update(state="failed", error=str(exc))
@@ -220,19 +236,30 @@ def run_job(name):
         save(work, receipt)
 
 
-def remote_file(name, filename):
+def file_name(filename):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", filename):
         raise ValueError(f"Invalid result filename: {filename!r}")
+    return filename
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def remote_bundle(name, filenames):
     work = result_root() / job_name(name)
     if json.loads(receipt_path(work).read_text())["state"] not in {"completed", "failed"}:
         raise RuntimeError("Only settled job files can be recovered")
-    path = work / filename
-    digest = hashlib.sha256()
-    with path.open("rb") as inp:
-        while chunk := inp.read(1024 ** 2):
-            digest.update(chunk)
-            sys.stdout.buffer.write(chunk)
-    print(json.dumps({"filename": filename, "bytes": path.stat().st_size, "sha256": digest.hexdigest()}), file=sys.stderr)
+    sources = {file_name(name): work / name for name in filenames}
+    for source in sources.values():
+        if not source.is_file() or source.is_symlink():
+            raise ValueError(f"Expected a regular result file: {source.name}")
+    manifest = {name: {"bytes": source.stat().st_size, "sha256": sha256(source)} for name, source in sources.items()}
+    with tarfile.open(fileobj=sys.stdout.buffer, mode="w|gz", compresslevel=3) as archive:
+        for name, source in sources.items():
+            archive.add(source, arcname=name, recursive=False)
+    print(json.dumps(manifest), file=sys.stderr)
 
 
 def call(host, private, expression, label, output=None):
@@ -243,6 +270,16 @@ def call(host, private, expression, label, output=None):
     command = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=8",
                host, "python3 -"]
     private.mkdir(parents=True, exist_ok=True)
+    for attempt in range(3):
+        try:
+            return call_once(command, code, private, label, output)
+        except ConnectionError:
+            if attempt == 2:
+                raise
+            time.sleep(2)
+
+
+def call_once(command, code, private, label, output):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
     stderr = private / f"{stamp}-{label}.stderr"
     receipt = private / f"{stamp}-{label}.json"
@@ -256,8 +293,42 @@ def call(host, private, expression, label, output=None):
         record["remote_file"] = json.loads(stderr.read_text(encoding="utf-8").splitlines()[-1])
     receipt.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     if result.returncode:
-        raise RuntimeError(stderr.read_text(errors="replace").strip() or f"SSH exited {result.returncode}")
+        message = stderr.read_text(errors="replace").strip() or f"SSH exited {result.returncode}"
+        if result.returncode == 255 and message.casefold().startswith("ssh: could not resolve hostname "):
+            raise ConnectionError(message)  # Host resolution failed before any remote command ran.
+        raise RuntimeError(message)
     return record.get("stdout", record.get("remote_file"))
+
+
+def recover_files(host, private, name, destination, filenames):
+    destination.mkdir(parents=True, exist_ok=True)
+    temporary = destination / "transfer.tar.gz.partial"
+    with temporary.open("xb") as stream:
+        manifest = call(host, private, f"remote_bundle({name!r}, {filenames!r})", f"get-{name}", stream)
+    if set(manifest) != set(filenames):
+        raise RuntimeError("Remote archive file list differs from request")
+    with tarfile.open(temporary, "r:gz") as archive:
+        members = archive.getmembers()
+        if (len(members) != len(manifest) or any(not member.isfile() for member in members)
+                or {member.name for member in members} != set(manifest)):
+            raise RuntimeError("Archive contains unexpected result entries")
+        for member in members:
+            expected = manifest[member.name]
+            if member.size != expected["bytes"]:
+                raise RuntimeError(f"Archive length differs for {member.name}")
+            target = destination / member.name
+            if target.exists():
+                if expected != {"bytes": target.stat().st_size, "sha256": sha256(target)}:
+                    raise RuntimeError(f"Existing file differs from remote result: {target}")
+                continue
+            pending = target.with_suffix(target.suffix + ".partial")
+            with pending.open("xb") as output, archive.extractfile(member) as source:
+                shutil.copyfileobj(source, output)
+            if expected != {"bytes": pending.stat().st_size, "sha256": sha256(pending)}:
+                raise RuntimeError(f"Transferred scientific file differs from remote source: {member.name}")
+            pending.rename(target)
+    temporary.unlink()  # All extracted members have been verified against the remote files.
+    print(json.dumps({"job": name, "files": len(manifest), "bytes": sum(item["bytes"] for item in manifest.values())}))
 
 
 def main():
@@ -276,7 +347,7 @@ def main():
     recover = subcommands.add_parser("recover")
     recover.add_argument("name", type=job_name)
     recover.add_argument("destination", type=Path)
-    recover.add_argument("files", nargs="+")
+    recover.add_argument("files", nargs="+", type=file_name)
     args = parser.parse_args()
     if args.action == "status":
         print(call(args.host, args.private, "print(json.dumps(status()))", "status").strip())
@@ -286,25 +357,7 @@ def main():
         expression = f"print(json.dumps(remote_launch({args.name!r}, {input_text!r}, {args.checkpoint!r}, {runner_source!r})))"
         print(call(args.host, args.private, expression, f"launch-{args.name}").strip())
     else:
-        args.destination.mkdir(parents=True, exist_ok=True)
-        for filename in args.files:
-            if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", filename):
-                raise ValueError(f"Invalid result filename: {filename!r}")
-            target = args.destination / filename
-            if target.exists():
-                raise FileExistsError(target)
-            pending = target.with_suffix(target.suffix + ".partial")
-            with pending.open("xb") as stream:
-                expected = call(args.host, args.private, f"remote_file({args.name!r}, {filename!r})",
-                                f"get-{args.name}-{filename}", stream)
-            digest = hashlib.sha256()
-            with pending.open("rb") as stream:
-                while chunk := stream.read(1024 ** 2):
-                    digest.update(chunk)
-            if expected != {"filename": filename, "bytes": pending.stat().st_size, "sha256": digest.hexdigest()}:
-                raise RuntimeError(f"Transferred scientific file differs from remote source: {filename}")
-            pending.rename(target)
-            print(f"{target}: {target.stat().st_size} bytes")
+        recover_files(args.host, args.private, args.name, args.destination, args.files)
 
 
 if __name__ == "__main__":

@@ -53,6 +53,17 @@ def unit(vector):
     return vector / np.linalg.norm(vector)
 
 
+def align_naphthalene(coordinates):
+    centered = coordinates - coordinates.mean(axis=0)
+    axes = np.linalg.svd(centered, full_matrices=False)[2]
+    for axis in axes[:2]:
+        anchor = centered[np.argmax(np.abs(centered @ axis))]
+        if anchor @ axis < 0:
+            axis *= -1
+    axes[2] = np.cross(axes[0], axes[1])
+    return centered @ axes.T
+
+
 def phenol_seeds():
     molecule, coordinates = conformer("Oc1ccccc1", "C6H6O")
     symbols = [atom.GetSymbol() for atom in molecule.GetAtoms()]
@@ -61,8 +72,9 @@ def phenol_seeds():
     ring = np.asarray(molecule.GetRingInfo().AtomRings()[0])
     ring_center = coordinates[ring].mean(axis=0)
     oxygen_origin = coordinates - coordinates[0]
-    carbon_axis = unit(coordinates[1] - coordinates[0])
     plane_normal = unit(np.cross(coordinates[ring[1]] - ring_center, coordinates[ring[0]] - ring_center))
+    carbon = coordinates[1] - coordinates[0]
+    carbon_axis = unit(carbon - (carbon @ plane_normal) * plane_normal)
 
     # Place the acceptor O 1.9 Å beyond the donor H. Its ring points away from the donor.
     h_axis = unit(coordinates[hydrogen] - coordinates[0])
@@ -102,11 +114,41 @@ def read_endo_seed(path):
 
 
 def input_text(title, symbols, coordinates, method, optimization, frequency):
+    opt = geometry_job(title, symbols, coordinates, f"{method} {optimization} {SCF_GRID}")
+    freq = checkpoint_job(f"{method} {frequency}")
+    return f"{opt}--Link1--\n{freq}"
+
+
+def geometry_job(title, symbols, coordinates, route, tail=""):
     atoms = "\n".join(f"{symbol:2} {x: .10f} {y: .10f} {z: .10f}"
                       for symbol, (x, y, z) in zip(symbols, coordinates, strict=True))
-    opt = f"{LINK0}#p {method} {optimization} {SCF_GRID}\n\n{title}\n\n0 1\n{atoms}\n\n"
-    freq = f"{LINK0}#p {method} {frequency} Geom=AllCheck Guess=Read {SCF_GRID}\n\n"
-    return f"{opt}--Link1--\n{freq}"
+    return f"{LINK0}#p {route}\n\n{title}\n\n0 1\n{atoms}\n\n{tail}"
+
+
+def checkpoint_job(route):
+    return f"{LINK0}#p {route} Geom=AllCheck Guess=Read {SCF_GRID}\n\n"
+
+
+def single_point(title, symbols, coordinates, *, method=DISPERSED):
+    return geometry_job(title, symbols, coordinates, f"{method} {SCF_GRID}")
+
+
+def irc_input(direction):
+    if direction not in ("Forward", "Reverse"):
+        raise ValueError("Use one explicit native IRC direction per checkpoint")
+    return checkpoint_job(f"{DISPERSED} IRC=(HPC,RCFC,{direction},Phase=(2,8),MaxPoints=48,StepSize=18,ReCalc=8)")
+
+
+def csgt_input(component, symbols, coordinates, orbitals=()):
+    if component == "all" and not orbitals:
+        options, tail = "IOp(10/93=1)", "AICD.txt\n\n"
+    elif component == "pi" and len(orbitals) == 5 and len(set(orbitals)) == 5:
+        options = "IOp(10/93=2) Guess=Read"
+        tail = "AICD.txt\n\n" + " ".join(map(str, orbitals)) + "\n\n"
+    else:
+        raise ValueError("For naphthalene CSGT, use all electrons or five assigned occupied π orbitals")
+    route = f"{NAPHTHALENE} NMR=CSGT {options} SCF=Tight Integral=UltraFine"
+    return geometry_job(f"QCBlender tutorial naphthalene CSGT {component}", symbols, coordinates, route, tail)
 
 
 def prepare(destination, endo_seed=None):
@@ -116,6 +158,8 @@ def prepare(destination, endo_seed=None):
                 "Opt=(Tight,MaxCycles=100)", "Freq=Raman Pop=NBO")
     molecule, coordinates = conformer("c1ccc2ccccc2c1", "C10H8")
     symbols = [atom.GetSymbol() for atom in molecule.GetAtoms()]
+    coordinates = align_naphthalene(coordinates)
+    coordinates[:, 2] = 0  # planar seed; the Cartesian optimization and frequency calculation use NoSymm
     write_input(destination, "naphthalene", symbols, coordinates, NAPHTHALENE,
                 "Opt=(Tight,MaxCycles=100)", "Freq")
     for name, symbols, coordinates in phenol_seeds():
