@@ -8,7 +8,9 @@
 
 按[已批准规格](../.scratch/tutorial-rewrite/spec.md)推进16单元、19视频；P03保留，另外18部重新录制。增强功能已以 `f2f941f` 合入main，当前录制候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，完整构建、隔离安装与P03冷重开Passed。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed；日常安装、公开入口和当前视频仍保持原身份。自有新计算、教材和新视频尚在实施，不能将候选准备视为重录完成。
 
-教材结构阶段已以 `e4767a7` 合入 main，旧内容映射及待换例入口见 [逐视频交接](../.scratch/tutorial-rewrite/curriculum-readiness.md)。U00 的新[科研图](../validation/human/renders/U00-pna-paper.png)及[同源封面](../validation/human/renders/U00-pna-cover.png)已经真实渲染、保存和冷重开核对；可编辑双场景工程为本机 `.local/tutorial-video/00-SOP/projects/pna-frontier/pna-frontier.blend`，必须连同同名 `.qcdata/` 使用，检查与重建脚本由该专题 `records/pna-figure.json`、`scripts/build_pna_figure.py` 定位。新计算原件位于 `validation/shared/data/local/tutorial-rewrite/`。GUI 实录暂受桌面已有异常框阻挡，已请求手动关闭；现有固定视频仍为旧版本。
+教材结构阶段已以 `e4767a7` 合入 main，旧内容映射及待换例入口见 [逐视频交接](../.scratch/tutorial-rewrite/curriculum-readiness.md)。U00 的新[科研图](../validation/human/renders/U00-pna-paper.png)及[同源封面](../validation/human/renders/U00-pna-cover.png)已经真实渲染、保存和冷重开核对；可编辑双场景工程为本机 `.local/tutorial-video/00-SOP/projects/pna-frontier/pna-frontier.blend`，必须连同同名 `.qcdata/` 使用，检查与重建脚本由该专题 `records/pna-figure.json`、`scripts/build_pna_figure.py` 定位。新计算原件位于 `validation/shared/data/local/tutorial-rewrite/`。桌面异常提示已关闭，GUI 实录正在进行；现有固定视频仍为旧版本。
+
+U13 的[振动三联图](../validation/human/renders/U13-pna-mode-paper.png)、[同源封面](../validation/human/renders/U13-pna-mode-cover.png)、[IR/Raman 双面板](../validation/human/renders/U13-pna-spectra-paper.png)及其[封面](../validation/human/renders/U13-pna-spectra-cover.png)、[SVG](../validation/human/renders/U13-pna-spectra.svg)已生成并核对。振动工程冷重开与论文图像素一致，原生 PNG/MP4 均为48帧、24fps、2秒；光谱曲线已从原始模式复算，分别按自身采样峰值归一化。振动完整工程及输出为本机 `.local/tutorial-video/18-vibration/projects/pna-mode-30/`，图件和验证入口为18与13专题各自的 `records/pna-figure.json`。教材回写提交 `44444bb`；图件验收不代表教程视频已重录完成。
 
 ### 数据联动、相机排版与 IRC 媒体（2026-11-07）
 
