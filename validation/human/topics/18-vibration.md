@@ -60,6 +60,8 @@
 
 详细说明见[附录 A3：显示周期、取景与媒体恢复](#appendix-step-03)。
 
+如果打开对象属性后看不到 **渲染属性**，先解除属性编辑器对对象的固定，再切到 **渲染属性**。也可选中振动对象，将鼠标移到 3D 视图，按 `F3` 搜索 **设置单个振动周期** 或 **导出三维图、振动或 IRC**。
+
 1. 保持本页 **pNA-frequency** 活动并选中源模式 30，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光，再按[相机排版](../SOP.md#camera-layout)选择完整振动周期，纳入可见位移箭头和标注。
 2. 进入 **渲染属性 → 图像、振动与 IRC 输出（Image, Vibration and IRC Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
 3. 点击 **导出三维图、振动或 IRC（Export 3D Image, Vibration or IRC）**，将 **输出（Output）** 设为 **振动 PNG 序列（Vibration PNG sequence）**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要设置 **透明背景（PNG）（Transparent background (PNG)）**、**包含可见 QC 标注（Include visible QC annotations）** 和 **图注（可选）（Caption (optional)）**。核对振动极值处的相机越框预检；**按完整运动范围和标注调整临时相机（Fit temporary camera to full motion and labels）** 默认关闭，只有需要时才开启，导出使用相机副本并在结束后恢复原相机。在 **新建输出文件夹（New output folder）** 选择尚不存在的目录，如 `work/human/tutorial-rewrite/p-nitroaniline-vibration/vibration-png/`。
