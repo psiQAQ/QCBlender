@@ -1,0 +1,552 @@
+{
+  "source_commit": "f2f941f",
+  "description": "原教程覆盖映射。每个内容块（含操作、参数、科学限制、练习、图文、恢复与导航）都继承所属标题的 destination。行号指向 source_commit，按含首尾的 1 起始行号表示。",
+  "columns": {
+    "units": "键为教学顺序，数组为稳定视频存储标识。源路径由 videos 查找。",
+    "blocks": [
+      "ordered 或 prose",
+      "开始行",
+      "结束行"
+    ],
+    "old_anchors": "原页面显式锚点和标题生成的锚点",
+    "destination": "视频存储标识#目标锚点。迁移后的原页保留链接。"
+  },
+  "units": {
+    "U00": [
+      "00-SOP"
+    ],
+    "U01": [
+      "01-molecule-xyz"
+    ],
+    "U02": [
+      "02-cube"
+    ],
+    "U03": [
+      "03-density-esp"
+    ],
+    "U04": [
+      "06-esp-aim"
+    ],
+    "U05": [
+      "17-aim-bader"
+    ],
+    "U06": [
+      "04-spatial-tools"
+    ],
+    "U07": [
+      "05-igmh-iri"
+    ],
+    "U08": [
+      "14-atomic-results"
+    ],
+    "U09": [
+      "15-fmo-reactivity"
+    ],
+    "U10": [
+      "08-ets-nocv"
+    ],
+    "U11": [
+      "12-gaussian-log",
+      "07-irc-mayer"
+    ],
+    "U12": [
+      "11-aicd"
+    ],
+    "U13": [
+      "18-vibration",
+      "13-spectra",
+      "16-orca-results"
+    ],
+    "U14": [
+      "09-nodes"
+    ],
+    "U15": [
+      "10-surface-projection"
+    ]
+  },
+  "videos": {
+    "00-SOP": "validation/human/SOP.md",
+    "01-molecule-xyz": "validation/human/topics/01-molecule-xyz.md",
+    "02-cube": "validation/human/topics/02-cube.md",
+    "03-density-esp": "validation/human/topics/03-density-esp.md",
+    "06-esp-aim": "validation/human/topics/06-esp-aim.md",
+    "17-aim-bader": "validation/human/topics/17-aim-bader.md",
+    "04-spatial-tools": "validation/human/topics/04-spatial-tools.md",
+    "05-igmh-iri": "validation/human/topics/05-igmh-iri.md",
+    "14-atomic-results": "validation/human/topics/14-atomic-results.md",
+    "15-fmo-reactivity": "validation/human/topics/15-fmo-reactivity.md",
+    "08-ets-nocv": "validation/human/topics/08-ets-nocv.md",
+    "12-gaussian-log": "validation/human/topics/12-gaussian-log.md",
+    "07-irc-mayer": "validation/human/topics/07-irc-mayer.md",
+    "11-aicd": "validation/human/topics/11-aicd.md",
+    "18-vibration": "validation/human/topics/18-vibration.md",
+    "13-spectra": "validation/human/topics/13-spectra.md",
+    "16-orca-results": "validation/human/topics/16-orca-results.md",
+    "09-nodes": "validation/human/topics/09-nodes.md",
+    "10-surface-projection": "validation/human/topics/10-surface-projection.md"
+  },
+  "retained": [
+    "03-density-esp"
+  ],
+  "counts": {
+    "headings": 367,
+    "numbered_steps": 132,
+    "ordered_blocks": 526,
+    "prose_blocks": 1428,
+    "explicit_anchors": 316
+  },
+  "sources": [
+    {
+      "video": "00-SOP",
+      "sections": [
+        {"line": 1, "heading": "QCBlender 安装与实操教程 (SOP)", "old_anchors": ["qcblender-安装与实操教程-sop"], "destination": "00-SOP#qcblender-安装与实操教程-sop", "blocks": []},
+        {"line": 3, "heading": "目录", "old_anchors": ["目录"], "destination": "00-SOP#目录", "blocks": [["prose", 5, 5], ["prose", 6, 6], ["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 27, 27], ["prose", 28, 28], ["prose", 29, 29], ["prose", 30, 30], ["prose", 31, 31], ["prose", 32, 32], ["prose", 33, 33], ["prose", 34, 34], ["prose", 35, 35], ["prose", 36, 36], ["prose", 37, 37], ["prose", 38, 38], ["prose", 39, 39], ["prose", 40, 40], ["prose", 41, 41], ["prose", 42, 42], ["prose", 43, 43]]},
+        {"line": 48, "heading": "说明与前置要求", "old_anchors": ["version-scope", "说明与前置要求"], "destination": "00-SOP#version-scope", "blocks": [["prose", 50, 50], ["prose", 51, 51], ["prose", 52, 52], ["prose", 53, 53], ["prose", 54, 54], ["prose", 55, 55], ["prose", 56, 56], ["prose", 57, 57], ["prose", 58, 58]]},
+        {"line": 63, "heading": "安装与环境配置", "old_anchors": ["install", "安装与环境配置"], "destination": "00-SOP#install", "blocks": []},
+        {"line": 66, "heading": "1. 安装并启用插件", "step": 1, "old_anchors": ["step-01", "1-安装并启用插件"], "destination": "00-SOP#step-01", "blocks": [["prose", 68, 68], ["prose", 70, 70], ["prose", 72, 72], ["prose", 74, 75], ["prose", 76, 76], ["ordered", 77, 77], ["ordered", 78, 78], ["ordered", 79, 79], ["prose", 81, 81]]},
+        {"line": 84, "heading": "2. 检查科学计算环境", "step": 2, "old_anchors": ["step-02", "2-检查科学计算环境"], "destination": "00-SOP#step-02", "blocks": [["prose", 86, 86], ["ordered", 88, 88], ["ordered", 89, 89], ["ordered", 90, 90], ["ordered", 91, 91], ["prose", 93, 93]]},
+        {"line": 97, "heading": "3. 准备工作区与视口", "step": 3, "old_anchors": ["new-scene", "step-03", "3-准备工作区与视口"], "destination": "00-SOP#step-03", "blocks": [["prose", 99, 99], ["prose", 101, 101], ["ordered", 103, 103], ["ordered", 104, 104], ["ordered", 105, 105], ["ordered", 106, 106]]},
+        {"line": 112, "heading": "快速上手：分子轨道图", "old_anchors": ["orbital", "快速上手分子轨道图"], "destination": "00-SOP#orbital", "blocks": []},
+        {"line": 115, "heading": "4. 导入分子结构并核对来源", "step": 4, "old_anchors": ["step-04", "4-导入分子结构并核对来源"], "destination": "00-SOP#step-04", "blocks": [["prose", 117, 117], ["ordered", 119, 119], ["ordered", 120, 120], ["ordered", 121, 121], ["ordered", 122, 122], ["prose", 124, 124]]},
+        {"line": 127, "heading": "5. 选择轨道并配置网格", "step": 5, "old_anchors": ["step-05", "5-选择轨道并配置网格"], "destination": "00-SOP#step-05", "blocks": [["prose", 129, 129], ["ordered", 131, 131], ["ordered", 132, 132], ["prose", 134, 142], ["ordered", 144, 144], ["ordered", 145, 145], ["prose", 147, 147]]},
+        {"line": 150, "heading": "6. 调节轨道等值面", "step": 6, "old_anchors": ["step-06", "6-调节轨道等值面"], "destination": "00-SOP#step-06", "blocks": [["prose", 152, 152], ["prose", 154, 154], ["ordered", 156, 156], ["ordered", 157, 157], ["ordered", 158, 158], ["ordered", 159, 159], ["ordered", 160, 160], ["prose", 162, 162]]},
+        {"line": 165, "heading": "7. 切换相位显示与材质透明度", "step": 7, "old_anchors": ["step-07", "7-切换相位显示与材质透明度"], "destination": "00-SOP#step-07", "blocks": [["prose", 167, 167], ["ordered", 169, 169], ["ordered", 170, 170], ["ordered", 171, 171], ["ordered", 172, 172], ["prose", 174, 174]]},
+        {"line": 179, "heading": "场景出图与渲染", "old_anchors": ["render", "场景出图与渲染"], "destination": "00-SOP#render", "blocks": []},
+        {"line": 182, "heading": "8. 自动构图并应用出图方案", "step": 8, "old_anchors": ["step-08", "8-自动构图并应用出图方案"], "destination": "00-SOP#step-08", "blocks": [["prose", 184, 184], ["ordered", 186, 186], ["ordered", 187, 187], ["ordered", 188, 188], ["prose", 189, 189], ["prose", 190, 190], ["prose", 191, 191], ["prose", 192, 192], ["prose", 193, 193], ["ordered", 194, 194], ["ordered", 195, 195], ["prose", 197, 197]]},
+        {"line": 200, "heading": "按渲染相机排版", "old_anchors": ["camera-layout", "按渲染相机排版"], "destination": "00-SOP#camera-layout", "blocks": [["prose", 202, 202], ["prose", 204, 204], ["prose", 205, 205], ["prose", 206, 206], ["prose", 208, 208], ["prose", 210, 210], ["prose", 212, 212]]},
+        {"line": 215, "heading": "9. 执行渲染并保存图片", "step": 9, "old_anchors": ["step-09", "9-执行渲染并保存图片"], "destination": "00-SOP#step-09", "blocks": [["prose", 217, 217], ["ordered", 219, 219], ["ordered", 220, 220], ["ordered", 221, 221], ["prose", 223, 223]]},
+        {"line": 228, "heading": "导出计算数据与参数", "old_anchors": ["export", "导出计算数据与参数"], "destination": "00-SOP#export", "blocks": []},
+        {"line": 231, "heading": "10. 导出参数摘要", "step": 10, "old_anchors": ["step-10", "10-导出参数摘要"], "destination": "00-SOP#step-10", "blocks": [["prose", 233, 233], ["prose", 235, 235], ["ordered", 237, 237], ["ordered", 238, 238], ["ordered", 239, 239], ["ordered", 240, 240], ["prose", 242, 242]]},
+        {"line": 245, "heading": "11. 检查摘要文件", "step": 11, "old_anchors": ["step-11", "11-检查摘要文件"], "destination": "00-SOP#step-11", "blocks": [["prose", 247, 247], ["ordered", 249, 249], ["ordered", 250, 250], ["ordered", 251, 251], ["prose", 253, 253]]},
+        {"line": 258, "heading": "统一结果与 CSV/SVG", "old_anchors": ["scientific-results", "统一结果与-csvsvg"], "destination": "00-SOP#scientific-results", "blocks": [["prose", 260, 260], ["prose", 262, 262], ["ordered", 264, 264], ["ordered", 265, 265], ["ordered", 266, 266], ["ordered", 267, 267], ["ordered", 268, 268], ["ordered", 269, 269], ["ordered", 270, 270], ["prose", 272, 272], ["prose", 274, 274]]},
+        {"line": 280, "heading": "工程保存与归档", "old_anchors": ["save", "工程保存与归档"], "destination": "00-SOP#save", "blocks": []},
+        {"line": 283, "heading": "12. 保存自包含工程", "step": 12, "old_anchors": ["step-12", "12-保存自包含工程"], "destination": "00-SOP#step-12", "blocks": [["prose", 285, 285], ["ordered", 287, 287], ["ordered", 288, 288], ["ordered", 289, 289], ["ordered", 290, 290], ["prose", 292, 292], ["prose", 294, 294], ["prose", 295, 295]]},
+        {"line": 298, "heading": "13. 退出并重开验证", "step": 13, "old_anchors": ["step-13", "13-退出并重开验证"], "destination": "00-SOP#step-13", "blocks": [["ordered", 300, 300], ["ordered", 301, 301]]},
+        {"line": 304, "heading": "14. 核对恢复状态", "step": 14, "old_anchors": ["step-14", "14-核对恢复状态"], "destination": "00-SOP#step-14", "blocks": [["ordered", 306, 306], ["ordered", 307, 307]]},
+        {"line": 310, "heading": "15. 打包归档工程", "step": 15, "old_anchors": ["step-15", "15-打包归档工程"], "destination": "00-SOP#step-15", "blocks": [["prose", 312, 312], ["prose", 314, 314], ["ordered", 316, 316], ["ordered", 317, 317], ["ordered", 318, 318], ["ordered", 319, 319], ["prose", 321, 321]]},
+        {"line": 326, "heading": "工程来源恢复", "old_anchors": ["source-recovery", "工程来源恢复"], "destination": "00-SOP#source-recovery", "blocks": [["prose", 328, 328], ["prose", 330, 330], ["ordered", 332, 332], ["ordered", 333, 333], ["prose", 335, 339], ["ordered", 341, 341], ["prose", 343, 343]]},
+        {"line": 349, "heading": "专题教程导航", "old_anchors": ["topics", "专题教程导航"], "destination": "00-SOP#topics", "blocks": [["prose", 351, 351], ["prose", 353, 370]]},
+        {"line": 375, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "00-SOP#appendix", "blocks": []},
+        {"line": 378, "heading": "A1. 了解安装入口与界面语言", "old_anchors": ["appendix-step-01", "a1-了解安装入口与界面语言"], "destination": "00-SOP#appendix-step-01", "blocks": [["prose", 380, 380], ["prose", 382, 382]]},
+        {"line": 385, "heading": "A2. 了解科学运行环境检查", "old_anchors": ["appendix-step-02", "a2-了解科学运行环境检查"], "destination": "00-SOP#appendix-step-02", "blocks": [["prose", 387, 387]]},
+        {"line": 390, "heading": "A3. 界面布局与对象属性", "old_anchors": ["appendix-step-03", "a3-界面布局与对象属性"], "destination": "00-SOP#appendix-step-03", "blocks": []},
+        {"line": 392, "heading": "了解编辑器、场景对象与自定义属性", "old_anchors": ["了解编辑器场景对象与自定义属性"], "destination": "00-SOP#了解编辑器场景对象与自定义属性", "blocks": [["prose", 394, 394], ["prose", 396, 396], ["prose", 398, 398], ["prose", 400, 400]]},
+        {"line": 402, "heading": "查阅五区侧栏与对象工具分组", "old_anchors": ["查阅五区侧栏与对象工具分组"], "destination": "00-SOP#查阅五区侧栏与对象工具分组", "blocks": [["prose", 404, 404], ["prose", 406, 412], ["prose", 414, 414], ["prose", 416, 416], ["prose", 418, 418], ["prose", 420, 420]]},
+        {"line": 423, "heading": "A4. 了解 FCHK、数据集与坐标单位", "old_anchors": ["appendix-step-04", "a4-了解-fchk数据集与坐标单位"], "destination": "00-SOP#appendix-step-04", "blocks": [["prose", 425, 425], ["prose", 427, 427]]},
+        {"line": 430, "heading": "A5. 物理量、轨道选项与网格参数", "old_anchors": ["appendix-step-05", "a5-物理量轨道选项与网格参数"], "destination": "00-SOP#appendix-step-05", "blocks": [["prose", 432, 432], ["prose", 434, 434], ["prose", 436, 436], ["prose", 438, 438], ["prose", 439, 439], ["prose", 440, 440], ["prose", 441, 441], ["prose", 442, 442], ["prose", 444, 444], ["prose", 446, 446], ["prose", 447, 447], ["prose", 448, 448], ["prose", 450, 450], ["prose", 452, 452], ["prose", 454, 462]]},
+        {"line": 465, "heading": "A6. 了解等值面、正负相位与科学记录", "old_anchors": ["appendix-step-06", "a6-了解等值面正负相位与科学记录"], "destination": "00-SOP#appendix-step-06", "blocks": [["prose", 467, 467], ["prose", 469, 469], ["prose", 470, 470], ["prose", 471, 471], ["prose", 473, 473], ["prose", 475, 475]]},
+        {"line": 478, "heading": "A7. 了解材质与不透明度", "old_anchors": ["appendix-step-07", "a7-了解材质与不透明度"], "destination": "00-SOP#appendix-step-07", "blocks": [["prose", 480, 480]]},
+        {"line": 483, "heading": "A8. 选择观察方向、出图质量与透明背景", "old_anchors": ["appendix-step-08", "a8-选择观察方向出图质量与透明背景"], "destination": "00-SOP#appendix-step-08", "blocks": [["prose", 485, 485], ["prose", 487, 491], ["prose", 493, 493], ["prose", 495, 495], ["prose", 497, 497], ["prose", 499, 499], ["prose", 501, 501], ["prose", 503, 503]]},
+        {"line": 506, "heading": "A9. 了解 PNG 与可编辑工程的用途", "old_anchors": ["appendix-step-09", "a9-了解-png-与可编辑工程的用途"], "destination": "00-SOP#appendix-step-09", "blocks": [["prose", 508, 508]]},
+        {"line": 511, "heading": "A10. 了解导出内容与记录范围", "old_anchors": ["appendix-step-10", "a10-了解导出内容与记录范围"], "destination": "00-SOP#appendix-step-10", "blocks": [["prose", 513, 513], ["prose", 515, 515], ["prose", 516, 516], ["prose", 518, 518], ["prose", 520, 520], ["prose", 521, 521]]},
+        {"line": 524, "heading": "A11. 了解参数摘要、元数据与 CSV", "old_anchors": ["appendix-step-11", "a11-了解参数摘要元数据与-csv"], "destination": "00-SOP#appendix-step-11", "blocks": [["prose", 526, 526], ["prose", 528, 528], ["prose", 530, 530], ["prose", 532, 535], ["prose", 537, 537], ["prose", 539, 539], ["prose", 541, 541]]},
+        {"line": 544, "heading": "A12. 了解自包含工程与配套数据", "old_anchors": ["appendix-step-12", "a12-了解自包含工程与配套数据"], "destination": "00-SOP#appendix-step-12", "blocks": [["prose", 546, 546], ["prose", 548, 548]]},
+        {"line": 551, "heading": "A13. 了解工程归档", "old_anchors": ["appendix-step-15", "a13-了解工程归档"], "destination": "00-SOP#appendix-step-15", "blocks": [["prose", 553, 553]]},
+        {"line": 556, "heading": "A14. 结果快照、颜色与引用范围", "old_anchors": ["appendix-scientific-results", "a14-结果快照颜色与引用范围"], "destination": "00-SOP#appendix-scientific-results", "blocks": [["prose", 558, 558], ["prose", 560, 560]]},
+        {"line": 563, "heading": "A15. 来源健康检查与身份恢复", "old_anchors": ["appendix-source-recovery", "a15-来源健康检查与身份恢复"], "destination": "00-SOP#appendix-source-recovery", "blocks": [["prose", 565, 565]]}
+      ]
+    },
+    {
+      "video": "01-molecule-xyz",
+      "sections": [
+        {"line": 1, "heading": "01. 分子显示与 XYZ", "old_anchors": ["01-分子显示与-xyz"], "destination": "01-molecule-xyz#01-分子显示与-xyz", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "01-molecule-xyz#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 27, 27], ["prose", 28, 28], ["prose", 29, 29], ["prose", 30, 30], ["prose", 31, 31], ["prose", 32, 32], ["prose", 33, 33], ["prose", 34, 34], ["prose", 35, 35], ["prose", 36, 36], ["prose", 37, 37], ["prose", 39, 39]]},
+        {"line": 44, "heading": "分子与标注", "old_anchors": ["atoms", "分子与标注"], "destination": "01-molecule-xyz#atoms", "blocks": []},
+        {"line": 47, "heading": "1. 导入水二聚体并命名原子层", "step": 1, "old_anchors": ["step-01", "1-导入水二聚体并命名原子层"], "destination": "01-molecule-xyz#step-01", "blocks": [["prose", 49, 49], ["ordered", 51, 51], ["ordered", 52, 52], ["ordered", 53, 53], ["ordered", 54, 54]]},
+        {"line": 57, "heading": "2. 切换分子样式并调整半径", "step": 2, "old_anchors": ["step-02", "2-切换分子样式并调整半径"], "destination": "01-molecule-xyz#step-02", "blocks": [["prose", 59, 59], ["ordered", 61, 61], ["ordered", 62, 62], ["prose", 63, 63], ["prose", 64, 64], ["prose", 65, 65], ["ordered", 66, 66], ["prose", 67, 67], ["prose", 68, 68]]},
+        {"line": 71, "heading": "3. 练习氢的显隐", "step": 3, "old_anchors": ["step-03", "3-练习氢的显隐"], "destination": "01-molecule-xyz#step-03", "blocks": [["prose", 73, 73], ["prose", 75, 75], ["ordered", 77, 77], ["ordered", 78, 78], ["prose", 79, 79], ["prose", 80, 80], ["ordered", 81, 81]]},
+        {"line": 84, "heading": "4. 逐步设置局部选择范围", "step": 4, "old_anchors": ["step-04", "4-逐步设置局部选择范围"], "destination": "01-molecule-xyz#step-04", "blocks": [["prose", 86, 86], ["prose", 88, 88], ["prose", 90, 90], ["ordered", 92, 92], ["prose", 93, 93], ["prose", 94, 94], ["prose", 95, 95], ["prose", 96, 96], ["prose", 97, 97], ["prose", 98, 98], ["prose", 99, 99], ["prose", 100, 100], ["prose", 102, 102], ["ordered", 104, 104], ["prose", 105, 105], ["prose", 106, 106], ["prose", 107, 107], ["prose", 108, 108], ["prose", 109, 109], ["prose", 110, 110], ["prose", 112, 112], ["ordered", 114, 114], ["prose", 115, 115], ["prose", 116, 116], ["prose", 117, 117], ["prose", 118, 118], ["prose", 119, 119], ["prose", 120, 120], ["prose", 122, 122], ["ordered", 124, 124], ["prose", 125, 125], ["prose", 126, 126], ["prose", 127, 127], ["prose", 128, 128], ["prose", 129, 129], ["prose", 130, 130], ["prose", 132, 132], ["ordered", 134, 134], ["prose", 135, 135], ["prose", 137, 137], ["ordered", 139, 139], ["prose", 140, 140], ["prose", 141, 141]]},
+        {"line": 144, "heading": "5. 创建原子与几何测量标注", "step": 5, "old_anchors": ["step-05", "5-创建原子与几何测量标注"], "destination": "01-molecule-xyz#step-05", "blocks": [["prose", 146, 146], ["prose", 148, 148], ["prose", 150, 150], ["ordered", 152, 152], ["prose", 153, 153], ["prose", 154, 154], ["prose", 155, 155], ["prose", 156, 156], ["prose", 157, 157], ["ordered", 158, 158], ["prose", 159, 159], ["prose", 160, 160], ["prose", 161, 161], ["prose", 162, 162], ["prose", 163, 163], ["prose", 164, 164], ["prose", 165, 165], ["ordered", 166, 166], ["prose", 167, 167], ["prose", 168, 168], ["prose", 169, 169], ["prose", 170, 170], ["ordered", 171, 171], ["prose", 172, 172], ["prose", 173, 173], ["prose", 174, 174], ["prose", 175, 175], ["ordered", 176, 176], ["prose", 178, 178]]},
+        {"line": 183, "heading": "显示层", "old_anchors": ["layers", "显示层"], "destination": "01-molecule-xyz#layers", "blocks": []},
+        {"line": 186, "heading": "6. 创建局部显示层", "step": 6, "old_anchors": ["step-06", "6-创建局部显示层"], "destination": "01-molecule-xyz#step-06", "blocks": [["prose", 188, 188], ["ordered", 190, 190], ["ordered", 191, 191], ["ordered", 192, 192], ["prose", 193, 193], ["prose", 194, 194], ["ordered", 195, 195], ["ordered", 196, 196]]},
+        {"line": 199, "heading": "7. 复制显示层并比较独立参数", "step": 7, "old_anchors": ["step-07", "7-复制显示层并比较独立参数"], "destination": "01-molecule-xyz#step-07", "blocks": [["ordered", 201, 201], ["ordered", 202, 202], ["ordered", 203, 203], ["ordered", 204, 204], ["prose", 205, 205], ["ordered", 206, 206], ["prose", 208, 208]]},
+        {"line": 211, "heading": "8. 复制显示参数并创建当前版本视图", "step": 8, "old_anchors": ["step-08", "8-复制显示参数并创建当前版本视图"], "destination": "01-molecule-xyz#step-08", "blocks": [["prose", 213, 213], ["ordered", 215, 215], ["ordered", 216, 216], ["ordered", 217, 217], ["ordered", 218, 218], ["ordered", 219, 219]]},
+        {"line": 224, "heading": "关联与多帧", "old_anchors": ["frames", "关联与多帧"], "destination": "01-molecule-xyz#frames", "blocks": []},
+        {"line": 227, "heading": "9. 关联 XYZ 与 FCHK 数据源", "step": 9, "old_anchors": ["step-09", "9-关联-xyz-与-fchk-数据源"], "destination": "01-molecule-xyz#step-09", "blocks": [["prose", 229, 229], ["ordered", 231, 231], ["ordered", 232, 232], ["ordered", 233, 233], ["ordered", 234, 234], ["prose", 235, 235], ["prose", 236, 236], ["ordered", 237, 237], ["prose", 239, 239]]},
+        {"line": 242, "heading": "10. 导入并切换多帧 XYZ", "step": 10, "old_anchors": ["step-10", "10-导入并切换多帧-xyz"], "destination": "01-molecule-xyz#step-10", "blocks": [["prose", 244, 244], ["prose", 246, 246], ["ordered", 248, 248], ["ordered", 249, 249], ["ordered", 250, 250]]},
+        {"line": 253, "heading": "11. 观察随帧更新的二面角", "step": 11, "old_anchors": ["step-11", "11-观察随帧更新的二面角"], "destination": "01-molecule-xyz#step-11", "blocks": [["ordered", 255, 255], ["ordered", 256, 256], ["prose", 257, 257], ["prose", 258, 258], ["prose", 259, 259], ["ordered", 260, 260], ["prose", 261, 261], ["prose", 262, 262], ["prose", 263, 263], ["ordered", 264, 264], ["prose", 266, 266]]},
+        {"line": 271, "heading": "播放、显示叠合与标签整理", "old_anchors": ["playback-comparison", "播放显示叠合与标签整理"], "destination": "01-molecule-xyz#playback-comparison", "blocks": []},
+        {"line": 274, "heading": "12. 播放原始 XYZ 帧", "step": 12, "old_anchors": ["step-12", "12-播放原始-xyz-帧"], "destination": "01-molecule-xyz#step-12", "blocks": [["prose", 276, 276], ["prose", 278, 278], ["ordered", 280, 280], ["ordered", 281, 281], ["ordered", 282, 282], ["prose", 284, 284], ["prose", 286, 286]]},
+        {"line": 289, "heading": "13. 只为显示叠合两个构型", "step": 13, "old_anchors": ["step-13", "13-只为显示叠合两个构型"], "destination": "01-molecule-xyz#step-13", "blocks": [["prose", 291, 291], ["prose", 293, 293], ["ordered", 295, 295], ["ordered", 296, 296], ["ordered", 297, 297], ["ordered", 298, 298], ["prose", 300, 300]]},
+        {"line": 303, "heading": "14. 整理当前相机下的标签", "step": 14, "old_anchors": ["step-14", "14-整理当前相机下的标签"], "destination": "01-molecule-xyz#step-14", "blocks": [["prose", 305, 305], ["ordered", 307, 307], ["ordered", 308, 308], ["ordered", 309, 309], ["prose", 311, 311], ["prose", 313, 313]]},
+        {"line": 318, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "01-molecule-xyz#appendix", "blocks": []},
+        {"line": 321, "heading": "A1. 了解 XYZ、坐标与源编号", "old_anchors": ["appendix-step-01", "a1-了解-xyz坐标与源编号"], "destination": "01-molecule-xyz#appendix-step-01", "blocks": [["prose", 323, 323]]},
+        {"line": 326, "heading": "A2. 了解三种分子样式与半径", "old_anchors": ["appendix-step-02", "a2-了解三种分子样式与半径"], "destination": "01-molecule-xyz#appendix-step-02", "blocks": [["prose", 328, 328], ["prose", 330, 330], ["prose", 331, 331], ["prose", 332, 332], ["prose", 334, 334]]},
+        {"line": 337, "heading": "A3. 了解隐藏氢与保留指定氢", "old_anchors": ["appendix-step-03", "a3-了解隐藏氢与保留指定氢"], "destination": "01-molecule-xyz#appendix-step-03", "blocks": [["prose", 339, 339], ["prose", 340, 340], ["prose", 341, 341]]},
+        {"line": 344, "heading": "A4. 了解局部选择的七种模式与距离邻域", "old_anchors": ["appendix-step-04", "a4-了解局部选择的七种模式与距离邻域"], "destination": "01-molecule-xyz#appendix-step-04", "blocks": [["prose", 346, 346], ["prose", 348, 348], ["prose", 349, 349], ["prose", 350, 350], ["prose", 351, 351], ["prose", 352, 352], ["prose", 353, 353], ["prose", 354, 354], ["prose", 356, 356], ["prose", 358, 358], ["prose", 359, 359], ["prose", 360, 360]]},
+        {"line": 363, "heading": "A5. 标注设置、材质与朝向", "old_anchors": ["appendix-step-05", "a5-标注设置材质与朝向"], "destination": "01-molecule-xyz#appendix-step-05", "blocks": []},
+        {"line": 365, "heading": "了解测量几何、坐标、字号与尺寸", "old_anchors": ["了解测量几何坐标字号与尺寸"], "destination": "01-molecule-xyz#了解测量几何坐标字号与尺寸", "blocks": [["prose", 367, 367], ["prose", 369, 369], ["prose", 371, 371], ["prose", 373, 373], ["prose", 375, 375], ["prose", 377, 377], ["prose", 379, 379], ["prose", 381, 381], ["prose", 383, 383], ["prose", 385, 385]]},
+        {"line": 387, "heading": "了解默认前缀与自定义文字", "old_anchors": ["了解默认前缀与自定义文字"], "destination": "01-molecule-xyz#了解默认前缀与自定义文字", "blocks": [["prose", 389, 389], ["prose", 391, 391]]},
+        {"line": 393, "heading": "了解标注材质的共享范围与后期颜色设置", "old_anchors": ["了解标注材质的共享范围与后期颜色设置"], "destination": "01-molecule-xyz#了解标注材质的共享范围与后期颜色设置", "blocks": [["prose", 395, 395]]},
+        {"line": 397, "heading": "了解旧标注材质如何统一与保全", "old_anchors": ["了解旧标注材质如何统一与保全"], "destination": "01-molecule-xyz#了解旧标注材质如何统一与保全", "blocks": [["prose", 399, 399], ["prose", 401, 401]]},
+        {"line": 403, "heading": "了解朝向更新与无效测量", "old_anchors": ["了解朝向更新与无效测量"], "destination": "01-molecule-xyz#了解朝向更新与无效测量", "blocks": [["prose", 405, 405], ["prose", 407, 407]]},
+        {"line": 409, "heading": "练习编辑标注、材质与朝向", "old_anchors": ["练习编辑标注材质与朝向"], "destination": "01-molecule-xyz#练习编辑标注材质与朝向", "blocks": [["prose", 411, 411], ["prose", 412, 412], ["prose", 413, 413], ["prose", 414, 414], ["prose", 415, 415], ["prose", 416, 416]]},
+        {"line": 419, "heading": "A6. 了解局部层、复制层与当前版本视图", "old_anchors": ["appendix-step-06", "a6-了解局部层复制层与当前版本视图"], "destination": "01-molecule-xyz#appendix-step-06", "blocks": [["prose", 421, 421], ["prose", 423, 423], ["prose", 424, 424], ["prose", 425, 425]]},
+        {"line": 428, "heading": "A7. 了解三组显示参数的复制范围", "old_anchors": ["appendix-step-08", "a7-了解三组显示参数的复制范围"], "destination": "01-molecule-xyz#appendix-step-08", "blocks": [["prose", 430, 430], ["prose", 432, 432], ["prose", 434, 434], ["prose", 435, 435], ["prose", 436, 436]]},
+        {"line": 439, "heading": "A8. 了解数据源关联与构型容差", "old_anchors": ["appendix-step-09", "a8-了解数据源关联与构型容差"], "destination": "01-molecule-xyz#appendix-step-09", "blocks": [["prose", 441, 441], ["prose", 443, 443], ["prose", 444, 444]]},
+        {"line": 447, "heading": "A9. 了解 XYZ 帧与来源行", "old_anchors": ["appendix-step-10", "a9-了解-xyz-帧与来源行"], "destination": "01-molecule-xyz#appendix-step-10", "blocks": [["prose", 449, 449]]},
+        {"line": 452, "heading": "A10. XYZ 原始帧播放边界", "old_anchors": ["appendix-step-12", "a10-xyz-原始帧播放边界"], "destination": "01-molecule-xyz#appendix-step-12", "blocks": [["prose", 454, 454]]},
+        {"line": 457, "heading": "A11. 显示叠合与科学关联的区别", "old_anchors": ["appendix-step-13", "a11-显示叠合与科学关联的区别"], "destination": "01-molecule-xyz#appendix-step-13", "blocks": [["prose", 459, 459]]},
+        {"line": 462, "heading": "A12. 标签一次整理与投影边界", "old_anchors": ["appendix-step-14", "a12-标签一次整理与投影边界"], "destination": "01-molecule-xyz#appendix-step-14", "blocks": [["prose", 464, 464]]}
+      ]
+    },
+    {
+      "video": "02-cube",
+      "sections": [
+        {"line": 1, "heading": "02. Cube 场与多场叠加", "old_anchors": ["02-cube-场与多场叠加"], "destination": "02-cube#02-cube-场与多场叠加", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "02-cube#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 24, 24]]},
+        {"line": 29, "heading": "单场与双符号", "old_anchors": ["single", "单场与双符号"], "destination": "02-cube#single", "blocks": []},
+        {"line": 32, "heading": "1. 导入 Cube 并声明物理量与单位", "step": 1, "old_anchors": ["step-01", "1-导入-cube-并声明物理量与单位"], "destination": "02-cube#step-01", "blocks": [["prose", 34, 34], ["prose", 36, 36], ["ordered", 38, 38], ["ordered", 39, 39], ["ordered", 40, 40], ["ordered", 41, 41], ["ordered", 42, 42], ["prose", 43, 43], ["prose", 44, 44], ["prose", 45, 45], ["ordered", 46, 46], ["prose", 48, 48]]},
+        {"line": 51, "heading": "2. 分别设置正负表面的阈值与显隐", "step": 2, "old_anchors": ["step-02", "2-分别设置正负表面的阈值与显隐"], "destination": "02-cube#step-02", "blocks": [["prose", 53, 53], ["ordered", 55, 55], ["prose", 56, 56], ["prose", 57, 57], ["prose", 58, 58], ["prose", 59, 59], ["prose", 60, 60], ["ordered", 61, 61], ["prose", 63, 63]]},
+        {"line": 66, "heading": "3. 切换表面样式并调整透明度", "step": 3, "old_anchors": ["step-03", "3-切换表面样式并调整透明度"], "destination": "02-cube#step-03", "blocks": [["prose", 68, 68], ["ordered", 70, 70], ["ordered", 71, 71], ["prose", 72, 72], ["prose", 73, 73]]},
+        {"line": 78, "heading": "多 Cube 叠加", "old_anchors": ["overlay", "多-cube-叠加"], "destination": "02-cube#overlay", "blocks": []},
+        {"line": 81, "heading": "4. 导入第二个 Cube 并设置等值表面", "step": 4, "old_anchors": ["step-04", "4-导入第二个-cube-并设置等值表面"], "destination": "02-cube#step-04", "blocks": [["prose", 83, 83], ["ordered", 85, 85], ["ordered", 86, 86], ["ordered", 87, 87], ["prose", 88, 88], ["prose", 89, 89], ["prose", 90, 90], ["ordered", 91, 91], ["prose", 92, 92], ["prose", 93, 93], ["prose", 94, 94]]},
+        {"line": 97, "heading": "5. 保留一份原子层并核对两场的独立阈值", "step": 5, "old_anchors": ["step-05", "5-保留一份原子层并核对两场的独立阈值"], "destination": "02-cube#step-05", "blocks": [["ordered", 99, 99], ["ordered", 100, 100], ["prose", 101, 101], ["prose", 102, 102]]},
+        {"line": 105, "heading": "6. 观察叠加表面并保存工程", "step": 6, "old_anchors": ["step-06", "6-观察叠加表面并保存工程"], "destination": "02-cube#step-06", "blocks": [["ordered", 107, 107], ["ordered", 108, 108], ["ordered", 109, 109], ["prose", 111, 111]]},
+        {"line": 116, "heading": "用另一个场着色", "old_anchors": ["mapping", "用另一个场着色"], "destination": "02-cube#mapping", "blocks": []},
+        {"line": 119, "heading": "7. 选择着色场并显示图例", "step": 7, "old_anchors": ["step-07", "7-选择着色场并显示图例"], "destination": "02-cube#step-07", "blocks": [["prose", 121, 121], ["prose", 123, 123], ["ordered", 125, 125], ["ordered", 126, 126], ["ordered", 127, 127], ["prose", 128, 128], ["prose", 129, 129], ["prose", 130, 130], ["ordered", 131, 131], ["prose", 133, 133], ["ordered", 135, 135], ["ordered", 136, 136], ["ordered", 137, 137], ["prose", 139, 139]]},
+        {"line": 144, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "02-cube#appendix", "blocks": []},
+        {"line": 147, "heading": "A1. 了解 Cube 物理量、自旋与单位声明", "old_anchors": ["appendix-step-01", "a1-了解-cube-物理量自旋与单位声明"], "destination": "02-cube#appendix-step-01", "blocks": [["prose", 149, 149], ["prose", 151, 151], ["prose", 153, 153], ["prose", 155, 155], ["prose", 157, 157], ["prose", 158, 158], ["prose", 159, 159], ["prose", 160, 160], ["prose", 161, 161]]},
+        {"line": 164, "heading": "A2. 了解正负阈值、联动与显隐", "old_anchors": ["appendix-step-02", "a2-了解正负阈值联动与显隐"], "destination": "02-cube#appendix-step-02", "blocks": [["prose", 166, 166], ["prose", 168, 168], ["prose", 169, 169]]},
+        {"line": 172, "heading": "A3. 了解实面、线框、点与不透明度", "old_anchors": ["appendix-step-03", "a3-了解实面线框点与不透明度"], "destination": "02-cube#appendix-step-03", "blocks": [["prose", 174, 174], ["prose", 176, 176], ["prose", 177, 177], ["prose", 178, 178], ["prose", 180, 180]]},
+        {"line": 183, "heading": "A4. 了解片段间 delta-g 场与单位", "old_anchors": ["appendix-step-04", "a4-了解片段间-delta-g-场与单位"], "destination": "02-cube#appendix-step-04", "blocks": [["prose", 185, 185]]},
+        {"line": 188, "heading": "A5. 了解几何场、着色场与色带范围", "old_anchors": ["appendix-step-07", "a5-了解几何场着色场与色带范围"], "destination": "02-cube#appendix-step-07", "blocks": [["prose", 190, 190], ["prose", 192, 192], ["prose", 194, 194]]}
+      ]
+    },
+    {
+      "video": "03-density-esp",
+      "sections": [
+        {"line": 1, "heading": "03. 密度、ESP、电荷与偶极", "old_anchors": ["03-密度esp电荷与偶极"], "destination": "03-density-esp#03-密度esp电荷与偶极", "blocks": [["prose", 3, 3], ["prose", 5, 5], ["prose", 7, 7]]},
+        {"line": 9, "heading": "目录", "old_anchors": ["目录"], "destination": "03-density-esp#目录", "blocks": [["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 27, 27], ["prose", 28, 28], ["prose", 29, 29], ["prose", 30, 30], ["prose", 31, 31], ["prose", 32, 32], ["prose", 33, 33], ["prose", 34, 34], ["prose", 35, 35], ["prose", 36, 36], ["prose", 37, 37], ["prose", 38, 38], ["prose", 39, 39], ["prose", 40, 40], ["prose", 41, 41], ["prose", 42, 42], ["prose", 43, 43], ["prose", 44, 44], ["prose", 45, 45], ["prose", 46, 46], ["prose", 48, 48]]},
+        {"line": 53, "heading": "密度表面按 ESP 着色", "old_anchors": ["mapping", "密度表面按-esp-着色"], "destination": "03-density-esp#mapping", "blocks": []},
+        {"line": 56, "heading": "1. 导入水二聚体并查看计算记录", "step": 1, "old_anchors": ["step-01", "1-导入水二聚体并查看计算记录"], "destination": "03-density-esp#step-01", "blocks": [["prose", 58, 58], ["ordered", 60, 60], ["prose", 62, 62], ["ordered", 63, 63], ["ordered", 64, 64], ["ordered", 65, 65]]},
+        {"line": 68, "heading": "2. 生成电子密度场", "step": 2, "old_anchors": ["step-02", "2-生成电子密度场"], "destination": "03-density-esp#step-02", "blocks": [["prose", 70, 70], ["ordered", 72, 72], ["ordered", 73, 73], ["prose", 74, 74], ["prose", 75, 75], ["prose", 76, 76], ["prose", 77, 77], ["ordered", 78, 78]]},
+        {"line": 81, "heading": "3. 生成静电势场", "step": 3, "old_anchors": ["step-03", "3-生成静电势场"], "destination": "03-density-esp#step-03", "blocks": [["ordered", 83, 83], ["ordered", 84, 84], ["prose", 85, 85], ["prose", 86, 86], ["prose", 87, 87], ["prose", 88, 88], ["ordered", 89, 89]]},
+        {"line": 92, "heading": "4. 用 ESP 为密度表面着色", "step": 4, "old_anchors": ["step-04", "4-用-esp-为密度表面着色"], "destination": "03-density-esp#step-04", "blocks": [["prose", 94, 94], ["ordered", 96, 96], ["ordered", 97, 97], ["prose", 98, 98], ["ordered", 99, 99], ["prose", 100, 100], ["prose", 101, 101], ["prose", 102, 102], ["ordered", 103, 103], ["prose", 105, 105], ["ordered", 107, 107]]},
+        {"line": 110, "heading": "5. 设置颜色范围与图例布局", "step": 5, "old_anchors": ["step-05", "5-设置颜色范围与图例布局"], "destination": "03-density-esp#step-05", "blocks": [["prose", 112, 112], ["ordered", 114, 114], ["prose", 115, 115], ["prose", 116, 116], ["prose", 117, 117], ["ordered", 118, 118], ["prose", 119, 119], ["prose", 120, 120], ["prose", 121, 121], ["prose", 122, 122], ["prose", 123, 123], ["prose", 124, 124], ["prose", 125, 125], ["ordered", 126, 126], ["prose", 128, 128], ["ordered", 130, 130], ["prose", 132, 132], ["prose", 134, 134]]},
+        {"line": 139, "heading": "应用色带预设", "old_anchors": ["presets", "应用色带预设"], "destination": "03-density-esp#presets", "blocks": []},
+        {"line": 142, "heading": "6. 应用 Viridis 色带预设", "step": 6, "old_anchors": ["step-06", "6-应用-viridis-色带预设"], "destination": "03-density-esp#step-06", "blocks": [["prose", 144, 144], ["ordered", 146, 146], ["ordered", 147, 147], ["ordered", 148, 148], ["ordered", 149, 149], ["prose", 150, 150], ["ordered", 151, 151], ["prose", 153, 153]]},
+        {"line": 156, "heading": "7. 比较 Cividis 并练习撤销与重做", "step": 7, "old_anchors": ["step-07", "7-比较-cividis-并练习撤销与重做"], "destination": "03-density-esp#step-07", "blocks": [["ordered", 158, 158], ["ordered", 159, 159]]},
+        {"line": 162, "heading": "8. 核对颜色反转与预设保留的参数", "step": 8, "old_anchors": ["step-08", "8-核对颜色反转与预设保留的参数"], "destination": "03-density-esp#step-08", "blocks": [["prose", 164, 164], ["ordered", 166, 166], ["ordered", 167, 167], ["ordered", 168, 168]]},
+        {"line": 173, "heading": "原子电荷与偶极", "old_anchors": ["charges", "原子电荷与偶极"], "destination": "03-density-esp#charges", "blocks": []},
+        {"line": 176, "heading": "9. 按 Mulliken 电荷为原子着色", "step": 9, "old_anchors": ["step-09", "9-按-mulliken-电荷为原子着色"], "destination": "03-density-esp#step-09", "blocks": [["prose", 178, 178], ["ordered", 180, 180], ["ordered", 181, 181], ["prose", 182, 182], ["ordered", 183, 183], ["ordered", 184, 184]]},
+        {"line": 187, "heading": "10. 创建偶极箭头并调整显示长度", "step": 10, "old_anchors": ["step-10", "10-创建偶极箭头并调整显示长度"], "destination": "03-density-esp#step-10", "blocks": [["prose", 189, 189], ["ordered", 191, 191], ["ordered", 192, 192], ["ordered", 193, 193], ["prose", 194, 194], ["ordered", 195, 195], ["prose", 197, 197], ["ordered", 199, 199]]},
+        {"line": 204, "heading": "选择其他密度", "old_anchors": ["densities", "选择其他密度"], "destination": "03-density-esp#densities", "blocks": []},
+        {"line": 207, "heading": "11. 生成氧分子的非零自旋密度", "step": 11, "old_anchors": ["step-11", "11-生成氧分子的非零自旋密度"], "destination": "03-density-esp#step-11", "blocks": [["prose", 209, 209], ["prose", 211, 211], ["ordered", 213, 213], ["ordered", 214, 214], ["prose", 215, 215], ["prose", 216, 216], ["prose", 217, 217], ["prose", 218, 218], ["ordered", 219, 219], ["ordered", 220, 220], ["prose", 221, 221], ["ordered", 222, 222], ["prose", 224, 224]]},
+        {"line": 229, "heading": "零点、外观与外部场", "old_anchors": ["external-fields", "零点外观与外部场"], "destination": "03-density-esp#external-fields", "blocks": []},
+        {"line": 232, "heading": "12. 保留色域上下限并将中心锚定为零", "step": 12, "old_anchors": ["step-12", "12-保留色域上下限并将中心锚定为零"], "destination": "03-density-esp#step-12", "blocks": [["prose", 234, 234], ["ordered", 236, 236], ["ordered", 237, 237], ["ordered", 238, 238], ["prose", 240, 240], ["prose", 242, 242], ["ordered", 244, 244]]},
+        {"line": 247, "heading": "13. 应用外观预设和独立 vdW 壳", "step": 13, "old_anchors": ["step-13", "13-应用外观预设和独立-vdw-壳"], "destination": "03-density-esp#step-13", "blocks": [["prose", 249, 249], ["prose", 251, 251], ["ordered", 253, 253], ["ordered", 254, 254], ["ordered", 255, 255], ["prose", 257, 257]]},
+        {"line": 260, "heading": "14. 导入 ALIE 完整场与表面", "step": 14, "old_anchors": ["step-14", "14-导入-alie-完整场与表面"], "destination": "03-density-esp#step-14", "blocks": [["prose", 262, 262], ["prose", 264, 264], ["ordered", 266, 266], ["ordered", 267, 267], ["ordered", 268, 268], ["ordered", 269, 269], ["prose", 271, 271], ["prose", 273, 273], ["ordered", 275, 275], ["ordered", 276, 276], ["prose", 278, 278]]},
+        {"line": 281, "heading": "15. 导入 RDG/NCI 成对场", "step": 15, "old_anchors": ["step-15", "15-导入-rdgnci-成对场"], "destination": "03-density-esp#step-15", "blocks": [["prose", 283, 283], ["prose", 285, 285], ["ordered", 287, 287], ["ordered", 288, 288], ["ordered", 289, 289], ["prose", 291, 291], ["prose", 293, 293]]},
+        {"line": 298, "heading": "论文版出图", "old_anchors": ["paper-output", "论文版出图"], "destination": "03-density-esp#paper-output", "blocks": []},
+        {"line": 301, "heading": "16. 保存科学工程并用配套模板渲染", "step": 16, "old_anchors": ["step-16", "16-保存科学工程并用配套模板渲染"], "destination": "03-density-esp#step-16", "blocks": [["prose", 303, 303], ["prose", 305, 305], ["ordered", 307, 307], ["ordered", 308, 308], ["ordered", 309, 309], ["prose", 311, 311], ["ordered", 313, 313], ["prose", 315, 315], ["ordered", 317, 317], ["ordered", 318, 318], ["prose", 320, 320], ["ordered", 322, 322], ["ordered", 323, 323], ["prose", 325, 325], ["prose", 327, 327]]},
+        {"line": 332, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "03-density-esp#appendix", "blocks": []},
+        {"line": 335, "heading": "A1. 了解电子密度、ESP、计算段与能量单位", "old_anchors": ["appendix-step-01", "a1-了解电子密度esp计算段与能量单位"], "destination": "03-density-esp#appendix-step-01", "blocks": [["prose", 337, 337], ["prose", 339, 339]]},
+        {"line": 342, "heading": "A2. 了解电子密度、ESP 与自旋通道", "old_anchors": ["appendix-step-02", "a2-了解电子密度esp-与自旋通道"], "destination": "03-density-esp#appendix-step-02", "blocks": [["prose", 344, 344], ["prose", 346, 346], ["prose", 348, 348], ["prose", 350, 350], ["prose", 351, 351], ["prose", 353, 353]]},
+        {"line": 356, "heading": "A3. 了解密度几何与 ESP 着色", "old_anchors": ["appendix-step-04", "a3-了解密度几何与-esp-着色"], "destination": "03-density-esp#appendix-step-04", "blocks": [["prose", 358, 358], ["prose", 360, 360]]},
+        {"line": 363, "heading": "A4. 了解颜色范围与图例布局", "old_anchors": ["appendix-step-05", "a4-了解颜色范围与图例布局"], "destination": "03-density-esp#appendix-step-05", "blocks": [["prose", 365, 365], ["prose", 367, 367], ["prose", 368, 368], ["prose", 369, 369], ["prose", 370, 370], ["prose", 372, 372]]},
+        {"line": 375, "heading": "A5. 比较 QC Default、Viridis 与 Cividis", "old_anchors": ["appendix-step-06", "a5-比较-qc-defaultviridis-与-cividis"], "destination": "03-density-esp#appendix-step-06", "blocks": [["prose", 377, 377], ["prose", 379, 379], ["prose", 380, 380], ["prose", 381, 381], ["prose", 383, 383]]},
+        {"line": 386, "heading": "A6. 了解共享材质与图例同步", "old_anchors": ["appendix-step-08", "a6-了解共享材质与图例同步"], "destination": "03-density-esp#appendix-step-08", "blocks": [["prose", 388, 388]]},
+        {"line": 391, "heading": "A7. 了解 Mulliken 电荷与颜色范围", "old_anchors": ["appendix-step-09", "a7-了解-mulliken-电荷与颜色范围"], "destination": "03-density-esp#appendix-step-09", "blocks": [["prose", 393, 393], ["prose", 395, 395]]},
+        {"line": 398, "heading": "A8. 了解偶极矩与显示长度", "old_anchors": ["appendix-step-10", "a8-了解偶极矩与显示长度"], "destination": "03-density-esp#appendix-step-10", "blocks": [["prose", 400, 400]]},
+        {"line": 403, "heading": "A9. 了解 Alpha、Beta、自旋密度与闭壳层", "old_anchors": ["appendix-step-11", "a9-了解-alphabeta自旋密度与闭壳层"], "destination": "03-density-esp#appendix-step-11", "blocks": [["prose", 405, 405], ["prose", 407, 407], ["prose", 409, 409], ["prose", 410, 410], ["prose", 411, 411], ["prose", 413, 413]]},
+        {"line": 416, "heading": "A10. 零点锚定与单侧色带", "old_anchors": ["appendix-step-12", "a10-零点锚定与单侧色带"], "destination": "03-density-esp#appendix-step-12", "blocks": [["prose", 418, 418]]},
+        {"line": 421, "heading": "A11. 外观预设与独立 vdW 外壳", "old_anchors": ["appendix-step-13", "a11-外观预设与独立-vdw-外壳"], "destination": "03-density-esp#appendix-step-13", "blocks": [["prose", 423, 423]]},
+        {"line": 426, "heading": "A12. ALIE 有效域与表面顶点", "old_anchors": ["appendix-step-14", "a12-alie-有效域与表面顶点"], "destination": "03-density-esp#appendix-step-14", "blocks": [["prose", 428, 428]]},
+        {"line": 431, "heading": "A13. RDG/NCI 配对与哨兵排除", "old_anchors": ["appendix-step-15", "a13-rdgnci-配对与哨兵排除"], "destination": "03-density-esp#appendix-step-15", "blocks": [["prose", 433, 433]]}
+      ]
+    },
+    {
+      "video": "04-spatial-tools",
+      "sections": [
+        {"line": 1, "heading": "04. 空间观察与科学数据导出", "old_anchors": ["04-空间观察与科学数据导出"], "destination": "04-spatial-tools#04-空间观察与科学数据导出", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "04-spatial-tools#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 27, 27], ["prose", 28, 28], ["prose", 29, 29], ["prose", 31, 31]]},
+        {"line": 36, "heading": "切片与等值线", "old_anchors": ["slice", "切片与等值线"], "destination": "04-spatial-tools#slice", "blocks": []},
+        {"line": 39, "heading": "1. 创建 ESP 切片并设置观察范围", "step": 1, "old_anchors": ["step-01", "1-创建-esp-切片并设置观察范围"], "destination": "04-spatial-tools#step-01", "blocks": [["prose", 41, 41], ["ordered", 43, 43], ["ordered", 44, 44], ["ordered", 45, 45], ["ordered", 46, 46], ["prose", 47, 47], ["prose", 48, 48], ["prose", 49, 49], ["prose", 50, 50], ["ordered", 51, 51], ["prose", 52, 52], ["ordered", 53, 53], ["prose", 54, 54], ["ordered", 55, 55]]},
+        {"line": 58, "heading": "2. 绘制 ESP 等值线", "step": 2, "old_anchors": ["step-02", "2-绘制-esp-等值线"], "destination": "04-spatial-tools#step-02", "blocks": [["prose", 60, 60], ["ordered", 62, 62], ["ordered", 63, 63], ["prose", 64, 64], ["prose", 65, 65], ["prose", 66, 66], ["ordered", 67, 67], ["prose", 69, 69]]},
+        {"line": 72, "heading": "3. 按原子定平面并拖动切片", "step": 3, "old_anchors": ["step-03", "3-按原子定平面并拖动切片"], "destination": "04-spatial-tools#step-03", "blocks": [["prose", 74, 74], ["ordered", 76, 76], ["prose", 77, 77], ["prose", 78, 78], ["prose", 79, 79], ["ordered", 80, 80], ["prose", 82, 82], ["ordered", 84, 84], ["prose", 86, 86]]},
+        {"line": 91, "heading": "取点与剖面 CSV", "old_anchors": ["profile", "取点与剖面-csv"], "destination": "04-spatial-tools#profile", "blocks": []},
+        {"line": 94, "heading": "4. 读取指定坐标处的 ESP", "step": 4, "old_anchors": ["step-04", "4-读取指定坐标处的-esp"], "destination": "04-spatial-tools#step-04", "blocks": [["prose", 96, 96], ["prose", 98, 98], ["ordered", 100, 100], ["ordered", 101, 101], ["prose", 102, 102], ["ordered", 103, 103]]},
+        {"line": 106, "heading": "5. 在密度表面点击读取 ESP", "step": 5, "old_anchors": ["step-05", "5-在密度表面点击读取-esp"], "destination": "04-spatial-tools#step-05", "blocks": [["prose", 108, 108], ["ordered", 110, 110], ["ordered", 111, 111], ["ordered", 112, 112], ["prose", 114, 114]]},
+        {"line": 117, "heading": "6. 沿两个游标位置采样 ESP 剖面", "step": 6, "old_anchors": ["step-06", "6-沿两个游标位置采样-esp-剖面"], "destination": "04-spatial-tools#step-06", "blocks": [["prose", 119, 119], ["ordered", 121, 121], ["ordered", 122, 122], ["ordered", 123, 123], ["ordered", 124, 124], ["ordered", 125, 125], ["prose", 126, 126], ["prose", 127, 127], ["ordered", 128, 128], ["prose", 130, 130]]},
+        {"line": 133, "heading": "7. 导出剖面 CSV 并核对采样范围", "step": 7, "old_anchors": ["step-07", "7-导出剖面-csv-并核对采样范围"], "destination": "04-spatial-tools#step-07", "blocks": [["prose", 135, 135], ["prose", 137, 137], ["ordered", 139, 139], ["ordered", 140, 140], ["prose", 141, 141], ["prose", 142, 142], ["ordered", 143, 143], ["ordered", 144, 144], ["prose", 146, 146]]},
+        {"line": 151, "heading": "裁剪与体积雾", "old_anchors": ["display", "裁剪与体积雾"], "destination": "04-spatial-tools#display", "blocks": []},
+        {"line": 154, "heading": "8. 用平面和盒子裁剪分子显示", "step": 8, "old_anchors": ["step-08", "8-用平面和盒子裁剪分子显示"], "destination": "04-spatial-tools#step-08", "blocks": [["prose", 156, 156], ["ordered", 158, 158], ["ordered", 159, 159], ["prose", 160, 160], ["prose", 161, 161], ["prose", 162, 162], ["prose", 164, 164], ["ordered", 166, 166], ["prose", 167, 167], ["prose", 168, 168], ["prose", 169, 169], ["prose", 171, 171], ["ordered", 173, 173]]},
+        {"line": 176, "heading": "9. 创建密度体积雾并调整不透明度", "step": 9, "old_anchors": ["step-09", "9-创建密度体积雾并调整不透明度"], "destination": "04-spatial-tools#step-09", "blocks": [["prose", 178, 178], ["ordered", 180, 180], ["ordered", 181, 181], ["ordered", 182, 182], ["prose", 183, 183], ["ordered", 184, 184], ["prose", 186, 186]]},
+        {"line": 191, "heading": "10. 导出已有剖面的静态 SVG", "step": 10, "old_anchors": ["step-10", "10-导出已有剖面的静态-svg"], "destination": "04-spatial-tools#step-10", "blocks": [["ordered", 193, 193], ["ordered", 194, 194], ["ordered", 195, 195], ["prose", 197, 197]]},
+        {"line": 202, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "04-spatial-tools#appendix", "blocks": []},
+        {"line": 205, "heading": "A1. 了解切片坐标、尺寸与分辨率", "old_anchors": ["appendix-step-01", "a1-了解切片坐标尺寸与分辨率"], "destination": "04-spatial-tools#appendix-step-01", "blocks": [["prose", 207, 207], ["prose", 209, 209], ["prose", 210, 210], ["prose", 211, 211], ["prose", 212, 212]]},
+        {"line": 215, "heading": "A2. 了解等值线与场来源", "old_anchors": ["appendix-step-02", "a2-了解等值线与场来源"], "destination": "04-spatial-tools#appendix-step-02", "blocks": [["prose", 217, 217], ["prose", 219, 219], ["prose", 220, 220]]},
+        {"line": 223, "heading": "A3. 了解自由平面、源网格与三原子定位", "old_anchors": ["appendix-step-03", "a3-了解自由平面源网格与三原子定位"], "destination": "04-spatial-tools#appendix-step-03", "blocks": [["prose", 225, 225], ["prose", 227, 227], ["prose", 228, 228], ["prose", 229, 229], ["prose", 231, 231]]},
+        {"line": 234, "heading": "A4. 了解 3D 游标与取点方式", "old_anchors": ["appendix-step-04", "a4-了解-3d-游标与取点方式"], "destination": "04-spatial-tools#appendix-step-04", "blocks": [["prose", 236, 236], ["prose", 238, 238]]},
+        {"line": 241, "heading": "A5. 比较几何场与绑定色场探针", "old_anchors": ["appendix-step-05", "a5-比较几何场与绑定色场探针"], "destination": "04-spatial-tools#appendix-step-05", "blocks": [["prose", 243, 243], ["prose", 245, 245], ["prose", 246, 246]]},
+        {"line": 249, "heading": "A6. 了解剖面、采样场与点数", "old_anchors": ["appendix-step-06", "a6-了解剖面采样场与点数"], "destination": "04-spatial-tools#appendix-step-06", "blocks": [["prose", 251, 251], ["prose", 253, 253], ["prose", 255, 255], ["prose", 256, 256], ["prose", 258, 258]]},
+        {"line": 261, "heading": "A7. 了解 profile.csv 与有效标志", "old_anchors": ["appendix-step-07", "a7-了解-profilecsv-与有效标志"], "destination": "04-spatial-tools#appendix-step-07", "blocks": [["prose", 263, 263], ["prose", 265, 265]]},
+        {"line": 268, "heading": "A8. 了解平面裁剪与包围盒裁剪", "old_anchors": ["appendix-step-08", "a8-了解平面裁剪与包围盒裁剪"], "destination": "04-spatial-tools#appendix-step-08", "blocks": [["prose", 270, 270], ["prose", 272, 272], ["prose", 273, 273], ["prose", 274, 274]]},
+        {"line": 277, "heading": "A9. 了解体积雾与不透明度", "old_anchors": ["appendix-step-09", "a9-了解体积雾与不透明度"], "destination": "04-spatial-tools#appendix-step-09", "blocks": [["prose", 279, 279], ["prose", 281, 281]]}
+      ]
+    },
+    {
+      "video": "05-igmh-iri",
+      "sections": [
+        {"line": 1, "heading": "05. IGMH 与 IRI", "old_anchors": ["05-igmh-与-iri"], "destination": "05-igmh-iri#05-igmh-与-iri", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "05-igmh-iri#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 21, 21]]},
+        {"line": 26, "heading": "1. 导入水二聚体作为共同参考", "step": 1, "old_anchors": ["step-01", "1-导入水二聚体作为共同参考"], "destination": "05-igmh-iri#step-01", "blocks": [["prose", 28, 28], ["ordered", 30, 30], ["ordered", 31, 31], ["ordered", 32, 32]]},
+        {"line": 35, "heading": "2. 导入 IGMH 成对场并声明片段", "step": 2, "old_anchors": ["step-02", "2-导入-igmh-成对场并声明片段"], "destination": "05-igmh-iri#step-02", "blocks": [["prose", 37, 37], ["prose", 39, 39], ["ordered", 41, 41], ["ordered", 42, 42], ["ordered", 43, 43], ["prose", 44, 44], ["prose", 45, 45], ["prose", 46, 46], ["prose", 47, 47], ["prose", 48, 48], ["prose", 49, 49], ["prose", 50, 50], ["prose", 51, 51], ["prose", 52, 52], ["ordered", 53, 53], ["prose", 55, 55]]},
+        {"line": 58, "heading": "3. 设置 IGMH 表面阈值和着色图例", "step": 3, "old_anchors": ["step-03", "3-设置-igmh-表面阈值和着色图例"], "destination": "05-igmh-iri#step-03", "blocks": [["prose", 60, 60], ["ordered", 62, 62], ["ordered", 63, 63], ["prose", 64, 64], ["ordered", 65, 65], ["prose", 66, 66], ["ordered", 67, 67], ["ordered", 68, 68], ["prose", 70, 70]]},
+        {"line": 73, "heading": "4. 导入 IRI 成对场并单独观察表面", "step": 4, "old_anchors": ["step-04", "4-导入-iri-成对场并单独观察表面"], "destination": "05-igmh-iri#step-04", "blocks": [["prose", 75, 75], ["ordered", 77, 77], ["ordered", 78, 78], ["prose", 79, 79], ["prose", 80, 80], ["prose", 81, 81], ["prose", 82, 82], ["prose", 83, 83], ["prose", 84, 84], ["prose", 85, 85], ["ordered", 86, 86], ["ordered", 87, 87], ["prose", 88, 88], ["prose", 89, 89], ["prose", 90, 90], ["ordered", 91, 91], ["prose", 93, 93]]},
+        {"line": 96, "heading": "5. 筛选成对场数值并导出 CSV", "step": 5, "old_anchors": ["step-05", "5-筛选成对场数值并导出-csv"], "destination": "05-igmh-iri#step-05", "blocks": [["prose", 98, 98], ["prose", 100, 100], ["ordered", 102, 102], ["ordered", 103, 103], ["prose", 104, 104], ["prose", 105, 105], ["ordered", 106, 106], ["prose", 108, 108], ["ordered", 110, 110], ["prose", 111, 111], ["prose", 112, 112], ["prose", 113, 113], ["ordered", 114, 114], ["ordered", 115, 115], ["ordered", 116, 116], ["prose", 118, 118]]},
+        {"line": 123, "heading": "6. 读取 IGMH 空间积分与原子贡献", "step": 6, "old_anchors": ["step-06", "6-读取-igmh-空间积分与原子贡献"], "destination": "05-igmh-iri#step-06", "blocks": [["prose", 125, 125], ["ordered", 127, 127], ["ordered", 128, 128], ["ordered", 129, 129], ["ordered", 130, 130], ["prose", 132, 132], ["prose", 134, 134], ["prose", 136, 136]]},
+        {"line": 141, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "05-igmh-iri#appendix", "blocks": []},
+        {"line": 144, "heading": "A1. 了解 IGMH 与 IRI", "old_anchors": ["appendix-step-01", "a1-了解-igmh-与-iri"], "destination": "05-igmh-iri#appendix-step-01", "blocks": [["prose", 146, 146]]},
+        {"line": 149, "heading": "A2. 了解成对场、IGMH 分量与片段声明", "old_anchors": ["appendix-step-02", "a2-了解成对场igmh-分量与片段声明"], "destination": "05-igmh-iri#appendix-step-02", "blocks": [["prose", 151, 151], ["prose", 153, 153], ["prose", 155, 155], ["prose", 156, 156], ["prose", 158, 158], ["prose", 160, 160], ["prose", 161, 161], ["prose", 162, 162], ["prose", 164, 164], ["prose", 166, 166], ["prose", 167, 167], ["prose", 168, 168], ["prose", 169, 169], ["prose", 171, 171]]},
+        {"line": 174, "heading": "A3. 区分表面阈值与颜色范围", "old_anchors": ["appendix-step-03", "a3-区分表面阈值与颜色范围"], "destination": "05-igmh-iri#appendix-step-03", "blocks": [["prose", 176, 176]]},
+        {"line": 179, "heading": "A4. 了解 IRI 密度指数与原始单位", "old_anchors": ["appendix-step-04", "a4-了解-iri-密度指数与原始单位"], "destination": "05-igmh-iri#appendix-step-04", "blocks": [["prose", 181, 181], ["prose", 183, 183]]},
+        {"line": 186, "heading": "A5. 了解 X/Y 列、筛选条件与 CSV 范围", "old_anchors": ["appendix-step-05", "a5-了解-xy-列筛选条件与-csv-范围"], "destination": "05-igmh-iri#appendix-step-05", "blocks": [["prose", 188, 188], ["prose", 190, 190], ["prose", 192, 192], ["prose", 193, 193], ["prose", 195, 195], ["prose", 197, 197], ["prose", 199, 199], ["prose", 200, 200], ["prose", 202, 202]]},
+        {"line": 205, "heading": "A6. IGMH 空间积分与贡献分母", "old_anchors": ["appendix-step-06", "a6-igmh-空间积分与贡献分母"], "destination": "05-igmh-iri#appendix-step-06", "blocks": [["prose", 207, 207], ["prose", 209, 209]]}
+      ]
+    },
+    {
+      "video": "06-esp-aim",
+      "sections": [
+        {"line": 1, "heading": "06. 外部 ESP 与 AIM 分析", "old_anchors": ["06-外部-esp-与-aim-分析"], "destination": "06-esp-aim#06-外部-esp-与-aim-分析", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "06-esp-aim#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 28, 28]]},
+        {"line": 33, "heading": "ESP 极值与面积", "old_anchors": ["esp", "esp-极值与面积"], "destination": "06-esp-aim#esp", "blocks": []},
+        {"line": 36, "heading": "1. 匹配密度等值面并导入 ESP 分析", "step": 1, "old_anchors": ["step-01", "1-匹配密度等值面并导入-esp-分析"], "destination": "06-esp-aim#step-01", "blocks": [["prose", 38, 38], ["ordered", 40, 40], ["ordered", 41, 41], ["ordered", 42, 42], ["ordered", 43, 43], ["ordered", 44, 44], ["prose", 45, 45], ["prose", 46, 46], ["prose", 47, 47], ["prose", 48, 48], ["prose", 49, 49], ["prose", 50, 50], ["ordered", 51, 51], ["prose", 53, 53]]},
+        {"line": 56, "heading": "2. 浏览 ESP 极值并高亮指定源点", "step": 2, "old_anchors": ["step-02", "2-浏览-esp-极值并高亮指定源点"], "destination": "06-esp-aim#step-02", "blocks": [["prose", 58, 58], ["ordered", 60, 60], ["ordered", 61, 61], ["ordered", 62, 62], ["prose", 64, 64]]},
+        {"line": 67, "heading": "3. 按 ESP 范围筛选表面积", "step": 3, "old_anchors": ["step-03", "3-按-esp-范围筛选表面积"], "destination": "06-esp-aim#step-03", "blocks": [["prose", 69, 69], ["ordered", 71, 71], ["ordered", 72, 72], ["prose", 73, 73], ["prose", 74, 74], ["ordered", 75, 75], ["prose", 77, 77], ["ordered", 79, 79]]},
+        {"line": 84, "heading": "AIM 临界点与路径", "old_anchors": ["aim", "aim-临界点与路径"], "destination": "17-aim-bader#aim", "blocks": []},
+        {"line": 87, "heading": "4. 导入 AIM 临界点和路径", "step": 4, "old_anchors": ["step-04", "4-导入-aim-临界点和路径"], "destination": "17-aim-bader#step-01", "blocks": [["prose", 89, 89], ["ordered", 91, 91], ["ordered", 92, 92], ["ordered", 93, 93], ["prose", 94, 94], ["prose", 95, 95], ["prose", 96, 96], ["ordered", 97, 97], ["prose", 99, 99]]},
+        {"line": 102, "heading": "5. 查看并高亮分子间的 AIM 临界点", "step": 5, "old_anchors": ["step-05", "5-查看并高亮分子间的-aim-临界点"], "destination": "17-aim-bader#step-02", "blocks": [["prose", 104, 104], ["ordered", 106, 106], ["ordered", 107, 107], ["ordered", 108, 108], ["prose", 110, 110]]},
+        {"line": 113, "heading": "6. 浏览 AIM 路径记录并观察曲线", "step": 6, "old_anchors": ["step-06", "6-浏览-aim-路径记录并观察曲线"], "destination": "17-aim-bader#step-03", "blocks": [["prose", 115, 115], ["ordered", 117, 117], ["ordered", 118, 118], ["ordered", 119, 119], ["prose", 121, 121]]},
+        {"line": 126, "heading": "整体指标、表面区域与 Bader", "old_anchors": ["surface-bader", "整体指标表面区域与-bader"], "destination": "06-esp-aim#surface-metrics", "blocks": []},
+        {"line": 129, "heading": "7. 读取 ESP 整体指标和原子/片段区域", "step": 7, "old_anchors": ["step-07", "7-读取-esp-整体指标和原子片段区域"], "destination": "06-esp-aim#step-07", "blocks": [["prose", 131, 131], ["ordered", 133, 133], ["ordered", 134, 134], ["ordered", 135, 135], ["prose", 137, 137], ["prose", 139, 139], ["prose", 141, 141]]},
+        {"line": 144, "heading": "8. 导入 Bader 盆积分并核对质量", "step": 8, "old_anchors": ["step-08", "8-导入-bader-盆积分并核对质量"], "destination": "17-aim-bader#step-04", "blocks": [["prose", 146, 146], ["prose", 148, 148], ["ordered", 150, 150], ["ordered", 151, 151], ["ordered", 152, 152], ["prose", 154, 154], ["prose", 156, 156], ["prose", 158, 158]]},
+        {"line": 163, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "06-esp-aim#appendix", "blocks": []},
+        {"line": 166, "heading": "A1. 了解 ESP 表面分析、输入文件与单位", "old_anchors": ["appendix-step-01", "a1-了解-esp-表面分析输入文件与单位"], "destination": "06-esp-aim#appendix-step-01", "blocks": [["prose", 168, 168], ["prose", 170, 170], ["prose", 172, 172], ["prose", 174, 174], ["prose", 175, 175], ["prose", 176, 176], ["prose", 177, 177], ["prose", 179, 179]]},
+        {"line": 182, "heading": "A2. 区分源记录、匹配项与高亮标签", "old_anchors": ["appendix-step-02", "a2-区分源记录匹配项与高亮标签"], "destination": "06-esp-aim#appendix-step-02", "blocks": [["prose", 184, 184], ["prose", 186, 186], ["prose", 187, 187], ["prose", 189, 189]]},
+        {"line": 192, "heading": "A3. 了解面积区间、范围重叠与源百分比", "old_anchors": ["appendix-step-03", "a3-了解面积区间范围重叠与源百分比"], "destination": "06-esp-aim#appendix-step-03", "blocks": [["prose", 194, 194], ["prose", 196, 196], ["prose", 198, 198], ["prose", 199, 199], ["prose", 201, 201], ["prose", 203, 203]]},
+        {"line": 205, "heading": "比较区间重叠模式", "old_anchors": ["比较区间重叠模式"], "destination": "06-esp-aim#比较区间重叠模式", "blocks": [["prose", 207, 207]]},
+        {"line": 210, "heading": "A4. 了解 AIM 临界点与路径输入", "old_anchors": ["appendix-step-04", "a4-了解-aim-临界点与路径输入"], "destination": "17-aim-bader#appendix-step-01", "blocks": [["prose", 212, 212], ["prose", 214, 214], ["prose", 216, 216], ["prose", 217, 217], ["prose", 218, 218]]},
+        {"line": 221, "heading": "A5. 了解临界点密度与记录编号", "old_anchors": ["appendix-step-05", "a5-了解临界点密度与记录编号"], "destination": "17-aim-bader#appendix-step-02", "blocks": [["prose", 223, 223], ["prose", 225, 225]]},
+        {"line": 228, "heading": "A6. 了解路径编号、点数与曲线显示", "old_anchors": ["appendix-step-06", "a6-了解路径编号点数与曲线显示"], "destination": "17-aim-bader#appendix-step-03", "blocks": [["prose", 230, 230], ["prose", 232, 232]]},
+        {"line": 235, "heading": "A7. ESP 全表面与区域统计", "old_anchors": ["appendix-step-07", "a7-esp-全表面与区域统计"], "destination": "06-esp-aim#appendix-step-07", "blocks": [["prose", 237, 237]]},
+        {"line": 240, "heading": "A8. Bader 盆积分与双重收敛", "old_anchors": ["appendix-step-08", "a8-bader-盆积分与双重收敛"], "destination": "17-aim-bader#appendix-step-04", "blocks": [["prose", 242, 242]]}
+      ]
+    },
+    {
+      "video": "07-irc-mayer",
+      "sections": [
+        {"line": 1, "heading": "07. IRC 路径与 Mayer 键级", "old_anchors": ["07-irc-路径与-mayer-键级"], "destination": "07-irc-mayer#07-irc-路径与-mayer-键级", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "07-irc-mayer#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 28, 28]]},
+        {"line": 33, "heading": "1. 导入完整 IRC 路径", "step": 1, "old_anchors": ["step-01", "1-导入完整-irc-路径"], "destination": "07-irc-mayer#step-01", "blocks": [["prose", 35, 35], ["prose", 37, 37], ["ordered", 39, 39], ["ordered", 40, 40], ["ordered", 41, 41], ["ordered", 42, 42], ["prose", 43, 43], ["prose", 44, 44]]},
+        {"line": 47, "heading": "2. 创建随构型更新的测量标注", "step": 2, "old_anchors": ["step-02", "2-创建随构型更新的测量标注"], "destination": "07-irc-mayer#step-02", "blocks": [["prose", 49, 49], ["ordered", 51, 51], ["ordered", 52, 52], ["prose", 53, 53], ["prose", 54, 54], ["ordered", 55, 55], ["prose", 56, 56], ["prose", 57, 57], ["ordered", 58, 58]]},
+        {"line": 61, "heading": "3. 切换构型并比较能量与标注", "step": 3, "old_anchors": ["step-03", "3-切换构型并比较能量与标注"], "destination": "07-irc-mayer#step-03", "blocks": [["prose", 63, 63], ["ordered", 65, 65], ["prose", 66, 66], ["prose", 67, 67], ["prose", 69, 69], ["ordered", 71, 71], ["prose", 72, 72], ["prose", 73, 73], ["prose", 74, 74], ["prose", 76, 76], ["ordered", 78, 78], ["prose", 79, 79], ["prose", 80, 80], ["prose", 81, 81], ["prose", 83, 83], ["ordered", 85, 85]]},
+        {"line": 88, "heading": "4. 导入各步的 Mayer 键级", "step": 4, "old_anchors": ["step-04", "4-导入各步的-mayer-键级"], "destination": "07-irc-mayer#step-04", "blocks": [["prose", 90, 90], ["ordered", 92, 92], ["ordered", 93, 93], ["ordered", 94, 94], ["ordered", 95, 95], ["prose", 97, 97]]},
+        {"line": 100, "heading": "5. 选择原子对并比较随步键级", "step": 5, "old_anchors": ["step-05", "5-选择原子对并比较随步键级"], "destination": "07-irc-mayer#step-05", "blocks": [["prose", 102, 102], ["ordered", 104, 104], ["ordered", 105, 105], ["prose", 106, 106], ["prose", 107, 107], ["ordered", 108, 108], ["prose", 109, 109], ["prose", 110, 110], ["ordered", 111, 111], ["prose", 113, 113]]},
+        {"line": 116, "heading": "6. 按 Mayer 键级着色并筛选连线", "step": 6, "old_anchors": ["step-06", "6-按-mayer-键级着色并筛选连线"], "destination": "07-irc-mayer#step-06", "blocks": [["prose", 118, 118], ["prose", 120, 120], ["ordered", 122, 122], ["ordered", 123, 123], ["prose", 124, 124], ["prose", 125, 125], ["prose", 126, 126], ["ordered", 127, 127], ["ordered", 128, 128], ["prose", 130, 130]]},
+        {"line": 135, "heading": "关键帧同屏与路径静态图", "old_anchors": ["keyframe-comparison", "关键帧同屏与路径静态图"], "destination": "07-irc-mayer#keyframe-comparison", "blocks": []},
+        {"line": 138, "heading": "7. 并列显示第 1、27、53 步", "step": 7, "old_anchors": ["step-07", "7-并列显示第-12753-步"], "destination": "07-irc-mayer#step-07", "blocks": [["prose", 140, 140], ["ordered", 142, 142], ["ordered", 143, 143], ["ordered", 144, 144], ["prose", 146, 146], ["ordered", 148, 148], ["prose", 150, 150]]},
+        {"line": 153, "heading": "8. 导出 IRC 能量与 Mayer 路径 SVG", "step": 8, "old_anchors": ["step-08", "8-导出-irc-能量与-mayer-路径-svg"], "destination": "07-irc-mayer#step-08", "blocks": [["prose", 155, 155], ["ordered", 157, 157], ["ordered", 158, 158], ["prose", 160, 160]]},
+        {"line": 163, "heading": "9. 拖动路径游标联动构型", "step": 9, "old_anchors": ["step-09", "9-拖动路径游标联动构型"], "destination": "07-irc-mayer#step-09", "blocks": [["ordered", 165, 165], ["ordered", 166, 166], ["prose", 168, 168], ["prose", 170, 170]]},
+        {"line": 173, "heading": "10. 导出离散源步 PNG 或 MP4", "step": 10, "old_anchors": ["step-10", "10-导出离散源步-png-或-mp4"], "destination": "07-irc-mayer#step-10", "blocks": [["ordered", 175, 175], ["ordered", 176, 176], ["ordered", 177, 177], ["prose", 179, 179], ["ordered", 181, 181], ["prose", 183, 183]]},
+        {"line": 188, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "07-irc-mayer#appendix", "blocks": []},
+        {"line": 191, "heading": "A1. 了解 IRC、清单与步号", "old_anchors": ["appendix-step-01", "a1-了解-irc清单与步号"], "destination": "07-irc-mayer#appendix-step-01", "blocks": [["prose", 193, 193], ["prose", 195, 195], ["prose", 197, 197], ["prose", 199, 199], ["prose", 201, 201], ["prose", 203, 203]]},
+        {"line": 206, "heading": "A2. 了解随步测量、精度与偏移", "old_anchors": ["appendix-step-02", "a2-了解随步测量精度与偏移"], "destination": "07-irc-mayer#appendix-step-02", "blocks": [["prose", 208, 208], ["prose", 210, 210], ["prose", 212, 212], ["prose", 213, 213], ["prose", 214, 214], ["prose", 215, 215], ["prose", 216, 216]]},
+        {"line": 219, "heading": "A3. 了解切步按钮与关联状态", "old_anchors": ["appendix-step-03", "a3-了解切步按钮与关联状态"], "destination": "07-irc-mayer#appendix-step-03", "blocks": [["prose", 221, 221], ["prose", 223, 223], ["prose", 224, 224]]},
+        {"line": 227, "heading": "A4. 了解 Mayer 键级与分析来源", "old_anchors": ["appendix-step-04", "a4-了解-mayer-键级与分析来源"], "destination": "07-irc-mayer#appendix-step-04", "blocks": [["prose", 229, 229]]},
+        {"line": 232, "heading": "A5. 了解原子对筛选与 IRC/Mayer 导出", "old_anchors": ["appendix-step-05", "a5-了解原子对筛选与-ircmayer-导出"], "destination": "07-irc-mayer#appendix-step-05", "blocks": [["prose", 234, 234], ["prose", 236, 236], ["prose", 237, 237], ["prose", 238, 238], ["prose", 240, 240]]},
+        {"line": 243, "heading": "A6. 了解色域、来源与失败处理", "old_anchors": ["appendix-step-06", "a6-了解色域来源与失败处理"], "destination": "07-irc-mayer#appendix-step-06", "blocks": [["prose", 245, 245], ["prose", 247, 247]]},
+        {"line": 250, "heading": "A7. 关键帧只读显示契约", "old_anchors": ["appendix-step-07", "a7-关键帧只读显示契约"], "destination": "07-irc-mayer#appendix-step-07", "blocks": [["prose", 252, 252]]},
+        {"line": 255, "heading": "A8. IRC 与 Mayer 静态科学图", "old_anchors": ["appendix-step-08", "a8-irc-与-mayer-静态科学图"], "destination": "07-irc-mayer#appendix-step-08", "blocks": [["prose", 257, 257]]}
+      ]
+    },
+    {
+      "video": "08-ets-nocv",
+      "sections": [
+        {"line": 1, "heading": "08. ETS-NOCV 表与变形密度", "old_anchors": ["08-ets-nocv-表与变形密度"], "destination": "08-ets-nocv#08-ets-nocv-表与变形密度", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "08-ets-nocv#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 19, 19]]},
+        {"line": 24, "heading": "1. 导入分子和 ETS-NOCV 表", "step": 1, "old_anchors": ["step-01", "1-导入分子和-ets-nocv-表"], "destination": "08-ets-nocv#step-01", "blocks": [["prose", 26, 26], ["prose", 28, 28], ["ordered", 30, 30], ["ordered", 31, 31], ["ordered", 32, 32], ["ordered", 33, 33], ["ordered", 34, 34], ["prose", 35, 35], ["prose", 36, 36], ["ordered", 37, 37], ["prose", 39, 39]]},
+        {"line": 42, "heading": "2. 读取源表中的 Pair 记录", "step": 2, "old_anchors": ["step-02", "2-读取源表中的-pair-记录"], "destination": "08-ets-nocv#step-02", "blocks": [["prose", 44, 44], ["ordered", 46, 46], ["ordered", 47, 47], ["ordered", 48, 48], ["prose", 49, 49], ["prose", 50, 50], ["prose", 51, 51], ["ordered", 52, 52], ["prose", 54, 54]]},
+        {"line": 57, "heading": "3. 按自旋和能量范围筛选贡献", "step": 3, "old_anchors": ["step-03", "3-按自旋和能量范围筛选贡献"], "destination": "08-ets-nocv#step-03", "blocks": [["prose", 59, 59], ["ordered", 61, 61], ["ordered", 62, 62], ["prose", 63, 63], ["prose", 64, 64], ["prose", 65, 65], ["ordered", 66, 66], ["prose", 68, 68]]},
+        {"line": 71, "heading": "4. 导入 Pair1 的变形密度场", "step": 4, "old_anchors": ["step-04", "4-导入-pair1-的变形密度场"], "destination": "08-ets-nocv#step-04", "blocks": [["prose", 73, 73], ["ordered", 75, 75], ["ordered", 76, 76], ["prose", 77, 77], ["prose", 78, 78], ["prose", 79, 79], ["prose", 80, 80], ["ordered", 81, 81], ["prose", 83, 83], ["ordered", 85, 85], ["ordered", 86, 86], ["prose", 87, 87], ["prose", 88, 88], ["prose", 89, 89], ["ordered", 90, 90], ["prose", 92, 92]]},
+        {"line": 95, "heading": "5. 从表记录定位场并切换符号显示", "step": 5, "old_anchors": ["step-05", "5-从表记录定位场并切换符号显示"], "destination": "08-ets-nocv#step-05", "blocks": [["prose", 97, 97], ["ordered", 99, 99], ["ordered", 100, 100], ["ordered", 101, 101]]},
+        {"line": 106, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "08-ets-nocv#appendix", "blocks": []},
+        {"line": 109, "heading": "A1. 了解 ETS-NOCV、轨道对与能量单位", "old_anchors": ["appendix-step-01", "a1-了解-ets-nocv轨道对与能量单位"], "destination": "08-ets-nocv#appendix-step-01", "blocks": [["prose", 111, 111], ["prose", 113, 113], ["prose", 115, 115], ["prose", 117, 117], ["prose", 118, 118]]},
+        {"line": 121, "heading": "A2. 区分记录位置、Pair 身份与自旋", "old_anchors": ["appendix-step-02", "a2-区分记录位置pair-身份与自旋"], "destination": "08-ets-nocv#appendix-step-02", "blocks": [["prose", 123, 123], ["prose", 125, 125], ["prose", 127, 127], ["prose", 129, 129], ["prose", 130, 130], ["prose", 131, 131], ["prose", 133, 133]]},
+        {"line": 136, "heading": "A3. 了解自旋、能量范围与排序条件", "old_anchors": ["appendix-step-03", "a3-了解自旋能量范围与排序条件"], "destination": "08-ets-nocv#appendix-step-03", "blocks": [["prose", 138, 138], ["prose", 140, 140], ["prose", 141, 141], ["prose", 142, 142], ["prose", 143, 143]]},
+        {"line": 145, "heading": "比较多个匹配项并恢复 Pair1", "old_anchors": ["比较多个匹配项并恢复-pair1"], "destination": "08-ets-nocv#比较多个匹配项并恢复-pair1", "blocks": [["prose", 147, 147]]},
+        {"line": 150, "heading": "A4. 了解 Pair Cube、变形密度与双符号显示", "old_anchors": ["appendix-step-04", "a4-了解-pair-cube变形密度与双符号显示"], "destination": "08-ets-nocv#appendix-step-04", "blocks": [["prose", 152, 152], ["prose", 154, 154], ["prose", 156, 156], ["prose", 157, 157], ["prose", 158, 158], ["prose", 160, 160], ["prose", 162, 162], ["prose", 164, 164], ["prose", 165, 165], ["prose", 166, 166]]},
+        {"line": 169, "heading": "A5. 了解筛选记录如何定位已导入场", "old_anchors": ["appendix-step-05", "a5-了解筛选记录如何定位已导入场"], "destination": "08-ets-nocv#appendix-step-05", "blocks": [["prose", 171, 171]]}
+      ]
+    },
+    {
+      "video": "09-nodes",
+      "sections": [
+        {"line": 1, "heading": "09. 用公共几何节点组合显示", "old_anchors": ["09-用公共几何节点组合显示"], "destination": "09-nodes#09-用公共几何节点组合显示", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "09-nodes#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 23, 23]]},
+        {"line": 28, "heading": "1. 导入分子并创建显示副本", "step": 1, "old_anchors": ["step-01", "1-导入分子并创建显示副本"], "destination": "09-nodes#step-01", "blocks": [["prose", 30, 30], ["ordered", 32, 32], ["ordered", 33, 33], ["ordered", 34, 34], ["ordered", 35, 35], ["ordered", 36, 36]]},
+        {"line": 39, "heading": "2. 添加选择、表示和裁剪节点", "step": 2, "old_anchors": ["step-02", "2-添加选择表示和裁剪节点"], "destination": "09-nodes#step-02", "blocks": [["prose", 41, 41], ["ordered", 43, 43], ["ordered", 44, 44], ["ordered", 45, 45], ["prose", 46, 46], ["prose", 47, 47], ["prose", 48, 48]]},
+        {"line": 51, "heading": "3. 连接新分支并接入组输出", "step": 3, "old_anchors": ["step-03", "3-连接新分支并接入组输出"], "destination": "09-nodes#step-03", "blocks": [["prose", 53, 53], ["ordered", 55, 55], ["prose", 56, 56], ["prose", 57, 57], ["prose", 58, 58], ["prose", 59, 59], ["prose", 60, 60], ["ordered", 61, 61], ["prose", 63, 63]]},
+        {"line": 66, "heading": "4. 筛选氧原子并切换表示方式", "step": 4, "old_anchors": ["step-04", "4-筛选氧原子并切换表示方式"], "destination": "09-nodes#step-04", "blocks": [["prose", 68, 68], ["prose", 70, 70], ["ordered", 72, 72], ["prose", 73, 73], ["prose", 74, 74], ["prose", 75, 75], ["prose", 76, 76], ["ordered", 77, 77], ["prose", 78, 78], ["ordered", 79, 79], ["prose", 81, 81], ["ordered", 83, 83], ["prose", 84, 84], ["prose", 85, 85], ["ordered", 86, 86]]},
+        {"line": 89, "heading": "5. 裁剪上方水分子并恢复完整显示", "step": 5, "old_anchors": ["step-05", "5-裁剪上方水分子并恢复完整显示"], "destination": "09-nodes#step-05", "blocks": [["prose", 91, 91], ["ordered", 93, 93], ["prose", 94, 94], ["prose", 95, 95], ["prose", 96, 96], ["ordered", 97, 97], ["ordered", 98, 98], ["prose", 100, 100], ["ordered", 102, 102], ["prose", 104, 104], ["ordered", 106, 106]]},
+        {"line": 111, "heading": "源属性与求值几何", "old_anchors": ["attributes", "源属性与求值几何"], "destination": "09-nodes#attributes", "blocks": [["prose", 113, 113]]},
+        {"line": 117, "heading": "6. 读取与几何对应的属性", "step": 6, "old_anchors": ["section-01", "step-06", "6-读取与几何对应的属性"], "destination": "09-nodes#step-06", "blocks": [["prose", 119, 119], ["ordered", 121, 121], ["ordered", 122, 122], ["ordered", 123, 123], ["ordered", 124, 124]]},
+        {"line": 129, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "09-nodes#appendix", "blocks": []},
+        {"line": 132, "heading": "A1. 了解节点树、修改器与显示副本", "old_anchors": ["appendix-step-01", "a1-了解节点树修改器与显示副本"], "destination": "09-nodes#appendix-step-01", "blocks": [["prose", 134, 134]]},
+        {"line": 137, "heading": "A2. 了解选择、表示、裁剪节点与界面语言", "old_anchors": ["appendix-step-02", "a2-了解选择表示裁剪节点与界面语言"], "destination": "09-nodes#appendix-step-02", "blocks": [["prose", 139, 139], ["prose", 141, 141], ["prose", 143, 143], ["prose", 144, 144], ["prose", 145, 145]]},
+        {"line": 148, "heading": "A3. 了解几何、选择与材质插口", "old_anchors": ["appendix-step-03", "a3-了解几何选择与材质插口"], "destination": "09-nodes#appendix-step-03", "blocks": [["prose", 150, 150], ["prose", 152, 152], ["prose", 154, 154], ["prose", 155, 155], ["prose", 156, 156]]},
+        {"line": 159, "heading": "A4. 了解元素筛选、编号范围与三种样式", "old_anchors": ["appendix-step-04", "a4-了解元素筛选编号范围与三种样式"], "destination": "09-nodes#appendix-step-04", "blocks": [["prose", 161, 161], ["prose", 163, 163], ["prose", 164, 164], ["prose", 165, 165], ["prose", 167, 167], ["prose", 169, 169], ["prose", 170, 170], ["prose", 171, 171]]},
+        {"line": 174, "heading": "A5. 裁剪、本地节点与工程保存", "old_anchors": ["appendix-step-05", "a5-裁剪本地节点与工程保存"], "destination": "09-nodes#appendix-step-05", "blocks": []},
+        {"line": 176, "heading": "了解裁剪坐标与转为本地项", "old_anchors": ["了解裁剪坐标与转为本地项"], "destination": "09-nodes#了解裁剪坐标与转为本地项", "blocks": [["prose", 178, 178], ["prose", 180, 180], ["prose", 181, 181], ["prose", 183, 183]]},
+        {"line": 185, "heading": "查阅其他公共节点与工程保存内容", "old_anchors": ["查阅其他公共节点与工程保存内容"], "destination": "09-nodes#查阅其他公共节点与工程保存内容", "blocks": [["prose", 187, 187], ["prose", 189, 189], ["prose", 191, 191], ["prose", 193, 200]]},
+        {"line": 203, "heading": "A6. 区分源原子属性与求值网格", "old_anchors": ["appendix-attributes", "a6-区分源原子属性与求值网格"], "destination": "09-nodes#appendix-attributes", "blocks": [["prose", 205, 205], ["prose", 207, 207], ["prose", 209, 209], ["prose", 211, 211], ["prose", 213, 213], ["prose", 215, 222], ["prose", 224, 224]]},
+        {"line": 228, "heading": "A7. 了解 Named Attribute 与标量场采样接口", "old_anchors": ["appendix-step-06", "appendix-section-01", "a7-了解-named-attribute-与标量场采样接口"], "destination": "09-nodes#appendix-section-01", "blocks": [["prose", 230, 230], ["prose", 232, 232], ["prose", 234, 234], ["prose", 236, 236], ["prose", 237, 237], ["prose", 239, 239], ["prose", 241, 241], ["prose", 243, 243], ["prose", 244, 244], ["prose", 245, 245], ["prose", 247, 247], ["prose", 249, 249], ["prose", 251, 251]]}
+      ]
+    },
+    {
+      "video": "10-surface-projection",
+      "sections": [
+        {"line": 1, "heading": "10. 表面距离投影", "old_anchors": ["10-表面距离投影"], "destination": "10-surface-projection#10-表面距离投影", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "10-surface-projection#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 20, 20]]},
+        {"line": 25, "heading": "导入并观察真实案例", "old_anchors": ["example", "导入并观察真实案例"], "destination": "10-surface-projection#example", "blocks": []},
+        {"line": 28, "heading": "1. 准备同朝向的静态分子", "step": 1, "old_anchors": ["step-01", "1-准备同朝向的静态分子"], "destination": "10-surface-projection#step-01", "blocks": [["prose", 30, 30], ["ordered", 32, 32], ["ordered", 33, 33], ["ordered", 34, 34]]},
+        {"line": 37, "heading": "2. 导入距离图、扫描声明与日志", "step": 2, "old_anchors": ["step-02", "2-导入距离图扫描声明与日志"], "destination": "10-surface-projection#step-02", "blocks": [["prose", 39, 39], ["prose", 41, 41], ["ordered", 43, 43], ["ordered", 44, 44], ["ordered", 45, 45], ["prose", 46, 46], ["prose", 47, 47], ["prose", 48, 48], ["prose", 49, 49], ["ordered", 50, 50], ["prose", 52, 52], ["ordered", 54, 54]]},
+        {"line": 57, "heading": "3. 调整色表、原子投影和等值线", "step": 3, "old_anchors": ["step-03", "3-调整色表原子投影和等值线"], "destination": "10-surface-projection#step-03", "blocks": [["prose", 59, 59], ["ordered", 61, 61], ["ordered", 62, 62], ["prose", 63, 63], ["prose", 64, 64], ["prose", 65, 65], ["prose", 66, 66], ["prose", 67, 67], ["ordered", 68, 68], ["prose", 70, 70], ["ordered", 72, 72], ["prose", 74, 74]]},
+        {"line": 77, "heading": "4. 读取网格点并导出数据", "step": 4, "old_anchors": ["step-04", "4-读取网格点并导出数据"], "destination": "10-surface-projection#step-04", "blocks": [["prose", 79, 79], ["ordered", 81, 81], ["prose", 82, 82], ["prose", 83, 83], ["prose", 84, 84], ["ordered", 85, 85], ["prose", 86, 86], ["prose", 87, 87], ["prose", 89, 89], ["ordered", 91, 91]]},
+        {"line": 94, "heading": "5. 保存并重新打开工程", "step": 5, "old_anchors": ["step-05", "5-保存并重新打开工程"], "destination": "10-surface-projection#step-05", "blocks": [["ordered", 96, 96], ["ordered", 97, 97]]},
+        {"line": 102, "heading": "准备自己的输入", "old_anchors": ["inputs", "准备自己的输入"], "destination": "10-surface-projection#inputs", "blocks": [["prose", 104, 104], ["prose", 106, 106]]},
+        {"line": 111, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "10-surface-projection#appendix", "blocks": []},
+        {"line": 114, "heading": "A1. 理解投影深度、有效性与四份输入", "old_anchors": ["appendix-meaning", "a1-理解投影深度有效性与四份输入"], "destination": "10-surface-projection#appendix-meaning", "blocks": [["prose", 116, 116], ["prose", 118, 118], ["prose", 120, 120], ["prose", 122, 122], ["prose", 123, 123], ["prose", 124, 124], ["prose", 125, 125], ["prose", 127, 127], ["prose", 129, 129]]},
+        {"line": 132, "heading": "A2. 了解色表、深度色域与自动等值线", "old_anchors": ["appendix-step-03", "a2-了解色表深度色域与自动等值线"], "destination": "10-surface-projection#appendix-step-03", "blocks": [["prose", 134, 134], ["prose", 136, 136]]},
+        {"line": 139, "heading": "A3. 了解网格索引和导出范围", "old_anchors": ["appendix-step-04", "a3-了解网格索引和导出范围"], "destination": "10-surface-projection#appendix-step-04", "blocks": [["prose", 141, 141], ["prose", 143, 143]]},
+        {"line": 146, "heading": "A4. 准备自定义输入", "old_anchors": ["appendix-inputs", "a4-准备自定义输入"], "destination": "10-surface-projection#appendix-inputs", "blocks": []},
+        {"line": 148, "heading": "检查距离图格式、网格与大小限制", "old_anchors": ["检查距离图格式网格与大小限制"], "destination": "10-surface-projection#检查距离图格式网格与大小限制", "blocks": [["prose", 150, 150]]},
+        {"line": 152, "heading": "填写扫描 JSON 并核对生成日志", "old_anchors": ["填写扫描-json-并核对生成日志"], "destination": "10-surface-projection#填写扫描-json-并核对生成日志", "blocks": [["prose", 154, 154], ["prose", 156, 179], ["prose", 181, 181], ["prose", 183, 183], ["prose", 185, 185]]},
+        {"line": 187, "heading": "准备可选的有效性 CSV", "old_anchors": ["准备可选的有效性-csv"], "destination": "10-surface-projection#准备可选的有效性-csv", "blocks": [["prose", 189, 189]]}
+      ]
+    },
+    {
+      "video": "11-aicd",
+      "sections": [
+        {"line": 1, "heading": "11. AICD 张量、等值面与电流响应", "old_anchors": ["11-aicd-张量等值面与电流响应"], "destination": "11-aicd#11-aicd-张量等值面与电流响应", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "11-aicd#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 24, 24]]},
+        {"line": 29, "heading": "比较同源苯的全电子与 π 结果", "old_anchors": ["example", "比较同源苯的全电子与-π-结果"], "destination": "11-aicd#example", "blocks": []},
+        {"line": 32, "heading": "1. 导入生成朝向的静态分子", "step": 1, "old_anchors": ["step-01", "1-导入生成朝向的静态分子"], "destination": "11-aicd#step-01", "blocks": [["prose", 34, 34], ["prose", 36, 36], ["ordered", 38, 38], ["ordered", 39, 39], ["ordered", 40, 40]]},
+        {"line": 43, "heading": "2. 导入全电子张量并指定等值值", "step": 2, "old_anchors": ["step-02", "2-导入全电子张量并指定等值值"], "destination": "11-aicd#step-02", "blocks": [["prose", 45, 45], ["prose", 47, 47], ["ordered", 49, 49], ["ordered", 50, 50], ["ordered", 51, 51], ["prose", 52, 52], ["prose", 53, 53], ["prose", 54, 54], ["prose", 55, 55], ["prose", 56, 56], ["ordered", 57, 57], ["prose", 59, 59], ["ordered", 61, 61]]},
+        {"line": 64, "heading": "3. 改变磁场方向和箭头数量", "step": 3, "old_anchors": ["step-03", "3-改变磁场方向和箭头数量"], "destination": "11-aicd#step-03", "blocks": [["prose", 66, 66], ["ordered", 68, 68], ["ordered", 69, 69], ["prose", 70, 70], ["prose", 71, 71], ["ordered", 72, 72], ["prose", 74, 74]]},
+        {"line": 77, "heading": "4. 读取原始点并导出全部数值", "step": 4, "old_anchors": ["step-04", "4-读取原始点并导出全部数值"], "destination": "11-aicd#step-04", "blocks": [["prose", 79, 79], ["ordered", 81, 81], ["ordered", 82, 82], ["ordered", 83, 83], ["prose", 85, 85], ["ordered", 87, 87]]},
+        {"line": 90, "heading": "5. 导入 π 贡献并保存工程", "step": 5, "old_anchors": ["step-05", "5-导入-π-贡献并保存工程"], "destination": "11-aicd#step-05", "blocks": [["prose", 92, 92], ["ordered", 94, 94], ["ordered", 95, 95], ["ordered", 96, 96], ["ordered", 97, 97], ["prose", 98, 98], ["prose", 99, 99], ["prose", 100, 100], ["prose", 101, 101], ["ordered", 102, 102], ["prose", 104, 104], ["ordered", 106, 106]]},
+        {"line": 111, "heading": "准备自己的来源声明", "old_anchors": ["inputs", "准备自己的来源声明"], "destination": "11-aicd#inputs", "blocks": [["prose", 113, 113], ["prose", 115, 115]]},
+        {"line": 118, "heading": "理解网格与内存限制", "old_anchors": ["grid", "理解网格与内存限制"], "destination": "11-aicd#grid", "blocks": [["prose", 120, 120], ["prose", 122, 122]]},
+        {"line": 127, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "11-aicd#appendix", "blocks": []},
+        {"line": 130, "heading": "A1. 了解本例计算条件与 π 轨道来源", "old_anchors": ["appendix-step-01", "a1-了解本例计算条件与-π-轨道来源"], "destination": "11-aicd#appendix-step-01", "blocks": [["prose", 132, 132]]},
+        {"line": 135, "heading": "A2. 理解 AICD 张量、Aniso 等值面与响应单位", "old_anchors": ["appendix-meaning", "a2-理解-aicd-张量aniso-等值面与响应单位"], "destination": "11-aicd#appendix-meaning", "blocks": [["prose", 137, 137], ["prose", 139, 139], ["prose", 141, 141], ["prose", 143, 143]]},
+        {"line": 146, "heading": "A3. 了解磁场归一化、显示开关与箭头缩放", "old_anchors": ["appendix-step-03", "a3-了解磁场归一化显示开关与箭头缩放"], "destination": "11-aicd#appendix-step-03", "blocks": [["prose", 148, 148], ["prose", 150, 150], ["prose", 151, 151], ["prose", 152, 152], ["prose", 154, 154]]},
+        {"line": 157, "heading": "A4. 区分原始采样点、显示箭头与导出数值", "old_anchors": ["appendix-step-04", "a4-区分原始采样点显示箭头与导出数值"], "destination": "11-aicd#appendix-step-04", "blocks": [["prose", 159, 159], ["prose", 161, 161]]},
+        {"line": 164, "heading": "A5. 理解全电子与 π 结果的比较条件", "old_anchors": ["appendix-step-05", "a5-理解全电子与-π-结果的比较条件"], "destination": "11-aicd#appendix-step-05", "blocks": [["prose", 166, 166]]},
+        {"line": 169, "heading": "A6. 准备自定义输入", "old_anchors": ["appendix-inputs", "a6-准备自定义输入"], "destination": "11-aicd#appendix-inputs", "blocks": []},
+        {"line": 171, "heading": "检查张量格式、计算条件与参考构型", "old_anchors": ["检查张量格式计算条件与参考构型"], "destination": "11-aicd#检查张量格式计算条件与参考构型", "blocks": [["prose", 173, 173], ["prose", 175, 175]]},
+        {"line": 177, "heading": "填写来源 JSON、文件哈希与计算段", "old_anchors": ["填写来源-json文件哈希与计算段"], "destination": "11-aicd#填写来源-json文件哈希与计算段", "blocks": [["prose", 179, 179], ["prose", 181, 196], ["prose", 198, 198]]},
+        {"line": 200, "heading": "声明全电子、指定轨道及 π/σ 贡献", "old_anchors": ["声明全电子指定轨道及-πσ-贡献"], "destination": "11-aicd#声明全电子指定轨道及-πσ-贡献", "blocks": [["prose", 202, 202]]},
+        {"line": 205, "heading": "A7. 显示网格与内存预算", "old_anchors": ["appendix-grid", "a7-显示网格与内存预算"], "destination": "11-aicd#appendix-grid", "blocks": []},
+        {"line": 207, "heading": "了解显示网格、重映射与间距的影响", "old_anchors": ["了解显示网格重映射与间距的影响"], "destination": "11-aicd#了解显示网格重映射与间距的影响", "blocks": [["prose", 209, 209], ["prose", 211, 211]]},
+        {"line": 213, "heading": "了解内存预算包含的内容", "old_anchors": ["了解内存预算包含的内容"], "destination": "11-aicd#了解内存预算包含的内容", "blocks": [["prose", 215, 215]]}
+      ]
+    },
+    {
+      "video": "12-gaussian-log",
+      "sections": [
+        {"line": 1, "heading": "12. Gaussian 日志：优化、振动与 NBO", "old_anchors": ["12-gaussian-日志优化振动与-nbo"], "destination": "12-gaussian-log#12-gaussian-日志优化振动与-nbo", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "12-gaussian-log#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 18, 18], ["prose", 19, 19], ["prose", 20, 20], ["prose", 21, 21], ["prose", 22, 22], ["prose", 23, 23], ["prose", 24, 24], ["prose", 25, 25], ["prose", 26, 26], ["prose", 27, 27], ["prose", 28, 28], ["prose", 30, 30]]},
+        {"line": 35, "heading": "选择计算段并浏览优化", "old_anchors": ["optimization", "选择计算段并浏览优化"], "destination": "12-gaussian-log#optimization", "blocks": []},
+        {"line": 38, "heading": "1. 导入优化计算段", "step": 1, "old_anchors": ["step-01", "1-导入优化计算段"], "destination": "12-gaussian-log#step-01", "blocks": [["prose", 40, 40], ["ordered", 42, 42], ["ordered", 43, 43], ["ordered", 44, 44], ["prose", 45, 45], ["ordered", 46, 46], ["prose", 48, 48]]},
+        {"line": 51, "heading": "2. 创建优化轨迹视图", "step": 2, "old_anchors": ["step-02", "2-创建优化轨迹视图"], "destination": "12-gaussian-log#step-02", "blocks": [["prose", 53, 53], ["ordered", 55, 55], ["ordered", 56, 56], ["ordered", 57, 57]]},
+        {"line": 60, "heading": "3. 切换优化步并比较收敛记录", "step": 3, "old_anchors": ["step-03", "3-切换优化步并比较收敛记录"], "destination": "12-gaussian-log#step-03", "blocks": [["prose", 62, 62], ["ordered", 64, 64], ["ordered", 65, 65], ["prose", 66, 66], ["prose", 67, 67], ["ordered", 68, 68], ["prose", 70, 70], ["ordered", 72, 72]]},
+        {"line": 77, "heading": "选择振动并导出 IR 数据", "old_anchors": ["vibration", "选择振动并导出-ir-数据"], "destination": "18-vibration#vibration", "blocks": []},
+        {"line": 80, "heading": "4. 导入频率计算段", "step": 4, "old_anchors": ["step-04", "4-导入频率计算段"], "destination": "18-vibration#step-01", "blocks": [["prose", 82, 82], ["ordered", 84, 84], ["ordered", 85, 85], ["prose", 86, 86], ["ordered", 87, 87], ["prose", 89, 89], ["ordered", 91, 91]]},
+        {"line": 94, "heading": "5. 选择振动模式并播放", "step": 5, "old_anchors": ["step-05", "5-选择振动模式并播放"], "destination": "18-vibration#step-02", "blocks": [["prose", 96, 96], ["prose", 98, 98], ["ordered", 100, 100], ["ordered", 101, 101], ["prose", 102, 102], ["prose", 103, 103], ["ordered", 104, 104], ["prose", 105, 105], ["prose", 106, 106], ["prose", 107, 107], ["ordered", 108, 108], ["prose", 110, 110]]},
+        {"line": 113, "heading": "6. 查看位移矢量并导出 IR", "step": 6, "old_anchors": ["step-06", "6-查看位移矢量并导出-ir"], "destination": "18-vibration#step-03", "blocks": [["ordered", 115, 115], ["ordered", 116, 116]]},
+        {"line": 121, "heading": "查看 NBO 与 E(2)", "old_anchors": ["nbo", "查看-nbo-与-e2"], "destination": "08-ets-nocv#nbo", "blocks": []},
+        {"line": 124, "heading": "7. 导入指定计算段的 NBO 块", "step": 7, "old_anchors": ["step-07", "7-导入指定计算段的-nbo-块"], "destination": "08-ets-nocv#step-06", "blocks": [["prose", 126, 126], ["prose", 128, 128], ["ordered", 130, 130], ["ordered", 131, 131], ["ordered", 132, 132], ["prose", 133, 133], ["prose", 134, 134], ["ordered", 135, 135], ["prose", 137, 137], ["ordered", 139, 139]]},
+        {"line": 142, "heading": "8. 浏览和筛选 NBO 记录", "step": 8, "old_anchors": ["step-08", "8-浏览和筛选-nbo-记录"], "destination": "08-ets-nocv#step-07", "blocks": [["prose", 144, 144], ["ordered", 146, 146], ["prose", 147, 147], ["prose", 148, 148], ["ordered", 149, 149], ["prose", 151, 151], ["ordered", 153, 153]]},
+        {"line": 158, "heading": "单周期与振动输出", "old_anchors": ["vibration-output", "单周期与振动输出"], "destination": "18-vibration#vibration-output", "blocks": []},
+        {"line": 161, "heading": "9. 设置一个显示周期并导出 PNG 序列或 MP4", "step": 9, "old_anchors": ["step-09", "9-设置一个显示周期并导出-png-序列或-mp4"], "destination": "18-vibration#step-04", "blocks": [["prose", 163, 163], ["ordered", 165, 165], ["ordered", 166, 166], ["ordered", 167, 167], ["prose", 169, 169], ["ordered", 171, 171], ["ordered", 172, 172], ["prose", 174, 174], ["prose", 176, 176]]},
+        {"line": 181, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "12-gaussian-log#appendix", "blocks": []},
+        {"line": 184, "heading": "A1. 理解计算段、静态构型与优化轨迹", "old_anchors": ["appendix-step-01", "a1-理解计算段静态构型与优化轨迹"], "destination": "12-gaussian-log#appendix-step-01", "blocks": [["prose", 186, 186], ["prose", 188, 188]]},
+        {"line": 191, "heading": "A2. 区分优化步与动画帧", "old_anchors": ["appendix-step-02", "a2-区分优化步与动画帧"], "destination": "12-gaussian-log#appendix-step-02", "blocks": [["prose", 193, 193], ["prose", 195, 195]]},
+        {"line": 198, "heading": "A3. 理解优化能量与收敛条件", "old_anchors": ["appendix-step-03", "a3-理解优化能量与收敛条件"], "destination": "12-gaussian-log#appendix-step-03", "blocks": [["prose", 200, 200], ["prose", 202, 202]]},
+        {"line": 205, "heading": "A4. 理解谐振动频率与 IR 强度", "old_anchors": ["appendix-step-04", "a4-理解谐振动频率与-ir-强度"], "destination": "18-vibration#appendix-step-01", "blocks": [["prose", 207, 207], ["prose", 209, 209]]},
+        {"line": 212, "heading": "A5. 区分源模式与显示振幅", "old_anchors": ["appendix-step-05", "a5-区分源模式与显示振幅"], "destination": "18-vibration#appendix-step-02", "blocks": [["prose", 214, 214]]},
+        {"line": 217, "heading": "A6. 理解 NBO、块编号与参考构型", "old_anchors": ["appendix-step-07", "a6-理解-nbo块编号与参考构型"], "destination": "08-ets-nocv#appendix-nbo-source", "blocks": [["prose", 219, 219], ["prose", 221, 221]]},
+        {"line": 224, "heading": "A7. 区分行位置、源轨道号与 E(2) 单位", "old_anchors": ["appendix-step-08", "a7-区分行位置源轨道号与-e2-单位"], "destination": "08-ets-nocv#appendix-nbo-records", "blocks": [["prose", 226, 226]]},
+        {"line": 229, "heading": "A8. 显示周期、取景与媒体恢复", "old_anchors": ["appendix-step-09", "a8-显示周期取景与媒体恢复"], "destination": "18-vibration#appendix-step-03", "blocks": [["prose", 231, 231]]}
+      ]
+    },
+    {
+      "video": "13-spectra",
+      "sections": [
+        {"line": 1, "heading": "13. IR 与 Raman 光谱", "old_anchors": ["13-ir-与-raman-光谱"], "destination": "13-spectra#13-ir-与-raman-光谱", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "13-spectra#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 17, 17], ["prose", 19, 19]]},
+        {"line": 22, "heading": "操作步骤", "old_anchors": ["operations", "操作步骤"], "destination": "13-spectra#operations", "blocks": []},
+        {"line": 25, "heading": "1. 导入 P02 频率计算段", "step": 1, "old_anchors": ["step-01", "1-导入-p02-频率计算段"], "destination": "13-spectra#step-01", "blocks": [["prose", 27, 27], ["ordered", 29, 29], ["ordered", 30, 30], ["ordered", 31, 31], ["prose", 33, 37], ["prose", 39, 39]]},
+        {"line": 42, "heading": "2. 导出展宽后的 IR", "step": 2, "old_anchors": ["step-02", "2-导出展宽后的-ir"], "destination": "13-spectra#step-02", "blocks": [["prose", 44, 44], ["ordered", 46, 46], ["ordered", 47, 47], ["ordered", 48, 48], ["ordered", 49, 49]]},
+        {"line": 52, "heading": "3. 按激光与温度换算非共振 Raman", "step": 3, "old_anchors": ["step-03", "3-按激光与温度换算非共振-raman"], "destination": "13-spectra#step-03", "blocks": [["prose", 54, 54], ["prose", 56, 56], ["ordered", 58, 58], ["ordered", 59, 59], ["prose", 61, 69], ["prose", 71, 71], ["ordered", 73, 73], ["prose", 75, 75], ["ordered", 77, 77], ["prose", 79, 79]]},
+        {"line": 82, "heading": "4. 点击谱峰联动三维模式", "step": 4, "old_anchors": ["step-04", "4-点击谱峰联动三维模式"], "destination": "13-spectra#step-04", "blocks": [["ordered", 84, 84], ["ordered", 85, 85], ["prose", 87, 87], ["ordered", 89, 89], ["ordered", 90, 90], ["prose", 92, 92]]},
+        {"line": 97, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "13-spectra#appendix", "blocks": []},
+        {"line": 100, "heading": "A1. 频率计算段与原始记录", "old_anchors": ["appendix-step-01", "a1-频率计算段与原始记录"], "destination": "13-spectra#appendix-step-01", "blocks": [["prose", 102, 102]]},
+        {"line": 105, "heading": "A2. 单位面积展宽、峰棒与显示轴", "old_anchors": ["appendix-step-02", "a2-单位面积展宽峰棒与显示轴"], "destination": "13-spectra#appendix-step-02", "blocks": [["prose", 107, 107], ["prose", 109, 109], ["prose", 111, 111]]},
+        {"line": 114, "heading": "A3. 非共振 Raman 权重与保存", "old_anchors": ["appendix-step-03", "a3-非共振-raman-权重与保存"], "destination": "13-spectra#appendix-step-03", "blocks": [["prose", 116, 116], ["prose", 118, 118], ["prose", 122, 122]]}
+      ]
+    },
+    {
+      "video": "14-atomic-results",
+      "sections": [
+        {"line": 1, "heading": "14. 原子电荷、静态键级与轨道组成", "old_anchors": ["14-原子电荷静态键级与轨道组成"], "destination": "14-atomic-results#14-原子电荷静态键级与轨道组成", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "14-atomic-results#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 17, 17], ["prose", 19, 19], ["prose", 21, 21]]},
+        {"line": 24, "heading": "操作步骤", "old_anchors": ["operations", "操作步骤"], "destination": "14-atomic-results#operations", "blocks": []},
+        {"line": 27, "heading": "1. 比较三种原子电荷", "step": 1, "old_anchors": ["step-01", "1-比较三种原子电荷"], "destination": "14-atomic-results#step-01", "blocks": [["prose", 29, 29], ["ordered", 31, 31], ["ordered", 32, 32], ["prose", 34, 38], ["ordered", 40, 40], ["ordered", 41, 41], ["prose", 43, 43], ["ordered", 45, 45]]},
+        {"line": 48, "heading": "2. 导入静态多方法键级", "step": 2, "old_anchors": ["step-02", "2-导入静态多方法键级"], "destination": "14-atomic-results#step-02", "blocks": [["prose", 50, 50], ["ordered", 52, 52], ["prose", 54, 58], ["ordered", 60, 60], ["ordered", 61, 61]]},
+        {"line": 64, "heading": "3. 查看 Hirshfeld 轨道组成", "step": 3, "old_anchors": ["step-03", "3-查看-hirshfeld-轨道组成"], "destination": "14-atomic-results#step-03", "blocks": [["prose", 66, 66], ["prose", 68, 68], ["ordered", 70, 70], ["ordered", 71, 71], ["ordered", 72, 72], ["ordered", 73, 73], ["prose", 75, 75], ["ordered", 77, 77], ["ordered", 79, 79], ["prose", 81, 81]]},
+        {"line": 85, "heading": "4. 在图表与三维原子间双向选择", "step": 4, "old_anchors": ["step-04", "4-在图表与三维原子间双向选择"], "destination": "14-atomic-results#step-04", "blocks": [["prose", 87, 87], ["ordered", 89, 89], ["ordered", 90, 90], ["ordered", 91, 91], ["prose", 93, 93], ["ordered", 95, 95], ["prose", 97, 97]]},
+        {"line": 102, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "14-atomic-results#appendix", "blocks": []},
+        {"line": 105, "heading": "A1. 原子结果与着色有效性", "old_anchors": ["appendix-step-01", "a1-原子结果与着色有效性"], "destination": "14-atomic-results#appendix-step-01", "blocks": [["prose", 107, 107]]},
+        {"line": 110, "heading": "A2. 静态键级的定义边界", "old_anchors": ["appendix-step-02", "a2-静态键级的定义边界"], "destination": "14-atomic-results#appendix-step-02", "blocks": [["prose", 112, 112]]},
+        {"line": 115, "heading": "A3. 轨道组成、归一化与保存", "old_anchors": ["appendix-step-03", "a3-轨道组成归一化与保存"], "destination": "14-atomic-results#appendix-step-03", "blocks": [["prose", 117, 117], ["prose", 119, 119], ["prose", 123, 123]]}
+      ]
+    },
+    {
+      "video": "15-fmo-reactivity",
+      "sections": [
+        {"line": 1, "heading": "15. 前线轨道近似下的反应性指标", "old_anchors": ["15-前线轨道近似下的反应性指标"], "destination": "15-fmo-reactivity#15-前线轨道近似下的反应性指标", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "15-fmo-reactivity#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 16, 16], ["prose", 18, 18], ["prose", 20, 20]]},
+        {"line": 23, "heading": "操作步骤", "old_anchors": ["operations", "操作步骤"], "destination": "15-fmo-reactivity#operations", "blocks": []},
+        {"line": 26, "heading": "1. 核对同一静态波函数的来源", "step": 1, "old_anchors": ["step-01", "1-核对同一静态波函数的来源"], "destination": "15-fmo-reactivity#step-01", "blocks": [["prose", 28, 28], ["prose", 30, 30], ["prose", 32, 37], ["prose", 39, 39], ["ordered", 41, 41], ["ordered", 42, 42], ["prose", 44, 49], ["ordered", 51, 51], ["prose", 53, 53]]},
+        {"line": 56, "heading": "2. 阅读全局指标", "step": 2, "old_anchors": ["step-02", "2-阅读全局指标"], "destination": "15-fmo-reactivity#step-02", "blocks": [["prose", 58, 58], ["prose", 60, 60], ["prose", 62, 62], ["ordered", 64, 64], ["ordered", 65, 65]]},
+        {"line": 68, "heading": "3. 阅读局部原子指标", "step": 3, "old_anchors": ["step-03", "3-阅读局部原子指标"], "destination": "15-fmo-reactivity#step-03", "blocks": [["prose", 70, 70], ["ordered", 72, 72], ["ordered", 73, 73], ["ordered", 74, 74], ["prose", 76, 76], ["ordered", 78, 78], ["prose", 80, 80], ["prose", 82, 82], ["prose", 84, 84]]},
+        {"line": 89, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "15-fmo-reactivity#appendix", "blocks": []},
+        {"line": 92, "heading": "A1. canonical 来源与自动候选核对", "old_anchors": ["appendix-step-01", "a1-canonical-来源与自动候选核对"], "destination": "15-fmo-reactivity#appendix-step-01", "blocks": [["prose", 94, 94]]},
+        {"line": 97, "heading": "A2. 全局指标约定", "old_anchors": ["appendix-step-02", "a2-全局指标约定"], "destination": "15-fmo-reactivity#appendix-step-02", "blocks": [["prose", 99, 99], ["prose", 101, 106], ["prose", 108, 108], ["prose", 110, 110]]},
+        {"line": 113, "heading": "A3. 局部指标与显示范围", "old_anchors": ["appendix-step-03", "a3-局部指标与显示范围"], "destination": "15-fmo-reactivity#appendix-step-03", "blocks": [["prose", 115, 115], ["prose", 117, 121], ["prose", 123, 123], ["prose", 127, 127]]}
+      ]
+    },
+    {
+      "video": "16-orca-results",
+      "sections": [
+        {"line": 1, "heading": "16. ORCA OUT 与 HESS 结果", "old_anchors": ["16-orca-out-与-hess-结果"], "destination": "16-orca-results#16-orca-out-与-hess-结果", "blocks": [["prose", 3, 3]]},
+        {"line": 5, "heading": "目录", "old_anchors": ["目录"], "destination": "16-orca-results#目录", "blocks": [["prose", 7, 7], ["prose", 8, 8], ["prose", 9, 9], ["prose", 10, 10], ["prose", 11, 11], ["prose", 12, 12], ["prose", 13, 13], ["prose", 14, 14], ["prose", 15, 15], ["prose", 16, 16], ["prose", 17, 17], ["prose", 19, 19], ["prose", 21, 21]]},
+        {"line": 24, "heading": "操作步骤", "old_anchors": ["operations", "操作步骤"], "destination": "16-orca-results#operations", "blocks": []},
+        {"line": 27, "heading": "1. 导入已验证的现代 OUT", "step": 1, "old_anchors": ["step-01", "1-导入已验证的现代-out"], "destination": "16-orca-results#step-01", "blocks": [["prose", 29, 29], ["ordered", 31, 31], ["ordered", 32, 32], ["ordered", 33, 33], ["prose", 35, 35]]},
+        {"line": 38, "heading": "2. 读取现代 Raman 活性", "step": 2, "old_anchors": ["step-02", "2-读取现代-raman-活性"], "destination": "16-orca-results#step-02", "blocks": [["prose", 40, 40], ["ordered", 42, 42], ["ordered", 43, 43], ["ordered", 44, 44]]},
+        {"line": 47, "heading": "3. 导入真实 OUT/HESS 配对", "step": 3, "old_anchors": ["step-03", "3-导入真实-outhess-配对"], "destination": "16-orca-results#step-03", "blocks": [["prose", 49, 49], ["ordered", 51, 51], ["ordered", 52, 52], ["prose", 54, 54], ["ordered", 56, 56], ["ordered", 57, 57]]},
+        {"line": 60, "heading": "4. 读取 ORCA 6.1.0 的现代配对", "step": 4, "old_anchors": ["step-04", "4-读取-orca-610-的现代配对"], "destination": "16-orca-results#step-04", "blocks": [["prose", 62, 62], ["ordered", 64, 64], ["ordered", 65, 65], ["ordered", 66, 66], ["ordered", 67, 67]]},
+        {"line": 71, "heading": "5. 按原生模式选择重叠峰", "step": 5, "old_anchors": ["step-05", "5-按原生模式选择重叠峰"], "destination": "16-orca-results#step-05", "blocks": [["ordered", 73, 73], ["ordered", 74, 74], ["prose", 76, 76], ["ordered", 78, 78]]},
+        {"line": 83, "heading": "附录：参数、原理与输入规范", "old_anchors": ["appendix", "附录参数原理与输入规范"], "destination": "16-orca-results#appendix", "blocks": []},
+        {"line": 86, "heading": "A1. ORCA 版本矩阵与原生 IR", "old_anchors": ["appendix-step-01", "a1-orca-版本矩阵与原生-ir"], "destination": "16-orca-results#appendix-step-01", "blocks": [["prose", 88, 88], ["prose", 90, 90], ["prose", 92, 92], ["prose", 94, 94]]},
+        {"line": 97, "heading": "A2. Raman 活性与静态响应", "old_anchors": ["appendix-step-02", "a2-raman-活性与静态响应"], "destination": "16-orca-results#appendix-step-02", "blocks": [["prose", 99, 99]]},
+        {"line": 102, "heading": "A3. 旧 HESS 与同任务配对", "old_anchors": ["appendix-step-03", "a3-旧-hess-与同任务配对"], "destination": "16-orca-results#appendix-step-03", "blocks": [["prose", 104, 104], ["prose", 106, 106]]},
+        {"line": 109, "heading": "A4. 现代六列 IR、平移与保存", "old_anchors": ["appendix-step-04", "a4-现代六列-ir平移与保存"], "destination": "16-orca-results#appendix-step-04", "blocks": [["prose", 111, 111], ["prose", 113, 113], ["prose", 117, 117]]}
+      ]
+    }
+  ]
+}
