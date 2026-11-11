@@ -32,9 +32,13 @@
 
 ### 本地教程视频（2026-11-01）
 
-2026-11-02 的历史试片为 **00-SOP 字幕与配音一致性修订**：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。用户认可前不推广。
+2026-11-11 更新 **P03 论文图主线教材与视频**：用户已认可论文版为主成品、宣传版为封面，采用配套模板路线。教材见 [P03](../validation/human/topics/03-density-esp.md)，当前视频为 `.local/tutorial-video/03-density-esp/03-density-esp.mp4`，约 17 分钟、292 镜头；前 5 分 12 秒为本轮 Computer Use 主线，234 个专题片段保留原始来源并与旧编码逐字节一致。完整模板位于 `validation/shared/data/local/tutorials/P03-render-pilot/`，`.blend` 与同名 `.qcdata/` 一起提供；源码下载和现有公开教材 ZIP 不包含此本机模板。
 
-该次试改时，其余 16 部保持此前居中版的 MP4、SRT 和分镜身份。试改前的 17 部居中修订及 2020 个字幕状态检查属于历史证据，保留于各专题 `records/caption-centering.json` 和[字幕居中任务](../.scratch/tutorial-video-update-20261031/issues/04-centered-subtitles.md)。
+本轮真实 UI 科学场生成、保存、冷重开及论文图渲染 Passed；3 个数据集的 130 个数组与保存清单一致。完整解码、16 节操作覆盖、354 个编码字幕状态、1059 个音轨波形窗口、新增 125 条旁白的 TTS/ASR 核对 Passed；连续观看、实际试听与独立科研验收 Not Run。当前身份和证据入口为 `.local/tutorial-video/03-density-esp/records/cu-replay.json`；任务见 [P03 教材与视频](../.scratch/p03-render-pilot/issues/02-cu-tutorial.md)。原三版样板、MCP 渲染与网格核对仍从 `records/render-pilot/README.md` 追溯，不能计为本轮 UI 点击。用户批准的编码、审阅与重复配音缓存已清理，当前成品与素材引用复核 Passed；逐文件收据为该专题 `records/cu-cache-cleanup.json`，保留原始素材、工程及配套数据。
+
+2026-11-02 的历史试片为 **00-SOP 字幕与配音一致性修订**：固定 MP4/SRT 已更新，时长 12 分 42 秒，190 镜头、264 段语义旁白；34 px 白字、透明背景、水平居中、底边距 40 px。逐句核对字幕、TTS 实际输入、WAV 摘要和 ASR，重生成 41 段配音，补录展开后的对象导航，并按操作语义调整 23 组切镜时序。290 个字幕状态、编码画面、完整解码、音轨波形位置和 15 节操作覆盖检查 Passed；连续观看、实际试听与科研验收 Not Run。原 07:54 附近的两段配音已更换种子，听感失真是否消除仍待试听。当前身份和证据由 `.local/tutorial-video/delivery.json` 指向 `00-SOP/records/sync-revision.json`、`sync-encoded-review.json` 与 `narration-consistency.json`；实施见[一致性修订任务](../.scratch/tutorial-video-update-20261031/issues/06-sop-narration-consistency.md)。此前[试改任务](../.scratch/tutorial-video-update-20261031/issues/05-sop-editorial.md)及 `editorial-*` 记录保留历史身份；全片核查见 `_shared/records/copy-review/`。该批只按 P03 授权使用新字幕样式；2026-11-07 六部视频后续更新的身份见上节。
+
+P03 更新没有修改其他专题的 MP4、SRT 和分镜；各专题的最新身份以交付清单及上方后续记录为准。此前 17 部居中修订及 2020 个字幕状态检查属于历史证据，保留于各专题 `records/caption-centering.json` 和[字幕居中任务](../.scratch/tutorial-video-update-20261031/issues/04-centered-subtitles.md)。
 
 主 SOP 与专题 01–16 共 17 部修订候选由本机 `.local/tutorial-video/README.md` 定位；当前身份、时长、镜头与讲解组数量，以 `.local/tutorial-video/delivery.json` 为准。本轮合并碎片讲解、维护说明卡编辑源，补齐当前候选的控件与结果画面，并修正字幕遮挡、结果时序、制作措辞及错误弹窗画面。完整解码、字幕绑定、实际音轨波形、严格步骤覆盖和受影响编码画面审阅 Passed；连续播放、实际试听、节奏、独立完整观看及科研验收 Not Run，仍为待验收候选。
 

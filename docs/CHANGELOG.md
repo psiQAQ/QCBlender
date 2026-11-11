@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-11-11：按用户明确批准的 P03 缓存清单完成清理；逐文件核对与删除后成品身份、素材引用、教材覆盖检查 Passed。当前 MP4/SRT、原始素材、完整工程及配套数据保留，人工验收状态不变。清单与空间统计统一见本机 `.local/tutorial-video/03-density-esp/records/cu-cache-cleanup.json`，交付入口见 [ARTIFACTS](ARTIFACTS.md)。
+
 - 2026-11-07：按用户要求，将本轮六部教程的人工试听门禁改为 ASR 与字幕核对。一次识别覆盖 131 个时间窗和 958 条字幕；修正专题 13 的目录设置旁白与专题 14 的 Enter 提交旁白，重新编码并替换固定 MP4/SRT。两个修订片段各做一次 ASR，完整解码、字幕绑定、音轨位置和三幅受影响编码画面检查 Passed；原始识别歧义保留，不宣称实际试听。精确清理本轮派生 PCM 90,392,312 bytes，保留两处原冲突音频。详情见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。
 
 - 2026-11-07：完成 IR/Raman、原子属性及 IRC 的源记录双向联动、可折叠视口分析图、保持方向的相机排版，以及离散 IRC PNG/MP4 输出。47 项定向测试、原生案例、真实 GUI、代表性渲染、完整候选隔离安装与冷读 Passed；修复实际发现的图例取景和旧悬浮值问题。更新 SOP 与五个专题，并替换六部本地教程的固定 MP4/SRT，检查 120 个新增编码画面状态及音轨位置。连续观看、实际试听、物理 Shift+点击和独立科研验收 Not Run；未合入 main、更新日常安装或发布。产品源码 `e262949`，详情见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。
