@@ -1,33 +1,21 @@
-# 06. 外部 ESP 与 AIM 分析
+<a id="06-外部-esp-与-aim-分析"></a>
+# 06. ESP 表面定量
 
 [返回教程目录](../SOP.md#topics)
 
+在一张标明密度阈值和 ESP 单位的表面图上定位势的极值，再用源面积分箱和区域表说明某段势值覆盖多少表面。比较两个构型时，沿用同一表面定义、势值单位和色标范围。每个构型使用自己的同源极值、面积和区域记录。
+
+本页可直接接续[水二聚体 ESP 入门步骤 1–5](03-density-esp.md#step-01)，在同一工程中保留 **P03-atoms、P03-density、P03-esp**。开始时显示原子层和已按 ESP 着色的密度表面，独立 ESP 表面保持隐藏。路径相对教程材料根目录。每次换对象后重新打开其对象属性。
+
 ## 目录
 
-- [ESP 极值与面积](#esp)
-  - [1. 匹配密度等值面并导入 ESP 分析](#step-01)
-  - [2. 浏览 ESP 极值并高亮指定源点](#step-02)
-  - [3. 按 ESP 范围筛选表面积](#step-03)
-- [AIM 临界点与路径](#aim)
-  - [4. 导入 AIM 临界点和路径](#step-04)
-  - [5. 查看并高亮分子间的 AIM 临界点](#step-05)
-  - [6. 浏览 AIM 路径记录并观察曲线](#step-06)
-- [整体指标、表面区域与 Bader](#surface-bader)
-  - [7. 读取 ESP 整体指标和原子/片段区域](#step-07)
-  - [8. 导入 Bader 盆积分并核对质量](#step-08)
+- [匹配密度等值面并导入 ESP 分析](#step-01)
+- [浏览并高亮极值](#step-02)
+- [筛选表面积](#step-03)
+- [整体指标和区域](#step-07)
+- [出图与重开](#figure-output)
 - [附录：参数、原理与输入规范](#appendix)
-  - [A1. 了解 ESP 表面分析、输入文件与单位](#appendix-step-01)
-  - [A2. 区分源记录、匹配项与高亮标签](#appendix-step-02)
-  - [A3. 了解面积区间、范围重叠与源百分比](#appendix-step-03)
-  - [A4. 了解 AIM 临界点与路径输入](#appendix-step-04)
-  - [A5. 了解临界点密度与记录编号](#appendix-step-05)
-  - [A6. 了解路径编号、点数与曲线显示](#appendix-step-06)
-  - [A7. ESP 全表面与区域统计](#appendix-step-07)
-  - [A8. Bader 盆积分与双重收敛](#appendix-step-08)
-
-本页接续[专题 03 步骤 1–5](03-density-esp.md#step-01)，在同一工程中保留 **P03-atoms、P03-density、P03-esp**。开始时显示原子层和已按 ESP 着色的密度表面，独立 ESP 表面保持隐藏。路径相对教程材料根目录；每次换对象后重新打开其对象属性。
-
----
+- [AIM/Bader 对应步骤](#aim)
 
 <a id="esp"></a>
 ## ESP 极值与面积
@@ -78,57 +66,16 @@
 
 4. 按[共同导出方法](../SOP.md#export)，选择 **数据=ESP_AREA、行=当前筛选**，保留 `esp_area.csv` 与 `metadata.json`；需要全表时改为 **行=全部**。完成后关闭中心值两端开关并应用筛选。
 
----
-
-<a id="aim"></a>
-## AIM 临界点与路径
-
-<a id="step-04"></a>
-### 4. 导入 AIM 临界点和路径
-
-详细说明见[附录 A4：了解 AIM 临界点与路径输入](#appendix-step-04)。
-
-1. 隐藏 ESP 极值与密度表面，仅保持选中 **P03-atoms**。
-2. 点击 **N 侧栏 → 导入与导出 → 导入外部结果 → 原子与键分析 → AIM 拓扑（AIM Topology）**。
-3. 选择对应输入文件：
-   - **临界点 PDB（CPs PDB）**：`shared/data/public/gaussian-v2/P03/aim/CPs.pdb`
-   - **路径 PDB（Paths PDB）**：`shared/data/public/gaussian-v2/P03/aim/paths.pdb`
-   - **临界点属性文本（可选）**：`shared/data/public/gaussian-v2/P03/aim/CPprop.txt`
-4. 确认后生成对象 **QC AIM CP C**（6点）、**QC AIM CP N**（5点）及 **QC AIM bond paths**。截图保存至 `human/screenshots/P03-aim-import.png`。
-
-![同源AIM临界点、路径和临界点属性三份输入](../screenshots/P03-aim-import.png)
-
-<a id="step-05"></a>
-### 5. 查看并高亮分子间的 AIM 临界点
-
-详细说明见[附录 A5：了解临界点密度与记录编号](#appendix-step-05)。
-
-1. 选中 **QC AIM CP N** 打开对象属性，在 **外部分析记录** 中将 `记录` 设为 `2`。
-2. 确认显示源编号 8，坐标约 `(0.037, 0, 1.670) Å`，全电子密度约为 `0.02243675`。
-3. 在 **外部结果浏览器** 中设 `匹配项 = 2` 并点击 **应用筛选**。两分子间对应的键临界点被高亮突出。截图保存至 `human/screenshots/P03-aim-point.png`。
-
-![AIM 源点 8 的位置及电子密度属性](../screenshots/P03-aim-point.png)
-
-<a id="step-06"></a>
-### 6. 浏览 AIM 路径记录并观察曲线
-
-详细说明见[附录 A6：了解路径编号、点数与曲线显示](#appendix-step-06)。
-
-1. 选中 **QC AIM bond paths** 打开对象属性，在 **外部结果浏览器** 中确认共有 10 条拓扑路径记录。
-2. 将 `路径（从1开始）` 切换至 `2`（包含 49 个采样点）。
-3. 视口中观察平滑连接各原子的拓扑键径曲线。截图保存至 `human/screenshots/P03-aim-paths.png`。
-
-![水二聚体的 AIM 路径及所选路径点数](../screenshots/P03-aim-paths.png)
-
----
-
 <a id="surface-bader"></a>
-## 整体指标、表面区域与 Bader
+<a id="整体指标表面区域与-bader"></a>
+<a id="surface-metrics"></a>
+## 整体指标与表面区域
 
 <a id="step-07"></a>
-### 7. 读取 ESP 整体指标和原子/片段区域
+<a id="7-读取-esp-整体指标和原子片段区域"></a>
+### 4. 读取 ESP 整体指标和原子/片段区域
 
-详细说明见[附录 A7：ESP 全表面与区域统计](#appendix-step-07)。
+详细说明见[附录 A4：ESP 全表面与区域统计](#appendix-step-07)。
 
 1. 选中原始静态 **P03-atoms**，进入 **科学结果（Scientific Results） → 导入分析（Import analysis）**，选择 **ESP 整体表面指标（ESP whole-surface metrics）**。文件选 `shared/data/public/analysis-v1/esp/stdout.log`，表面定义填 `rho=0.001 electron/bohr^3`。
 2. 在 **结果表（Result）** 查看整体指标，逐行读取其原单位；本例整体表面积为 `74.68083 angstrom^2`，不能把所有列都解释为 ESP 单位。
@@ -140,24 +87,10 @@
 
 原子 1–3 的片段面积为 `40.36305 angstrom^2`。零面积子区域的均值等缺失量保持为空并附原因，不把原生日志中的 NaN 填成 0。需要分布图时，用 **ESP / ALIE 面积分布（ESP / ALIE area distribution）** 导入同一日志，设置 **物理量（Quantity） = ESP、数值单位（Value unit） = kcal/mol** 和相同表面定义；X 选源分箱中心，Y 选面积。完整/筛选表和 SVG 沿用[统一结果与 CSV/SVG](../SOP.md#scientific-results)。
 
-<a id="step-08"></a>
-### 8. 导入 Bader 盆积分并核对质量
+<a id="figure-output"></a>
+## 出图与重开
 
-详细说明见[附录 A8：Bader 盆积分与双重收敛](#appendix-step-08)。
-
-> Bader/QTAIM 盆积分是在电子密度梯度划分的空间盆内积分。本功能只导入外部盆结果，不在插件中内置盆求解器。核盆、非核吸引子（NNA）、未归属或盒外网格分别保留。
-
-1. 保持原始静态 **P03-atoms** 活动，在 **导入分析（Import analysis）** 中选择 **Bader 盆积分（Bader basin integrals）**，输入 `shared/data/public/analysis-v1/bader-005/stdout.log`。
-2. 在 **结果表（Result） → Bader basin electron integrals** 核对 **Source basin** 与 **Source atom** 两列，按 **Unnormalized electron integral [electron]** 排序或定位。盆编号不等于源原子编号，不能用行号替代原生核盆对应。
-3. 勾选 **来源、参数与质量（Source, parameters and quality）**，查看总电子数、闭合残差及收敛信息；单份日志可能显示未提供收敛检查，不据此否定另行保留的独立实验。同时阅读[分析样例的科学解释与质量](../../shared/data/public/analysis-v1/README.md#科学解释与质量)，核对本例独立收敛证据。截图保存至 `human/screenshots/P03-bader-quality.png`。
-
-![Bader 原始盆身份、核盆对应、未归一化电子积分与体积列](../screenshots/P03-bader-quality.png)
-
-最终 `0.05 Bohr` 网格的总电子积分为 `20.00003892 e`，相对 20 e 的残差为 `0.00003892 e`。与 `0.075 Bohr` 对照时，最大原子电子积分变化为 `0.0009539283 e`，低于本例 `0.002 e` 门槛；粗网格仅总电子数闭合仍不足以说明原子积分收敛。本例有 6 个核盆、0 个 NNA、0 个未分配网格，不能据此删除其它输入中真实存在的 NNA 或未归属记录。
-
-`Basin box volume` 是有限盒内盆体积，本例没有声称它已收敛；`Volume rho>0.001` 是另一种带密度阈值的体积。导入保留未归一化积分，不用日志随后给出的归一化原子电荷取代。单份导入日志不自动证明网格收敛；更换体系或网格时，另核对原始质量依据。
-
----
+在[相机排版](../SOP.md#camera-layout)中纳入密度表面、需要展示的极值标签和带单位的色标。图注写明电子密度等值条件、ESP 单位和面积占比的分母。另存分箱或区域的 CSV、`metadata.json` 和分布 SVG。按[共同保存方法](../SOP.md#save)退出重开，核对极值源编号、表面阈值、颜色范围及区域表。
 
 <a id="appendix"></a>
 ## 附录：参数、原理与输入规范
@@ -206,37 +139,55 @@
 
 保持上下限开关开启和范围 0–20，改为 **区间与范围重叠** 并应用。本例还会选入 −5–0 与 20–25 kcal/mol 两个完整分箱，面积为 **22.9027 angstrom^2**、源百分比约 **30.6673%**；面积不会按重叠长度拆分。完成后恢复 **中心值在范围内**，关闭两端开关并应用，回到全表。
 
-<a id="appendix-step-04"></a>
-### A4. 了解 AIM 临界点与路径输入
-
-> AIM（分子中的原子）拓扑分析从电子密度中找出临界点和路径。临界点（CP）处，电子密度向各方向的空间变化率均为零，用于描述密度分布的特征；本例文件中的 C/N 是类别编码，分别表示核临界点和键临界点。
-
-> C/N 点对象用于在构型中定位临界点并查看其源属性；**QC AIM bond paths** 用于观察导入的路径及各路径的采样点记录。
-
-- **临界点 PDB（CPs PDB）**：提供临界点坐标，用于在构型中定位点。
-- **路径 PDB（Paths PDB）**：提供路径上的采样点，用于绘制曲线。
-- **临界点属性文本（可选）（CP properties text (optional)）**：提供按源编号与点对应的临界点属性；optional 表示可不提供属性表，本例提供它以查看电子密度。
-
-<a id="appendix-step-05"></a>
-### A5. 了解临界点密度与记录编号
-
-> Density of all electrons 是该点的总电子密度；属性值来自输入分析表，本例单位为 electron/bohr^3。
-
-这里继续使用步骤 2 的记录（Record）与匹配项（Match）：记录（Record）在 **QC AIM CP N** 的五条源记录中定位一行，匹配项（Match）在当前筛选结果中选取要高亮的点。源编号沿用原分析，不会随筛选重新编号。
-
-<a id="appendix-step-06"></a>
-### A6. 了解路径编号、点数与曲线显示
-
-> 路径（Path）选择源路径中的第几条；points 是该路径包含的采样点数，用于了解导入曲线的离散记录。
-
-**路径（从1开始）（Path (1-based)）** 用于浏览各条路径的来源和点数；视口中的路径显示仍由对象的可见性和几何控件管理。
-
 <a id="appendix-step-07"></a>
-### A7. ESP 全表面与区域统计
+<a id="a7-esp-全表面与区域统计"></a>
+### A4. ESP 全表面与区域统计
 
 各指标有各自单位，表面积、均值、方差和原子百分比不能统一当作 ESP。最近核的类 Voronoi 分区按三角形重心归属原子，再聚合声明片段；百分比分母是整个分子表面积。零面积区域的均值等不可用量保持缺失，不用 0 替代。面积分布使用原生面积 bin，不能把顶点数当作面积。
 
-<a id="appendix-step-08"></a>
-### A8. Bader 盆积分与双重收敛
+## AIM 与 Bader 步骤入口
 
-先核对盆的原生角色和核盆对应，再分别检查总电子闭合误差与相邻网格每原子积分的最大变化。闭合良好不保证单原子已收敛；本例门槛为总数残差 `0.001 e`、最大原子变化 `0.002 e`，只覆盖对应体系与电子积分。核盆、NNA、未归属和逸出盒边界部分保留独立记录。有限盒盆体积和密度阈值体积是不同量，本例不声称体积已收敛。单次导入若没有网格对照，质量区会明确没有提供收敛证据。
+<a id="aim"></a>
+<a id="aim-临界点与路径"></a>
+
+- [AIM 临界点与路径](17-aim-bader.md#aim)
+
+<a id="step-04"></a>
+<a id="4-导入-aim-临界点和路径"></a>
+
+- [4. 导入 AIM 临界点和路径](17-aim-bader.md#step-01)
+
+<a id="step-05"></a>
+<a id="5-查看并高亮分子间的-aim-临界点"></a>
+
+- [5. 查看并高亮分子间的 AIM 临界点](17-aim-bader.md#step-02)
+
+<a id="step-06"></a>
+<a id="6-浏览-aim-路径记录并观察曲线"></a>
+
+- [6. 浏览 AIM 路径记录并观察曲线](17-aim-bader.md#step-03)
+
+<a id="step-08"></a>
+<a id="8-导入-bader-盆积分并核对质量"></a>
+
+- [8. 导入 Bader 盆积分并核对质量](17-aim-bader.md#step-04)
+
+<a id="appendix-step-04"></a>
+<a id="a4-了解-aim-临界点与路径输入"></a>
+
+- [A4. 了解 AIM 临界点与路径输入](17-aim-bader.md#appendix-step-01)
+
+<a id="appendix-step-05"></a>
+<a id="a5-了解临界点密度与记录编号"></a>
+
+- [A5. 了解临界点密度与记录编号](17-aim-bader.md#appendix-step-02)
+
+<a id="appendix-step-06"></a>
+<a id="a6-了解路径编号点数与曲线显示"></a>
+
+- [A6. 了解路径编号、点数与曲线显示](17-aim-bader.md#appendix-step-03)
+
+<a id="appendix-step-08"></a>
+<a id="a8-bader-盆积分与双重收敛"></a>
+
+- [A8. Bader 盆积分与双重收敛](17-aim-bader.md#appendix-step-04)

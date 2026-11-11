@@ -2,6 +2,10 @@
 
 [返回教程目录](../SOP.md#topics)
 
+本节用现有 ORCA 原生输出练习兼容导入。主线以 [ORCA 6.1.0 的 OUT/HESS 配对](#step-04)制作标出原生模式号的光谱与位移对照，再用[重叠峰选择](#step-05)回查源记录。OUT 中的强度列和 HESS 中的位移有各自的来源。
+
+分别试读 [6.0.1 OUT 的 IR 列](#step-01)、[5.0.0/6.0.1 的 Raman 活性](#step-02)与 [4.0.1.2 OUT/HESS 配对](#step-03)，对照[版本矩阵](#appendix-step-01)。
+
 ## 目录
 
 - [操作步骤](#operations)
@@ -10,6 +14,7 @@
   - [3. 导入真实 OUT/HESS 配对](#step-03)
   - [4. 读取 ORCA 6.1.0 的现代配对](#step-04)
 - [5. 按原生模式选择重叠峰](#step-05)
+- [出图与重开](#figure-output)
 - [附录：参数、原理与输入规范](#appendix)
   - [A1. ORCA 版本矩阵与原生 IR](#appendix-step-01)
   - [A2. Raman 活性与静态响应](#appendix-step-02)
@@ -79,6 +84,11 @@
 
 ---
 
+<a id="figure-output"></a>
+## 出图与重开
+
+导出可用的原生峰表与谱图，图注写明 ORCA 版本、OUT/HESS 配对、原生模式号及所选强度列。按[共同保存方法](../SOP.md#save)重开，复查源文件和峰表身份。
+
 <a id="appendix"></a>
 ## 附录：参数、原理与输入规范
 
@@ -114,4 +124,4 @@ ORCA 可平移 HESS 的坐标原点。配对允许所有原子共同平移，记
 
 ---
 
-[返回主流程](../SOP.md) · [上一专题](15-fmo-reactivity.md)
+[返回主流程](../SOP.md) · [上一专题](13-spectra.md) · [下一专题](09-nodes.md)

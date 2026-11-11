@@ -95,6 +95,80 @@
     "prose_blocks": 1428,
     "explicit_anchors": 316
   },
+  "inline_anchors": [
+    {
+      "video": "10-surface-projection",
+      "line": 116,
+      "destination": "10-surface-projection#meaning"
+    },
+    {
+      "video": "11-aicd",
+      "line": 137,
+      "destination": "11-aicd#meaning"
+    }
+  ],
+  "split_practice": [
+    {
+      "source": "00-SOP#step-04",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧 FCHK、原子数、来源与截图"
+    },
+    {
+      "source": "00-SOP#step-05",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧开壳层通道、轨道编号、原网格和截图"
+    },
+    {
+      "source": "00-SOP#step-06",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧轨道场、阈值与截图"
+    },
+    {
+      "source": "00-SOP#step-09",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧成品 PNG"
+    },
+    {
+      "source": "00-SOP#step-11",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧案例摘要核对值"
+    },
+    {
+      "source": "00-SOP#save",
+      "practice": "00-SOP#o2-spin",
+      "scope": "旧案例工程路径、配套数据和归档文件"
+    },
+    {
+      "source": "12-gaussian-log#step-04",
+      "practice": "18-vibration#p02-practice",
+      "scope": "旧频率段的准确输入、计算段、截图和对象"
+    },
+    {
+      "source": "12-gaussian-log#step-05",
+      "practice": "18-vibration#p02-practice",
+      "scope": "旧源模式 3、频率与强度、播放设置"
+    },
+    {
+      "source": "12-gaussian-log#step-09",
+      "practice": "18-vibration#p02-practice",
+      "scope": "旧样例输出目录和截图"
+    },
+    {
+      "source": "13-spectra#step-01",
+      "practice": "13-spectra#p02-practice",
+      "scope": "旧频率段及三条原生光谱记录"
+    },
+    {
+      "source": "13-spectra#step-03",
+      "practice": "13-spectra#p02-practice",
+      "scope": "旧光谱 SVG、截图及工程名"
+    },
+    {
+      "source": "13-spectra#step-04",
+      "practice": "13-spectra#p02-practice",
+      "scope": "旧源模式 2、频率和联动截图"
+    }
+  ],
   "sources": [
     {
       "video": "00-SOP",
