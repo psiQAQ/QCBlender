@@ -29,7 +29,7 @@
 
 1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.log`。
 2. 在 **选择 Gaussian 计算段（Choose Gaussian Calculation）** 中选第 **2** 段，核对包含 `Freq=Raman` 和 `Pop=NBO`，已正常结束。第 1 段对应优化。
-3. 确认导入，命名为 **pNA-frequency**。在 **科学记录与振动模式** 中核对 **42 个正频模式、0 个虚频**。计算条件为气相、中性单重态、B3LYP-D3(BJ)/def2-SVP。详细说明见[附录 A1](#appendix-step-01)。
+3. 确认导入，命名为 **pNA-frequency**。完成[原始 IR 导出](#step-03)后，在导出的 IR 表核对 **42 个正频模式、0 个虚频**。计算条件为气相、中性单重态、B3LYP-D3(BJ)/def2-SVP。详细说明见[附录 A1](#appendix-step-01)。
 
 <a id="step-02"></a>
 ### 2. 选择振动模式并播放
