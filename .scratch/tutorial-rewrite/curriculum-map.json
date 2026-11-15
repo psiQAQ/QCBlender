@@ -1,6 +1,63 @@
 {
   "source_commit": "f2f941f",
   "description": "原教程覆盖映射。每个内容块（含操作、参数、科学限制、练习、图文、恢复与导航）都继承所属标题的 destination。行号指向 source_commit，按含首尾的 1 起始行号表示。",
+  "production": {
+    "specification": "spec.md",
+    "approved_sequence": "必需科学数据全部通过 → 全套作品预览获用户明确认可 → 正式教程与无字幕版 → 同时间线抽帧插图",
+    "legacy_scope": "units、retained 和 counts 描述原教程组织及覆盖基线，不再约束成片数量或要求 P03 字节不变。videos、sources 和 destination 继续作为稳定内容入口。",
+    "shared_capabilities": ["导入与来源核对", "科学量和单位声明", "显示层与材质", "相机和布局", "图例与标注", "PNG/CSV/SVG或动态导出", "自包含保存及冷重开"],
+    "main_artworks": [
+      {
+        "id": "A01", "title": "第一幅前线轨道图", "source_sections": ["00-SOP", "12-gaussian-log"],
+        "capabilities": ["安装诊断", "pNA优化收敛与源计算段", "同尺度HOMO/LUMO", "正负相位和阈值", "取景、导出与重开"],
+        "boundary": "优化步保留源编号，不解释为真实时间；轨道正负为相位。"
+      },
+      {
+        "id": "A02", "title": "反应位点的电子结构线索", "source_sections": ["03-density-esp", "14-atomic-results", "15-fmo-reactivity"],
+        "capabilities": ["多方法电荷", "电荷与偶极显示", "静态键级", "Hirshfeld轨道组成", "局部FMO颜色和全局表格", "数据选择、联动与导出"],
+        "boundary": "同源canonical前线轨道近似，不改名为三电子态有限差分Fukui。"
+      },
+      {
+        "id": "A03", "title": "从分子表面看到内部", "source_sections": ["02-cube", "03-density-esp", "04-spatial-tools", "06-esp-aim"],
+        "capabilities": ["pNA密度/ESP双场及Cube", "正负等值面和多场叠加", "表面极值、面积分箱与区域", "切片、等值线、裁剪及体积", "游标/表面探针与端点剖面"],
+        "boundary": "几何场与着色场分别声明；面积分母、有效域及取样位置随图保留。"
+      },
+      {
+        "id": "A04", "title": "两种构型的相互作用", "source_sections": ["01-molecule-xyz", "05-igmh-iri"],
+        "capabilities": ["苯酚二聚体两优化构型", "原子对应与叠合RMSD", "距离、角度和标签", "IGMH/IRI成对场", "片段声明、分量与贡献"],
+        "boundary": "统一等值条件和色域；第二取向按实际终结构命名，不据小基组能差排名。"
+      },
+      {
+        "id": "A05", "title": "成键与电子重排证据", "source_sections": ["06-esp-aim", "17-aim-bader", "08-ets-nocv"],
+        "capabilities": ["苯酚二聚体NOCV变形密度和通道表", "NBO供受体E(2)", "AIM临界点、路径及性质", "Bader盆积分和CSV"],
+        "boundary": "各方法分区解释，NOCV保留KS重建近似；临界点性质不替代盆积分。"
+      },
+      {
+        "id": "A06", "title": "一条反应路径如何变化", "source_sections": ["07-irc-mayer"],
+        "capabilities": ["原生双向IRC", "端点与TS构型", "源步能量与Mayer联动", "路径播放及关键构型并排", "表格、静态图和短片导出"],
+        "boundary": "离散计算点不表示动力学时间；预反应复合物与分离反应物零点不同。"
+      },
+      {
+        "id": "A07", "title": "一个谱峰对应怎样的振动", "source_sections": ["13-spectra", "18-vibration"],
+        "capabilities": ["pNA IR和相对Stokes Raman", "选峰与三维模式联动", "位移箭头及正负相位", "单显示周期PNG/MP4", "水案例换源"],
+        "boundary": "保留源模式号、频率、强度与条件；显示振幅和播放速度不是物理振幅与真实时间。"
+      },
+      {
+        "id": "A08", "title": "磁场方向下的电子响应", "source_sections": ["11-aicd"],
+        "capabilities": ["萘同源全电子/π张量", "占据π轨道归属", "单位磁场方向", "Aniso表面、响应箭头与源样点"],
+        "boundary": "张量与Aniso分别解释，不把单位方向响应写成任意Tesla场下实际电流。"
+      }
+    ],
+    "supplemental_artworks": [
+      {"id": "S01", "title": "开壳层与自旋密度", "source_sections": ["00-SOP", "02-cube", "03-density-esp"], "capabilities": ["O2 Alpha/Beta及占据", "自旋密度符号", "源通道与单位"]},
+      {"id": "S02", "title": "ALIE、RDG与有效域", "source_sections": ["03-density-esp"], "capabilities": ["ALIE", "RDG与sign(lambda2)rho", "低密度排除与有效域"]},
+      {"id": "S03", "title": "多帧结构", "source_sections": ["01-molecule-xyz"], "capabilities": ["XYZ原始帧", "播放、帧率和恢复", "静态科学参考边界"]},
+      {"id": "S04", "title": "节点中的结构样式", "source_sections": ["09-nodes"], "capabilities": ["真实节点连接", "分支切换", "科学属性与求值几何"]},
+      {"id": "S05", "title": "表面距离投影", "source_sections": ["10-surface-projection"], "capabilities": ["固定朝向及扫描方向", "几何深度图", "命中有效性及原始日志"]},
+      {"id": "S06", "title": "ORCA来源兼容", "source_sections": ["16-orca-results"], "capabilities": ["原生OUT/HESS配对", "模式源号及IR/Raman列", "与三维模式对应"]}
+    ],
+    "coverage": "全部19个稳定章节入口均有作品归属；正文块、未编号边界、练习及原锚点继续由下方sources追溯。此映射证明计划覆盖，不代表作品或正式操作采集已完成。"
+  },
   "columns": {
     "units": "键为教学顺序，数组为稳定视频存储标识。源路径由 videos 查找。",
     "blocks": [
