@@ -6,9 +6,13 @@
 
 ### 全套教程重组候选（2026-11-12）
 
-2026-11-16：四类自有数据及必要后处理通过，科学工具以 `ca26a36` 合入main。完整DA路径与萘全电子/π响应、苯酚第二取向及pNA定量ESP等本机材料由[可用输入清单](../.scratch/tutorial-rewrite/curriculum-readiness.md#本次作品的可用输入)定位，数值与来源以各manifest为准；原始计算及首次失败保留。当前进入作品预览，尚无整套用户认可，不代表正式教程已完成。
+2026-11-16：8个主作品和6个补充作品的全套预览已生成，包含3部12秒无声结果短片。本机查看入口为 `.local/tutorial-video/artwork-previews.html`，图文入口为同目录 `artwork-previews.md`；全部原图、短片、可编辑工程和来源参数由 `_shared/records/artwork-previews.json` 统一定位。静态画面、完整解码和代表帧检查Passed；12个新工程通过新进程冷重开，2个未变工程复用有效证据，最后的RDG视角修正已单独复验。所有本批Blender进程正常退出。整套预览仍待用户明确认可，正式教程、连续观看和独立科研验收Not Run。
 
-按[已批准规格](../.scratch/tutorial-rewrite/spec.md)先补齐计算，再交付8个主作品和补充作品的全套预览；明确获认可后制作教程，数量按学习任务确定。P03及既有素材按用途复用。增强功能已以 `f2f941f` 合入main，当前录制候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，完整构建、隔离安装与P03冷重开Passed。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed；日常安装、公开入口和当前视频仍保持原身份。自有新计算、教材和新视频尚在实施，不能将候选准备视为重录完成。
+当前作品候选为 `outputs/candidates/tutorial-rewrite/artwork/qcblender-0.1.0.zip`，源码 `40dc584`，含已有NBO多分子单元修复。完整构建、171文件隔离安装、苯酚NBO真实导入（256轨道、395条E(2)记录）及工程冷重开Passed；收据保存在本机 `.local/tutorial-video/_shared/records/artwork-candidate/`。使用现有MCP制作，科学图表和合成使用现有Python/FFmpeg；本预览阶段未使用Computer Use。日常安装、公开入口和原教程视频未替换。
+
+四类自有数据及必要后处理通过，科学工具以 `ca26a36` 合入main。完整DA路径与萘全电子/π响应、苯酚第二取向及pNA定量ESP等本机材料由[可用输入清单](../.scratch/tutorial-rewrite/curriculum-readiness.md#本次作品的可用输入)定位，数值与来源以各manifest为准；原始计算及首次失败保留。
+
+按[已批准规格](../.scratch/tutorial-rewrite/spec.md)先补齐计算，再交付全套预览；明确获认可后制作教程，数量按学习任务确定。P03及既有素材按用途复用。增强功能已以 `f2f941f` 合入main；原基线候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，其完整构建、隔离安装与P03冷重开结果保持原身份。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed。原基线包及活跃制作配置保留，统一收尾时按具体清单处理；不将候选或作品准备视为正式教程完成。
 
 教材结构阶段已以 `e4767a7` 合入 main，旧内容映射及待换例入口见 [逐视频交接](../.scratch/tutorial-rewrite/curriculum-readiness.md)。U00 的新[科研图](../validation/human/renders/U00-pna-paper.png)及[同源封面](../validation/human/renders/U00-pna-cover.png)已经真实渲染、保存和冷重开核对；可编辑双场景工程为本机 `.local/tutorial-video/00-SOP/projects/pna-frontier/pna-frontier.blend`，必须连同同名 `.qcdata/` 使用，检查与重建脚本由该专题 `records/pna-figure.json`、`scripts/build_pna_figure.py` 定位。新计算原件位于 `validation/shared/data/local/tutorial-rewrite/`。当前已暂停正式教程录制，现有固定视频仍为旧版本。
 

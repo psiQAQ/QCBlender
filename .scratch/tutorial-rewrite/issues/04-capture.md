@@ -1,4 +1,4 @@
-Triage: ready-for-agent
+Triage: ready-for-human
 Status: claimed
 Blocked by: none
 
@@ -7,6 +7,8 @@ Blocked by: none
 全部必需计算及后处理通过后，完成8个主作品和补充作品的静态图／短片预览，集中取得用户认可。默认Blender MCP，Computer Use仅录制或必要时使用；主Agent串行操作Blender，保存工程并核对冷重开。本任务以整套预览明确获认可为完成条件，正式教程采集归05。
 
 ## Comments
+
+2026-11-16：整套8主＋6补充预览已齐备，集中入口为本机 `.local/tutorial-video/artwork-previews.html`，参数、工程和验证单一索引为 `_shared/records/artwork-previews.json`。静态图、3部12秒短片完整解码及代表帧检查Passed；12个新工程冷重开Passed，2个未变工程复用有效证据，最后S02视角修正单独复验。当前候选含NBO修复，真实导入通过。默认真实MCP，本预览阶段未用Computer Use；本批Blender正常退出。尚无用户整套认可，本任务保持claimed，05不领取；用户认可、独立连续观看和科研验收仍Not Run。
 
 2026-11-16：02必需计算和后处理通过，开始全套作品预览。先按01说明更新包含既有NBO修复的隔离候选，再用MCP制作真实预览并核对保存/冷重开。当前没有整套预览认可记录，正式教程录制继续等待。
 
