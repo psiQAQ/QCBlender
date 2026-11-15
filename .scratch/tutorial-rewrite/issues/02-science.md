@@ -8,6 +8,8 @@ Blocked by: none
 
 ## Comments
 
+2026-11-16 DA全链路通过：42个原生IRC源点单点/FCHK全部正常结束，逐点几何和能量与原路径对应；插件实际导入42步、190对原子Mayer表通过，能量最高点为第23步TS。两条成键Mayer值从约0.033，经TS约0.454，增至约0.994；端点稳定性及连接关系一并通过。权威清单为本机 `validation/shared/data/local/tutorial-rewrite/da-endo-irc/manifest.json`，同目录 `steps.csv`、`mayer.csv`、`path.xyz` 保留全部离散源点。原生Gaussian累计11133.434秒（不含刚启动的萘任务）；原始日志、checkpoint和首次失败均保留。当前串行进行萘优化/频率，之后才计算全电子及π CSGT。
+
 2026-11-16 端点验收通过：预反应复合物和endo产物各有54个正频，最低分别为14.6814及66.6985 cm^-1；前者保留两组完整反应物，后者形成两条约1.575 Å的目标C–C键并符合endo朝向。原始日志及验收分别保存在本机 `.local/gaussian/tutorial-rewrite/da-precomplex/`、`da-cycloadduct/`。42个原生源点的串行单点/FCHK仍在运行，逐点Mayer及整条路径导入尚未验收，不将端点通过等同于DA数据完成。氢键取向已有IGMH的inter/intra/total原生场均已通过相同网格及构型关联核对，并收齐到既有 `phenol-dimer-hbond-analysis/igmh/`；复用原运行，没有重算。
 
 2026-11-16 双向LQA续算通过：正向23点、反向20点（各含TS），均正常结束并检测到PES极小值；去除重复TS后共42个原生点，TS为第23步。目标成键距离由约3.098 Å降至1.575 Å。路径坐标、能量、反应坐标、源方向和点号保存在本机 `.local/gaussian/tutorial-rewrite/da-path-followup/native-path.json`；两端优化/频率及42点单点/FCHK输入已由该记录生成。当前进行反应物侧端点优化，尚不把IRC极小值检测当作端点频率验收。首次HPC失败与后续TS平移核对失败均保留；后者已证实是原点平移，比较时仅扣除一致平移、不改变原生坐标，原容差不变；实际复验及两项回归检查通过，工具修复在科学分支 `a282e0e`。
