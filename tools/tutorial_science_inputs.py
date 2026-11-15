@@ -133,10 +133,13 @@ def single_point(title, symbols, coordinates, *, method=DISPERSED):
     return geometry_job(title, symbols, coordinates, f"{method} {SCF_GRID}")
 
 
-def irc_input(direction):
+def irc_input(direction, algorithm="HPC"):
     if direction not in ("Forward", "Reverse"):
         raise ValueError("Use one explicit native IRC direction per checkpoint")
-    return checkpoint_job(f"{DISPERSED} IRC=(HPC,RCFC,{direction},Phase=(2,8),MaxPoints=48,StepSize=18,ReCalc=8)")
+    accuracy = {"HPC": "MaxPoints=48,StepSize=18,ReCalc=8", "LQA": "MaxPoints=60,StepSize=10,ReCalc=5"}
+    if algorithm not in accuracy:
+        raise ValueError("Choose Gaussian's HPC or LQA integrator")
+    return checkpoint_job(f"{DISPERSED} IRC=({algorithm},RCFC,{direction},Phase=(2,8),{accuracy[algorithm]})")
 
 
 def csgt_input(component, symbols, coordinates, orbitals=()):

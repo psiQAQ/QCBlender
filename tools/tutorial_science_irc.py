@@ -17,13 +17,15 @@ from periodictable import elements
 
 from qcblender.data import BOHR_ANGSTROM
 from qcblender.irc import import_irc, import_irc_mayer
-from qcblender.readers import read_fchk
+from qcblender.readers import read_fchk, source_record
 from tools.tutorial_science_inputs import DISPERSED, input_text, single_point
 from tools.tutorial_science_results import require, stationary
 
 
 FORMULA = Counter({6: 9, 1: 8, 8: 3})
 FORMING_PAIRS = np.array([[1, 7], [2, 10]])  # Table S4 atom order, zero-based
+REACTANT_BONDS = {(0, 1), (1, 2), (2, 3), (3, 4), (0, 4), (3, 5), (0, 6), (2, 15), (1, 16),
+                  (7, 8), (8, 9), (9, 10), (10, 11), (7, 11), (8, 12), (9, 13), (10, 14), (7, 17), (11, 18), (11, 19)}
 SEED_REFERENCE = "https://www.wiley-vch.de/contents/jc_2046/2005/o040424_s.pdf"
 
 
@@ -82,7 +84,8 @@ def accepted_direction(source, ts_wave, direction):
     log = (source / "output.log").read_text(encoding="ascii", errors="replace")
     require(receipt["state"] == "completed" and "Normal termination of Gaussian 16" in log[-6000:],
             f"Gaussian {direction} IRC did not terminate normally")
-    require(direction.casefold() in re.sub(r"\s+", "", (source / "input.gjf").read_text()).casefold(),
+    route = next(line for line in (source / "input.gjf").read_text().splitlines() if line.startswith("#"))
+    require(direction.casefold() in re.sub(r"\s+", "", route).casefold(),
             f"Native IRC input does not identify {direction}")
     raw = fchk_irc_fields(source / "result.fchk")
     require(set(raw) == {"reference_energy_hartree", 1}, f"Expected one Gaussian {direction} IRC path in FCHK")
@@ -95,12 +98,20 @@ def accepted_direction(source, ts_wave, direction):
     log_points = [int(p) for p in re.findall(r"Point Number:\s*(\d+)\s+Path Number:", log)]
     require(len(geometry) >= 4 and len(energies) == len(geometry) and log_points == list(range(len(geometry))),
             f"Native IRC {direction} accepted-point identities differ between FCHK and log: {log_points}")
-    np.testing.assert_allclose(geometry[0], ts_wave.arrays["positions"], atol=1e-6, rtol=0)
+    # Gaussian's native IRC origin can be translated relative to the TS FCHK.
+    # Validate the same structure without changing any native path coordinates.
+    ts_positions = ts_wave.arrays["positions"]
+    origin_translation = (geometry[0] - ts_positions).mean(axis=0)
+    np.testing.assert_allclose(geometry[0] - origin_translation, ts_positions, atol=1e-6, rtol=0)
     np.testing.assert_allclose(energies[0], ts_wave.metadata["energies"][0]["value_hartree"], atol=5e-8, rtol=0)
     require(coordinates[0] == 0 and np.all(np.diff(coordinates) > 0), f"Non-increasing IRC distance in {direction}")
     require(np.all(np.diff(energies) <= 5e-8) and energies[-1] < energies[0], f"Non-downhill native IRC {direction}")
+    evidence = {role: source_record(source / filename, role, "Gaussian 16 C.01 native IRC")
+                for role, filename in [("input", "input.gjf"), ("log", "output.log"), ("fchk", "result.fchk")]}
     return {"direction": direction, "geometry": geometry, "gradient": gradient, "energy": energies,
-            "reaction_coordinate": coordinates, "pes_minimum_detected": "PES minimum detected" in log}
+            "reaction_coordinate": coordinates, "pes_minimum_detected": "PES minimum detected" in log,
+            "route": route, "source": evidence,
+            "ts_origin_translation_angstrom": origin_translation.tolist()}
 
 
 def prepare_path(ts_source, directions, destination):
@@ -137,7 +148,9 @@ def prepare_path(ts_source, directions, destination):
     (destination / "da-irc-sp.gjf").write_text("--Link1--\n".join(jobs), encoding="ascii", newline="\n")
     report = dict(ts=ts_report, steps=records, ts_step=len(reactant["geometry"]),
                   paths={path["direction"]: {"points_including_ts": len(path["geometry"]),
-                                              "pes_minimum_detected": path["pes_minimum_detected"]} for path in paths})
+                                              "pes_minimum_detected": path["pes_minimum_detected"],
+                                              "ts_origin_translation_angstrom": path["ts_origin_translation_angstrom"],
+                                              "route": path["route"], "source": path["source"]} for path in paths})
     (destination / "native-path.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
@@ -164,10 +177,13 @@ def freeze_path(path_info, wave_directory, precomplex, cycloadduct, destination)
         wave, _, report = stationary(source, FORMULA, 0)
         xyz = wave.arrays["positions"]
         distances = forming_bonds(xyz)
+        graph = {tuple(pair) for pair in wave.arrays["bonds"]}
         if name == "precomplex":
-            require(np.all(distances > 2.4), "IRC reactant-side optimization did not produce a precomplex")
+            require(graph == REACTANT_BONDS and np.all(distances > 2.4),
+                    "IRC reactant-side optimization did not produce the two intact reactants in a precomplex")
         else:
-            require(np.all(distances < 1.7) and endo_alignment(xyz) > .5,
+            require(graph == REACTANT_BONDS | {tuple(pair) for pair in FORMING_PAIRS}
+                    and np.all(distances < 1.7) and endo_alignment(xyz) > .5,
                     "IRC product-side optimization did not produce the endo cycloadduct")
         require(report["total_energy_hartree"] <= frame["energy_hartree"] + 5e-8,
                 "Optimized endpoint energy exceeds its final IRC point")
@@ -204,6 +220,8 @@ def freeze_path(path_info, wave_directory, precomplex, cycloadduct, destination)
     bonds = import_irc_mayer(loaded, destination / "mayer.csv")
     require(np.argmax(loaded.arrays["irc_energies"]) + 1 == path["ts_step"], "IRC maximum is not at the verified TS")
     require(bonds.arrays["mayer_orders"].shape == (len(path["steps"]), 190), "Incomplete imported Mayer table")
+    require(np.all(np.array(path["steps"][-1]["forming_mayer_order"]) > path["steps"][0]["forming_mayer_order"]),
+            "Mayer orders did not increase for both newly formed bonds")
     with (destination / "path.xyz").open("x", encoding="ascii", newline="\n") as stream:
         for frame in path["steps"]:
             stream.write(f"{len(symbols)}\nNative Gaussian IRC, step={frame['step']}, "
