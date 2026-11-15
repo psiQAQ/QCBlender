@@ -29,6 +29,9 @@
 
 1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.log`。
 2. 在 **选择 Gaussian 计算段（Choose Gaussian Calculation）** 中选第 **2** 段，核对包含 `Freq=Raman` 和 `Pop=NBO`，已正常结束。第 1 段对应优化。
+
+   ![对硝基苯胺第 2 频率计算段及正常结束状态](../screenshots/U13-pna-job.jpg)
+
 3. 确认导入，命名为 **pNA-frequency**。完成[原始 IR 导出](#step-03)后，在导出的 IR 表核对 **42 个正频模式、0 个虚频**。计算条件为气相、中性单重态、B3LYP-D3(BJ)/def2-SVP。详细说明见[附录 A1](#appendix-step-01)。
 
 <a id="step-02"></a>
@@ -44,6 +47,9 @@
    - **播放振动（Animate）**：开启
    - **振动振幅（Å）**：`0.35`
    - **每秒周期数**：`1.0`
+
+   ![源模式 30 的频率、IR 强度、振动振幅和预览速度](../screenshots/U13-pna-mode-settings.jpg)
+
 4. 播放底部时间轴观察分子往复振动。若位移遮挡原子标签，调小显示振幅，再从相机预览确认。
 
 <a id="step-03"></a>
@@ -63,11 +69,18 @@
 如果打开对象属性后看不到 **渲染属性**，先解除属性编辑器对对象的固定，再切到 **渲染属性**。也可选中振动对象，将鼠标移到 3D 视图，按 `F3` 搜索 **设置单个振动周期** 或 **导出三维图、振动或 IRC**。
 
 1. 保持本页 **pNA-frequency** 活动并选中源模式 30，确认显示振幅仍为 `0.35 Å`。先按[主线出图](../SOP.md#render)设置场景相机与灯光，再按[相机排版](../SOP.md#camera-layout)选择完整振动周期，纳入可见位移箭头和标注。
+
+   ![按渲染相机排版时选完整振动周期](../screenshots/U13-pna-cycle-camera.jpg)
+
 2. 进入 **渲染属性 → 图像、振动与 IRC 输出（Image, Vibration and IRC Output）**，点击 **设置单个振动周期（Set One Vibration Cycle）**，设置 **单周期帧数（Frames in one cycle） = 48、显示帧率（Display frames per second） = 24**。时间轴应为第 1–48 帧，对应一个 2 秒显示周期，不重复第 49 帧的起始相位。
 3. 点击 **导出三维图、振动或 IRC（Export 3D Image, Vibration or IRC）**，将 **输出（Output）** 设为 **振动 PNG 序列（Vibration PNG sequence）**，设置尺寸 `1920×1080`、**每振动周期帧数（Frames per vibration cycle） = 48、显示帧率（Display frames per second） = 24**，按需要设置 **透明背景（PNG）（Transparent background (PNG)）**、**包含可见 QC 标注（Include visible QC annotations）** 和 **图注（可选）（Caption (optional)）**。核对振动极值处的相机越框预检；**按完整运动范围和标注调整临时相机（Fit temporary camera to full motion and labels）** 默认关闭，只有需要时才开启，导出使用相机副本并在结束后恢复原相机。在 **新建输出文件夹（New output folder）** 选择尚不存在的目录，如 `work/human/tutorial-rewrite/p-nitroaniline-vibration/vibration-png/`。
 
+   ![振动 PNG 序列的尺寸、周期、帧率和取景检查](../screenshots/U13-pna-cycle-png-dialog.jpg)
+
 4. 导出后查看 48 张 `frame-…png` 和 `metadata.json`；确认场景原有输出路径、格式、fps、帧范围及振动控制已恢复至导出前。第 2 步本来就在准备时间轴，因此导出后恢复的是第 2 步设好的周期状态。
 5. 需要视频时将输出改选 **振动 MP4（Vibration MP4）**，另选新目录 `work/human/tutorial-rewrite/p-nitroaniline-vibration/vibration-mp4/`，关闭透明背景后导出。MP4 使用 Blender 自带 H.264 编码，尺寸需为偶数；需要 alpha 时保留 PNG 序列。本轮不导出 GIF。
+
+   ![振动 MP4 的尺寸、周期、帧率和取景检查](../screenshots/U13-pna-cycle-mp4-dialog.jpg)
 
 > 周期帧数、显示帧率和显示振幅只控制画面，不把厘米倒数的科学频率换算成真实时间轴。虚频若用于往复位移演示，也不能因此当作稳定的物理振动。
 
