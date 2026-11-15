@@ -14,8 +14,8 @@
 | 17-aim-bader | AIM 临界点与路径图，另附 Bader 盆积分 CSV | 同构型临界点、路径和属性文件，原生盆与原子对应、电子积分、未归属记录及网格对照。正文只承诺表格、CSV 与结构对应 |
 | 04-spatial-tools | 等值线切片、带端点的剖面图和取样表 | 已有 P03 密度/ESP 可操作。换例时给出同源几何场、色场、实际平面、探针坐标、剖面端点及有效点数 |
 | 05-igmh-iri | 苯酚二聚体两取向的成对场与贡献图 | 两组独立优化且频率检查通过的结构，匹配的 inter/intra/total、着色场、IRI、片段原子编号和原生贡献表。对比时同一等值条件、色域和明确的分母。保留空间积分与原子对积分的身份 |
-| 14-atomic-results | 对硝基苯胺同源多方法原子结果与轨道组成 | FCHK 已有。待同构型多方法电荷、静态键级与 Hirshfeld 组成，以及能代表各方法差异的原子/键对 |
-| 15-fmo-reactivity | 冻结前线轨道的全局表与局部颜色图 | 对硝基苯胺 FCHK 与 canonical MO 36/37 已有，待配对 SCF、同源 Hirshfeld 前线组成及收据。不得按有限差分 Fukui 命名 |
+| 14-atomic-results | 对硝基苯胺同源多方法原子结果与轨道组成 | 已有同源Mulliken/Hirshfeld/ADCH电荷、Mayer/Wiberg/fuzzy键级和Hirshfeld前线组成，原生运行及导入检查通过。权威清单为本机 `validation/shared/data/local/tutorial-rewrite/p-nitroaniline/analysis/manifest.json`；作品阶段选择有解释价值的原子/键对，不重算有效结果 |
+| 15-fmo-reactivity | 冻结前线轨道的全局表与局部颜色图 | 已有对硝基苯胺canonical MO 36/37、配对SCF、同源Hirshfeld组成及收据，7项全局和16行局部结果通过检查，使用上行同一权威清单。不得按有限差分Fukui命名 |
 | 08-ets-nocv | NOCV 正负变形密度和对应通道表；NBO 独立显示 | 苯酚二聚体复合物与冻结片段配对输入、重建 KS 近似记录、原生通道/变形密度场。NBO 使用所选体系同一计算段和块，保留 E(2) 定义；pNA 频率段有 NBO 块，可在确认本章案例后采用。二聚体导入/NBO实际采集前须用包含main现有修复且经受影响验证的候选；单取向可满足的部分不等待第二取向 |
 | 12-gaussian-log | pNA优化初末结构与源收敛记录并排 | 使用本次pNA优化日志，核对具体计算段、真实源步和收敛阈值。保留优化步独立身份；该视频不依赖DA的IRC完成 |
 | 07-irc-mayer | endo 路径的端点/过渡态、能量及 Mayer 曲线 | 环戊二烯与马来酸酐的一个目标虚频、双向 IRC、端点优化身份、源步 FCHK 与逐步 Mayer；源步不等于时间。图注区分分离反应物与预反应复合物参考能量 |

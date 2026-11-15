@@ -8,6 +8,8 @@ Blocked by: none
 
 ## Comments
 
+2026-11-16 端点验收通过：预反应复合物和endo产物各有54个正频，最低分别为14.6814及66.6985 cm^-1；前者保留两组完整反应物，后者形成两条约1.575 Å的目标C–C键并符合endo朝向。原始日志及验收分别保存在本机 `.local/gaussian/tutorial-rewrite/da-precomplex/`、`da-cycloadduct/`。42个原生源点的串行单点/FCHK仍在运行，逐点Mayer及整条路径导入尚未验收，不将端点通过等同于DA数据完成。氢键取向已有IGMH的inter/intra/total原生场均已通过相同网格及构型关联核对，并收齐到既有 `phenol-dimer-hbond-analysis/igmh/`；复用原运行，没有重算。
+
 2026-11-16 双向LQA续算通过：正向23点、反向20点（各含TS），均正常结束并检测到PES极小值；去除重复TS后共42个原生点，TS为第23步。目标成键距离由约3.098 Å降至1.575 Å。路径坐标、能量、反应坐标、源方向和点号保存在本机 `.local/gaussian/tutorial-rewrite/da-path-followup/native-path.json`；两端优化/频率及42点单点/FCHK输入已由该记录生成。当前进行反应物侧端点优化，尚不把IRC极小值检测当作端点频率验收。首次HPC失败与后续TS平移核对失败均保留；后者已证实是原点平移，比较时仅扣除一致平移、不改变原生坐标，原容差不变；实际复验及两项回归检查通过，工具修复在科学分支 `a282e0e`。
 
 2026-11-16 实际续算：已取回并验收第二取向，72个频率均为正，最低6.6493 cm^-1；环面夹角38.584°、环心距4.8215 Å，与氢键取向82.853°／5.7283 Å不同。以“第二取向”表述最终结构，不沿用初始堆叠构型的名称作结论。权威清单为本机 `validation/shared/data/local/tutorial-rewrite/phenol-dimer-stacked/manifest.json`。原生Gaussian累计6925.425秒；当前已启动正向LQA，进程与命令由原控制器收据记录。科学验收使用现有my_base Python，并在sys.path末尾追加仓库modules/science；不安装依赖。
