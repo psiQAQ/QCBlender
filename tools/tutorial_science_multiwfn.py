@@ -17,6 +17,7 @@ from qcblender.analysis_data import import_aim, import_esp, import_ets
 from qcblender.association import compare_sources
 from qcblender.cube import read_cube
 from qcblender.data import BOHR_ANGSTROM, orbital_selection
+from qcblender.evaluate import evaluate_points
 from qcblender.external_fields import pair_cubes
 from qcblender.nocv import import_nocv
 from qcblender.quantitative_analysis import parse_multiwfn
@@ -163,6 +164,53 @@ def igmh_components(wave, job):
     return reports
 
 
+def pna_esp(executable, source, work, destination):
+    wave = read_fchk(source)
+    surface_commands = ["12", "0", "1", "2", "9", "all", "-100,100", "40", "3", "-1", "-1", "q"]
+    surface = native(executable, source, work / "surface", surface_commands, ["surfanalysis.pdb"])
+    data = import_esp(wave, surface / "surfanalysis.pdb", surface / "stdout.log", SURFACE,
+                      "kcal/mol", "kcal/mol", "angstrom^2")
+    # The ESP grid reads the density Cube's exact affine grid; menu 1 would instead
+    # generate an independent low-quality grid in this installed Multiwfn version.
+    commands = ["5", "1", "-10", f"{3 / BOHR_ANGSTROM:.12f}", "4", f"{.15 / BOHR_ANGSTROM:.12f}",
+                "2", "0", "5", "12", "8", "density.cub", "2", "0", "q"]
+    grids = native(executable, source, work / "grids", commands, ["density.cub", "totesp.cub"], timeout=1800)
+    density, potential = [read_cube(grids / filename) for filename in ("density.cub", "totesp.cub")]
+    first, second = [entry.metadata["fields"][0] for entry in (density, potential)]
+    compare_sources(wave, density)
+    compare_sources(wave, potential)
+    for key in ("shape", "origin", "steps"):
+        np.testing.assert_array_equal(first[key], second[key])
+    checks = {}
+    for filename, cube, quantity, unit in [("density.cub", density, "electron_number_density", "electron/bohr^3"),
+                                           ("totesp.cub", potential, "electrostatic_potential", "hartree/e")]:
+        field = cube.metadata["fields"][0]
+        values = cube.arrays[field["array"]]
+        indices = np.linspace(0, values.size - 1, 12, dtype=int)
+        ijk = np.array(np.unravel_index(indices, values.shape)).T
+        points = np.asarray(field["origin"]) + ijk @ np.asarray(field["steps"])
+        direct, valid = evaluate_points(wave, points, quantity)
+        require(valid.all(), "Native grid check selected an excluded nuclear point")
+        np.testing.assert_allclose(values.ravel()[indices], direct, rtol=2e-5, atol=1e-6)
+        checks[filename] = dict(quantity=quantity, unit=unit, **cube_range(cube),
+                                direct_sample_count=len(indices),
+                                direct_sample_max_error=float(abs(values.ravel()[indices] - direct).max()))
+    require(density.arrays[first["array"]].min() >= 0, "Negative total electron density")
+    require(potential.arrays[second["array"]].min() < 0 < potential.arrays[second["array"]].max(),
+            "Expected positive and negative ESP samples for pNA")
+    retain(surface, destination / "surface", ["surfanalysis.pdb"])
+    retain(grids, destination / "grids", ["density.cub", "totesp.cub"])
+    analysis = data.metadata["analysis"]
+    report = dict(status="Passed", source=wave.metadata["source"], surface=SURFACE,
+                  surface_value_unit="kcal/mol", surface_area_unit="angstrom^2",
+                  extrema=len(analysis["extrema"]), area_bins=len(analysis["area_bins"]), area_sum=analysis["area_sum"],
+                  spacing_angstrom=.15, extension_angstrom=3., fields=checks,
+                  direct_sample_tolerances=dict(rtol=2e-5, atol=1e-6),
+                  scope="Finite teaching grid and native molecular-surface quadrature; no grid-convergence claim")
+    write_report(destination / "manifest.json", report)
+    return report
+
+
 def phenol_fields(executable, source, work, destination):
     wave = read_fchk(source)
     summary = {"reference": wave.metadata["source"], "fields": {}, "fragments_1based": FRAGMENTS}
@@ -272,7 +320,7 @@ def phenol_nocv(executable, source, fragments, work, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("pna", "phenol-fields", "phenol-bader", "phenol-nocv"))
+    parser.add_argument("kind", choices=("pna", "pna-esp", "phenol-fields", "phenol-bader", "phenol-nocv"))
     parser.add_argument("executable", type=Path)
     parser.add_argument("source", type=Path)
     parser.add_argument("work", type=Path)
@@ -280,7 +328,7 @@ def main():
     parser.add_argument("--fragments", type=Path, nargs=2)
     parser.add_argument("--spacings", type=float, nargs="+", default=[.2, .15, .12, .10])
     args = parser.parse_args()
-    functions = {"pna": pna_analysis, "phenol-fields": phenol_fields, "phenol-bader": phenol_bader,
+    functions = {"pna": pna_analysis, "pna-esp": pna_esp, "phenol-fields": phenol_fields, "phenol-bader": phenol_bader,
                  "phenol-nocv": phenol_nocv}
     positional = [args.executable, args.source, args.work, args.destination]
     if args.kind == "phenol-nocv":
