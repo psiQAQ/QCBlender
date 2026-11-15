@@ -1,5 +1,5 @@
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 # 四类自有科学数据
@@ -7,6 +7,8 @@ Blocked by: none
 采用 [规格](../spec.md) 的案例、方法和预算。先验收苯酚第二取向，再补齐DA双向IRC、端点及逐步Mayer、萘全电子／π磁响应和必要后处理；全部必需数据通过后进入作品预览。复用已有Gaussian/Multiwfn和有效结果，不安装依赖。私有环境信息及计算原件保留在本机忽略目录。
 
 ## Comments
+
+2026-11-16 必需计算与后处理完成，Passed（原生计算、数值及插件实际导入检查）。萘48个正频，最低175.6124 cm^-1；本次同源波函数的5个占据π轨道为27、31、32、33、34，全电子/π各355150个原生样点，样点身份一致、占据轨道对应通过，插件各得到38776个有效重映射节点。第二取向IGMH三分量/IRI/ESP/AIM通过；pNA同网格密度与ESP、14个表面极值及40个面积分箱通过，网格85×69×42、0.15 Å间距、3.0 Å边距。既有pNA电荷/FMO及氢键构型NOCV/Bader等有效结果复用。可用输入由[材料清单](../curriculum-readiness.md#本次作品的可用输入)定位各权威manifest；原生Gaussian累计11310.081秒，未触及预算。科学工具以 `ca26a36` 快进合入main；独立科研判断仍不由自动验收代签。
 
 2026-11-16 DA全链路通过：42个原生IRC源点单点/FCHK全部正常结束，逐点几何和能量与原路径对应；插件实际导入42步、190对原子Mayer表通过，能量最高点为第23步TS。两条成键Mayer值从约0.033，经TS约0.454，增至约0.994；端点稳定性及连接关系一并通过。权威清单为本机 `validation/shared/data/local/tutorial-rewrite/da-endo-irc/manifest.json`，同目录 `steps.csv`、`mayer.csv`、`path.xyz` 保留全部离散源点。原生Gaussian累计11133.434秒（不含刚启动的萘任务）；原始日志、checkpoint和首次失败均保留。当前串行进行萘优化/频率，之后才计算全电子及π CSGT。
 

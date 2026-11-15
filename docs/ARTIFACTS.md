@@ -1,10 +1,12 @@
 # 产物查找入口
 
-更新：2026-11-07。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-11-16。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
 
 ### 全套教程重组候选（2026-11-12）
+
+2026-11-16：四类自有数据及必要后处理通过，科学工具以 `ca26a36` 合入main。完整DA路径与萘全电子/π响应、苯酚第二取向及pNA定量ESP等本机材料由[可用输入清单](../.scratch/tutorial-rewrite/curriculum-readiness.md#本次作品的可用输入)定位，数值与来源以各manifest为准；原始计算及首次失败保留。当前进入作品预览，尚无整套用户认可，不代表正式教程已完成。
 
 按[已批准规格](../.scratch/tutorial-rewrite/spec.md)先补齐计算，再交付8个主作品和补充作品的全套预览；明确获认可后制作教程，数量按学习任务确定。P03及既有素材按用途复用。增强功能已以 `f2f941f` 合入main，当前录制候选为 `outputs/candidates/tutorial-rewrite/qcblender-0.1.0.zip`，完整构建、隔离安装与P03冷重开Passed。精确身份、运行收据及P03缺失证据资源补齐记录由本机 `.local/tutorial-video/_shared/records/tutorial-rewrite-baseline.json` 查找。源码/技能入口已切回main，七部受影响现有媒体复核Passed；日常安装、公开入口和当前视频仍保持原身份。自有新计算、教材和新视频尚在实施，不能将候选准备视为重录完成。
 
