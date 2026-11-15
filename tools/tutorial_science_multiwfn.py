@@ -152,12 +152,23 @@ def cube_range(dataset):
     return {"shape": field["shape"], "range": [float(values.min()), float(values.max())]}
 
 
+def igmh_components(wave, job):
+    reports = {}
+    for component, filename in [("inter", "dg_inter.cub"), ("intra", "dg_intra.cub"), ("total", "dg.cub")]:
+        fields = pair_cubes(job / filename, job / "sl2r.cub", "IGMH", "electron/bohr^4", "electron/bohr^3",
+                            igmh_component=component, igmh_fragments=FRAGMENTS,
+                            igmh_declaration_source="Multiwfn 2026.9.20 native run; fragments 1–13 and 14–26")
+        compare_sources(wave, fields)
+        reports[component] = dict(filename=filename, **cube_range(read_cube(job / filename)))
+    return reports
+
+
 def phenol_fields(executable, source, work, destination):
     wave = read_fchk(source)
     summary = {"reference": wave.metadata["source"], "fields": {}, "fragments_1based": FRAGMENTS}
     recipes = [
         ("igmh", ["20", "11", "2", "1-13", "14-26", "-10", "3", "2", "3", "6", "2", "n", "0", "0", "q"],
-         ["dg_inter.cub", "sl2r.cub", "atmdg.txt", "IBSIW.txt"], IGM_SETTINGS),
+         ["dg_inter.cub", "sl2r.cub", "atmdg.txt", "IBSIW.txt", "dg_intra.cub", "dg.cub"], IGM_SETTINGS),
         ("iri", ["20", "4", "-10", "3", "2", "3", "0", "0", "q"], ["func2.cub", "func1.cub"], IGM_SETTINGS),
         ("esp", ["12", "0", "1", "2", "9", "all", "-100,100", "40", "3", "-1", "-1", "q"], ["surfanalysis.pdb"], {}),
         ("aim", ["2", "2", "3", "4", "8", "-4", "6", "0", "-5", "6", "0", "7", "0", "-10", "q"],
@@ -177,6 +188,7 @@ def phenol_fields(executable, source, work, destination):
                     f"{name} geometry/color grid mismatch or no signed density values")
             report = dict(native_cube_stats=stats, shape=fields.metadata["fields"][0]["shape"])
             if name == "igmh":
+                report["components"] = igmh_components(wave, job)
                 tables = parse_multiwfn(job / "stdout.log", name, wave, companion_path=job / "atmdg.txt",
                                         parameters={"fragments_1based": FRAGMENTS})
                 report["contributions"] = {table["kind"]: len(table["rows"]) for table in tables}
