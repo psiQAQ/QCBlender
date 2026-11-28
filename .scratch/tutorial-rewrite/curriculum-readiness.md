@@ -1,6 +1,6 @@
 # 科学输入与稳定材料入口
 
-当前全套预览由本机 `.local/tutorial-video/artwork-previews.html` 查看；工程、图表和实际验证统一见该目录 `_shared/records/artwork-previews.json`。14项已完成Agent技术核对，仍等待用户整体认可；本页的能力映射继续用于认可后的教材定稿。
+当前全套预览由本机 `.local/tutorial-video/artwork-previews.html` 查看；工程、图表和实际验证统一见该目录 `_shared/records/artwork-previews.json`。14 项预览于 2026-11-28 获用户整体认可。先制作 A01 完整视频，A04、A06 试片等待用户观看 A01 后反馈。
 
 本页补充 [课程覆盖映射](curriculum-map.json)，按既有目录定位输入及历史素材。当前作品组织由映射中的 `production` 定义：8个主作品和6个补充作品，表内19个标识不再代表需要制作19部视频。原例保留为可操作练习；后续正文依照最终认可的作品和真实操作定稿，不把旧例数值迁到新体系。
 
