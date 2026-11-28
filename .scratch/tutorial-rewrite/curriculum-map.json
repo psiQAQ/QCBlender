@@ -51,7 +51,7 @@
     "supplemental_artworks": [
       {"id": "S01", "title": "开壳层与自旋密度", "source_sections": ["00-SOP", "02-cube", "03-density-esp"], "capabilities": ["O2 Alpha/Beta及占据", "自旋密度符号", "源通道与单位"]},
       {"id": "S02", "title": "ALIE、RDG与有效域", "source_sections": ["03-density-esp"], "capabilities": ["ALIE", "RDG与sign(lambda2)rho", "低密度排除与有效域"]},
-      {"id": "S03", "title": "多帧结构", "source_sections": ["01-molecule-xyz"], "capabilities": ["XYZ原始帧", "播放、帧率和恢复", "静态科学参考边界"]},
+      {"id": "S03", "title": "多帧结构", "source_sections": ["01-molecule-xyz"], "capabilities": ["XYZ原始帧", "H3–O1–O2–H4有符号二面角、圆弧与两个辅助平面随帧更新", "播放、帧率和恢复", "静态科学参考边界"]},
       {"id": "S04", "title": "节点中的结构样式", "source_sections": ["09-nodes"], "capabilities": ["真实节点连接", "分支切换", "科学属性与求值几何"]},
       {"id": "S05", "title": "表面距离投影", "source_sections": ["10-surface-projection"], "capabilities": ["固定朝向及扫描方向", "几何深度图", "命中有效性及原始日志"]},
       {"id": "S06", "title": "ORCA来源兼容", "source_sections": ["16-orca-results"], "capabilities": ["原生OUT/HESS配对", "模式源号及IR/Raman列", "与三维模式对应"]}
