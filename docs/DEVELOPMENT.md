@@ -281,6 +281,8 @@ CI 使用 Blender 官方 `extension server-generate --repo-dir ...`，扫描目�
 
 公开附件只有 `qcblender-0.1.0.zip`、`qcblender-tutorial-0.1.0.zip`、`index.json`、`release-manifest.json`、`SHA256SUMS.txt`。公开清单及校验和不包含内部报告、独立样本包或复现工程；这些仍保存在同一候选 CI artifact。公开文件均在候选阶段生成，发布阶段不改写。
 
+后续带完整 18 集复核媒体的版本在教程 ZIP 根目录生成 `index.html`。观众解压完整 ZIP 后在浏览器打开该文件，从 B01 开始，可切换中文字幕版和无字幕版、下载 SRT 并打开各集跟做资料。发布校验使用同一 tag 下的课程目录、HTML 模板和最终媒体清单核对入口字节。网站只在已公开的清单含 `tutorial_entry` 时显示离线打开说明。
+
 发布门禁记录仍使用 `qcblender.release-gates.v1`，绑定精确 `candidate_run_id`、`artifact_id`、`source_commit`、`extension_sha256`。除许可与公开批准外，v2 候选需要 `agent_preview_installation`：实际的 `zip_install`、`remote_repository_install`、`mcp`、`computer_use`、`p01`、`cold_reopen`、`scientific_displays`、`tutorial_portability` 均为 Passed，且有审查人、日期、说明和带摘要的证据文件。未执行项保留 Not Run。门禁记录与证据放在同一可访问的仓库目录树内，不在公开素材包中。
 
 先以 `dry_run=true` 核验；写入草稿设 `dry_run=false`、`publish_preview=false`；实际发布还需 `publish_preview=true` 且全部预览门禁通过。写入阶段重新核验来源和远端标签，下载 Release 附件核对字节；已有同名但不同摘要的附件直接失败，不覆盖、不移动标签。中断时保留同一草稿重试。

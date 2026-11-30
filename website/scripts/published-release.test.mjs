@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { loadPublishedRelease, releaseTag, validatePublishedRelease } from './published-release.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
-function fixture(version = '0.1.0') {
+function fixture(version = '0.1.0', tutorialEntry) {
   const url = `https://github.com/psiQAQ/QCBlender/releases/download/v${version}/`;
   const extensionName = `qcblender-${version}.zip`;
   const tutorialName = `qcblender-tutorial-${version}.zip`;
@@ -20,7 +20,8 @@ function fixture(version = '0.1.0') {
     files[role] = { path, bytes: bytes.length, sha256: sha(bytes) };
   }
   const manifest = Buffer.from(JSON.stringify({ schema: 'qcblender.release.v1', version,
-    source_commit: 'a'.repeat(40), candidate_run_id: 42, platform: { os: 'windows', architecture: 'x64', blender: '5.1.1' }, files }));
+    source_commit: 'a'.repeat(40), candidate_run_id: 42, platform: { os: 'windows', architecture: 'x64', blender: '5.1.1' },
+    files, tutorial_entry: tutorialEntry }));
   const contents = { [extensionName]: extension, [tutorialName]: tutorial,
     'index.json': index, 'release-manifest.json': manifest };
   const sums = Buffer.from(Object.entries(contents).map(([name, bytes]) => `${sha(bytes)}  ${name}\n`).join(''));
@@ -36,6 +37,15 @@ test('public release validates exact metadata and fixed URLs', () => {
   const result = validatePublishedRelease(f.release, f.manifest, f.index, f.sums, 'v0.1.0');
   assert.equal(result.index_url, 'https://notes.psiqaq.cn/QCBlender/index.json');
   assert.match(result.tutorial_download, /v0\.1\.0\/qcblender-tutorial-0\.1\.0\.zip$/);
+  assert.equal(result.tutorial_entry, null);
+});
+
+test('offline instructions require the verified root entry in a newer public release', () => {
+  const validated = (f) => validatePublishedRelease(f.release, f.manifest, f.index, f.sums, f.release.tag_name);
+  assert.equal(validated(fixture('0.1.1', 'index.html')).tutorial_entry, 'index.html');
+  assert.equal(validated(fixture('0.1.1')).tutorial_entry, null);
+  assert.throws(() => validated(fixture('0.1.0', 'index.html')), /Invalid public offline tutorial entry/);
+  assert.throws(() => validated(fixture('0.1.1', 'media/index.html')), /Invalid public offline tutorial entry/);
 });
 
 test('draft, extra attachments and changed index bytes cannot become downloads', () => {

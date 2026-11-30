@@ -22,6 +22,7 @@ const t = copy[locale];
       <div><p class="eyebrow">{t.samplesLabel}</p><h2>{t.samplesTitle}</h2><p class="material-body">{t.samplesBody}</p></div>
       <div class="sample-download"><span class="file-glyph" aria-hidden="true"><svg viewBox="0 0 36 44" width="30" height="37" fill="none"><path d="M3 1h20l10 10v32H3V1Z" stroke="currentColor" stroke-width="1.5"/><path d="M23 1v11h10M18 18v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>{t.samplesName}</h3><p>{t.samplesSize}</p></div><a class="button button-primary" href={product.tutorial_download ?? sitePath(publicSamples)} download>{t.samplesLink}<Arrow /></a></div>
       <p class="material-note">{t.samplesNote}</p>
+      {product.tutorial_entry && <p class="material-note">{t.offlineTutorial} <code>{product.tutorial_entry}</code>{locale === "zh" ? "。" : "."}</p>}
     </article>
   </section>
   <section class="installation-section container section-space" aria-labelledby="installation-title"><p class="eyebrow">{locale === 'zh' ? '安装顺序' : 'INSTALLATION'}</p><h2 id="installation-title">{t.installTitle}</h2><ol class="installation-steps">{t.installation.map((step, index) => <li><span class="installation-index">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol><p class="scientific-note">{t.installationNote}</p></section>

@@ -121,9 +121,11 @@ def assemble(candidate, samples, reproduction, reports_dir, output, run_id, chan
     if preview:
         from tools.repository_index import verify_index
         from tools.tutorial_bundle import expected_tutorial_members, verify_archive
+        from tools.tutorial_course import COURSE_ENTRY
         if tutorial is None or repository_index is None:
             raise ValueError('Preview requires both the complete tutorial and repository index')
-        verify_archive(tutorial, expected_tutorial_members(root))
+        tutorial_members = expected_tutorial_members(root)
+        verify_archive(tutorial, tutorial_members)
         verify_index(json.loads(Path(repository_index).read_text(encoding='utf-8')), manifest, candidate_record)
         tutorial_report = Path(reports_dir) / 'tutorial.json'
         record = json.loads(tutorial_report.read_text(encoding='utf-8'))
@@ -171,6 +173,8 @@ def assemble(candidate, samples, reproduction, reports_dir, output, run_id, chan
         public.update(schema='qcblender.release.v1', files={key: files[key] for key in
                       ('extension', 'tutorial', 'repository_index')},
                       independent_alpha_installation=dict(status='Not Run'))
+        if COURSE_ENTRY in tutorial_members:
+            public['tutorial_entry'] = COURSE_ENTRY
         public_path = output / 'release-manifest.json'
         public_path.write_text(json.dumps(public, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         files['public_manifest'] = file_record(public_path)

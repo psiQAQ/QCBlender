@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.local_inputs import checked_path, verify_file
 from tools.package_identity import extension_manifest, file_record, source_identity
+from tools.tutorial_course import COURSE_ENTRY, MEDIA_EPISODES, MEDIA_PREFIX, render_course
 from tools.tutorial_dataset import included_files, load_dataset, verify_csv_inputs
 from validation.agent.tools.verify_workspace import check_documents, human_resources
 
@@ -41,9 +42,6 @@ SERIES_REQUIRED = SERIES_GPL_FILES | {
     'p-nitroaniline/manifest.json', 'p-nitroaniline/p-nitroaniline.fchk', 'p-nitroaniline/p-nitroaniline.log',
 }
 MEDIA_MANIFEST = 'validation/agent/acceptance/tutorial-public-media.json'
-MEDIA_PREFIX = 'media/tutorial-series-v1/'
-MEDIA_EPISODES = frozenset(f'{group}{number:02}' for group, count in [('B', 4), ('A', 8), ('S', 6)]
-                           for number in range(1, count + 1))
 QC_DATA_MEMBER = re.compile(r'manifest\.json|datasets/[0-9a-f]{64}/(?:manifest\.json|arrays/[0-9a-f]{64}\.npy|[^/]+\.vdb)')
 RELEASE_ASSET_LIMIT = 2 * 1024 ** 3
 
@@ -303,7 +301,12 @@ def expected_tutorial_members(root, files=None):
     if files is None:
         files, _ = inventory(root)
     expected = {name: file_record(path) for name, path in files.items()}
-    expected.update(media_members(root, extension_manifest(root)['version']))
+    version = extension_manifest(root)['version']
+    media = media_members(root, version)
+    if media:
+        page = render_course(lambda name: checked_path(root, name).read_bytes(), media, files, version)
+        expected[COURSE_ENTRY] = dict(path=COURSE_ENTRY, bytes=len(page), sha256=hashlib.sha256(page).hexdigest())
+    expected.update(media)
     return expected
 
 
@@ -324,11 +327,16 @@ def build(output, stage, root=ROOT, *, media_root=None, approved_zip=None):
         destination = stage / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
+    if media:
+        page = render_course(lambda name: checked_path(root, name).read_bytes(), media, files, version)
+        (stage / COURSE_ENTRY).write_bytes(page)
     # Existing document validation also accepts legacy detached tutorials with installers.
     (stage / 'shared/install').mkdir()
     documents = check_documents(stage, require_images=True)
     verify_source_references(stage)
     members = {name: file_record(stage / name, stage) for name in files}
+    if media:
+        members[COURSE_ENTRY] = file_record(stage / COURSE_ENTRY, stage)
     members.update(media)
     output.parent.mkdir(parents=True, exist_ok=True)
     if approved_zip is not None:

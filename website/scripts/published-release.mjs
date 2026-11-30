@@ -13,6 +13,8 @@ export function validatePublishedRelease(release, manifestBytes, indexBytes, sum
   const manifest = JSON.parse(manifestBytes);
   const index = JSON.parse(indexBytes);
   require(manifest.schema === 'qcblender.release.v1' && `v${manifest.version}` === tag, 'Published release manifest version mismatch');
+  require(!Object.hasOwn(manifest, 'tutorial_entry') || (tag !== 'v0.1.0' && manifest.tutorial_entry === 'index.html'),
+    'Invalid public offline tutorial entry');
   require(/^[a-f0-9]{40}$/.test(manifest.source_commit) && Number.isSafeInteger(manifest.candidate_run_id) && manifest.candidate_run_id > 0, 'Published candidate identity is missing');
   require(manifest.platform.os === 'windows' && manifest.platform.architecture === 'x64' && manifest.platform.blender === '5.1.1', 'Unsupported published platform');
   require(JSON.stringify(Object.keys(manifest.files).sort()) === JSON.stringify(['extension', 'repository_index', 'tutorial']), 'Unexpected published file roles');
@@ -54,6 +56,7 @@ export function validatePublishedRelease(release, manifestBytes, indexBytes, sum
     && entry.archive_size === manifest.files.extension.bytes, 'Published repository points to a different extension');
   return { manifest, index, indexBytes, release_url: `${repository}/releases/tag/${tag}`,
     install_download: entry.archive_url, tutorial_download: assets.get(expectedNames.tutorial).browser_download_url,
+    tutorial_entry: manifest.tutorial_entry ?? null,
     checksums_download: assets.get('SHA256SUMS.txt').browser_download_url, index_url: indexUrl };
 }
 

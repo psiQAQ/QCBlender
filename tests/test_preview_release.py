@@ -12,9 +12,11 @@ import zipfile
 from tools import release_candidate as release
 from tools.package_identity import file_record
 from tools.repository_index import asset_url, verify_index
-from tools.tutorial_bundle import supplemental_files, verify_archive
+from tools.tutorial_bundle import MEDIA_MANIFEST, MEDIA_PREFIX, supplemental_files, verify_archive
+from tools.tutorial_course import COURSE_ENTRY, COURSE_TEMPLATE
 from tools.workspace_paths import temporary_tests_root
 from test_release_candidate import fixture, versioned_fixture, sha, zipped, COMMIT, TREE
+from test_tutorial_bundle import course_fixture, media_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -202,6 +204,37 @@ class PreviewBoundaries(unittest.TestCase):
                 tutorial.write_bytes(zipped(available))
                 with self.assertRaisesRegex(ValueError, 'Tutorial ZIP membership'):
                     release.verify_preview_materials(checked, target, source)
+
+    def test_media_release_checks_tag_owned_course_and_public_entry(self):
+        from tools.tutorial_course import render_course
+
+        manifest, data, source = preview_fixture('0.1.1')
+        media_manifest, payload = media_fixture()
+        source[MEDIA_MANIFEST] = json.dumps(media_manifest).encode()
+        source.update(course_fixture())
+        name = manifest['files']['tutorial']['path']
+        with zipfile.ZipFile(io.BytesIO(data[name])) as initial:
+            materials = {member: initial.read(member) for member in initial.namelist()}
+        media = {MEDIA_PREFIX + name: raw for name, raw in payload.items()}
+        media[MEDIA_PREFIX + 'manifest.json'] = source[MEDIA_MANIFEST]
+        source[COURSE_TEMPLATE] = source[COURSE_TEMPLATE].replace(b'\r\n', b'\n')
+        windows_checkout = {**source, COURSE_TEMPLATE: source[COURSE_TEMPLATE].replace(b'\n', b'\r\n')}
+        page = render_course(windows_checkout.__getitem__, media, materials, '0.1.1')
+        (self.root / name).write_bytes(zipped({**materials, **media, COURSE_ENTRY: page}))
+
+        public = json.loads(data['release-manifest.json'])
+        public['tutorial_entry'] = COURSE_ENTRY
+        raw = json.dumps(public).encode()
+        (self.root / 'index.json').write_bytes(data['index.json'])
+        (self.root / 'release-manifest.json').write_bytes(raw)
+        manifest['files']['public_manifest']['sha256'] = sha(raw)
+        sums = data['SHA256SUMS.txt'].replace(sha(data['release-manifest.json']).encode(), sha(raw).encode())
+        (self.root / 'SHA256SUMS.txt').write_bytes(sums)
+        release.verify_preview_materials(manifest, self.root, source)
+
+        source[COURSE_TEMPLATE] += b'\n<!-- Different tag template -->'
+        with self.assertRaisesRegex(ValueError, 'Tutorial ZIP content differs: index.html'):
+            release.verify_preview_materials(manifest, self.root, source)
 
     def test_patch_snapshot_reads_candidate_science_from_the_annotated_tag(self):
         _, _, source = preview_fixture('0.1.1')

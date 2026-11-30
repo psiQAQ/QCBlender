@@ -320,6 +320,7 @@ def verify_preview_materials(manifest, root, source):
     from tools.tutorial_bundle import (CURRENT_TOPIC_COUNT, EXTRAS, MEDIA_MANIFEST, SERIES_MANIFEST,
                                        candidate_tutorial_entries, public_media_members, series_tutorial_entries,
                                        verify_archive, verify_topic_coverage)
+    from tools.tutorial_course import COURSE_ENTRY, render_course
     tracked = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))
     verify_index(json.loads((root / 'index.json').read_text(encoding='utf-8')), tracked, manifest['files']['extension'])
     public = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
@@ -367,7 +368,13 @@ def verify_preview_materials(manifest, root, source):
         raw = source['validation/' + name]
         members[name] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
     if not historical and MEDIA_MANIFEST in source:
-        members.update(public_media_members(source[MEDIA_MANIFEST], manifest['version']))
+        media = public_media_members(source[MEDIA_MANIFEST], manifest['version'])
+        page = render_course(source.__getitem__, media, members, manifest['version'])
+        members[COURSE_ENTRY] = dict(bytes=len(page), sha256=hashlib.sha256(page).hexdigest())
+        members.update(media)
+        require(public.get('tutorial_entry') == COURSE_ENTRY, 'Public offline tutorial entry differs from the verified ZIP')
+    else:
+        require('tutorial_entry' not in public, 'Public offline tutorial entry requires the final media')
     verify_archive(root / manifest['files']['tutorial']['path'], members)
 
 
@@ -490,6 +497,7 @@ class GitSource:
         tutorial_source(source)
         from tools.tutorial_bundle import (EXTRAS, MEDIA_MANIFEST, SERIES_MANIFEST, candidate_tutorial_entries,
                                            series_tutorial_entries)
+        from tools.tutorial_course import COURSE_SOURCES
         extra_names = self.git('ls-tree', '-r', '--name-only', '-z', commit, '--',
                               'validation/human', EXTRAS, SERIES_MANIFEST, MEDIA_MANIFEST).split(b'\0')
         extra_names = {name.decode('utf-8') for name in extra_names if name}
@@ -501,6 +509,8 @@ class GitSource:
             extra_names.update('validation/shared/data/public/' + name for name in ('LICENSE', 'NOTICE.md', 'README.md'))
             for group in json.loads(source[EXTRAS])['groups'].values():
                 extra_names.update(safe_name(entry['path']) for entry in group['files'] + group['license_evidence'])
+            if version != '0.1.0' and MEDIA_MANIFEST in extra_names:
+                extra_names.update(COURSE_SOURCES)
             for name in sorted(extra_names):
                 source[name] = self.read(commit, name)
             if version != '0.1.0':

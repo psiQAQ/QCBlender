@@ -156,6 +156,7 @@ Page not found. Continue from the [English home page](${siteUrl('en/')}).
     public_release: Boolean(published),
     install_download: published?.install_download ?? null,
     tutorial_download: published?.tutorial_download ?? null,
+    tutorial_entry: published?.tutorial_entry ?? null,
     checksums_download: published?.checksums_download ?? null,
     index_url: published?.index_url ?? null,
     index_sha256: published ? sha256(published.indexBytes) : null,

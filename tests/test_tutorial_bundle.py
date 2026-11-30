@@ -1,5 +1,6 @@
 """Current candidate additions stay separate from the published sample allowlist."""
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import tempfile
@@ -10,6 +11,7 @@ import zipfile
 from tools.tutorial_bundle import (MEDIA_EPISODES, MEDIA_MANIFEST, MEDIA_PREFIX, SERIES_GPL_FILES, SERIES_MANIFEST,
                                    SERIES_PREFIX, SERIES_REQUIRED, build, candidate_tutorial_files,
                                    expected_tutorial_members, public_media_members, verify_archive)
+from tools.tutorial_course import COURSE_CATALOG, COURSE_ENTRY, COURSE_TEMPLATE
 from tools.workspace_paths import temporary_tests_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +155,29 @@ def media_fixture():
     return dict(schema='qcblender.tutorial-public-media.v1', tag='v0.1.1', episodes=episodes), payload
 
 
+def course_fixture():
+    catalog = dict(schema='qcblender.tutorial-course.v1',
+                   lessons={episode: [f'Lesson {episode}', [['Follow along', 'human/SOP.md']]]
+                            for episode in sorted(MEDIA_EPISODES, reverse=True)})
+    return {COURSE_CATALOG: json.dumps(catalog).encode(), COURSE_TEMPLATE: (ROOT / COURSE_TEMPLATE).read_bytes()}
+
+
+class CoursePage(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.episodes, self.links, self.videos = [], [], []
+        self.feed(page.decode('utf-8'))
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == 'li' and 'id' in attributes:
+            self.episodes.append(attributes['id'])
+        if tag == 'a':
+            self.links.append(attributes)
+        if tag == 'video':
+            self.videos.append(attributes['src'])
+
+
 class ReviewedTutorialMedia(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
@@ -206,6 +231,10 @@ class ReviewedTutorialMedia(unittest.TestCase):
         extension.write_text('version = "0.1.1"\n', encoding='utf-8')
         doc = self.root / 'SOP.md'
         doc.write_text('# Fixture', encoding='utf-8')
+        for name, raw in course_fixture().items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
         files = {'human/SOP.md': doc, 'shared/data/public/README.md': doc}
         name = 'qcblender-tutorial-0.1.1.zip'
         local = self.root / 'dist' / name
@@ -221,6 +250,11 @@ class ReviewedTutorialMedia(unittest.TestCase):
         verify_archive(ci, expected)
         with zipfile.ZipFile(ci) as archive:
             self.assertEqual(archive.read(MEDIA_PREFIX + 'A01/a01.mp4'), self.payload['A01/a01.mp4'])
+            page = CoursePage(archive.read(COURSE_ENTRY))
+            self.assertEqual(page.episodes, 'B01 B02 B03 B04 A01 A02 A03 A04 A05 A06 A07 A08 S01 S02 S03 S04 S05 S06'.split())
+            self.assertEqual(page.videos, [MEDIA_PREFIX + 'B01/b01.mp4'])
+            self.assertEqual(sum('download' in attrs for attrs in page.links), 18)
+            self.assertTrue(all(attrs['href'] in archive.namelist() for attrs in page.links))
             self.assertNotIn('shared/install/', archive.namelist())
 
 
