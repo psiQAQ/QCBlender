@@ -34,7 +34,7 @@
 <a id="1-导入-p02-频率计算段"></a>
 ### 1. 导入对硝基苯胺频率计算段
 
-1. 打开[振动专题的频率对象](18-vibration.md#step-01)，或导入 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.log` 的第 **2** 计算段，命名为 **pNA-frequency**。
+1. 打开[振动专题的频率对象](18-vibration.md#step-01)，或导入 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.log` 的第 **2** 计算段，命名为 **pNA-frequency**。
 2. 选中 **pNA-frequency**，展开 **N 侧栏 → 科学结果（Scientific Results）**，点击 **刷新（Refresh）**。依次查看 **Vibrational modes** 和 **Gaussian harmonic Raman modes**，核对各有 **42** 条正频模式。
 3. 选择源模式 **30**，核对频率 **1413.6158 cm⁻¹**，IR 强度 **533.2506 km/mol**，Raman 活性 **452.2353 Å⁴/amu**。Raman 原始记录还包含去偏振比 P **0.3163**、U **0.4806**。需要查看原子位移时，回到[振动模式](18-vibration.md#step-02)。
 

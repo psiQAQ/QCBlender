@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.tutorial_bundle import candidate_tutorial_files
+from tools.tutorial_bundle import SERIES_GPL_FILES, SERIES_MANIFEST, SERIES_PREFIX, SERIES_REQUIRED, candidate_tutorial_files
 from tools.workspace_paths import temporary_tests_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +77,55 @@ class CandidateTutorialFiles(unittest.TestCase):
     def test_analysis_input_identity_is_checked(self):
         self.write(self.public / 'gaussian-v2/P03/water-dimer.fchk', b'Changed wavefunction')
         with self.assertRaisesRegex(ValueError, 'size mismatch|checksum mismatch'):
+            candidate_tutorial_files(self.root)
+
+    def add_series_manifest(self):
+        files = {}
+        for name in sorted(SERIES_REQUIRED):
+            files[name] = dict(self.write(self.root / (SERIES_PREFIX + name), name.encode()),
+                               license='GPL-3.0-or-later' if name in SERIES_GPL_FILES else 'CC-BY-4.0',
+                               derivation='Tracked original')
+        return dict(schema='qcblender.tutorial-series-inputs.v1', license='CC-BY-4.0',
+                    attribution='QCBlender contributors', files=files)
+
+    def test_versioned_series_adds_only_manifest_members(self):
+        manifest = self.add_series_manifest()
+        raw = json.dumps(manifest).encode()
+        expected_manifest = self.write(self.root / SERIES_MANIFEST, raw)
+        self.write(self.root / (SERIES_PREFIX + 'private-draft.txt'), b'Not allowlisted')
+        files = candidate_tutorial_files(self.root)
+        self.assertEqual({key for key in files if key.startswith(SERIES_PREFIX)},
+                         {SERIES_MANIFEST} | {SERIES_PREFIX + name for name in SERIES_REQUIRED})
+        self.assertEqual(files[SERIES_MANIFEST], expected_manifest)
+        for name in SERIES_GPL_FILES:
+            self.assertEqual(files[SERIES_PREFIX + name]['license'], 'GPL-3.0-or-later')
+
+    def test_versioned_series_rejects_unapproved_license_and_changed_bytes(self):
+        manifest = self.add_series_manifest()
+        entry = manifest['files']['p-nitroaniline/p-nitroaniline.log']
+        entry['license'] = 'GPL-3.0-or-later'
+        self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
+        with self.assertRaisesRegex(ValueError, 'approved license'):
+            candidate_tutorial_files(self.root)
+        entry['license'] = 'CC-BY-4.0'
+        self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
+        path = self.root / (SERIES_PREFIX + 'p-nitroaniline/p-nitroaniline.log')
+        self.write(path, b'x' * entry['bytes'])
+        with self.assertRaisesRegex(ValueError, 'content differs'):
+            candidate_tutorial_files(self.root)
+
+    def test_versioned_series_rejects_unlisted_required_template_and_traversal(self):
+        manifest = self.add_series_manifest()
+        files = manifest['files']
+        name = 'p03-layout/P03-paper-and-cover.blend'
+        entry = files.pop(name)
+        self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
+        with self.assertRaisesRegex(ValueError, 'required files'):
+            candidate_tutorial_files(self.root)
+        files[name] = entry
+        files['p03-layout/../outside.blend'] = entry
+        self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
+        with self.assertRaisesRegex(ValueError, 'Nonportable tutorial member'):
             candidate_tutorial_files(self.root)
 
 

@@ -27,7 +27,7 @@
 <a id="step-01"></a>
 ### 1. 导入频率计算段
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.log`。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.log`。
 2. 在 **选择 Gaussian 计算段（Choose Gaussian Calculation）** 中选第 **2** 段，核对包含 `Freq=Raman` 和 `Pop=NBO`，已正常结束。第 1 段对应优化。
 
    ![对硝基苯胺第 2 频率计算段及正常结束状态](../screenshots/U13-pna-job.jpg)

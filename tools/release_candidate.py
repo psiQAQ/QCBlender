@@ -315,7 +315,8 @@ def preview_publication_blocker(manifest, artifact_id, gates):
 
 def verify_preview_materials(manifest, root, source):
     from tools.repository_index import verify_index
-    from tools.tutorial_bundle import CURRENT_TOPIC_COUNT, EXTRAS, candidate_tutorial_entries, verify_archive, verify_topic_coverage
+    from tools.tutorial_bundle import (CURRENT_TOPIC_COUNT, EXTRAS, SERIES_MANIFEST, candidate_tutorial_entries,
+                                       series_tutorial_entries, verify_archive, verify_topic_coverage)
     tracked = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))
     verify_index(json.loads((root / 'index.json').read_text(encoding='utf-8')), tracked, manifest['files']['extension'])
     public = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
@@ -353,7 +354,10 @@ def verify_preview_materials(manifest, root, source):
                     'Unexpected supplemental tutorial path or license')
             names.add(entry['path'].removeprefix('validation/'))
     if not historical:
-        for name in candidate_tutorial_entries(source.__getitem__):
+        supplemental = candidate_tutorial_entries(source.__getitem__)
+        if SERIES_MANIFEST in source:
+            supplemental.update(series_tutorial_entries(source.__getitem__))
+        for name in supplemental:
             names.add(name.removeprefix('validation/'))
     members = {}
     for name in names:
@@ -479,9 +483,9 @@ class GitSource:
                     'Current tutorial manifest is outside its versioned public directory')
             source[manifest_path] = self.read(commit, manifest_path)
         tutorial_source(source)
-        from tools.tutorial_bundle import EXTRAS, candidate_tutorial_entries
+        from tools.tutorial_bundle import EXTRAS, SERIES_MANIFEST, candidate_tutorial_entries, series_tutorial_entries
         extra_names = self.git('ls-tree', '-r', '--name-only', '-z', commit, '--',
-                              'validation/human', EXTRAS).split(b'\0')
+                              'validation/human', EXTRAS, SERIES_MANIFEST).split(b'\0')
         extra_names = {name.decode('utf-8') for name in extra_names if name}
         if EXTRAS in extra_names:
             source[EXTRAS] = self.read(commit, EXTRAS)
@@ -501,6 +505,8 @@ class GitSource:
                     return source[name]
 
                 candidate_tutorial_entries(read_owned)
+                if SERIES_MANIFEST in source:
+                    series_tutorial_entries(read_owned)
         return version, commit, product_tree, source
 
 

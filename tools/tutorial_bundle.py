@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import ntpath
 from pathlib import Path
 import posixpath
 import re
@@ -19,6 +20,50 @@ from validation.agent.tools.verify_workspace import check_documents, human_resou
 
 EXTRAS = 'validation/agent/acceptance/tutorial-public-extras.json'
 CURRENT_TOPIC_COUNT = 18
+SERIES_PREFIX = 'validation/shared/data/public/tutorial-series-v1/'
+SERIES_MANIFEST = SERIES_PREFIX + 'manifest.json'
+SERIES_GPL_FILES = {'ru-vdw/make_reference_xyz.py', 'ru-vdw/COPYING-GPL'}
+SERIES_REQUIRED = SERIES_GPL_FILES | {
+    'README.md', 'LICENSE', 'ru-vdw/README.md', 'p03-layout/P03-paper-and-cover.blend',
+    'p-nitroaniline/p-nitroaniline.fchk', 'p-nitroaniline/p-nitroaniline.log',
+}
+
+
+def portable_member_name(name):
+    if (not isinstance(name, str) or not name or '\\' in name
+            or any(part in ('', '.', '..') or ntpath.isreserved(part) for part in name.split('/'))):
+        raise ValueError(f'Nonportable tutorial member: {name!r}')
+    return name
+
+
+def series_tutorial_entries(read):
+    """Accept only the explicit, licensed inventory for the versioned scientific series."""
+    raw_manifest = read(SERIES_MANIFEST)
+    manifest = json.loads(raw_manifest)
+    files = manifest.get('files')
+    if (manifest.get('schema') != 'qcblender.tutorial-series-inputs.v1'
+            or manifest.get('license') != 'CC-BY-4.0'
+            or not isinstance(manifest.get('attribution'), str) or not manifest['attribution'].strip()
+            or not isinstance(files, dict) or not SERIES_REQUIRED.issubset(files)):
+        raise ValueError('Tutorial series input manifest, attribution or required files are incomplete')
+    entries = {SERIES_MANIFEST: dict(bytes=len(raw_manifest), sha256=hashlib.sha256(raw_manifest).hexdigest())}
+    seen = {'manifest.json'}
+    for name, record in files.items():
+        path = SERIES_PREFIX + portable_member_name(name)
+        if name.casefold() in seen:
+            raise ValueError('Duplicate tutorial series input: ' + path)
+        seen.add(name.casefold())
+        license_id = 'GPL-3.0-or-later' if name in SERIES_GPL_FILES else 'CC-BY-4.0'
+        if (not isinstance(record, dict) or record.get('license') != license_id
+                or not isinstance(record.get('derivation'), str) or not record['derivation'].strip()
+                or type(record.get('bytes')) is not int or record['bytes'] <= 0
+                or not isinstance(record.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', record['sha256'])):
+            raise ValueError('Tutorial series input lacks identity, derivation or its approved license: ' + path)
+        raw = read(path)
+        if len(raw) != record['bytes'] or hashlib.sha256(raw).hexdigest() != record['sha256']:
+            raise ValueError('Tutorial series input content differs from the manifest: ' + path)
+        entries[path] = record
+    return entries
 
 
 def supplemental_files(root, *, require_complete=True):
@@ -97,7 +142,13 @@ def candidate_tutorial_entries(read):
 
 
 def candidate_tutorial_files(root):
-    return candidate_tutorial_entries(lambda name: checked_path(root, name).read_bytes())
+    def read(name):
+        return checked_path(root, name).read_bytes()
+
+    files = candidate_tutorial_entries(read)
+    if checked_path(root, SERIES_MANIFEST).exists():
+        files.update(series_tutorial_entries(read))
+    return files
 
 
 def verify_topic_coverage(names, count=CURRENT_TOPIC_COUNT):

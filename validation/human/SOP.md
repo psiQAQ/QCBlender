@@ -62,7 +62,7 @@
 - **截图与产物说明**：
   - 过程截图位于 `human/screenshots/`。氧分子练习图以 `P01-` 开头。
   - 渲染成品保存于 `human/renders/`。
-  - 主线输入为 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.fchk`，以配套 `manifest.json` 核对计算来源。工程和导出写入 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/`。使用仅含公开数据的材料包时，可按[氧分子练习](#o2-spin)完成同一套导入、出图与重开流程。
+  - 主线输入为 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk`，以[公开数据清单](../shared/data/public/tutorial-series-v1/manifest.json)核对计算来源。工程和导出写入 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/`。也可按[氧分子练习](#o2-spin)熟悉同一套导入、出图与重开流程。
 
 ---
 
@@ -123,7 +123,7 @@
 
 详细说明见[附录 A4](#appendix-step-04)。
 
-1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/local/tutorial-rewrite/p-nitroaniline/p-nitroaniline.fchk`。
+1. 点击 **N 侧栏 → 导入与导出 → 导入 → 导入 Gaussian / ORCA / Cube / XYZ**，选择 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk`。
 2. 在大纲视图选中生成的分子对象，按 `F2` 命名为 **pNA-atoms**。
 3. 在 **当前 QC 对象** 中确认有 **16** 个原子，点击 **打开对象属性 → 来源详情（Source Details）** 核对文件名和坐标单位 `angstrom`。图注使用源计算的气相、中性单重态、B3LYP-D3(BJ)/def2-SVP 条件。
 
