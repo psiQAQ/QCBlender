@@ -1,5 +1,18 @@
-"""Build the complete portable tutorial, without an installer or private inputs."""
+"""Build the complete portable tutorial, without an installer or private inputs.
+
+Final media uses validation/agent/acceptance/tutorial-public-media.json, schema
+qcblender.tutorial-public-media.v1. Record the exact tag and episodes keyed by
+A01-A08, B01-B04 and S01-S06. Each has a Passed review with reviewer and
+reviewed_at and a files mapping of relative paths to bytes, SHA-256 and license
+(keys bytes, sha256 and license). Per episode supply <id>.mp4, <id>-clean.mp4,
+<id>.srt and one or more stills/*.png, with lowercase file stems. Optional
+projects/*.blend entries record project_review with reviewer, reviewed_at and
+Passed sanitization, dependencies and cold_reopen. List matching .qcdata
+members explicitly. The local media root contains the uppercase episode
+folders. The same verified ZIP can be supplied to candidate CI byte for byte.
+"""
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import ntpath
@@ -22,11 +35,17 @@ EXTRAS = 'validation/agent/acceptance/tutorial-public-extras.json'
 CURRENT_TOPIC_COUNT = 18
 SERIES_PREFIX = 'validation/shared/data/public/tutorial-series-v1/'
 SERIES_MANIFEST = SERIES_PREFIX + 'manifest.json'
-SERIES_GPL_FILES = {'ru-vdw/make_reference_xyz.py', 'ru-vdw/COPYING-GPL'}
+SERIES_GPL_FILES = {'ru-vdw/make_reference_xyz.py', 'COPYING-GPL'}
 SERIES_REQUIRED = SERIES_GPL_FILES | {
-    'README.md', 'LICENSE', 'ru-vdw/README.md', 'p03-layout/P03-paper-and-cover.blend',
-    'p-nitroaniline/p-nitroaniline.fchk', 'p-nitroaniline/p-nitroaniline.log',
+    'README.md', 'LICENSE', 'ru-vdw/README.md',
+    'p-nitroaniline/manifest.json', 'p-nitroaniline/p-nitroaniline.fchk', 'p-nitroaniline/p-nitroaniline.log',
 }
+MEDIA_MANIFEST = 'validation/agent/acceptance/tutorial-public-media.json'
+MEDIA_PREFIX = 'media/tutorial-series-v1/'
+MEDIA_EPISODES = frozenset(f'{group}{number:02}' for group, count in [('B', 4), ('A', 8), ('S', 6)]
+                           for number in range(1, count + 1))
+QC_DATA_MEMBER = re.compile(r'manifest\.json|datasets/[0-9a-f]{64}/(?:manifest\.json|arrays/[0-9a-f]{64}\.npy|[^/]+\.vdb)')
+RELEASE_ASSET_LIMIT = 2 * 1024 ** 3
 
 
 def portable_member_name(name):
@@ -36,10 +55,19 @@ def portable_member_name(name):
     return name
 
 
+def manifest_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate tutorial manifest key: ' + key)
+        result[key] = value
+    return result
+
+
 def series_tutorial_entries(read):
     """Accept only the explicit, licensed inventory for the versioned scientific series."""
     raw_manifest = read(SERIES_MANIFEST)
-    manifest = json.loads(raw_manifest)
+    manifest = json.loads(raw_manifest, object_pairs_hook=manifest_object)
     files = manifest.get('files')
     if (manifest.get('schema') != 'qcblender.tutorial-series-inputs.v1'
             or manifest.get('license') != 'CC-BY-4.0'
@@ -50,6 +78,8 @@ def series_tutorial_entries(read):
     seen = {'manifest.json'}
     for name, record in files.items():
         path = SERIES_PREFIX + portable_member_name(name)
+        if any(re.search(r'\.(?:blend[0-9]*|qcdata)$', part, re.I) for part in name.split('/')):
+            raise ValueError('Science input manifest cannot distribute Blender projects: ' + path)
         if name.casefold() in seen:
             raise ValueError('Duplicate tutorial series input: ' + path)
         seen.add(name.casefold())
@@ -64,6 +94,71 @@ def series_tutorial_entries(read):
             raise ValueError('Tutorial series input content differs from the manifest: ' + path)
         entries[path] = record
     return entries
+
+
+def public_media_members(raw, version):
+    manifest = json.loads(raw, object_pairs_hook=manifest_object)
+    episodes = manifest.get('episodes')
+    if (manifest.get('schema') != 'qcblender.tutorial-public-media.v1'
+            or manifest.get('tag') != 'v' + version or version == '0.1.0'
+            or not isinstance(episodes, dict) or set(episodes) != MEDIA_EPISODES):
+        raise ValueError('Tutorial media manifest must cover all 18 episodes for the exact new release tag')
+    manifest_name = MEDIA_PREFIX + 'manifest.json'
+    members = {manifest_name: dict(path=manifest_name, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())}
+    seen = {manifest_name.casefold()}
+    for episode, entry in episodes.items():
+        review = entry.get('review') if isinstance(entry, dict) else None
+        if (not isinstance(review, dict) or review.get('status') != 'Passed' or not isinstance(review.get('reviewer'), str)
+                or not review['reviewer'].strip() or not isinstance(review.get('reviewed_at'), str)):
+            raise ValueError('Tutorial episode lacks final media review: ' + episode)
+        datetime.fromisoformat(review['reviewed_at'])
+        files = entry.get('files')
+        stem = episode.lower()
+        playback = {stem + '.mp4', stem + '-clean.mp4', stem + '.srt'}
+        if not isinstance(files, dict) or not playback.issubset(files):
+            raise ValueError('Tutorial episode lacks both reviewed videos or its subtitles: ' + episode)
+        stills = 0
+        for relative, record in files.items():
+            path = MEDIA_PREFIX + episode + '/' + portable_member_name(relative)
+            if path.casefold() in seen:
+                raise ValueError('Duplicate tutorial media member: ' + path)
+            seen.add(path.casefold())
+            folder, _, filename = relative.partition('/')
+            if relative in playback:
+                pass
+            elif folder == 'stills' and '/' not in filename and filename.endswith('.png'):
+                stills += 1
+            elif folder == 'projects':
+                parts = filename.split('/')
+                sidecar = parts[0].removesuffix('.qcdata')
+                project = len(parts) == 1 and filename.endswith('.blend')
+                if not project and not (parts[0].endswith('.qcdata') and f'projects/{sidecar}.blend' in files
+                        and f'projects/{parts[0]}/manifest.json' in files
+                        and QC_DATA_MEMBER.fullmatch('/'.join(parts[1:]))):
+                    raise ValueError('Expected an editable project or its matching .qcdata file: ' + path)
+            else:
+                raise ValueError('Unexpected tutorial media member: ' + path)
+            if (not isinstance(record, dict) or record.get('license') != 'CC-BY-4.0'
+                    or type(record.get('bytes')) is not int or record['bytes'] <= 0
+                    or not isinstance(record.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', record['sha256'])):
+                raise ValueError('Tutorial media member lacks identity or its approved license: ' + path)
+            if folder == 'projects' and project:
+                approval = record.get('project_review')
+                if (not isinstance(approval, dict)
+                        or any(approval.get(key) != 'Passed' for key in ('sanitization', 'dependencies', 'cold_reopen'))
+                        or not isinstance(approval.get('reviewer'), str) or not approval['reviewer'].strip()
+                        or not isinstance(approval.get('reviewed_at'), str)):
+                    raise ValueError('Editable project lacks its public sanitization, dependency or cold-reopen review: ' + path)
+                datetime.fromisoformat(approval['reviewed_at'])
+            members[path] = dict(path=path, bytes=record['bytes'], sha256=record['sha256'])
+        if not stills:
+            raise ValueError('Tutorial episode lacks a reviewed still: ' + episode)
+    return members
+
+
+def media_members(root, version):
+    manifest = checked_path(root, MEDIA_MANIFEST)
+    return public_media_members(manifest.read_bytes(), version) if manifest.exists() else {}
 
 
 def supplemental_files(root, *, require_complete=True):
@@ -203,12 +298,27 @@ def verify_source_references(materials):
                 raise ValueError('AICD companion identity differs: ' + str(target))
 
 
-def build(output, stage, root=ROOT):
+def expected_tutorial_members(root, files=None):
+    root = Path(root)
+    if files is None:
+        files, _ = inventory(root)
+    expected = {name: file_record(path) for name, path in files.items()}
+    expected.update(media_members(root, extension_manifest(root)['version']))
+    return expected
+
+
+def build(output, stage, root=ROOT, *, media_root=None, approved_zip=None):
     root, output, stage = Path(root).resolve(), Path(output), Path(stage)
-    files, dataset = inventory(root)
+    files, _ = inventory(root)
     version = extension_manifest(root)['version']
     if output.name != f'qcblender-tutorial-{version}.zip':
         raise ValueError('Tutorial filename must match extension version')
+    media = media_members(root, version)
+    if media and (media_root is None) == (approved_zip is None):
+        raise ValueError('Reviewed tutorial media requires exactly one of --media-root and --approved-zip')
+    if not media and (media_root is not None or approved_zip is not None):
+        raise ValueError('Media sources require the final tutorial media manifest in the release source')
+    commit = source_identity(root)[0]
     stage.mkdir(parents=True, exist_ok=False)
     for name, path in files.items():
         destination = stage / name
@@ -218,13 +328,41 @@ def build(output, stage, root=ROOT):
     (stage / 'shared/install').mkdir()
     documents = check_documents(stage, require_images=True)
     verify_source_references(stage)
-    members = {name: file_record(stage / name, stage) for name in sorted(files)}
+    members = {name: file_record(stage / name, stage) for name in files}
+    members.update(media)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED) as archive:
-        for name in sorted(files):
-            archive.write(stage / name, name)
-    verify_archive(output, members)
-    return dict(status='Passed', source_commit=source_identity(root)[0], package=file_record(output),
+    if approved_zip is not None:
+        approved_zip = Path(approved_zip)
+        if approved_zip.resolve() == output.resolve():
+            verify_archive(output, members)
+        else:
+            target = output.open('xb')
+            try:
+                with target, approved_zip.open('rb') as source:
+                    shutil.copyfileobj(source, target, length=1024 * 1024)
+                verify_archive(output, members)
+            except BaseException:
+                output.unlink(missing_ok=True)
+                raise
+    else:
+        media_sources = {}
+        for name, record in media.items():
+            if name == MEDIA_PREFIX + 'manifest.json':
+                path = checked_path(root, MEDIA_MANIFEST)
+            else:
+                path = checked_path(media_root, name.removeprefix(MEDIA_PREFIX))
+            media_sources[name] = verify_file(path, record)
+        with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED) as archive:
+            for name in sorted(members):
+                if name in media_sources:
+                    compressed = zipfile.ZIP_STORED if name.endswith(('.mp4', '.png')) else zipfile.ZIP_DEFLATED
+                    archive.write(media_sources[name], name, compress_type=compressed)
+                else:
+                    archive.write(stage / name, name)
+        verify_archive(output, members)
+    if media and output.stat().st_size >= RELEASE_ASSET_LIMIT:
+        raise ValueError('The complete tutorial ZIP must be smaller than the 2 GiB Release asset limit')
+    return dict(status='Passed', source_commit=commit, package=file_record(output),
                 members=members, documents=documents, human_execution='Not Run')
 
 
@@ -236,19 +374,25 @@ def verify_archive(path, members):
         if len(names) != len(set(names)) or set(names) != set(members):
             raise ValueError('Tutorial ZIP membership differs from exact inventory')
         for name, record in members.items():
-            raw = archive.read(name)
-            if len(raw) != record['bytes'] or hashlib.sha256(raw).hexdigest() != record['sha256']:
+            info = archive.getinfo(name)
+            if info.file_size != record['bytes'] or info.flag_bits & 1:
                 raise ValueError('Tutorial ZIP content differs: ' + name)
-        if archive.testzip() is not None:
-            raise ValueError('Tutorial ZIP CRC failed')
+            # Streaming the complete member also verifies the ZIP CRC without a second pass.
+            with archive.open(info) as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digest != record['sha256']:
+                raise ValueError('Tutorial ZIP content differs: ' + name)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ('output', 'stage', 'report'):
         parser.add_argument('--' + name, type=Path, required=True)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--media-root', type=Path, help='Reviewed local episode folders A01 through S06')
+    source.add_argument('--approved-zip', type=Path, help='Reuse a fully verified tutorial ZIP byte for byte')
     args = parser.parse_args()
-    report = build(args.output, args.stage)
+    report = build(args.output, args.stage, media_root=args.media_root, approved_zip=args.approved_zip)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({key: report[key] for key in ('status', 'package')}))

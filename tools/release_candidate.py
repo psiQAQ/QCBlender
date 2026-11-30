@@ -296,7 +296,7 @@ def verify_release_gates(record, manifest, artifact_id, evidence_root):
     return {key: record[key] for key in keys}
 
 
-def preview_publication_blocker(manifest, artifact_id, gates):
+def preview_publication_blocker(manifest, artifact_id, gates, *, tutorial_media_ready=True):
     version = manifest['version']
     if (manifest['schema'] != 'qcblender.release-candidate.v2'
             or not re.fullmatch(r'0\.1\.(?:0|[1-9][0-9]*)', version)):
@@ -310,13 +310,16 @@ def preview_publication_blocker(manifest, artifact_id, gates):
         if status == 'Passed' or (historical and key == 'independent_alpha_installation' and status == 'Not Run'):
             continue
         return 'Preview publication requires Passed ' + key
+    if not historical and not tutorial_media_ready:
+        return 'Preview publication requires the final reviewed media for all 18 tutorial episodes'
     return None
 
 
 def verify_preview_materials(manifest, root, source):
     from tools.repository_index import verify_index
-    from tools.tutorial_bundle import (CURRENT_TOPIC_COUNT, EXTRAS, SERIES_MANIFEST, candidate_tutorial_entries,
-                                       series_tutorial_entries, verify_archive, verify_topic_coverage)
+    from tools.tutorial_bundle import (CURRENT_TOPIC_COUNT, EXTRAS, MEDIA_MANIFEST, SERIES_MANIFEST,
+                                       candidate_tutorial_entries, public_media_members, series_tutorial_entries,
+                                       verify_archive, verify_topic_coverage)
     tracked = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))
     verify_index(json.loads((root / 'index.json').read_text(encoding='utf-8')), tracked, manifest['files']['extension'])
     public = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
@@ -363,6 +366,8 @@ def verify_preview_materials(manifest, root, source):
     for name in names:
         raw = source['validation/' + name]
         members[name] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    if not historical and MEDIA_MANIFEST in source:
+        members.update(public_media_members(source[MEDIA_MANIFEST], manifest['version']))
     verify_archive(root / manifest['files']['tutorial']['path'], members)
 
 
@@ -483,9 +488,10 @@ class GitSource:
                     'Current tutorial manifest is outside its versioned public directory')
             source[manifest_path] = self.read(commit, manifest_path)
         tutorial_source(source)
-        from tools.tutorial_bundle import EXTRAS, SERIES_MANIFEST, candidate_tutorial_entries, series_tutorial_entries
+        from tools.tutorial_bundle import (EXTRAS, MEDIA_MANIFEST, SERIES_MANIFEST, candidate_tutorial_entries,
+                                           series_tutorial_entries)
         extra_names = self.git('ls-tree', '-r', '--name-only', '-z', commit, '--',
-                              'validation/human', EXTRAS, SERIES_MANIFEST).split(b'\0')
+                              'validation/human', EXTRAS, SERIES_MANIFEST, MEDIA_MANIFEST).split(b'\0')
         extra_names = {name.decode('utf-8') for name in extra_names if name}
         if EXTRAS in extra_names:
             source[EXTRAS] = self.read(commit, EXTRAS)
@@ -617,6 +623,78 @@ class GitHub:
         return dict(status='Published', release_id=release_id, url=release['html_url'], remote_bytes='Passed')
 
 
+def fetch_draft_tutorial(client, *, version, commit, output_dir, members):
+    from tools.tutorial_bundle import RELEASE_ASSET_LIMIT, verify_archive
+
+    require(re.fullmatch(r'0\.1\.[1-9][0-9]*', version) is not None, 'Draft tutorial lookup requires a new Alpha preview version')
+    tag = 'v' + version
+    require(GIT_SHA.fullmatch(commit) is not None, 'Invalid tutorial source commit')
+    client.verify_remote_tag(tag, commit)
+    release = client.existing_release(tag)
+    require(release is not None and release.get('tag_name') == tag
+            and release.get('draft') is True and release.get('prerelease') is True,
+            'Expected the exact tutorial tag at a draft Alpha prerelease')
+    filename = f'qcblender-tutorial-{version}.zip'
+    matches = [asset for asset in release['assets'] if asset.get('name') == filename]
+    require(len(matches) == 1, 'Expected one matching tutorial ZIP on the approved draft')
+    asset = matches[0]
+    digest = asset.get('digest')
+    require(asset.get('state') == 'uploaded' and type(asset.get('id')) is int and asset['id'] > 0
+            and type(asset.get('size')) is int and 0 < asset['size'] < RELEASE_ASSET_LIMIT
+            and isinstance(digest, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', digest),
+            'Draft tutorial asset identity is incomplete')
+    output = output_dir / filename
+    output_dir.mkdir(parents=True, exist_ok=True)
+    require(not output.exists(), 'Draft tutorial output already exists')
+    pending = output.with_suffix('.zip.partial')
+    target = pending.open('xb')
+    try:
+        with target:
+            hashed = hashlib.sha256()
+            size = 0
+            with client.request(f"releases/assets/{asset['id']}", headers={'Accept': 'application/octet-stream'}) as source:
+                while block := source.read(1024 * 1024):
+                    size += len(block)
+                    require(size <= asset['size'], 'Draft tutorial download exceeds its recorded size')
+                    target.write(block)
+                    hashed.update(block)
+            require(size == asset['size'] and 'sha256:' + hashed.hexdigest() == digest,
+                    'Draft tutorial download differs from the authenticated asset')
+        verify_archive(pending, members)
+        client.verify_remote_tag(tag, commit)
+        pending.rename(output)
+    except BaseException:
+        pending.unlink(missing_ok=True)
+        raise
+    return output
+
+
+def fetch_draft_tutorial_main():
+    from tools.package_identity import extension_manifest, source_identity
+    from tools.tutorial_bundle import MEDIA_MANIFEST, expected_tutorial_members
+
+    parser = argparse.ArgumentParser(prog='release_candidate.py fetch-draft-tutorial')
+    parser.add_argument('--output-dir', type=Path, required=True)
+    args = parser.parse_args(sys.argv[2:])
+    require(os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch',
+            'Draft tutorial access requires an explicit candidate dispatch')
+    event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+    require(event.get('inputs', {}).get('approved_tutorial') in (True, 'true'),
+            'The candidate dispatch did not request the approved tutorial')
+    repository = os.environ['GITHUB_REPOSITORY']
+    require(event['repository']['full_name'] == repository
+            and os.environ['GITHUB_REF'] == 'refs/heads/' + event['repository']['default_branch'],
+            'Draft tutorial lookup must use the default branch of the same repository')
+    require((ROOT / MEDIA_MANIFEST).is_file(), 'No final public tutorial media manifest is recorded in the source')
+    commit, _ = source_identity(ROOT)
+    require(commit == os.environ['GITHUB_SHA'], 'Draft tutorial source differs from the candidate commit')
+    version = extension_manifest(ROOT)['version']
+    members = expected_tutorial_members(ROOT)
+    path = fetch_draft_tutorial(GitHub(repository, os.environ.get('GH_TOKEN', '')),
+                                version=version, commit=commit, output_dir=args.output_dir, members=members)
+    print(json.dumps({'status': 'Passed', 'source_commit': commit, 'tutorial_sha256': digest_file(path)}))
+
+
 def promote_draft(client, tag, version, assets, notes):
     release = client.existing_release(tag)
     if release is None:
@@ -693,8 +771,10 @@ def main():
         record = json.loads(args.gates_record.read_text(encoding='utf-8'))
         gates = verify_release_gates(record, manifest, artifact['id'], args.gates_record.parent)
     draft_ready = args.gates_record is not None and gates['license_review']['status'] == 'Passed'
-    preview_blocker = (preview_publication_blocker(manifest, artifact['id'], gates)
-                       if args.gates_record is not None else 'Verified release gate record is required')
+    from tools.tutorial_bundle import MEDIA_MANIFEST, SERIES_MANIFEST
+    preview_blocker = (preview_publication_blocker(
+        manifest, artifact['id'], gates, tutorial_media_ready=SERIES_MANIFEST not in source or MEDIA_MANIFEST in source)
+        if args.gates_record is not None else 'Verified release gate record is required')
     preview_ready = preview_blocker is None
     roles = ('extension', 'tutorial', 'repository_index') if preview else sorted(REQUIRED_FILES)
     assets = [unpacked / manifest['files'][role]['path'] for role in roles]
@@ -738,4 +818,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['fetch-draft-tutorial']:
+        fetch_draft_tutorial_main()
+    else:
+        main()

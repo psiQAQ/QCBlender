@@ -230,6 +230,8 @@ class PreviewBoundaries(unittest.TestCase):
         manifest, _, _ = preview_fixture('0.1.1')
         passed = {key: {'status': 'Passed'} for key in (*release.GATES, 'agent_preview_installation')}
         self.assertIsNone(release.preview_publication_blocker(manifest, 7, passed))
+        self.assertIn('18 tutorial episodes',
+                      release.preview_publication_blocker(manifest, 7, passed, tutorial_media_ready=False))
         for key in passed:
             with self.subTest(gate=key):
                 gated = {**passed, key: {'status': 'Not Run'}}
@@ -246,6 +248,7 @@ class PreviewBoundaries(unittest.TestCase):
         passed = {key: {'status': 'Passed'} for key in (*release.GATES, 'agent_preview_installation')}
         gates = {**passed, 'independent_alpha_installation': {'status': 'Not Run'}}
         self.assertIsNone(release.preview_publication_blocker(manifest, artifact, gates))
+        self.assertIsNone(release.preview_publication_blocker(manifest, artifact, gates, tutorial_media_ready=False))
         different_zip = copy.deepcopy(manifest)
         different_zip['files']['extension']['sha256'] = 'a' * 64
         for candidate, artifact_id in [(manifest, 7), (dict(manifest, source_commit=COMMIT), artifact),
@@ -254,6 +257,36 @@ class PreviewBoundaries(unittest.TestCase):
         with_failed_trial = {**gates, 'independent_alpha_installation': {'status': 'Failed'}}
         self.assertIn('independent_alpha_installation',
                       release.preview_publication_blocker(manifest, artifact, with_failed_trial))
+
+    def test_draft_tutorial_reader_checks_exact_tag_asset_digest_and_contents(self):
+        name = 'qcblender-tutorial-0.1.1.zip'
+        book = b'Final tutorial source fixture'
+        archive = zipped({'human/SOP.md': book})
+        expected = {'human/SOP.md': dict(bytes=len(book), sha256=sha(book))}
+        asset = dict(id=9, name=name, state='uploaded', digest='sha256:' + sha(archive), size=len(archive))
+        draft = dict(tag_name='v0.1.1', draft=True, prerelease=True, assets=[asset])
+        client = release.GitHub('psiQAQ/QCBlender', 'synthetic-test-token')
+        options = dict(version='0.1.1', commit=COMMIT, output_dir=self.root / 'download', members=expected)
+        with patch.object(client, 'verify_remote_tag') as tag, patch.object(client, 'existing_release', return_value=draft), \
+                patch.object(client, 'request', return_value=io.BytesIO(archive)) as request:
+            output = release.fetch_draft_tutorial(client, **options)
+        self.assertEqual(output.read_bytes(), archive)
+        self.assertEqual(tag.call_count, 2)
+        tag.assert_called_with('v0.1.1', COMMIT)
+        request.assert_called_once_with('releases/assets/9', headers={'Accept': 'application/octet-stream'})
+
+        options['output_dir'] = self.root / 'blocked'
+        with patch.object(client, 'verify_remote_tag'), \
+                patch.object(client, 'existing_release', return_value=dict(draft, draft=False)), \
+                patch.object(client, 'request') as request:
+            with self.assertRaisesRegex(ValueError, 'draft Alpha prerelease'):
+                release.fetch_draft_tutorial(client, **options)
+        request.assert_not_called()
+        with patch.object(client, 'verify_remote_tag'), patch.object(client, 'existing_release', return_value=draft), \
+                patch.object(client, 'request', return_value=io.BytesIO(b'wrong download')):
+            with self.assertRaisesRegex(ValueError, 'authenticated asset'):
+                release.fetch_draft_tutorial(client, **options)
+        self.assertEqual(list(options['output_dir'].iterdir()), [])
 
     def test_publication_downloads_remote_bytes_before_patching_release(self):
         path = self.root / 'original.zip'

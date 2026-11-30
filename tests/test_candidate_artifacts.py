@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import threading
@@ -181,7 +182,8 @@ class CandidateBoundaries(unittest.TestCase):
 
     def test_version_and_filename_follow_manifest(self):
         manifest = self.root / 'qcblender/blender_manifest.toml'
-        text = manifest.read_text(encoding='utf-8').replace('version = "0.1.0"', 'version = "2.3.4"')
+        text, count = re.subn(r'(?m)^version = "[0-9.]+"$', 'version = "2.3.4"', manifest.read_text(encoding='utf-8'))
+        self.assertEqual(count, 1)
         manifest.write_text(text, encoding='utf-8')
         self.assertEqual(extension_filename(self.root), 'qcblender-2.3.4.zip')
 

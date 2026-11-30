@@ -11,6 +11,10 @@ on:
         type: choice
         options: [alpha, preview]
         default: alpha
+      approved_tutorial:
+        description: Read the final tutorial ZIP from the approved draft for this source
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +25,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       full: ${{ steps.scope.outputs.full }}
+      tutorial_media: ${{ steps.tutorial.outputs.present }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,12 +39,61 @@ jobs:
       - name: Select full qualification or lightweight diff check
         id: scope
         run: python -B tools/ci_scope.py
+      - name: Check final tutorial source routing
+        id: tutorial
+        env:
+          APPROVED_TUTORIAL: ${{ inputs.approved_tutorial || false }}
+          DEFAULT_REF: refs/heads/${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          present=false
+          if [[ -f validation/agent/acceptance/tutorial-public-media.json ]]; then present=true; fi
+          if [[ "$APPROVED_TUTORIAL" == 'true' && ( "$present" != 'true' || "$GITHUB_REF" != "$DEFAULT_REF" ) ]]; then
+            echo 'The approved tutorial requires the final media manifest on the default branch.' >&2
+            exit 1
+          fi
+          printf 'present=%s\n' "$present" >> "$GITHUB_OUTPUT"
+
+  tutorial-source:
+    needs: scope
+    if: github.event_name == 'workflow_dispatch' && inputs.approved_tutorial && needs.scope.outputs.tutorial_media == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write # GitHub only exposes draft releases to identities with push access.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - name: Read and verify the exact approved draft tutorial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B tools/release_candidate.py fetch-draft-tutorial --output-dir outputs/tutorial-source
+      - name: Transfer exact tutorial bytes to this run's qualification job
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: approved-tutorial-source-${{ github.run_id }}
+          path: outputs/tutorial-source/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          retention-days: 1
 
   package:
-    needs: scope
-    if: needs.scope.outputs.full == 'true'
+    needs: [scope, tutorial-source]
+    if: |
+      !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.full == 'true'
+      && (needs.tutorial-source.result == 'success' || needs.tutorial-source.result == 'skipped')
     runs-on: windows-2022
     timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
     env:
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -49,6 +103,14 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.13'
+      - name: Retrieve the verified tutorial from this candidate run
+        if: needs.tutorial-source.result == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download $env:GITHUB_RUN_ID --repo $env:GITHUB_REPOSITORY --name "approved-tutorial-source-$env:GITHUB_RUN_ID" --dir '.tmp/candidate-tutorial-source'
+          if ($LASTEXITCODE -ne 0) { throw 'Verified tutorial source transfer failed' }
       - name: Fetch official Blender 5.1.1 portable runtime
         shell: pwsh
         run: |
@@ -82,7 +144,13 @@ jobs:
       - name: Run public numerical tests, native qualification and public reproduction
         shell: pwsh
         run: |
-          & $env:BLENDER_PYTHON -I -B tools/run_candidate_ci.py --blender $env:BLENDER_BINARY --run-id $env:GITHUB_RUN_ID --channel $env:CANDIDATE_CHANNEL
+          $candidateArguments = @('--blender', $env:BLENDER_BINARY, '--run-id', $env:GITHUB_RUN_ID, '--channel', $env:CANDIDATE_CHANNEL)
+          if (Test-Path '.tmp/candidate-tutorial-source') {
+            $tutorialFiles = @(Get-ChildItem '.tmp/candidate-tutorial-source' -File)
+            if ($tutorialFiles.Count -ne 1) { throw 'Expected exactly one approved tutorial ZIP' }
+            $candidateArguments += @('--approved-tutorial-zip', $tutorialFiles[0].FullName)
+          }
+          & $env:BLENDER_PYTHON -I -B tools/run_candidate_ci.py @candidateArguments
           if ($LASTEXITCODE -ne 0) { throw 'Current-batch candidate qualification failed' }
           $candidate = Get-Content outputs/candidate-ci/artifact/candidate-manifest.json -Raw | ConvertFrom-Json
           "CANDIDATE_ARTIFACT_NAME=$($candidate.artifact_name)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append

@@ -11,7 +11,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.candidate_artifacts import REQUIRED_REPORTS, assemble
-from tools.package_identity import extension_filename, file_record, source_identity
+from tools.package_identity import extension_filename, extension_manifest, file_record, source_identity
 
 
 def run_command(name, command, *, root, env, output, commands):
@@ -51,11 +51,17 @@ def main():
     parser.add_argument('--work-dir', type=Path, help='Temporary profiles and installed environments; defaults to .tmp/runs/candidate-ci/<run-id>')
     parser.add_argument('--run-id', type=int, required=True)
     parser.add_argument('--channel', choices=('alpha', 'preview'), default='alpha')
+    media_source = parser.add_mutually_exclusive_group()
+    media_source.add_argument('--tutorial-media-root', type=Path)
+    media_source.add_argument('--approved-tutorial-zip', type=Path)
     args = parser.parse_args()
     commit, _ = source_identity()
     # Fail before native builds if any required public tutorial input is unresolved.
-    from tools.tutorial_bundle import inventory
+    from tools.tutorial_bundle import inventory, media_members
     inventory(ROOT)
+    media = media_members(ROOT, extension_manifest()['version'])
+    if bool(media) != (args.tutorial_media_root is not None or args.approved_tutorial_zip is not None):
+        raise ValueError('The final tutorial media manifest and one approved media source must be supplied together')
     import numpy as np
     lock = json.loads((ROOT / 'dependencies.lock.json').read_text(encoding='utf-8'))
     if '.'.join(str(v) for v in sys.version_info[:2]) != lock['target']['python'] or np.__version__ != lock['host_provided']['numpy']:
@@ -136,8 +142,13 @@ def main():
            ['--candidate', candidate, '--output-dir', reproduction, '--report', reproduction_report, '--reopen'],
            first_reproduction['moved_blend'])
     tutorial = out / 'dist' / ('qcblender-tutorial-' + extension_filename().removeprefix('qcblender-'))
-    run('tutorial', [sys.executable, '-B', ROOT / 'tools/tutorial_bundle.py', '--output', tutorial,
-                     '--stage', work / '教程材料', '--report', reports / 'tutorial.json'])
+    tutorial_command = [sys.executable, '-B', ROOT / 'tools/tutorial_bundle.py', '--output', tutorial,
+                        '--stage', work / '教程材料', '--report', reports / 'tutorial.json']
+    if args.tutorial_media_root is not None:
+        tutorial_command.extend(['--media-root', args.tutorial_media_root.resolve(strict=True)])
+    if args.approved_tutorial_zip is not None:
+        tutorial_command.extend(['--approved-zip', args.approved_tutorial_zip.resolve(strict=True)])
+    run('tutorial', tutorial_command)
     repository_index = out / 'dist/index.json'
     run('repository-index', [sys.executable, '-B', ROOT / 'tools/repository_index.py',
                              '--blender', args.blender, '--candidate', candidate,

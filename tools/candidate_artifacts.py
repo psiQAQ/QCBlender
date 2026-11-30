@@ -120,12 +120,10 @@ def assemble(candidate, samples, reproduction, reports_dir, output, run_id, chan
     preview = tutorial is not None or repository_index is not None
     if preview:
         from tools.repository_index import verify_index
-        from tools.tutorial_bundle import inventory, verify_archive
+        from tools.tutorial_bundle import expected_tutorial_members, verify_archive
         if tutorial is None or repository_index is None:
             raise ValueError('Preview requires both the complete tutorial and repository index')
-        sources, _ = inventory(root)
-        members = {name: file_record(path) for name, path in sources.items()}
-        verify_archive(tutorial, members)
+        verify_archive(tutorial, expected_tutorial_members(root))
         verify_index(json.loads(Path(repository_index).read_text(encoding='utf-8')), manifest, candidate_record)
         tutorial_report = Path(reports_dir) / 'tutorial.json'
         record = json.loads(tutorial_report.read_text(encoding='utf-8'))

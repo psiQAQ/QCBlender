@@ -62,7 +62,7 @@
 - **截图与产物说明**：
   - 过程截图位于 `human/screenshots/`。氧分子练习图以 `P01-` 开头。
   - 渲染成品保存于 `human/renders/`。
-  - 主线输入为 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk`，以[公开数据清单](../shared/data/public/tutorial-series-v1/manifest.json)核对计算来源。工程和导出写入 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/`。也可按[氧分子练习](#o2-spin)熟悉同一套导入、出图与重开流程。
+  - 主线输入为 `shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk`，以[配套科学参数](../shared/data/public/tutorial-series-v1/p-nitroaniline/manifest.json)核对计算来源。工程和导出写入 `work/human/tutorial-rewrite/p-nitroaniline-orbitals/`。也可按[氧分子练习](#o2-spin)熟悉同一套导入、出图与重开流程。
 
 ---
 

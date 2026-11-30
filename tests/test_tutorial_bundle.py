@@ -4,8 +4,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
-from tools.tutorial_bundle import SERIES_GPL_FILES, SERIES_MANIFEST, SERIES_PREFIX, SERIES_REQUIRED, candidate_tutorial_files
+from tools.tutorial_bundle import (MEDIA_EPISODES, MEDIA_MANIFEST, MEDIA_PREFIX, SERIES_GPL_FILES, SERIES_MANIFEST,
+                                   SERIES_PREFIX, SERIES_REQUIRED, build, candidate_tutorial_files,
+                                   expected_tutorial_members, public_media_members, verify_archive)
 from tools.workspace_paths import temporary_tests_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,19 +118,110 @@ class CandidateTutorialFiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'content differs'):
             candidate_tutorial_files(self.root)
 
-    def test_versioned_series_rejects_unlisted_required_template_and_traversal(self):
+    def test_versioned_series_rejects_missing_required_guide_and_traversal(self):
         manifest = self.add_series_manifest()
         files = manifest['files']
-        name = 'p03-layout/P03-paper-and-cover.blend'
+        name = 'ru-vdw/README.md'
         entry = files.pop(name)
         self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
         with self.assertRaisesRegex(ValueError, 'required files'):
             candidate_tutorial_files(self.root)
         files[name] = entry
-        files['p03-layout/../outside.blend'] = entry
+        files['ru-vdw/../outside.blend'] = entry
         self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
         with self.assertRaisesRegex(ValueError, 'Nonportable tutorial member'):
             candidate_tutorial_files(self.root)
+        del files['ru-vdw/../outside.blend']
+        files['p03-layout/P03-paper-and-cover.blend'] = entry
+        self.write(self.root / SERIES_MANIFEST, json.dumps(manifest).encode())
+        with self.assertRaisesRegex(ValueError, 'cannot distribute Blender projects'):
+            candidate_tutorial_files(self.root)
+
+
+def media_fixture():
+    episodes = {}
+    payload = {}
+    review = dict(status='Passed', reviewer='Test fixture', reviewed_at='2026-12-01T12:00:00+00:00')
+    for episode in sorted(MEDIA_EPISODES):
+        stem = episode.lower()
+        files = {}
+        for name in (stem + '.mp4', stem + '-clean.mp4', stem + '.srt', 'stills/result.png'):
+            raw = (episode + '/' + name).encode()
+            files[name] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), license='CC-BY-4.0')
+            payload[episode + '/' + name] = raw
+        episodes[episode] = dict(review=dict(review), files=files)
+    return dict(schema='qcblender.tutorial-public-media.v1', tag='v0.1.1', episodes=episodes), payload
+
+
+class ReviewedTutorialMedia(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.manifest, self.payload = media_fixture()
+
+    def members(self, version='0.1.1'):
+        return public_media_members(json.dumps(self.manifest).encode(), version)
+
+    def test_manifest_requires_exact_release_and_every_reviewed_episode(self):
+        self.assertEqual(len(self.members()), len(MEDIA_EPISODES) * 4 + 1)
+        with self.assertRaisesRegex(ValueError, 'exact new release tag'):
+            self.members('0.1.2')
+        ep = self.manifest['episodes']['A04']
+        ep['review']['status'] = 'Not Run'
+        with self.assertRaisesRegex(ValueError, 'final media review'):
+            self.members()
+        ep['review']['status'] = 'Passed'
+        del ep['files']['a04-clean.mp4']
+        with self.assertRaisesRegex(ValueError, 'both reviewed videos'):
+            self.members()
+        del self.manifest['episodes']['A04']
+        with self.assertRaisesRegex(ValueError, 'all 18 episodes'):
+            self.members()
+
+    def test_project_requires_sanitization_and_an_approved_public_sidecar(self):
+        files = self.manifest['episodes']['S06']['files']
+        files['projects/show.blend'] = dict(files['stills/result.png'])
+        with self.assertRaisesRegex(ValueError, 'Editable project lacks'):
+            self.members()
+        files['projects/show.blend']['project_review'] = dict(
+            sanitization='Passed', dependencies='Passed', cold_reopen='Passed',
+            reviewer='Fixture reviewer', reviewed_at='2026-12-01T12:00:00+00:00')
+        files['projects/show.qcdata/manifest.json'] = dict(files['stills/result.png'])
+        self.assertIn(MEDIA_PREFIX + 'S06/projects/show.qcdata/manifest.json', self.members())
+        files['projects/show.qcdata/raw.fchk'] = dict(files['stills/result.png'])
+        with self.assertRaisesRegex(ValueError, 'matching .qcdata file'):
+            self.members()
+
+    def test_local_build_and_verified_upstream_preserve_exact_zip_bytes(self):
+        for relative, raw in self.payload.items():
+            path = self.root / 'approved' / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        manifest_path = self.root / MEDIA_MANIFEST
+        manifest_path.parent.mkdir(parents=True)
+        manifest_path.write_text(json.dumps(self.manifest), encoding='utf-8')
+        extension = self.root / 'qcblender/blender_manifest.toml'
+        extension.parent.mkdir()
+        extension.write_text('version = "0.1.1"\n', encoding='utf-8')
+        doc = self.root / 'SOP.md'
+        doc.write_text('# Fixture', encoding='utf-8')
+        files = {'human/SOP.md': doc, 'shared/data/public/README.md': doc}
+        name = 'qcblender-tutorial-0.1.1.zip'
+        local = self.root / 'dist' / name
+        ci = self.root / 'ci' / name
+        with patch('tools.tutorial_bundle.inventory', return_value=(files, None)), \
+                patch('tools.tutorial_bundle.source_identity', return_value=('a' * 40, 'b' * 40)):
+            with self.assertRaisesRegex(ValueError, 'exactly one'):
+                build(local, self.root / 'no-source', self.root)
+            build(local, self.root / 'local-stage', self.root, media_root=self.root / 'approved')
+            build(ci, self.root / 'ci-stage', self.root, approved_zip=local)
+        self.assertEqual(ci.read_bytes(), local.read_bytes())
+        expected = expected_tutorial_members(self.root, files)
+        verify_archive(ci, expected)
+        with zipfile.ZipFile(ci) as archive:
+            self.assertEqual(archive.read(MEDIA_PREFIX + 'A01/a01.mp4'), self.payload['A01/a01.mp4'])
+            self.assertNotIn('shared/install/', archive.namelist())
 
 
 if __name__ == '__main__':
