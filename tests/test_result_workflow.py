@@ -40,6 +40,34 @@ class ResultWorkflowTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         return Path(tmp.name)
 
+    def test_mayer_export_selects_source_pairs_from_full_reaction_path(self):
+        from qcblender.irc import import_irc, import_irc_mayer
+
+        root = self.directory()
+        case = PUBLIC / 'tutorial-series-v1/da-endo-irc'
+        data = import_irc_mayer(import_irc(case / 'steps.csv'), case / 'mayer.csv')
+        self.assertEqual(data.arrays['mayer_orders'].shape, (42, 190))
+        save_dataset(data, root / 'path')
+        digest = hashlib.sha256((root / 'path/manifest.json').read_bytes()).hexdigest()
+        request = dict(dataset=str(root / 'path'), dataset_sha256=digest, kind='mayer',
+                       parameters={'source_pairs': '8-2, 3-11'}, output_directory=str(root))
+        output = Path(export_results(request)['output_directory'])
+        with (output / 'curve.csv').open(encoding='utf-8', newline='') as source:
+            rows = list(csv.DictReader(source))
+        result = json.loads((output / 'metadata.json').read_bytes())
+        self.assertEqual(result['parameters'], request['parameters'])
+        self.assertEqual([s['label'] for s in result['plot']['series']], ['Atoms 2–8', 'Atoms 3–11'])
+        self.assertEqual(len(rows), 84)
+        self.assertEqual([(r['series'], float(r['y'])) for r in rows if r['x'] == '23'],
+                         [('Atoms 2–8', 0.453644238929), ('Atoms 3–11', 0.453635286181)])
+        self.assertTrue(all(r['y_unit'] == 'dimensionless' for r in rows))
+        svg = ''.join(ET.parse(output / 'plot.svg').getroot().itertext())
+        for label in ('Atoms 2–8', 'Atoms 3–11'):
+            self.assertIn(label, svg)
+        for value in ('2-8, 8-2', '2:8', '1-99'):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Mayer'):
+                export_results(dict(request, parameters={'source_pairs': value}))
+
     def test_source_dispatch_native_raman_and_orca_units(self):
         gaussian = read_source(PUBLIC / 'gaussian-v2/P02/water_neutral_nbo_opt_freq.log', 1)
         self.assertEqual(len(gaussian.metadata['result_sets'][0]['rows']), 3)

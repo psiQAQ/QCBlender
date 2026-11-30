@@ -114,7 +114,10 @@ def dataset_plot(data, kind, parameters=None):
                 'series': [{'label': 'IRC energy', 'x': list(range(1, len(y) + 1)), 'y': y}]}
     if kind == 'mayer':
         orders, pairs = arrays['mayer_orders'], arrays['mayer_pairs']
-        selected = config.get('pair_indexes', list(range(len(pairs))))
+        selected = config.get('pair_indexes', range(len(pairs)))
+        if 'source_pairs' in config:
+            from .mayer import plot_pair_indexes
+            selected = plot_pair_indexes(pairs, config['source_pairs'])
         return {'title': 'Mayer bond order along path', 'x_label': 'Source step', 'x_unit': 'index (1-based)',
                 'y_label': 'Mayer bond order', 'y_unit': 'dimensionless', 'series': [
                     {'label': f'Atoms {int(pairs[i][0])}–{int(pairs[i][1])}',

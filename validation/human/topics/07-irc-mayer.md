@@ -160,7 +160,7 @@ Mayer 连线来自导入的原子对及键级，距离推断的普通连线不�
 详细说明见[附录 A8：IRC 与 Mayer 静态科学图](#appendix-step-08)。
 
 1. 选中 **IRC path**，按[统一结果与 CSV/SVG](../SOP.md#scientific-results)选择 **导出（Export） = IRC 能量（IRC energy）**，保留 `curve.csv`、`plot.svg`、`metadata.json`。横轴是清单源步次序，纵轴为电子总能量（hartree）；本图不引入物理时间。
-2. 选中本页已导入的 IRC-Mayer 结果对象，选择 **导出（Export） = Mayer 路径曲线（Mayer path）**，按源原子对读取各条无量纲键级曲线。
+2. 选中本页已导入的 IRC-Mayer 结果对象，选择 **导出（Export） = Mayer 路径曲线（Mayer path）**，在 **源原子对** 中填写本例的 `1-2`。比较多对时用逗号隔开，使用原始计算文件从 1 开始的原子编号。导出后在 `plot.svg` 图例和 `curve.csv` 的 `series` 列找到同一对原子，纵轴是无量纲 Mayer 键级。
 
 这里使用实际路径逐步结果。单一固定构型的 Mayer/Wiberg/Fuzzy 表见[专题 14](14-atomic-results.md#2-导入静态多方法键级)，不能把静态多方法值拼成路径。
 

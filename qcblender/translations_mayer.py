@@ -1,6 +1,11 @@
 """Calculated Mayer pair display and validation messages."""
 
 MESSAGES = {
+    'Source atom pairs': '源原子对',
+    'For example 2-8, 3-11. Leave blank to export all imported pairs': '例如 2-8, 3-11。留空时导出全部已导入的原子对',
+    'Enter Mayer pairs as 2-8, 3-11': '请按 2-8, 3-11 的格式填写 Mayer 原子对',
+    'Mayer source pair {first}-{second} is absent from this path': '此路径没有 Mayer 源原子对 {first}-{second}',
+    'Mayer source pair {first}-{second} is repeated': 'Mayer 源原子对 {first}-{second} 重复',
     'Mayer Display': 'Mayer 显示',
     'Show Mayer Bonds': '显示 Mayer 连线',
     'Mayer Display Settings': 'Mayer 显示设置',

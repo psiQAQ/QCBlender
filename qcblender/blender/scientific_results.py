@@ -401,6 +401,8 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
         ('orbitals', 'Orbital energy levels'), ('irc', 'IRC energy'), ('mayer', 'Mayer path'), ('profile', 'Spatial profile'),
         ('citations', 'Project citation checklist / BibTeX / RIS'))])
     output_directory: StringProperty(name='Output directory', subtype='DIR_PATH')
+    mayer_pairs: StringProperty(name='Source atom pairs', options={'SKIP_SAVE'},
+        description='For example 2-8, 3-11. Leave blank to export all imported pairs')
     make_plot: BoolProperty(name='Also export SVG', default=False)
     x_key: EnumProperty(name='X column', items=column_choices)
     y_key: EnumProperty(name='Y column', items=column_choices)
@@ -423,7 +425,12 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
         from .ui import ADDON_ID
         if not self.output_directory:
             self.output_directory = str(default_output_directory(context.preferences.addons[ADDON_ID].preferences.data_output_directory, bpy.data.filepath))
-        table = current_table(owner(context))
+        obj = owner(context)
+        if obj.get('qc_analysis_role') == 'irc_mayer' and not self.properties.is_property_set('mayer_pairs'):
+            first, second = obj.get('qc_pair_a'), obj.get('qc_pair_b')
+            if first and second:
+                self.mayer_pairs = f'{first}-{second}'
+        table = current_table(obj)
         if table:
             self.x_key = 'spin' if table['id'] == 'native:orbitals' else table['columns'][0]['key']
             self.y_key = default_numeric_column(table)
@@ -434,6 +441,9 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
         layout = ui_layout(self.layout)
         layout.prop(self, 'kind')
         layout.prop(self, 'output_directory')
+        if self.kind == 'mayer':
+            layout.prop(self, 'mayer_pairs')
+            layout.label(text='For example 2-8, 3-11. Leave blank to export all imported pairs')
         if self.kind == 'table':
             layout.label(text='Exports every filtered row, including rows beyond the current page')
             layout.prop(self, 'make_plot')
@@ -478,6 +488,8 @@ class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
             request['parameters'] = dict(line_shape=self.line_shape, frequency_scale=self.frequency_scale,
                 fwhm_cm1=self.fwhm_cm1, laser_nm=self.laser_nm, temperature_kelvin=self.temperature_kelvin)
             request['plot_options'] = dict(show_sticks=self.show_sticks, reverse_x=self.reverse_x)
+        elif self.kind == 'mayer' and self.mayer_pairs.strip():
+            request['parameters'] = dict(source_pairs=self.mayer_pairs.strip())
         elif self.kind == 'orbitals':
             request['parameters'] = dict(label_mode=self.label_mode,
                 energy_window=[self.energy_minimum, self.energy_maximum] if self.use_energy_window else None)

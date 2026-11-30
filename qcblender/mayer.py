@@ -1,5 +1,27 @@
 """Mayer identities and display samples, independent of inferred molecular bonds."""
+import re
+
 import numpy as np
+
+
+def plot_pair_indexes(pairs, source_pairs):
+    """Resolve a comma-separated list of 1-based source atom pairs to dataset columns."""
+    if not isinstance(source_pairs, str) or not source_pairs.strip():
+        raise ValueError('Enter Mayer pairs as 2-8, 3-11')
+    columns = {tuple(pair): index for index, pair in enumerate(pairs.tolist())}
+    selected = []
+    for token in re.split(r'[,，]', source_pairs):
+        match = re.fullmatch(r'\s*([0-9]+)\s*[-–]\s*([0-9]+)\s*', token)
+        if match is None:
+            raise ValueError('Enter Mayer pairs as 2-8, 3-11')
+        first, second = sorted(map(int, match.groups()))
+        index = columns.get((first, second))
+        if index is None:
+            raise ValueError(f'Mayer source pair {first}-{second} is absent from this path')
+        if index in selected:
+            raise ValueError(f'Mayer source pair {first}-{second} is repeated')
+        selected.append(index)
+    return selected
 
 
 def validate_mayer(data):
