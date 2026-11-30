@@ -8,6 +8,7 @@
 
 | 目录路径 | 数据集内容与说明 | 权限与分发规范 |
 | --- | --- | --- |
+| [public/tutorial-series-v1/](public/tutorial-series-v1/README.md) | A、B、S 系列视频使用的同案例公开数据，文件清单记录逐项许可及 SHA-256。 | 项目原创科学数据署名 QCBlender contributors，采用 CC BY 4.0。S05 提供上游参考坐标的取得方法及单独许可的转换脚本。 |
 | **`public/gaussian-v2/`** | 当前主要教程（P01–P06）使用的 270 个公开输入文件。包含单点波函数、原生 53 帧 IRC 轨迹以及多帧演示构型。 | 采用 CC BY 4.0 许可，完整打包随教程发布。 |
 | **`public/gaussian-v1/`**、**`public/gaussian-native-irc-v1/`** | 分别为早期 69 帧全套算例与原生 53 帧补充原件。 | 保留原字节及历史身份，旧包不作为当前教程入口。 |
 | **`local/`** | 包含受限知识产权的 Gaussian 计算日志、本地真实科研输入以及计算原件。 | **Git 忽略**；严禁打包进公开教程或 Releases。 |

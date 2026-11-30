@@ -1,0 +1,448 @@
+ Multiwfn -- A Multifunctional Wavefunction Analyzer
+ Version 2026.9.20 (release date is the same as version name)
+ Developer: Tian Lu (Beijing Kein Research Center for Natural Sciences)
+ Multiwfn official website: http://sobereva.com/multiwfn
+ Multiwfn English forum: http://sobereva.com/wfnbbs
+ Multiwfn Chinese forum: http://bbs.keinsci.com/wfn
+ 
+ Both following papers ***MUST BE CITED IN MAIN TEXT*** if Multiwfn is used:
+  Tian Lu, Feiwu Chen, J. Comput. Chem., 33, 580 (2012) DOI: 10.1002/jcc.22885
+  Tian Lu, J. Chem. Phys., 161, 082503 (2024) DOI: 10.1063/5.0216272
+ See "How to cite Multiwfn.pdf" in Multiwfn binary package for more information
+ 
+ Please wait...
+ Loading various information of the wavefunction
+ The highest angular moment basis functions is D
+ Loading basis set definition...
+ Loading orbitals...
+ Converting basis function information to GTF information...
+ Back converting basis function information from Cartesian to spherical type...
+ Generating density matrix based on SCF orbitals...
+ Generating overlap matrix...
+ 
+ Total/Alpha/Beta electrons:     72.0000     36.0000     36.0000
+ Net charge:     0.00000      Expected multiplicity:    1
+ Atoms:     16,  Basis functions:    170,  GTFs:    292
+ Total energy:    -491.783074885824 Hartree,   Virial ratio:  2.00918051
+ This is a restricted single-determinant wavefunction
+ Orbitals from 1 to    36 are occupied
+ Title line of this file: QCBlender tutorial p-nitroaniline canonical single point
+
+ Loaded p-nitroaniline-sp.fchk successfully!
+ 
+ Formula: H6 C6 N2 O2      Total atoms:      16
+ Molecule weight:       138.12428 Da
+ Point group: Cs 
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)
+ NOTE: There is a review comprehensively introducing various atomic charges:
+ Tian Lu, Qinxue Chen, Partial Charges, In Exploring Chemical Concepts Through T
+ heory and Computation. WILEY-VCH GmbH: Weinheim (2024); pp. 161-187. DOI: 10.10
+ 02/9783527843435.ch6
+ 
+      ============== Population analysis and atomic charges ==============
+ -2 Calculate interaction energy between fragments based on atomic charges
+ -1 Define fragment
+ 0 Return
+ 1 Hirshfeld atomic charge
+ 2 Voronoi deformation density (VDD) atom population
+ 5 Mulliken atom & basis function population analysis
+ 6 Lowdin atom & basis function population analysis
+ 7 Modified Mulliken atom population defined by Ros & Schuit (SCPA)
+ 8 Modified Mulliken atom population defined by Stout & Politzer
+ 9 Modified Mulliken atom population defined by Bickelhaupt
+ 10 Becke atomic charge with atomic dipole moment correction
+ 11 Atomic dipole corrected Hirshfeld atomic charge (ADCH) (recommended)
+ 12 CHELPG ESP fitting atomic charge
+ 13 Merz-Kollmann (MK) ESP fitting atomic charge
+ 14 AIM atomic charge
+ 15 Hirshfeld-I atomic charge
+ 16 CM5 atomic charge    -16 Generate 1.2*CM5 atomic charge
+ 17 Electronegativity Equalization Method (EEM) atomic charge
+ 18 Restrained ElectroStatic Potential (RESP) atomic charge
+ 19 Gasteiger (PEOE) charge
+ 20 Minimal Basis Iterative Stockholder (MBIS) charge
+ 
+               ---------- Mulliken population analysis ----------
+ -1 Choose output destination, current: Screen
+ 0 Return
+ 1 Output Mulliken population and atomic charges
+ 2 Output gross atomic population matrix and decompose it
+ 3 Output gross basis function population matrix and decompose it
+ 4 Output orbital contributions to atomic populations to atmpopdcp.txt
+ Population of basis functions:
+  Basis Type    Atom    Shell   Population
+     1   S        1(C )    1      1.98556
+     2   S        1(C )    2      0.94740
+     3   S        1(C )    3      0.03991
+     4   X        1(C )    4      0.71551
+     5   Y        1(C )    4      0.80185
+     6   Z        1(C )    4      0.56143
+     7   X        1(C )    5      0.18340
+     8   Y        1(C )    5      0.24747
+     9   Z        1(C )    5      0.35764
+    10   D 0      1(C )    6      0.00436
+    11   D+1      1(C )    6      0.01664
+    12   D-1      1(C )    6      0.00653
+    13   D+2      1(C )    6      0.01936
+    14   D-2      1(C )    6      0.01561
+    15   S        2(C )    7      1.98550
+    16   S        2(C )    8      0.90933
+    17   S        2(C )    9      0.33209
+    18   X        2(C )   10      0.76181
+    19   Y        2(C )   10      0.73342
+    20   Z        2(C )   10      0.62705
+    21   X        2(C )   11      0.11016
+    22   Y        2(C )   11      0.09609
+    23   Z        2(C )   11      0.44366
+    24   D 0      2(C )   12      0.00264
+    25   D+1      2(C )   12      0.00488
+    26   D-1      2(C )   12      0.00277
+    27   D+2      2(C )   12      0.00940
+    28   D-2      2(C )   12      0.01253
+    29   S        3(C )   13      1.98557
+    30   S        3(C )   14      0.92406
+    31   S        3(C )   15      0.36643
+    32   X        3(C )   16      0.77876
+    33   Y        3(C )   16      0.76549
+    34   Z        3(C )   16      0.55515
+    35   X        3(C )   17      0.09913
+    36   Y        3(C )   17      0.13656
+    37   Z        3(C )   17      0.37288
+    38   D 0      3(C )   18      0.00264
+    39   D+1      3(C )   18      0.00697
+    40   D-1      3(C )   18      0.00393
+    41   D+2      3(C )   18      0.00948
+    42   D-2      3(C )   18      0.01241
+    43   S        4(C )   19      1.98541
+    44   S        4(C )   20      0.94083
+    45   S        4(C )   21      0.07141
+    46   X        4(C )   22      0.64897
+    47   Y        4(C )   22      0.79872
+    48   Z        4(C )   22      0.68133
+    49   X        4(C )   23      0.16284
+    50   Y        4(C )   23      0.06172
+    51   Z        4(C )   23      0.43831
+    52   D 0      4(C )   24      0.00412
+    53   D+1      4(C )   24      0.00477
+    54   D-1      4(C )   24      0.00681
+    55   D+2      4(C )   24      0.02026
+    56   D-2      4(C )   24      0.01185
+    57   S        5(C )   25      1.98557
+    58   S        5(C )   26      0.92406
+    59   S        5(C )   27      0.36643
+    60   X        5(C )   28      0.77876
+    61   Y        5(C )   28      0.76549
+    62   Z        5(C )   28      0.55515
+    63   X        5(C )   29      0.09911
+    64   Y        5(C )   29      0.13660
+    65   Z        5(C )   29      0.37286
+    66   D 0      5(C )   30      0.00264
+    67   D+1      5(C )   30      0.00697
+    68   D-1      5(C )   30      0.00393
+    69   D+2      5(C )   30      0.00948
+    70   D-2      5(C )   30      0.01241
+    71   S        6(C )   31      1.98550
+    72   S        6(C )   32      0.90933
+    73   S        6(C )   33      0.33209
+    74   X        6(C )   34      0.76181
+    75   Y        6(C )   34      0.73341
+    76   Z        6(C )   34      0.62705
+    77   X        6(C )   35      0.11017
+    78   Y        6(C )   35      0.09606
+    79   Z        6(C )   35      0.44367
+    80   D 0      6(C )   36      0.00264
+    81   D+1      6(C )   36      0.00488
+    82   D-1      6(C )   36      0.00277
+    83   D+2      6(C )   36      0.00940
+    84   D-2      6(C )   36      0.01253
+    85   S        7(N )   37      1.98608
+    86   S        7(N )   38      0.97595
+    87   S        7(N )   39      0.32319
+    88   X        7(N )   40      0.76656
+    89   Y        7(N )   40      0.77123
+    90   Z        7(N )   40      0.98011
+    91   X        7(N )   41      0.28610
+    92   Y        7(N )   41      0.22681
+    93   Z        7(N )   41      0.72779
+    94   D 0      7(N )   42      0.00150
+    95   D+1      7(N )   42      0.00296
+    96   D-1      7(N )   42      0.00103
+    97   D+2      7(N )   42      0.00454
+    98   D-2      7(N )   42      0.00597
+    99   S        8(N )   43      1.98727
+   100   S        8(N )   44      1.06788
+   101   S        8(N )   45      0.23754
+   102   X        8(N )   46      0.83721
+   103   Y        8(N )   46      0.80631
+   104   Z        8(N )   46      0.73133
+   105   X        8(N )   47      0.30064
+   106   Y        8(N )   47      0.23019
+   107   Z        8(N )   47      0.45091
+   108   D 0      8(N )   48      0.00472
+   109   D+1      8(N )   48      0.00776
+   110   D-1      8(N )   48      0.02698
+   111   D+2      8(N )   48      0.04265
+   112   D-2      8(N )   48      0.03330
+   113   S        9(O )   49      1.98930
+   114   S        9(O )   50      1.11119
+   115   S        9(O )   51      0.75641
+   116   X        9(O )   52      1.07552
+   117   Y        9(O )   52      0.86230
+   118   Z        9(O )   52      0.87313
+   119   X        9(O )   53      0.60541
+   120   Y        9(O )   53      0.39980
+   121   Z        9(O )   53      0.56283
+   122   D 0      9(O )   54      0.00268
+   123   D+1      9(O )   54      0.00159
+   124   D-1      9(O )   54      0.00501
+   125   D+2      9(O )   54      0.00566
+   126   D-2      9(O )   54      0.00699
+   127   S       10(O )   55      1.98930
+   128   S       10(O )   56      1.11119
+   129   S       10(O )   57      0.75641
+   130   X       10(O )   58      1.07549
+   131   Y       10(O )   58      0.86232
+   132   Z       10(O )   58      0.87314
+   133   X       10(O )   59      0.60538
+   134   Y       10(O )   59      0.39982
+   135   Z       10(O )   59      0.56284
+   136   D 0     10(O )   60      0.00268
+   137   D+1     10(O )   60      0.00159
+   138   D-1     10(O )   60      0.00501
+   139   D+2     10(O )   60      0.00566
+   140   D-2     10(O )   60      0.00699
+   141   S       11(H )   61      0.76290
+   142   S       11(H )   62      0.24492
+   143   X       11(H )   63      0.00586
+   144   Y       11(H )   63      0.01195
+   145   Z       11(H )   63      0.00522
+   146   S       12(H )   64      0.75103
+   147   S       12(H )   65      0.22107
+   148   X       12(H )   66      0.00756
+   149   Y       12(H )   66      0.01190
+   150   Z       12(H )   66      0.00415
+   151   S       13(H )   67      0.75103
+   152   S       13(H )   68      0.22107
+   153   X       13(H )   69      0.00756
+   154   Y       13(H )   69      0.01190
+   155   Z       13(H )   69      0.00415
+   156   S       14(H )   70      0.76290
+   157   S       14(H )   71      0.24492
+   158   X       14(H )   72      0.00586
+   159   Y       14(H )   72      0.01196
+   160   Z       14(H )   72      0.00522
+   161   S       15(H )   73      0.72156
+   162   S       15(H )   74      0.11600
+   163   X       15(H )   75      0.01166
+   164   Y       15(H )   75      0.02000
+   165   Z       15(H )   75      0.01336
+   166   S       16(H )   76      0.72157
+   167   S       16(H )   77      0.11600
+   168   X       16(H )   78      0.01166
+   169   Y       16(H )   78      0.01998
+   170   Z       16(H )   78      0.01339
+ 
+ Population of shells of basis functions:
+ Shell     1 Type: S    in atom    1(C ) :  1.98556
+ Shell     2 Type: S    in atom    1(C ) :  0.94740
+ Shell     3 Type: S    in atom    1(C ) :  0.03991
+ Shell     4 Type: P    in atom    1(C ) :  2.07879
+ Shell     5 Type: P    in atom    1(C ) :  0.78851
+ Shell     6 Type: D    in atom    1(C ) :  0.06249
+ Shell     7 Type: S    in atom    2(C ) :  1.98550
+ Shell     8 Type: S    in atom    2(C ) :  0.90933
+ Shell     9 Type: S    in atom    2(C ) :  0.33209
+ Shell    10 Type: P    in atom    2(C ) :  2.12228
+ Shell    11 Type: P    in atom    2(C ) :  0.64990
+ Shell    12 Type: D    in atom    2(C ) :  0.03222
+ Shell    13 Type: S    in atom    3(C ) :  1.98557
+ Shell    14 Type: S    in atom    3(C ) :  0.92406
+ Shell    15 Type: S    in atom    3(C ) :  0.36643
+ Shell    16 Type: P    in atom    3(C ) :  2.09940
+ Shell    17 Type: P    in atom    3(C ) :  0.60857
+ Shell    18 Type: D    in atom    3(C ) :  0.03544
+ Shell    19 Type: S    in atom    4(C ) :  1.98541
+ Shell    20 Type: S    in atom    4(C ) :  0.94083
+ Shell    21 Type: S    in atom    4(C ) :  0.07141
+ Shell    22 Type: P    in atom    4(C ) :  2.12902
+ Shell    23 Type: P    in atom    4(C ) :  0.66287
+ Shell    24 Type: D    in atom    4(C ) :  0.04780
+ Shell    25 Type: S    in atom    5(C ) :  1.98557
+ Shell    26 Type: S    in atom    5(C ) :  0.92406
+ Shell    27 Type: S    in atom    5(C ) :  0.36643
+ Shell    28 Type: P    in atom    5(C ) :  2.09940
+ Shell    29 Type: P    in atom    5(C ) :  0.60857
+ Shell    30 Type: D    in atom    5(C ) :  0.03544
+ Shell    31 Type: S    in atom    6(C ) :  1.98550
+ Shell    32 Type: S    in atom    6(C ) :  0.90933
+ Shell    33 Type: S    in atom    6(C ) :  0.33209
+ Shell    34 Type: P    in atom    6(C ) :  2.12228
+ Shell    35 Type: P    in atom    6(C ) :  0.64990
+ Shell    36 Type: D    in atom    6(C ) :  0.03222
+ Shell    37 Type: S    in atom    7(N ) :  1.98608
+ Shell    38 Type: S    in atom    7(N ) :  0.97595
+ Shell    39 Type: S    in atom    7(N ) :  0.32319
+ Shell    40 Type: P    in atom    7(N ) :  2.51790
+ Shell    41 Type: P    in atom    7(N ) :  1.24070
+ Shell    42 Type: D    in atom    7(N ) :  0.01600
+ Shell    43 Type: S    in atom    8(N ) :  1.98727
+ Shell    44 Type: S    in atom    8(N ) :  1.06788
+ Shell    45 Type: S    in atom    8(N ) :  0.23754
+ Shell    46 Type: P    in atom    8(N ) :  2.37485
+ Shell    47 Type: P    in atom    8(N ) :  0.98174
+ Shell    48 Type: D    in atom    8(N ) :  0.11540
+ Shell    49 Type: S    in atom    9(O ) :  1.98930
+ Shell    50 Type: S    in atom    9(O ) :  1.11119
+ Shell    51 Type: S    in atom    9(O ) :  0.75641
+ Shell    52 Type: P    in atom    9(O ) :  2.81095
+ Shell    53 Type: P    in atom    9(O ) :  1.56804
+ Shell    54 Type: D    in atom    9(O ) :  0.02193
+ Shell    55 Type: S    in atom   10(O ) :  1.98930
+ Shell    56 Type: S    in atom   10(O ) :  1.11119
+ Shell    57 Type: S    in atom   10(O ) :  0.75641
+ Shell    58 Type: P    in atom   10(O ) :  2.81095
+ Shell    59 Type: P    in atom   10(O ) :  1.56804
+ Shell    60 Type: D    in atom   10(O ) :  0.02193
+ Shell    61 Type: S    in atom   11(H ) :  0.76290
+ Shell    62 Type: S    in atom   11(H ) :  0.24492
+ Shell    63 Type: P    in atom   11(H ) :  0.02304
+ Shell    64 Type: S    in atom   12(H ) :  0.75103
+ Shell    65 Type: S    in atom   12(H ) :  0.22107
+ Shell    66 Type: P    in atom   12(H ) :  0.02361
+ Shell    67 Type: S    in atom   13(H ) :  0.75103
+ Shell    68 Type: S    in atom   13(H ) :  0.22107
+ Shell    69 Type: P    in atom   13(H ) :  0.02361
+ Shell    70 Type: S    in atom   14(H ) :  0.76290
+ Shell    71 Type: S    in atom   14(H ) :  0.24492
+ Shell    72 Type: P    in atom   14(H ) :  0.02304
+ Shell    73 Type: S    in atom   15(H ) :  0.72156
+ Shell    74 Type: S    in atom   15(H ) :  0.11600
+ Shell    75 Type: P    in atom   15(H ) :  0.04502
+ Shell    76 Type: S    in atom   16(H ) :  0.72157
+ Shell    77 Type: S    in atom   16(H ) :  0.11600
+ Shell    78 Type: P    in atom   16(H ) :  0.04502
+ 
+ Population of each type of angular moment orbitals:
+ Atom     1(C ) s: 2.9729 p: 2.8673 d: 0.0625 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     2(C ) s: 3.2269 p: 2.7722 d: 0.0322 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     3(C ) s: 3.2761 p: 2.7080 d: 0.0354 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     4(C ) s: 2.9977 p: 2.7919 d: 0.0478 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     5(C ) s: 3.2761 p: 2.7080 d: 0.0354 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     6(C ) s: 3.2269 p: 2.7722 d: 0.0322 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     7(N ) s: 3.2852 p: 3.7586 d: 0.0160 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     8(N ) s: 3.2927 p: 3.3566 d: 0.1154 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom     9(O ) s: 3.8569 p: 4.3790 d: 0.0219 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    10(O ) s: 3.8569 p: 4.3790 d: 0.0219 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    11(H ) s: 1.0078 p: 0.0230 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    12(H ) s: 0.9721 p: 0.0236 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    13(H ) s: 0.9721 p: 0.0236 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    14(H ) s: 1.0078 p: 0.0230 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    15(H ) s: 0.8376 p: 0.0450 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Atom    16(H ) s: 0.8376 p: 0.0450 d: 0.0000 f: 0.0000 g: 0.0000 h: 0.0000
+ Sum  s:  38.9031 p:  32.6760 d:   0.4209 f:   0.0000 g:   0.0000 h:   0.0000
+ 
+ Population of atoms:
+ Atom     1(C )    Population:  5.90265055    Net charge:  0.09734945
+ Atom     2(C )    Population:  6.03130483    Net charge: -0.03130483
+ Atom     3(C )    Population:  6.01946668    Net charge: -0.01946668
+ Atom     4(C )    Population:  5.83734405    Net charge:  0.16265595
+ Atom     5(C )    Population:  6.01946709    Net charge: -0.01946709
+ Atom     6(C )    Population:  6.03130451    Net charge: -0.03130451
+ Atom     7(N )    Population:  7.05983276    Net charge: -0.05983276
+ Atom     8(N )    Population:  6.76469239    Net charge:  0.23530761
+ Atom     9(O )    Population:  8.25782040    Net charge: -0.25782040
+ Atom    10(O )    Population:  8.25781975    Net charge: -0.25781975
+ Atom    11(H )    Population:  1.03085234    Net charge: -0.03085234
+ Atom    12(H )    Population:  0.99570697    Net charge:  0.00429303
+ Atom    13(H )    Population:  0.99570696    Net charge:  0.00429304
+ Atom    14(H )    Population:  1.03085253    Net charge: -0.03085253
+ Atom    15(H )    Population:  0.88258837    Net charge:  0.11741163
+ Atom    16(H )    Population:  0.88258980    Net charge:  0.11741020
+ Total net charge:    0.00000003
+ 
+
+ If outputting atom coordinates with charges to p-nitroaniline-sp.chg in current folder? (y/n)
+ Result have been saved to p-nitroaniline-sp.chg in current folder
+ Columns 1 to 5 are name,X,Y,Z,charge respectively, coordinates are in Angstrom
+ 
+               ---------- Mulliken population analysis ----------
+ -1 Choose output destination, current: Screen
+ 0 Return
+ 1 Output Mulliken population and atomic charges
+ 2 Output gross atomic population matrix and decompose it
+ 3 Output gross basis function population matrix and decompose it
+ 4 Output orbital contributions to atomic populations to atmpopdcp.txt
+ 
+      ============== Population analysis and atomic charges ==============
+ -2 Calculate interaction energy between fragments based on atomic charges
+ -1 Define fragment
+ 0 Return
+ 1 Hirshfeld atomic charge
+ 2 Voronoi deformation density (VDD) atom population
+ 5 Mulliken atom & basis function population analysis
+ 6 Lowdin atom & basis function population analysis
+ 7 Modified Mulliken atom population defined by Ros & Schuit (SCPA)
+ 8 Modified Mulliken atom population defined by Stout & Politzer
+ 9 Modified Mulliken atom population defined by Bickelhaupt
+ 10 Becke atomic charge with atomic dipole moment correction
+ 11 Atomic dipole corrected Hirshfeld atomic charge (ADCH) (recommended)
+ 12 CHELPG ESP fitting atomic charge
+ 13 Merz-Kollmann (MK) ESP fitting atomic charge
+ 14 AIM atomic charge
+ 15 Hirshfeld-I atomic charge
+ 16 CM5 atomic charge    -16 Generate 1.2*CM5 atomic charge
+ 17 Electronegativity Equalization Method (EEM) atomic charge
+ 18 Restrained ElectroStatic Potential (RESP) atomic charge
+ 19 Gasteiger (PEOE) charge
+ 20 Minimal Basis Iterative Stockholder (MBIS) charge
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)

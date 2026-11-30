@@ -1,0 +1,143 @@
+{
+  "status": "Passed",
+  "calculation": "Gaussian 16 C.01 gas phase",
+  "frequency_job_number": 2,
+  "route": "#p B3LYP/Def2SVP EmpiricalDispersion=GD3BJ Freq=Raman Pop=NBO Geom=All Check Guess=Read SCF=(Tight,MaxCycle=150) Integral=UltraFine NoSymm",
+  "method": "rb3lyp",
+  "basis": "def2svp",
+  "charge": 0,
+  "multiplicity": 1,
+  "electron_count": 72,
+  "atoms": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "total_energy_hartree": -491.7830748858238,
+  "log_fchk_max_cartesian_difference_angstrom": 4.925505755482007e-07,
+  "density_trace_error_e": 6.342403935377661e-09,
+  "mo_overlap_max_error": 7.380706073792065e-08,
+  "frequencies_cm1": [
+    70.5219,
+    112.0689,
+    228.5997,
+    268.3336,
+    293.4718,
+    368.4941,
+    393.79,
+    417.9254,
+    434.5846,
+    514.6656,
+    546.3125,
+    648.6911,
+    649.9554,
+    715.0943,
+    768.987,
+    827.9541,
+    836.6696,
+    864.35,
+    890.7136,
+    996.9909,
+    999.889,
+    1015.8559,
+    1046.4027,
+    1130.62,
+    1134.1741,
+    1198.4756,
+    1311.6688,
+    1355.6199,
+    1401.4494,
+    1413.6158,
+    1484.4194,
+    1542.1029,
+    1622.6782,
+    1625.0489,
+    1676.1658,
+    1680.1469,
+    3180.2096,
+    3180.6592,
+    3234.1543,
+    3234.1919,
+    3602.6625,
+    3720.2561
+  ],
+  "imaginary_modes": 0,
+  "parser_versions": {
+    "cclib": "1.8.1",
+    "qc-iodata": "1.0.1",
+    "numpy": "2.4.2"
+  },
+  "nbo": {
+    "block_number": 1,
+    "orbitals": 170,
+    "second_order_interactions": 275
+  },
+  "frontier": {
+    "HOMO": {
+      "source_number": 36,
+      "occupation": 1.0,
+      "energy_hartree": -0.232266546,
+      "spin": "alpha"
+    },
+    "LUMO": {
+      "source_number": 37,
+      "occupation": 0.0,
+      "energy_hartree": -0.0732993186,
+      "spin": "alpha"
+    }
+  },
+  "orbital_sample_bounds_bohr_minus_3_over_2": {
+    "HOMO": [
+      -0.23525888771799497,
+      0.2677849998065604
+    ],
+    "LUMO": [
+      -0.2568712534496646,
+      0.2571489077958765
+    ]
+  },
+  "raman_response": "static polarizability (printed W=0)",
+  "ir_spectrum": {
+    "peaks": 42,
+    "parameters": {
+      "frequency_scale": 1.0,
+      "line_shape": "gaussian",
+      "fwhm_cm1": 16.0,
+      "laser_nm": 532.0,
+      "temperature_kelvin": 298.15,
+      "points": 2001,
+      "x_min_cm1": 0.0,
+      "x_max_cm1": 3880.2561
+    },
+    "strongest_source_mode": 30,
+    "strongest_frequency_cm1": 1413.6158
+  },
+  "raman_spectrum": {
+    "peaks": 42,
+    "parameters": {
+      "frequency_scale": 1.0,
+      "line_shape": "gaussian",
+      "fwhm_cm1": 16.0,
+      "laser_nm": 532.0,
+      "temperature_kelvin": 298.15,
+      "points": 2001,
+      "x_min_cm1": 0.0,
+      "x_max_cm1": 3880.2561
+    },
+    "strongest_source_mode": 30,
+    "strongest_frequency_cm1": 1413.6158
+  }
+}

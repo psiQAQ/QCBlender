@@ -1,0 +1,236 @@
+ Multiwfn -- A Multifunctional Wavefunction Analyzer
+ Version 2026.9.20 (release date is the same as version name)
+ Developer: Tian Lu (Beijing Kein Research Center for Natural Sciences)
+ Multiwfn official website: http://sobereva.com/multiwfn
+ Multiwfn English forum: http://sobereva.com/wfnbbs
+ Multiwfn Chinese forum: http://bbs.keinsci.com/wfn
+ 
+ Both following papers ***MUST BE CITED IN MAIN TEXT*** if Multiwfn is used:
+  Tian Lu, Feiwu Chen, J. Comput. Chem., 33, 580 (2012) DOI: 10.1002/jcc.22885
+  Tian Lu, J. Chem. Phys., 161, 082503 (2024) DOI: 10.1063/5.0216272
+ See "How to cite Multiwfn.pdf" in Multiwfn binary package for more information
+ 
+ Please wait...
+ Loading various information of the wavefunction
+ The highest angular moment basis functions is D
+ Loading basis set definition...
+ Loading orbitals...
+ Converting basis function information to GTF information...
+ Back converting basis function information from Cartesian to spherical type...
+ Generating density matrix based on SCF orbitals...
+ Generating overlap matrix...
+ 
+ Total/Alpha/Beta electrons:     72.0000     36.0000     36.0000
+ Net charge:     0.00000      Expected multiplicity:    1
+ Atoms:     16,  Basis functions:    170,  GTFs:    292
+ Total energy:    -491.783074885824 Hartree,   Virial ratio:  2.00918051
+ This is a restricted single-determinant wavefunction
+ Orbitals from 1 to    36 are occupied
+ Title line of this file: QCBlender tutorial p-nitroaniline canonical single point
+
+ Loaded p-nitroaniline-sp.fchk successfully!
+ 
+ Formula: H6 C6 N2 O2      Total atoms:      16
+ Molecule weight:       138.12428 Da
+ Point group: Cs 
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)
+ NOTE: There is a review comprehensively introducing various atomic charges:
+ Tian Lu, Qinxue Chen, Partial Charges, In Exploring Chemical Concepts Through T
+ heory and Computation. WILEY-VCH GmbH: Weinheim (2024); pp. 161-187. DOI: 10.10
+ 02/9783527843435.ch6
+ 
+      ============== Population analysis and atomic charges ==============
+ -2 Calculate interaction energy between fragments based on atomic charges
+ -1 Define fragment
+ 0 Return
+ 1 Hirshfeld atomic charge
+ 2 Voronoi deformation density (VDD) atom population
+ 5 Mulliken atom & basis function population analysis
+ 6 Lowdin atom & basis function population analysis
+ 7 Modified Mulliken atom population defined by Ros & Schuit (SCPA)
+ 8 Modified Mulliken atom population defined by Stout & Politzer
+ 9 Modified Mulliken atom population defined by Bickelhaupt
+ 10 Becke atomic charge with atomic dipole moment correction
+ 11 Atomic dipole corrected Hirshfeld atomic charge (ADCH) (recommended)
+ 12 CHELPG ESP fitting atomic charge
+ 13 Merz-Kollmann (MK) ESP fitting atomic charge
+ 14 AIM atomic charge
+ 15 Hirshfeld-I atomic charge
+ 16 CM5 atomic charge    -16 Generate 1.2*CM5 atomic charge
+ 17 Electronegativity Equalization Method (EEM) atomic charge
+ 18 Restrained ElectroStatic Potential (RESP) atomic charge
+ 19 Gasteiger (PEOE) charge
+ 20 Minimal Basis Iterative Stockholder (MBIS) charge
+ Citation of ADCH: Tian Lu, Feiwu Chen, Atomic dipole moment corrected Hirshfeld population method, J. Theor. Comput. Chem., 11, 163 (2012)
+ 
+ This task requests atomic densities, please select how to obtain them
+ 1 Use built-in sphericalized atomic densities in free-states (more convenient)
+ 2 Provide wavefunction file of involved elements by yourself or invoke Gaussian to automatically calculate them
+ Radial grids:   75    Angular grids:  434   Total:     32550
+ Calculating, please wait...
+ 
+ Hirshfeld charge of atom     1(C ) is  0.06717764
+ Hirshfeld charge of atom     2(C ) is -0.05953846
+ Hirshfeld charge of atom     3(C ) is -0.02644484
+ Hirshfeld charge of atom     4(C ) is  0.00269332
+ Hirshfeld charge of atom     5(C ) is -0.02644402
+ Hirshfeld charge of atom     6(C ) is -0.05953975
+ Hirshfeld charge of atom     7(N ) is -0.14181114
+ Hirshfeld charge of atom     8(N ) is  0.25324339
+ Hirshfeld charge of atom     9(O ) is -0.22316909
+ Hirshfeld charge of atom    10(O ) is -0.22316845
+ Hirshfeld charge of atom    11(H ) is  0.03865225
+ Hirshfeld charge of atom    12(H ) is  0.04946783
+ Hirshfeld charge of atom    13(H ) is  0.04946792
+ Hirshfeld charge of atom    14(H ) is  0.03865220
+ Hirshfeld charge of atom    15(H ) is  0.13041359
+ Hirshfeld charge of atom    16(H ) is  0.13041382
+ Summing up all charges:     0.00006621
+ 
+ Total dipole moment from atomic charges:    2.424126 a.u.
+ X/Y/Z of dipole moment vector:   -2.422161   -0.000250    0.097600 a.u.
+ 
+ Atomic dipole moments (a.u.):
+ Atom     1(C ) in X/Y/Z:  -0.079427   0.000009  -0.001326 Norm:   0.079438
+ Atom     2(C ) in X/Y/Z:  -0.032865  -0.026716  -0.003744 Norm:   0.042519
+ Atom     3(C ) in X/Y/Z:   0.020769  -0.046372  -0.001631 Norm:   0.050837
+ Atom     4(C ) in X/Y/Z:   0.103648  -0.000000  -0.001234 Norm:   0.103656
+ Atom     5(C ) in X/Y/Z:   0.020773   0.046380  -0.001272 Norm:   0.050836
+ Atom     6(C ) in X/Y/Z:  -0.032861   0.026748  -0.003538 Norm:   0.042519
+ Atom     7(N ) in X/Y/Z:  -0.004003  -0.000244   0.064861 Norm:   0.064985
+ Atom     8(N ) in X/Y/Z:   0.001977   0.000002  -0.000227 Norm:   0.001990
+ Atom     9(O ) in X/Y/Z:  -0.102600   0.139067   0.000947 Norm:   0.172821
+ Atom    10(O ) in X/Y/Z:  -0.102614  -0.139059  -0.000131 Norm:   0.172821
+ Atom    11(H ) in X/Y/Z:  -0.069052  -0.133225  -0.001023 Norm:   0.150060
+ Atom    12(H ) in X/Y/Z:   0.050369  -0.144122  -0.000945 Norm:   0.152673
+ Atom    13(H ) in X/Y/Z:   0.050384   0.144119   0.000178 Norm:   0.152672
+ Atom    14(H ) in X/Y/Z:  -0.069038   0.133236   0.000015 Norm:   0.150060
+ Atom    15(H ) in X/Y/Z:  -0.109108  -0.154959   0.036451 Norm:   0.192991
+ Atom    16(H ) in X/Y/Z:  -0.109092   0.154684   0.037645 Norm:   0.192990
+ Total atomic dipole moment:    0.479333 a.u.
+ X/Y/Z of total atomic dipole:   -0.462741   -0.000453    0.125024 a.u.
+ 
+ Calculating atomic dipole moment corrected charge...
+ 
+       ---------- Atomic dipole moment corrected (ADC) charges ----------
+ Atom:    1C   Corrected charge:   -0.008578  Before:    0.067178
+ Atom:    2C   Corrected charge:   -0.235524  Before:   -0.059538
+ Atom:    3C   Corrected charge:   -0.042809  Before:   -0.026445
+ Atom:    4C   Corrected charge:    0.002026  Before:    0.002693
+ Atom:    5C   Corrected charge:   -0.042744  Before:   -0.026444
+ Atom:    6C   Corrected charge:   -0.235488  Before:   -0.059540
+ Atom:    7N   Corrected charge:   -0.434039  Before:   -0.141811
+ Atom:    8N   Corrected charge:    0.389809  Before:    0.253243
+ Atom:    9O   Corrected charge:   -0.290219  Before:   -0.223169
+ Atom:   10O   Corrected charge:   -0.290218  Before:   -0.223168
+ Atom:   11H   Corrected charge:    0.140034  Before:    0.038652
+ Atom:   12H   Corrected charge:    0.130189  Before:    0.049468
+ Atom:   13H   Corrected charge:    0.130184  Before:    0.049468
+ Atom:   14H   Corrected charge:    0.139983  Before:    0.038652
+ Atom:   15H   Corrected charge:    0.323731  Before:    0.130414
+ Atom:   16H   Corrected charge:    0.323730  Before:    0.130414
+ Summing up all corrected charges:   0.0000662
+ Note: The values shown after "Corrected charge" are ADCH charges, the ones after "Before" are Hirshfeld charges
+ 
+ Total dipole from ADC charges (a.u.)   2.8938981  Error:   0.0004196
+ X/Y/Z of dipole moment from the charge (a.u.)   -2.884866   -0.000726    0.228453
+ 
+ Normalize sum of atomic populations to actual number of electrons...
+ 
+ Final atomic charges:
+ Atom    1(C ):    -0.00858366
+ Atom    2(C ):    -0.23553004
+ Atom    3(C ):    -0.04281484
+ Atom    4(C ):     0.00202057
+ Atom    5(C ):    -0.04275004
+ Atom    6(C ):    -0.23549339
+ Atom    7(N ):    -0.43404608
+ Atom    8(N ):     0.38980295
+ Atom    9(O ):    -0.29022698
+ Atom   10(O ):    -0.29022603
+ Atom   11(H ):     0.14003333
+ Atom   12(H ):     0.13018838
+ Atom   13(H ):     0.13018315
+ Atom   14(H ):     0.13998265
+ Atom   15(H ):     0.32373029
+ Atom   16(H ):     0.32372974
+
+ Calculation took up       1 seconds wall clock time
+
+ If outputting atom coordinates with charges to p-nitroaniline-sp.chg in current folder? (y/n)
+ Result have been saved to p-nitroaniline-sp.chg in current folder
+ Columns 1 to 5 are name,X,Y,Z,charge respectively, coordinates are in Angstrom
+ 
+      ============== Population analysis and atomic charges ==============
+ -2 Calculate interaction energy between fragments based on atomic charges
+ -1 Define fragment
+ 0 Return
+ 1 Hirshfeld atomic charge
+ 2 Voronoi deformation density (VDD) atom population
+ 5 Mulliken atom & basis function population analysis
+ 6 Lowdin atom & basis function population analysis
+ 7 Modified Mulliken atom population defined by Ros & Schuit (SCPA)
+ 8 Modified Mulliken atom population defined by Stout & Politzer
+ 9 Modified Mulliken atom population defined by Bickelhaupt
+ 10 Becke atomic charge with atomic dipole moment correction
+ 11 Atomic dipole corrected Hirshfeld atomic charge (ADCH) (recommended)
+ 12 CHELPG ESP fitting atomic charge
+ 13 Merz-Kollmann (MK) ESP fitting atomic charge
+ 14 AIM atomic charge
+ 15 Hirshfeld-I atomic charge
+ 16 CM5 atomic charge    -16 Generate 1.2*CM5 atomic charge
+ 17 Electronegativity Equalization Method (EEM) atomic charge
+ 18 Restrained ElectroStatic Potential (RESP) atomic charge
+ 19 Gasteiger (PEOE) charge
+ 20 Minimal Basis Iterative Stockholder (MBIS) charge
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)

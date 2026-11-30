@@ -1,0 +1,7 @@
+The original scientific calculations, numerical results and original teaching text by QCBlender contributors in this dataset are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+Attribution: QCBlender contributors.
+License: https://creativecommons.org/licenses/by/4.0/
+
+The accompanying Python conversion script is distributed under the QCBlender project license, GPL-3.0-or-later. See COPYING-GPL for the original GNU General Public License text and the script header for its license identifier.
+
+Third-party programs, their documentation, upstream example geometries and third-party notices retain their respective terms. The S05 guide links to the publisher of the geometry. The public tutorial contains the project's independently computed scan results.

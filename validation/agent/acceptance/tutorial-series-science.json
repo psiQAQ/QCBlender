@@ -1,0 +1,107 @@
+{
+  "status": "Passed",
+  "public_manifest_sha256": "e93e4e962112fab294aeecc724c10cfe84eb629f5fe03685de8c588815fef357",
+  "cases": {
+    "p-nitroaniline": {
+      "atoms": 16,
+      "alpha_HOMO_LUMO": [
+        36,
+        37
+      ],
+      "positive_modes": 42,
+      "mode30_cm-1": 1413.6158,
+      "NBO": {
+        "orbitals": 170,
+        "interactions": 275
+      }
+    },
+    "phenol-dimers": {
+      "hbond": {
+        "H8_O14_angstrom": 1.842091,
+        "O1_H8_O14_degrees": 166.508873,
+        "matching_grids": 4,
+        "NBO_49_to_226_kcal_mol": 12.39
+      },
+      "stacked": {
+        "H8_O14_angstrom": 4.344764,
+        "O1_H8_O14_degrees": 69.771713,
+        "matching_grids": 4
+      }
+    },
+    "da-endo-irc": {
+      "steps": 42,
+      "Mayer_pairs_per_step": 190,
+      "source_pairs": [
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "key_steps": {
+        "1": {
+          "energy_Eh": -573.0166185477846,
+          "distance_angstrom": [
+            3.097974,
+            3.098432
+          ],
+          "Mayer": [
+            0.033069,
+            0.033056
+          ]
+        },
+        "23": {
+          "energy_Eh": -572.99860762777,
+          "distance_angstrom": [
+            2.199981,
+            2.19999
+          ],
+          "Mayer": [
+            0.453644,
+            0.453635
+          ]
+        },
+        "42": {
+          "energy_Eh": -573.0511127671236,
+          "distance_angstrom": [
+            1.575272,
+            1.575254
+          ],
+          "Mayer": [
+            0.994182,
+            0.994184
+          ]
+        }
+      }
+    },
+    "naphthalene-aicd": {
+      "all": {
+        "samples": 355150,
+        "selected_source_orbitals": []
+      },
+      "pi": {
+        "samples": 355150,
+        "selected_source_orbitals": [
+          27,
+          31,
+          32,
+          33,
+          34
+        ]
+      }
+    },
+    "ru-vdw": {
+      "grid": [
+        61,
+        41
+      ],
+      "missed": 1095,
+      "valid": 1406,
+      "unknown": 0,
+      "depth_at_30_20_angstrom": -4.1
+    }
+  }
+}

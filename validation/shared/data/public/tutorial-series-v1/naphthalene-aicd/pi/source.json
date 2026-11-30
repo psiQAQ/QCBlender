@@ -1,0 +1,29 @@
+{
+  "format": "qcblender.aicd.source.v1",
+  "coordinate_unit": "bohr",
+  "response_unit": "au_current_density_per_au_field",
+  "job_index": 0,
+  "component": "pi",
+  "orbitals": [
+    27,
+    31,
+    32,
+    33,
+    34
+  ],
+  "files": {
+    "tensor": {
+      "path": "AICD.txt",
+      "sha256": "49814d8d67ec789e72817f0589d874c090305d9e35398b12a9b89860ce619303"
+    },
+    "log": {
+      "path": "output.log",
+      "sha256": "a22a59f53290cc72f6525b7e0f6c5cc5bc5d7f139beaf23e515b61534d711b10"
+    },
+    "input": {
+      "path": "input.gjf",
+      "sha256": "6fd0da9c210550a2a54f1d53c81f83ee586cd0ca6ff0c837d4c1bdeb70527ad5"
+    }
+  },
+  "orbital_assignment_evidence": "Five occupied MOs classified by odd reflection parity on paired samples from the same native all-electron FCHK; SHA-256 c00dff8e3386ef0414e784377e43a14a167fc4cb98de64c3efc79001d56abcff. Corresponding occupied canonical orbital overlaps verified."
+}

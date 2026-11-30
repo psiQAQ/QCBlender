@@ -1,0 +1,922 @@
+{
+  "schema": "qcblender.tutorial-series-inputs.v1",
+  "license": "CC-BY-4.0",
+  "attribution": "QCBlender contributors",
+  "lessons": {
+    "p-nitroaniline": [
+      "A01",
+      "A02",
+      "A03",
+      "A07",
+      "B03"
+    ],
+    "phenol-dimer-hbond": [
+      "A04",
+      "A05"
+    ],
+    "phenol-dimer-stacked": [
+      "A04"
+    ],
+    "phenol-dimer-hbond-analysis": [
+      "A04",
+      "A05"
+    ],
+    "phenol-dimer-stacked-analysis": [
+      "A04"
+    ],
+    "da-endo-irc": [
+      "A06",
+      "B03"
+    ],
+    "naphthalene-aicd": [
+      "A08"
+    ],
+    "ru-vdw": [
+      "S05"
+    ]
+  },
+  "files": {
+    "p-nitroaniline/analysis/adch/stdout.log": {
+      "bytes": 12251,
+      "sha256": "853ebbaa2f5bafccd73a755e91a2b0d5d6092948c07fead3739c0a03bd63070d",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/analysis/frontier-composition/run.json": {
+      "bytes": 145,
+      "sha256": "0884f26f6a2bb4e599cbd1053e638c0cd520fda8432b7f69f329bfb01ef064de",
+      "license": "CC-BY-4.0",
+      "derivation": "analysis settings"
+    },
+    "p-nitroaniline/analysis/frontier-composition/stdout.log": {
+      "bytes": 12302,
+      "sha256": "890bc916a7bf00336ee3a8991a377ccce9ab434cbe3b0c41e05bb641587bd8da",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/analysis/fuzzy/bndmat.txt": {
+      "bytes": 4435,
+      "sha256": "3d6453bf111fecc1dc15d12ae96d077b39bc9d5fcedc754132e4a40df27540e4",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/analysis/hirshfeld/stdout.log": {
+      "bytes": 9316,
+      "sha256": "ca10b8a1d5a46b25ad60b081e6eb5af8b9be9c35f6aa10a599b023a76c13f05a",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/analysis/mayer/bndmat.txt": {
+      "bytes": 4504,
+      "sha256": "705ed4efe38b4056e161e8cacaa0c074e7808d38a934861fddd0707dd0188db1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/analysis/mulliken/stdout.log": {
+      "bytes": 21826,
+      "sha256": "272315f72f25028b11ac7bcab895a32d0dafbbc5995382e04abe78b5e61e8a8a",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/analysis/wiberg/bndmat.txt": {
+      "bytes": 4504,
+      "sha256": "13a3ed10266f3abd1d69531033a52a1c4c5db4420ffa1e39815a2b620bc9a66e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/canonical/p-nitroaniline-sp.fchk": {
+      "bytes": 1278690,
+      "sha256": "8db23d19b62a8ec63edc69c5021d0bcba0681ce598bf5899668bda621076d322",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/canonical/p-nitroaniline-sp.log": {
+      "bytes": 34316,
+      "sha256": "f199a7a251cbc43b68c39c1fd7a2462eccafa408c64d2f77c9764705f2a4ba38",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/esp/grids/density.cub": {
+      "bytes": 3531841,
+      "sha256": "fd352ce1c1abc4d266eac32f395f10e5488095f5601e9ad0c2a4e2ae7dbfe757",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/esp/grids/run.json": {
+      "bytes": 243,
+      "sha256": "4994cfa1795d0d84a0471426526ce0a5be49dbfdeb7b121e9eafbc10d5e7124e",
+      "license": "CC-BY-4.0",
+      "derivation": "analysis settings"
+    },
+    "p-nitroaniline/esp/grids/totesp.cub": {
+      "bytes": 3531841,
+      "sha256": "c26800934a05269bcd75f6442ba346eae6fcb871b210879027069389580eba99",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/esp/manifest.json": {
+      "bytes": 1077,
+      "sha256": "c919ba556cd87b2af1ed09a1285f465c0aaf1dacbffa0d1c8d0ed6c2c2196225",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "p-nitroaniline/esp/surface/stdout.log": {
+      "bytes": 36526,
+      "sha256": "a3e2f6a7af2bc528d7f9d3203634fc26eb1658d70866356c464034eae4a609f9",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/esp/surface/surfanalysis.pdb": {
+      "bytes": 1242,
+      "sha256": "4176a746fb040d7c341469f3b068b4be639ea6edcfdd4f7eb29b571525e6eac6",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/manifest.json": {
+      "bytes": 2825,
+      "sha256": "fbd049ac6fdf399f41be984e269361952cf8b5c059de9fc80d4037f80499e88f",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "p-nitroaniline/p-nitroaniline.fchk": {
+      "bytes": 1409085,
+      "sha256": "bef3130e514da18843e4a0977db935779df80516d981a1ac2b05b9022894b9e9",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "p-nitroaniline/p-nitroaniline.gjf": {
+      "bytes": 788,
+      "sha256": "b4c3333852ca0df16c3e161c3c4c6fdf262cdfa777845b464eb0b1e76cf6cf74",
+      "license": "CC-BY-4.0",
+      "derivation": "public calculation input"
+    },
+    "p-nitroaniline/p-nitroaniline.log": {
+      "bytes": 602935,
+      "sha256": "c3f072b507c573abeb88482ff5979208f749539e195012fa9e26bb4a79291191",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "phenol-dimer-hbond/manifest.json": {
+      "bytes": 2699,
+      "sha256": "b690ca3d281a2a43d8a56d472561d266f33ec5df638d40ef74f3375333f4787b",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "phenol-dimer-hbond/optimized.xyz": {
+      "bytes": 1204,
+      "sha256": "8e18727400719c1f10f59731bb33cfdd21df16200145b2dd8f770e14184fbe20",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond/output.log": {
+      "bytes": 1739371,
+      "sha256": "d0f20fc0043b5882cc02603b775d61f325d43bfb85aabbfa9da132c05f15f570",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "phenol-dimer-hbond/result.fchk": {
+      "bytes": 3100159,
+      "sha256": "210da8e9a917aedc5e9a55fe93c27931c21b841b8f4d974c7c1645637f05038e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-stacked/manifest.json": {
+      "bytes": 2720,
+      "sha256": "78751c3b040234c3c68d3da73a738cf17cbb137dedf0fb2b694d6ead12d3d5cc",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "phenol-dimer-stacked/optimized.xyz": {
+      "bytes": 1211,
+      "sha256": "b68597840ed29b6b3ac0a34117a88cf3b647083bb817001322a28c399e9f6cd9",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/aim/CPprop.txt": {
+      "bytes": 202137,
+      "sha256": "70d96bd8103fbdc4c78e7be0934c0ff176efc99e02c966775268a8571a8a63ba",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/aim/CPs.pdb": {
+      "bytes": 4766,
+      "sha256": "e34a5621fe0d4c1d5768a1ad436643744dc30aceca36cdce11f769756e282003",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/aim/paths.pdb": {
+      "bytes": 201090,
+      "sha256": "339b57ec6ca7f708923cea892518a89f9147b5ead160b8e97f2438ae6bca121c",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/bader/manifest.json": {
+      "bytes": 2945,
+      "sha256": "3c2cf0aa344e239fa1c4b9c6bdb867425cac7fee14c9156697228f710f8cb2c1",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "phenol-dimer-hbond-analysis/bader/spacing-0.120/stdout.log": {
+      "bytes": 42678,
+      "sha256": "fca1d67e67ad60b3a5aa3d4982577cbb5eb2f68535a70bc8a08b73a9cf83d4cb",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "phenol-dimer-hbond-analysis/igmh/dg_inter.cub": {
+      "bytes": 7639837,
+      "sha256": "5708fdf6594df60e3e8ece8188e9825fd28aec018a9299f55f7a46ada92d05f6",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/igmh/sl2r.cub": {
+      "bytes": 7639837,
+      "sha256": "f03d06d17b709da479b687716e9fe1b14ced92e9f1213dc35c5a3c6938d1eec3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/iri/func1.cub": {
+      "bytes": 7639837,
+      "sha256": "f03d06d17b709da479b687716e9fe1b14ced92e9f1213dc35c5a3c6938d1eec3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/iri/func2.cub": {
+      "bytes": 7639837,
+      "sha256": "c4eb67bced87b451c48cce88732b7b259ebd9a0d6e6e4f1b85f3cd7d0dbecd07",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/nocv/ets-nocv.txt": {
+      "bytes": 3254,
+      "sha256": "c8acedeb86fd4a95366fabfbdec941502e458028119ab782d0c57209b15b17b8",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-hbond-analysis/nocv/nocv-pair1.cub": {
+      "bytes": 1903865,
+      "sha256": "49a97eda8999bfeb64b223c8cc996700c2b9b3760bf3036feffd4a94659bb808",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-stacked-analysis/igmh/dg_inter.cub": {
+      "bytes": 7584161,
+      "sha256": "aff16bfcfe9fe5775d168ea6690818a386e1963fa4158d527c5c5ef9c4b8d3c2",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-stacked-analysis/igmh/sl2r.cub": {
+      "bytes": 7584161,
+      "sha256": "eeb9c5fb022ba3547214f2b26b0b4fb1241fbad1c747a08f7c4988dc76d045f1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-stacked-analysis/iri/func1.cub": {
+      "bytes": 7584161,
+      "sha256": "eeb9c5fb022ba3547214f2b26b0b4fb1241fbad1c747a08f7c4988dc76d045f1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "phenol-dimer-stacked-analysis/iri/func2.cub": {
+      "bytes": 7584161,
+      "sha256": "a2c987bd98677199fce56615f2cd7881a45bcb8b1f2c8ac0a1d705a4db0bf510",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/manifest.json": {
+      "bytes": 120529,
+      "sha256": "be113cb106055be5557fc730938a6f91ab44d5d6c270699c5072b51571566acf",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific parameters and numerical checks"
+    },
+    "da-endo-irc/mayer.csv": {
+      "bytes": 976,
+      "sha256": "9c31c8393c7c9660a87f5e195a60bf96c4f8df13737e96568c3d25b896d009d3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-001-mayer.txt": {
+      "bytes": 6386,
+      "sha256": "7b8a0cefa73cc4de2defcb1d9de8b64b180a566402a86762242faaa572dcee32",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-001.fchk": {
+      "bytes": 1868524,
+      "sha256": "f29639d51ab89ba7dad91f18b88cf579ace8e61b18227a2820028f0c98ffb8da",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-002-mayer.txt": {
+      "bytes": 6386,
+      "sha256": "ca0a0a6c5d71a49ae143499ca006dbf3965970ca5b8d8ebcb0361299097dc696",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-002.fchk": {
+      "bytes": 1868524,
+      "sha256": "e3355168296f7f306e2c1b1c81f6a5377475e8f8848e28d4ffbe4ba0e69ccc5f",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-003-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "726989238ce6e2449b6f83bcbc9f57589924bf7b443b3d3ab72966189120c043",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-003.fchk": {
+      "bytes": 1868524,
+      "sha256": "8dd4c311ebc74baa3bb749f3e3ffdbf515cc4b7af3daf59cd62c726af8433089",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-004-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "39932396e040b1bf883502c7cb7c805ab1dc7103ee018579ee4554449ab9868b",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-004.fchk": {
+      "bytes": 1868524,
+      "sha256": "bef10c6275a148f2a20a3875031b74abc39b01bdeb2e50bec258b7b86c66a6e5",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-005-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "f57640fef55aa13c6cbca0c316df93300ef35098b640dfdcf8e48d131737d7e5",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-005.fchk": {
+      "bytes": 1868524,
+      "sha256": "9984bc82d06238d8867f9f27ec0a5a84463bbe32b23a45364789622a75bcedf4",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-006-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "f463b43e301f2d42e1c1702122c54ed63f499e3508625180953b022fd5e6b47b",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-006.fchk": {
+      "bytes": 1868524,
+      "sha256": "dd920297eb98c32f901cf5417bb9ab9c59a3a963d226fcaecba9288f9676d298",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-007-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "819186389a6890f3ebf452622f7b18260ca044cbb7a4e74259c09fb7a2dd7458",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-007.fchk": {
+      "bytes": 1868524,
+      "sha256": "c32f8ab7efccac4b0c6383feed8f2ba07fd62773bfcbdedc0f1cbba9f5165784",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-008-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "e55ae77ac4b8e673e6a65886b7d63da33e9ba228b39e13d6f7ff53f4cedd66d1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-008.fchk": {
+      "bytes": 1868524,
+      "sha256": "00737ed4c974ebc9d1a155a4ea29b9fc6687f130ed24caa25f521cdbf7f3c6f4",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-009-mayer.txt": {
+      "bytes": 6388,
+      "sha256": "c9f20e349c88cb40243c404b3c0fb009148ac39c3cd97c732be03064efe3ba00",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-009.fchk": {
+      "bytes": 1868524,
+      "sha256": "d2370aca84e9135b07402d16c264ae0cf4c942dded48634c1f5fcf97df11f7d7",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-010-mayer.txt": {
+      "bytes": 6392,
+      "sha256": "d66e2e43df75c382cf3ddaa67cdc434ec09b75c5ba5a58e8be350d9d32d29439",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-010.fchk": {
+      "bytes": 1868524,
+      "sha256": "12e641416066f83b6983fef5142bde4eaac7b460a3e3537d4de82d3b8bd0fc58",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-011-mayer.txt": {
+      "bytes": 6392,
+      "sha256": "4f2605934bcae01bc4543726ec32d0e66bacfbaa3b47ea397f1e2d02195d06d4",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-011.fchk": {
+      "bytes": 1868524,
+      "sha256": "ff43e449575006521ca622cd4a035a1dc4cc668c03b0248b617ca339bbb3cafc",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-012-mayer.txt": {
+      "bytes": 6394,
+      "sha256": "d5e709e8686ea69c79a4acfb27be0c41278c11f0ee22ed10e151e1dfaff4a0da",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-012.fchk": {
+      "bytes": 1868524,
+      "sha256": "b6d41f98cc2daf079c440746332164ad60ccfd2220a47e3224d49450017c0f8f",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-013-mayer.txt": {
+      "bytes": 6396,
+      "sha256": "d02d8fd2487823756915f4df8920d69bb5accf7b7e68c463a80cc326cf6e887d",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-013.fchk": {
+      "bytes": 1868524,
+      "sha256": "101d82b053746a40dd3c30eb27e9c66c044ade2eba0ea1d3309659b2663b170a",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-014-mayer.txt": {
+      "bytes": 6397,
+      "sha256": "047ee419692a87e5400198176f9d6c3604a352dbeb5a51a118f394b076804f06",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-014.fchk": {
+      "bytes": 1868512,
+      "sha256": "7affca7480394519657d9e7b2071686a7627a314eb860ac5d37b2e1239751a50",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-015-mayer.txt": {
+      "bytes": 6399,
+      "sha256": "b5ef395f7532e20824febf34379d748dcd1483d9d1dacff3210bf42c9ee16257",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-015.fchk": {
+      "bytes": 1868512,
+      "sha256": "2bbe5e9b4895f70e3cc459614543f733d51b271b704385e057dd54a6d6c614bf",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-016-mayer.txt": {
+      "bytes": 6397,
+      "sha256": "f2f3e0e2b35a7031353001370378dc57becce0573812dd34be08912fd2db52fd",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-016.fchk": {
+      "bytes": 1868512,
+      "sha256": "43be2f126b3ccb3d4bdbdebeb9ebe96d42f74a74b161ba9e18ae6b9e97c59506",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-017-mayer.txt": {
+      "bytes": 6397,
+      "sha256": "632aefb1bc41846f715d1711b2510832ea3469d0075ae43b4d7d38df7aff34d8",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-017.fchk": {
+      "bytes": 1868512,
+      "sha256": "eaabb73452ca6e4c49aa18e84ed390c2e29f34d71ccdfbf1a9f9565d34df220f",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-018-mayer.txt": {
+      "bytes": 6397,
+      "sha256": "71281c8cb1584d18938b09c87f5cd55ed9dd10681fb1a3ac4efc91451761f949",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-018.fchk": {
+      "bytes": 1868512,
+      "sha256": "61f9619fe23e10bd10dd8a3ff173288d874f5e68d5a0ad94df4cac6f63e989b1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-019-mayer.txt": {
+      "bytes": 6393,
+      "sha256": "9a8bd2f2a47169e3303ee336a812fd520280d929010ed669302e210d25dd4124",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-019.fchk": {
+      "bytes": 1868512,
+      "sha256": "2e892bb4917ec78e8242b1075ba80f380c7106a60ab4c7c4bb8ea15f12d3d073",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-020-mayer.txt": {
+      "bytes": 6395,
+      "sha256": "7cd70ebb583ee13e586f2e0e2066826a5141ebd8b1a86d69ae968a378fa960b7",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-020.fchk": {
+      "bytes": 1868512,
+      "sha256": "c6f7b6906fa68034699b63362ceb95a9808936a77d22bf3dfa1e3d5e104d2438",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-021-mayer.txt": {
+      "bytes": 6397,
+      "sha256": "984f231519cc3a54a26a911ef665ee2d944cc7295add6a0b99f060a339e9bc52",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-021.fchk": {
+      "bytes": 1868512,
+      "sha256": "ea3454374809b749419b5225d65c4d04e55bd54b7b801364e13e96c69db3babc",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-022-mayer.txt": {
+      "bytes": 6399,
+      "sha256": "b7ce7877d14aaac10ddf30ff62bd74a2ccda8926f037c94adc56f550c1dab312",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-022.fchk": {
+      "bytes": 1868512,
+      "sha256": "13990088ed40fe367ed682b714cc515bef0c7a3a9b5b0366679b798f3d7b6bc8",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-023-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "865c4a128a1154e853be7f945c1eb04f6dabd32f2e3b540d1d6aa0b16dc67415",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-023.fchk": {
+      "bytes": 1868512,
+      "sha256": "cd3b0c256d6c3f25086b73da636d353f83a30ea5042f43394607f18798a9fde2",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-024-mayer.txt": {
+      "bytes": 6402,
+      "sha256": "935790fb854cf1c058ede4515c0a66d54eeca7d9329c1e75a82c63cab28e427a",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-024.fchk": {
+      "bytes": 1868512,
+      "sha256": "c6303a0205602c9592674fb5c89a6b0e361b0c4001336f752faec52535ecc6c3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-025-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "e07018e3b4ce05efd60e59a301b8dba8d6c31eec4993ca2d9babb9d127bedf66",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-025.fchk": {
+      "bytes": 1868512,
+      "sha256": "98156e43546258aaaf73587480d7f8c2f7ea9172ca284a4de83d37775b410b3e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-026-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "0eb14931207d3c0eecc564906849e4df192bf7199c74a7bb78ee47e06f70ccd7",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-026.fchk": {
+      "bytes": 1868512,
+      "sha256": "06602ed44767f6a19532ae2344fc4d4208677ee3429eea36f472f19a28699480",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-027-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "cd84cdcc9a73817577e792e226b656202b22f1137864345979e2096546a65d28",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-027.fchk": {
+      "bytes": 1868512,
+      "sha256": "c190f0c0fe2ee36b31791949223473e691d2653a0cf118eec2fcdaee9e34c954",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-028-mayer.txt": {
+      "bytes": 6402,
+      "sha256": "aa4bdf4615f65e894522afee01ca80eb77e5c2b1ccbb2e7c227ac1028e765b0e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-028.fchk": {
+      "bytes": 1868512,
+      "sha256": "8e48b30779302887827b8672d7df4c9c04641c8370008cb6d30330f9ff360da3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-029-mayer.txt": {
+      "bytes": 6404,
+      "sha256": "b51e12a114eacc013aeb944158f8aa5fc4305b31fe0ae21bd113ecd4cc7a833e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-029.fchk": {
+      "bytes": 1868512,
+      "sha256": "a9c0888e11db7bd356ea1678f2fa7ca9e248749d37f31d1f8c9266b5ccb3835e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-030-mayer.txt": {
+      "bytes": 6404,
+      "sha256": "e7340ca44f59e4b12de836e49919e4c526e2e81bf6556048e2e38abd0ef11e64",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-030.fchk": {
+      "bytes": 1868512,
+      "sha256": "5eb7b638cb265fc38c6a96904c2e27bea7a93f5db5e1a9cc0121d044a0efe56d",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-031-mayer.txt": {
+      "bytes": 6402,
+      "sha256": "62bc77dae924ea9646f0f853c74c02a74c388baafaac4c5f7bd7ecae3b637a7d",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-031.fchk": {
+      "bytes": 1868512,
+      "sha256": "b15050630427938a7ba86be4104631338ebe78171c7f9a83fcb01b75bac924c8",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-032-mayer.txt": {
+      "bytes": 6404,
+      "sha256": "7336467bdc90e13d98ddca10623841924ee7c8e3396c475f984f9d077e2b9881",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-032.fchk": {
+      "bytes": 1868512,
+      "sha256": "6c418578ed531c9fa162433c6cbffa5789bfb578cc5bae03428717ddb1e15a39",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-033-mayer.txt": {
+      "bytes": 6402,
+      "sha256": "c01e11fa280366b4fcd9842a9972609cce9730d21346caccdd10abd838818a1a",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-033.fchk": {
+      "bytes": 1868524,
+      "sha256": "e73ee1d7776383482f997bf8b40c28022fae0073423bcb56a04dca8ad8b33490",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-034-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "59c4a767b555ec3b2ee4d702dbbc03b95cb3100168991f14f049537bf313cbd1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-034.fchk": {
+      "bytes": 1868524,
+      "sha256": "229af2d2f3608e5d4063d3b3d6757e16eada467cdfc910c77b18f1778aa93e36",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-035-mayer.txt": {
+      "bytes": 6400,
+      "sha256": "bc32528d7159783ccb602f926b2d5154b9577cef041f8a821018217f5b92cc98",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-035.fchk": {
+      "bytes": 1868524,
+      "sha256": "e78318b19541b4b97e9357ecdd7aff27a48a897f1d59d119284d67011e9183ea",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-036-mayer.txt": {
+      "bytes": 6401,
+      "sha256": "0f67e18beb12e5dbb7641bae4bdbf3e7af5185121de83400424ea5d8a7695c57",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-036.fchk": {
+      "bytes": 1868524,
+      "sha256": "a564c1ff135588d07407318bf3701f67d7a1787402aee7eadda3ce84bcf00104",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-037-mayer.txt": {
+      "bytes": 6403,
+      "sha256": "a152a74023ae0df40c8ed347b17a55eaa4335eaa0efad442c580aa8e9506de0f",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-037.fchk": {
+      "bytes": 1868524,
+      "sha256": "de8d4ad6ff5f868577646271e3ecb35f7aaf35aac095377fb066b32fb8ba3f59",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-038-mayer.txt": {
+      "bytes": 6401,
+      "sha256": "04714cd876ad64b04685f0b7755d6c3e84e93be24750bd80fc6abe46612242bc",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-038.fchk": {
+      "bytes": 1868524,
+      "sha256": "80d6bb738a7e01afaf1c03c166f63be5ad9c7cc36176f6f42ec82df2b6da9358",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-039-mayer.txt": {
+      "bytes": 6403,
+      "sha256": "3bd283b05961c43e81a3dc6136e35d26638079a99183cd8c811b3832d790a20e",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-039.fchk": {
+      "bytes": 1868524,
+      "sha256": "52b474e26810e27218f266b1261c132b7b1de8c15123aaf66942f4ed455b0357",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-040-mayer.txt": {
+      "bytes": 6403,
+      "sha256": "0769aa4714cf042bd1dd2d3012acab816536801b7614e484f1099f39d08aa6f9",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-040.fchk": {
+      "bytes": 1868524,
+      "sha256": "b8eb62b147630f196941381a4494e0db306440c8b3c4852df0ce76fb6ac73306",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-041-mayer.txt": {
+      "bytes": 6403,
+      "sha256": "72c6a28bf7e358ae64a2dc73781b4adeb0eb5a479aeec8f24c5e3c4bf597c5bd",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-041.fchk": {
+      "bytes": 1868524,
+      "sha256": "d7d6e48ec1e71d278cad3075b0fb39454cf1afdded1a792f3a94e1749da9ce88",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-042-mayer.txt": {
+      "bytes": 6403,
+      "sha256": "984be001b69299776b4e80c4a43412a46422e06fd80bf515d72b994ddb3171a3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/step-042.fchk": {
+      "bytes": 1868524,
+      "sha256": "d36ff678ee097559feca240bb81a897cd3c5b388c81335c52debc7396200dbf4",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "da-endo-irc/steps.csv": {
+      "bytes": 758,
+      "sha256": "77b0a66dd3848ac6d029aec4d56963720906d9792f5bb0fa33f9bdd9c975d476",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "naphthalene-aicd/all/AICD.txt": {
+      "bytes": 81350986,
+      "sha256": "ceb90a42d15b87ac34a16a7f86982363f29a4b6013532c2dbaae46c29862688a",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "naphthalene-aicd/all/input.gjf": {
+      "bytes": 952,
+      "sha256": "1142bba77c4a65f353ccea75168a9722a2f37b7815603dcccda6cda38527717f",
+      "license": "CC-BY-4.0",
+      "derivation": "public calculation input"
+    },
+    "naphthalene-aicd/all/naphthalene.fchk": {
+      "bytes": 1220966,
+      "sha256": "c00dff8e3386ef0414e784377e43a14a167fc4cb98de64c3efc79001d56abcff",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "naphthalene-aicd/all/output.log": {
+      "bytes": 47842,
+      "sha256": "de1f314069e36d6d57cbd5d57a23d92de18131fd31af492772066fa3e1fca83c",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "naphthalene-aicd/pi/AICD.txt": {
+      "bytes": 81350986,
+      "sha256": "49814d8d67ec789e72817f0589d874c090305d9e35398b12a9b89860ce619303",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "naphthalene-aicd/pi/input.gjf": {
+      "bytes": 978,
+      "sha256": "6fd0da9c210550a2a54f1d53c81f83ee586cd0ca6ff0c837d4c1bdeb70527ad5",
+      "license": "CC-BY-4.0",
+      "derivation": "public calculation input"
+    },
+    "naphthalene-aicd/pi/output.log": {
+      "bytes": 40486,
+      "sha256": "a22a59f53290cc72f6525b7e0f6c5cc5bc5d7f139beaf23e515b61534d711b10",
+      "license": "CC-BY-4.0",
+      "derivation": "scientific output with local execution details removed"
+    },
+    "naphthalene-aicd/all/source.json": {
+      "bytes": 596,
+      "sha256": "0f50210210a2104e47eaa5357b0cd62c14993f3a2b99950a94b89355322a497e",
+      "license": "CC-BY-4.0",
+      "derivation": "same calculation with public input and log hashes"
+    },
+    "naphthalene-aicd/pi/source.json": {
+      "bytes": 919,
+      "sha256": "0d0be274308c473f2a1a107020aa18bc8cc943bce7f12f047ee4f726a24aaed3",
+      "license": "CC-BY-4.0",
+      "derivation": "same calculation with public input and log hashes"
+    },
+    "ru-vdw/distmap.txt": {
+      "bytes": 105042,
+      "sha256": "e74206aa452ceda9607c7401a4221ebe7978aacbc823070b0d0260c637ac84d3",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "ru-vdw/independent-reference.csv": {
+      "bytes": 157290,
+      "sha256": "4b6a76fae67114be54b9d539d38ec1d04dae57b5d714a158fcc77b7ff32306f6",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "ru-vdw/mwfn_log.txt": {
+      "bytes": 747,
+      "sha256": "1001e69388c8285a73da7d1307b999cd8bfc1008ef03937cb91deb1bb3426b1b",
+      "license": "CC-BY-4.0",
+      "derivation": "last recorded scan parameters and export event"
+    },
+    "ru-vdw/scan.json": {
+      "bytes": 759,
+      "sha256": "dd935a7b78167c0921b383bcbe0ff514f7b497c74c628a1126b22c8ede985df1",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "ru-vdw/validity.csv": {
+      "bytes": 21502,
+      "sha256": "78e5f4e96cd828cf34e877d12071ffd293e2a4cec1c31c33a772efb9812132b7",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
+    "README.md": {
+      "bytes": 2766,
+      "sha256": "03a20d7208e22e11170b637eeee8f399af1bb29a4dd2fb0818dcdbb46c6681de",
+      "license": "CC-BY-4.0",
+      "derivation": "public teaching material"
+    },
+    "LICENSE": {
+      "bytes": 784,
+      "sha256": "fc610c1c024dca118adbe3e2387b74910691d0af40162ebb8ffa0102325722fe",
+      "license": "CC-BY-4.0",
+      "derivation": "public teaching material"
+    },
+    "ru-vdw/README.md": {
+      "bytes": 1669,
+      "sha256": "44fefb82abdec75e092d66fa69f4f52eb81f31e0aa62ed3a1d56eb78cb95e9f1",
+      "license": "CC-BY-4.0",
+      "derivation": "public teaching material"
+    },
+    "ru-vdw/make_reference_xyz.py": {
+      "bytes": 1861,
+      "sha256": "d6f9bb3a153de07047acbd6070078f4a6a695304ac700967a1d240bf39205a91",
+      "license": "GPL-3.0-or-later",
+      "derivation": "public teaching material"
+    },
+    "COPYING-GPL": {
+      "bytes": 35142,
+      "sha256": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+      "license": "GPL-3.0-or-later",
+      "derivation": "verbatim project license"
+    }
+  }
+}

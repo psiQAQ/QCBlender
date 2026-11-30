@@ -1,0 +1,48 @@
+{
+  "status": "Passed",
+  "surface": "rho=0.001 electron/bohr^3",
+  "surface_value_unit": "kcal/mol",
+  "surface_area_unit": "angstrom^2",
+  "extrema": 14,
+  "area_bins": 40,
+  "area_sum": 163.9599,
+  "spacing_angstrom": 0.15,
+  "extension_angstrom": 3.0,
+  "fields": {
+    "density.cub": {
+      "quantity": "electron_number_density",
+      "unit": "electron/bohr^3",
+      "shape": [
+        85,
+        69,
+        42
+      ],
+      "range": [
+        2.4042e-20,
+        51.7288
+      ],
+      "direct_sample_count": 12,
+      "direct_sample_max_error": 7.615267876709408e-08
+    },
+    "totesp.cub": {
+      "quantity": "electrostatic_potential",
+      "unit": "hartree/e",
+      "shape": [
+        85,
+        69,
+        42
+      ],
+      "range": [
+        -0.0818496,
+        51.997
+      ],
+      "direct_sample_count": 12,
+      "direct_sample_max_error": 5.406483679186447e-07
+    }
+  },
+  "direct_sample_tolerances": {
+    "rtol": 2e-05,
+    "atol": 1e-06
+  },
+  "scope": "Finite teaching grid and native molecular-surface quadrature; no grid-convergence claim"
+}

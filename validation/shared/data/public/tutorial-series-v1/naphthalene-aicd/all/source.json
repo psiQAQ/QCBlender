@@ -1,0 +1,22 @@
+{
+  "format": "qcblender.aicd.source.v1",
+  "coordinate_unit": "bohr",
+  "response_unit": "au_current_density_per_au_field",
+  "job_index": 0,
+  "component": "all",
+  "orbitals": [],
+  "files": {
+    "tensor": {
+      "path": "AICD.txt",
+      "sha256": "ceb90a42d15b87ac34a16a7f86982363f29a4b6013532c2dbaae46c29862688a"
+    },
+    "log": {
+      "path": "output.log",
+      "sha256": "de1f314069e36d6d57cbd5d57a23d92de18131fd31af492772066fa3e1fca83c"
+    },
+    "input": {
+      "path": "input.gjf",
+      "sha256": "1142bba77c4a65f353ccea75168a9722a2f37b7815603dcccda6cda38527717f"
+    }
+  }
+}

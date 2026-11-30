@@ -1,0 +1,234 @@
+ Multiwfn -- A Multifunctional Wavefunction Analyzer
+ Version 2026.9.20 (release date is the same as version name)
+ Developer: Tian Lu (Beijing Kein Research Center for Natural Sciences)
+ Multiwfn official website: http://sobereva.com/multiwfn
+ Multiwfn English forum: http://sobereva.com/wfnbbs
+ Multiwfn Chinese forum: http://bbs.keinsci.com/wfn
+ 
+ Both following papers ***MUST BE CITED IN MAIN TEXT*** if Multiwfn is used:
+  Tian Lu, Feiwu Chen, J. Comput. Chem., 33, 580 (2012) DOI: 10.1002/jcc.22885
+  Tian Lu, J. Chem. Phys., 161, 082503 (2024) DOI: 10.1063/5.0216272
+ See "How to cite Multiwfn.pdf" in Multiwfn binary package for more information
+ 
+ Please wait...
+ Loading various information of the wavefunction
+ The highest angular moment basis functions is D
+ Loading basis set definition...
+ Loading orbitals...
+ Converting basis function information to GTF information...
+ Back converting basis function information from Cartesian to spherical type...
+ Generating density matrix based on SCF orbitals...
+ Generating overlap matrix...
+ 
+ Total/Alpha/Beta electrons:     72.0000     36.0000     36.0000
+ Net charge:     0.00000      Expected multiplicity:    1
+ Atoms:     16,  Basis functions:    170,  GTFs:    292
+ Total energy:    -491.783074885824 Hartree,   Virial ratio:  2.00918051
+ This is a restricted single-determinant wavefunction
+ Orbitals from 1 to    36 are occupied
+ Title line of this file: QCBlender tutorial p-nitroaniline canonical single point
+
+ Loaded p-nitroaniline-sp.fchk successfully!
+ 
+ Formula: H6 C6 N2 O2      Total atoms:      16
+ Molecule weight:       138.12428 Da
+ Point group: Cs 
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)
+
+ If this module is used in your work, please cite the following paper together with Multiwfn original paper (J. Comput. Chem., 33, 580 (2012) and J. Chem. Phys., 161, 082503 (2024)), as the methods employed in this module are comprehensively described in this paper:
+ Tian Lu, Feiwu Chen, Acta Chimica Sinica, 69, 2393-2406 (2011) http://sioc-journal.cn/Jwk_hxxb/CN/abstract/abstract340458.shtml
+ 
+        ================ Orbital composition analysis ===============
+ -10 Return
+ -2 Define fragment 2 (for option 4,5)
+ -1 Define fragment 1 (for option 1~6)
+ 1 Orbital composition analysis with Mulliken partition
+ 2 Orbital composition analysis with Stout-Politzer partition
+ 3 Orbital composition analysis with Ros-Schuit (SCPA) partition
+ 4 Print frag. 1 & inter-fragment compositions in all orbitals (Mulliken)
+ 5 Print frag. 1 & inter-fragment compositions in all orbitals (Stout-Politzer)
+ 6 Print frag. 1 compositions in all orbitals (SCPA)
+ 7 Orbital composition analysis by natural atomic orbital (NAO) method
+ 8 Calculate atom and fragment contributions by Hirshfeld method
+ 9 Calculate atom and fragment contributions by Becke method
+ 10 Calculate atom and fragment contributions by Hirshfeld-I method
+ 11 Calculate atom and fragment contributions by AIM method
+ 100 Evaluate oxidation state by LOBA/mLOBA method
+  9060 quadrature points are used for each atom to compute orbital compositions
+ Note: You can manually define the number of radial and angular points by setting "iautointgrid" in settings.ini to 0 and setting "radpot" and "sphpot"
+ 
+ Hirshfeld analysis requests atomic densities, please select how to obtain them
+ 1 Use built-in sphericalized atomic densities in free-states (recommended)
+ 2 Provide wavefunction file of involved elements by yourself or invoke Gaussian to automatically calculate them
+ Generating Hirshfeld atomic weighting functions at all grids...
+ Progress: [###-----------------------------------------------]     6.2 %     -
+ Progress: [######--------------------------------------------]    12.5 %     \
+ Progress: [#########-----------------------------------------]    18.8 %     |
+ Progress: [############--------------------------------------]    25.0 %     /
+ Progress: [###############-----------------------------------]    31.2 %     -
+ Progress: [##################--------------------------------]    37.5 %     \
+ Progress: [#####################-----------------------------]    43.8 %     |
+ Progress: [#########################-------------------------]    50.0 %     /
+ Progress: [############################----------------------]    56.2 %     -
+ Progress: [###############################-------------------]    62.5 %     \
+ Progress: [##################################----------------]    68.8 %     |
+ Progress: [#####################################-------------]    75.0 %     /
+ Progress: [########################################----------]    81.2 %     -
+ Progress: [###########################################-------]    87.5 %     \
+ Progress: [##############################################----]    93.8 %     |
+ Progress: [##################################################]   100.0 %     /
+ 
+ Done! Initialization took up wall clock time         0 s
+ 
+ Now input the orbital index to print orbital composition, e.g. 5
+ You can also input for example: (quotation marks should not be inputted)
+ "h" for HOMO, "h-5" for HOMO-5, "l" for LUMO, "l+3" for LUMO+3
+ You can also input:
+ -9: Define fragment, current: undefined
+  0: Return
+ -1: Print basic information of all orbitals
+ -2: Print atom contribution to a batch of orbitals
+ -3: Print fragment contribution to a batch of orbitals
+ -4: Export composition of every atom in every orbital to orbcomp.txt
+ -5: Print orbital delocalization index (ODI) for a batch of orbitals
+ Orbital:   36  Energy(a.u.):     -0.232267  Occ:   2.00000  Type: Alpha&Beta
+ Please wait...
+ The sum of contributions before normalization              99.992812 %
+
+ Contributions after normalization:
+ Atom     1(C ) :     11.521 %
+ Atom     2(C ) :     11.785 %
+ Atom     3(C ) :      3.840 %
+ Atom     4(C ) :     17.074 %
+ Atom     5(C ) :      3.840 %
+ Atom     6(C ) :     11.785 %
+ Atom     7(N ) :     26.387 %
+ Atom     8(N ) :      2.110 %
+ Atom     9(O ) :      2.712 %
+ Atom    10(O ) :      2.712 %
+ Atom    11(H ) :      0.900 %
+ Atom    12(H ) :      0.183 %
+ Atom    13(H ) :      0.183 %
+ Atom    14(H ) :      0.900 %
+ Atom    15(H ) :      2.033 %
+ Atom    16(H ) :      2.033 %
+
+ Orbital delocalization index:   14.57
+ 
+ Now input the orbital index to print orbital composition, e.g. 5
+ You can also input for example: (quotation marks should not be inputted)
+ "h" for HOMO, "h-5" for HOMO-5, "l" for LUMO, "l+3" for LUMO+3
+ You can also input:
+ -9: Define fragment, current: undefined
+  0: Return
+ -1: Print basic information of all orbitals
+ -2: Print atom contribution to a batch of orbitals
+ -3: Print fragment contribution to a batch of orbitals
+ -4: Export composition of every atom in every orbital to orbcomp.txt
+ -5: Print orbital delocalization index (ODI) for a batch of orbitals
+ Orbital:   37  Energy(a.u.):     -0.073299  Occ:   0.00000  Type: Alpha&Beta
+ Please wait...
+ The sum of contributions before normalization              99.992355 %
+
+ Contributions after normalization:
+ Atom     1(C ) :      7.751 %
+ Atom     2(C ) :      1.927 %
+ Atom     3(C ) :      6.556 %
+ Atom     4(C ) :      5.831 %
+ Atom     5(C ) :      6.556 %
+ Atom     6(C ) :      1.927 %
+ Atom     7(N ) :      4.060 %
+ Atom     8(N ) :     22.801 %
+ Atom     9(O ) :     20.017 %
+ Atom    10(O ) :     20.017 %
+ Atom    11(H ) :      0.100 %
+ Atom    12(H ) :      0.800 %
+ Atom    13(H ) :      0.800 %
+ Atom    14(H ) :      0.100 %
+ Atom    15(H ) :      0.378 %
+ Atom    16(H ) :      0.378 %
+
+ Orbital delocalization index:   15.27
+ 
+ Now input the orbital index to print orbital composition, e.g. 5
+ You can also input for example: (quotation marks should not be inputted)
+ "h" for HOMO, "h-5" for HOMO-5, "l" for LUMO, "l+3" for LUMO+3
+ You can also input:
+ -9: Define fragment, current: undefined
+  0: Return
+ -1: Print basic information of all orbitals
+ -2: Print atom contribution to a batch of orbitals
+ -3: Print fragment contribution to a batch of orbitals
+ -4: Export composition of every atom in every orbital to orbcomp.txt
+ -5: Print orbital delocalization index (ODI) for a batch of orbitals
+
+ If this module is used in your work, please cite the following paper together with Multiwfn original paper (J. Comput. Chem., 33, 580 (2012) and J. Chem. Phys., 161, 082503 (2024)), as the methods employed in this module are comprehensively described in this paper:
+ Tian Lu, Feiwu Chen, Acta Chimica Sinica, 69, 2393-2406 (2011) http://sioc-journal.cn/Jwk_hxxb/CN/abstract/abstract340458.shtml
+ 
+        ================ Orbital composition analysis ===============
+ -10 Return
+ -2 Define fragment 2 (for option 4,5)
+ -1 Define fragment 1 (for option 1~6)
+ 1 Orbital composition analysis with Mulliken partition
+ 2 Orbital composition analysis with Stout-Politzer partition
+ 3 Orbital composition analysis with Ros-Schuit (SCPA) partition
+ 4 Print frag. 1 & inter-fragment compositions in all orbitals (Mulliken)
+ 5 Print frag. 1 & inter-fragment compositions in all orbitals (Stout-Politzer)
+ 6 Print frag. 1 compositions in all orbitals (SCPA)
+ 7 Orbital composition analysis by natural atomic orbital (NAO) method
+ 8 Calculate atom and fragment contributions by Hirshfeld method
+ 9 Calculate atom and fragment contributions by Becke method
+ 10 Calculate atom and fragment contributions by Hirshfeld-I method
+ 11 Calculate atom and fragment contributions by AIM method
+ 100 Evaluate oxidation state by LOBA/mLOBA method
+ 
+ "q": Exit program gracefully          "r": Load a new file
+                    ************ Main function menu ************
+ 0 Show molecular structure and view orbitals
+ 1 Output all properties at a point       2 Topology analysis
+ 3 Output and plot specific property in a line
+ 4 Output and plot specific property in a plane
+ 5 Output and plot specific property within a spatial region (calc. grid data)
+ 6 Check & modify wavefunction
+ 7 Population analysis and calculation of atomic charges
+ 8 Orbital composition analysis           9 Bond order analysis
+ 10 Plot total DOS, PDOS, OPDOS, local DOS, COHP and photoelectron spectrum
+ 11 Plot IR/Raman/UV-Vis/ECD/VCD/ROA/NMR spectrum
+ 12 Quantitative analysis of molecular surface
+ 13 Process grid data (No grid data is presented currently)
+ 14 Adaptive natural density partitioning (AdNDP) analysis
+ 15 Fuzzy atomic space analysis
+ 16 Charge decomposition analysis (CDA) and plot orbital interaction diagram
+ 17 Basin analysis                       18 Electron excitation analysis
+ 19 Orbital localization analysis        20 Visual study of weak interaction
+ 21 Energy decomposition analysis        22 Conceptual DFT (CDFT) analysis
+ 23 ETS-NOCV analysis                    24 (Hyper)polarizability analysis
+ 25 Electron delocalization and aromaticity analyses
+ 26 Structure and geometry related analyses
+ 100 Other functions (Part 1)            200 Other functions (Part 2)
+ 300 Other functions (Part 3)

@@ -1,0 +1,10 @@
+ Version 2026.9.20 (release date is the same as version name)
+ Done! plane data has been exported to distmap.txt in current folder. The first two column correspond to X and Y coordinates in Angstrom, the last column is data
+  1 Set definition of system surface, current: Superposition of vdW spheres multiplied by  1.000
+  2 Choose range of X axis, current:  -7.000 to   7.000 Angstrom
+  3 Choose range of Y axis, current:  -6.000 to   7.000 Angstrom
+  4 Set number of grids in X, current:  61
+  5 Set number of grids in Y, current:  41
+  6 Set stepsize for detection isosurface in Z, current:  0.0500 Angstrom
+  7 Set Z position of starting detection, current:   6.0000 Angstrom
+  8 Set Z position of ending detection, current:  -6.0000 Angstrom
