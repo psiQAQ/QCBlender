@@ -120,6 +120,11 @@ def phenol(roots):
         positions = public.arrays["positions"]
         numbers = public.arrays["atomic_numbers"]
         require(len(numbers) == 26 and numbers[[0, 7, 13]].tolist() == [8, 1, 8], f"{case}: atom IDs")
+        original_wave, public_wave = [read_fchk(root / case / "result.fchk") for root in roots]
+        equal_arrays(original_wave, public_wave)
+        np.testing.assert_array_equal(public_wave.arrays["atomic_numbers"], numbers)
+        # The distributed XYZ records Cartesian coordinates to ten decimal places.
+        np.testing.assert_allclose(public_wave.arrays["positions"], positions, rtol=0, atol=5.1e-11)
         oh, contact = positions[0] - positions[7], positions[13] - positions[7]
         distance = np.linalg.norm(contact)
         cosine = np.dot(oh, contact) / (np.linalg.norm(oh) * distance)

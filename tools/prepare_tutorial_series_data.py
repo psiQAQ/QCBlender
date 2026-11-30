@@ -24,7 +24,7 @@ CASES = {
         analysis/wiberg/bndmat.txt esp/grids/density.cub esp/grids/run.json esp/grids/totesp.cub
         esp/manifest.json esp/surface/stdout.log esp/surface/surfanalysis.pdb'''),
     'phenol-dimer-hbond': ('A04 A05', 'manifest.json optimized.xyz output.log result.fchk'),
-    'phenol-dimer-stacked': ('A04', 'manifest.json optimized.xyz'),
+    'phenol-dimer-stacked': ('A04', 'manifest.json optimized.xyz result.fchk'),
     'phenol-dimer-hbond-analysis': ('A04 A05', '''
         aim/CPprop.txt aim/CPs.pdb aim/paths.pdb bader/manifest.json bader/spacing-0.120/stdout.log
         igmh/dg_inter.cub igmh/sl2r.cub iri/func1.cub iri/func2.cub nocv/ets-nocv.txt nocv/nocv-pair1.cub'''),

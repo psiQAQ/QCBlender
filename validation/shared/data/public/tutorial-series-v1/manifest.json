@@ -192,6 +192,12 @@
       "license": "CC-BY-4.0",
       "derivation": "original numerical data"
     },
+    "phenol-dimer-stacked/result.fchk": {
+      "bytes": 3255031,
+      "sha256": "15c48c3daa57df8da69bbee9a524934b892f648eec821223db822443437b0224",
+      "license": "CC-BY-4.0",
+      "derivation": "original numerical data"
+    },
     "phenol-dimer-hbond-analysis/aim/CPprop.txt": {
       "bytes": 202137,
       "sha256": "70d96bd8103fbdc4c78e7be0934c0ff176efc99e02c966775268a8571a8a63ba",
