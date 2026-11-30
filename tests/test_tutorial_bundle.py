@@ -218,6 +218,33 @@ class ReviewedTutorialMedia(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'matching .qcdata file'):
             self.members()
 
+    def test_project_can_retain_a_byte_identical_licensed_scientific_source(self):
+        files = self.manifest['episodes']['B03']['files']
+        source = 'shared/data/public/orca-v1/orca6.1-pentane.hess'
+        native = b'example scientific source'
+        digest = hashlib.sha256(native).hexdigest()
+        approved = {source: dict(license='MIT', bytes=len(native), sha256=digest)}
+        base = files['stills/result.png']
+        files['projects/import.blend'] = dict(base, project_review=dict(sanitization='Passed', dependencies='Passed',
+            cold_reopen='Passed', reviewer='Fixture reviewer', reviewed_at='2026-12-01T12:00:00+00:00'))
+        files['projects/import.qcdata/manifest.json'] = base
+        key = f"projects/import.qcdata/datasets/{'7' * 64}/evidence/{digest}.hess"
+        files[key] = dict(approved[source], public_source=source)
+
+        def verify():
+            return public_media_members(json.dumps(self.manifest).encode(), '0.1.1', public_sources=lambda: approved)
+
+        self.assertIn(MEDIA_PREFIX + 'B03/' + key, verify())
+        files[key]['license'] = 'CC-BY-4.0'
+        with self.assertRaisesRegex(ValueError, 'approved license'):
+            verify()
+        files[key] = dict(approved[source], public_source=source, sha256='2' * 64)
+        with self.assertRaisesRegex(ValueError, 'must match a licensed input'):
+            verify()
+        files[key] = dict(approved[source], public_source='shared/data/local/private.hess')
+        with self.assertRaisesRegex(ValueError, 'must match a licensed input'):
+            verify()
+
     def test_local_build_and_verified_upstream_preserve_exact_zip_bytes(self):
         for relative, raw in self.payload.items():
             path = self.root / 'approved' / relative

@@ -8,7 +8,9 @@ reviewed_at and a files mapping of relative paths to bytes, SHA-256 and license
 <id>.srt and one or more stills/*.png, with lowercase file stems. Optional
 projects/*.blend entries record project_review with reviewer, reviewed_at and
 Passed sanitization, dependencies and cold_reopen. List matching .qcdata
-members explicitly. The local media root contains the uppercase episode
+members explicitly. Each scientific evidence attachment also identifies its
+byte-identical public_source in the tutorial and retains its source license.
+The local media root contains the uppercase episode
 folders. The same verified ZIP can be supplied to candidate CI byte for byte.
 """
 import argparse
@@ -43,6 +45,7 @@ SERIES_REQUIRED = SERIES_GPL_FILES | {
 }
 MEDIA_MANIFEST = 'validation/agent/acceptance/tutorial-public-media.json'
 QC_DATA_MEMBER = re.compile(r'manifest\.json|datasets/[0-9a-f]{64}/(?:manifest\.json|arrays/[0-9a-f]{64}\.npy|[^/]+\.vdb)')
+QC_EVIDENCE_MEMBER = re.compile(r'datasets/[0-9a-f]{64}/evidence/([0-9a-f]{64})(\.[a-z0-9]+)')
 RELEASE_ASSET_LIMIT = 2 * 1024 ** 3
 
 
@@ -94,7 +97,7 @@ def series_tutorial_entries(read):
     return entries
 
 
-def public_media_members(raw, version):
+def public_media_members(raw, version, *, public_sources=None):
     manifest = json.loads(raw, object_pairs_hook=manifest_object)
     episodes = manifest.get('episodes')
     if (manifest.get('schema') != 'qcblender.tutorial-public-media.v1'
@@ -104,6 +107,7 @@ def public_media_members(raw, version):
     manifest_name = MEDIA_PREFIX + 'manifest.json'
     members = {manifest_name: dict(path=manifest_name, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())}
     seen = {manifest_name.casefold()}
+    sources = None
     for episode, entry in episodes.items():
         review = entry.get('review') if isinstance(entry, dict) else None
         if (not isinstance(review, dict) or review.get('status') != 'Passed' or not isinstance(review.get('reviewer'), str)
@@ -122,6 +126,8 @@ def public_media_members(raw, version):
                 raise ValueError('Duplicate tutorial media member: ' + path)
             seen.add(path.casefold())
             folder, _, filename = relative.partition('/')
+            evidence = None
+            license_id = 'CC-BY-4.0'
             if relative in playback:
                 pass
             elif folder == 'stills' and '/' not in filename and filename.endswith('.png'):
@@ -130,13 +136,25 @@ def public_media_members(raw, version):
                 parts = filename.split('/')
                 sidecar = parts[0].removesuffix('.qcdata')
                 project = len(parts) == 1 and filename.endswith('.blend')
+                member = '/'.join(parts[1:])
+                evidence = QC_EVIDENCE_MEMBER.fullmatch(member)
                 if not project and not (parts[0].endswith('.qcdata') and f'projects/{sidecar}.blend' in files
                         and f'projects/{parts[0]}/manifest.json' in files
-                        and QC_DATA_MEMBER.fullmatch('/'.join(parts[1:]))):
+                        and (QC_DATA_MEMBER.fullmatch(member) or evidence)):
                     raise ValueError('Expected an editable project or its matching .qcdata file: ' + path)
             else:
                 raise ValueError('Unexpected tutorial media member: ' + path)
-            if (not isinstance(record, dict) or record.get('license') != 'CC-BY-4.0'
+            if evidence:
+                if sources is None:
+                    sources = public_sources() if public_sources else {}
+                reference = record.get('public_source') if isinstance(record, dict) else None
+                approved = sources.get(reference) if isinstance(reference, str) else None
+                if (not approved or not approved.get('license') or not reference.startswith('shared/data/public/')
+                        or Path(reference).suffix.lower() != evidence[2] or approved['sha256'] != evidence[1]
+                        or record.get('sha256') != approved['sha256'] or record.get('bytes') != approved['bytes']):
+                    raise ValueError('Project evidence must match a licensed input in this public tutorial: ' + path)
+                license_id = approved['license']
+            if (not isinstance(record, dict) or record.get('license') != license_id
                     or type(record.get('bytes')) is not int or record['bytes'] <= 0
                     or not isinstance(record.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', record['sha256'])):
                 raise ValueError('Tutorial media member lacks identity or its approved license: ' + path)
@@ -156,7 +174,9 @@ def public_media_members(raw, version):
 
 def media_members(root, version):
     manifest = checked_path(root, MEDIA_MANIFEST)
-    return public_media_members(manifest.read_bytes(), version) if manifest.exists() else {}
+    if not manifest.exists():
+        return {}
+    return public_media_members(manifest.read_bytes(), version, public_sources=lambda: project_public_inputs(root))
 
 
 def supplemental_files(root, *, require_complete=True):
@@ -242,6 +262,15 @@ def candidate_tutorial_files(root):
     if checked_path(root, SERIES_MANIFEST).exists():
         files.update(series_tutorial_entries(read))
     return files
+
+
+def project_public_inputs(root):
+    """Use the tutorial package's verified input manifests for portable evidence files."""
+    rows = included_files(load_dataset(root), root)
+    approved = {'shared/data/public/' + name: entry for name, entry in rows.items()}
+    others = {**supplemental_files(root), **candidate_tutorial_files(root)}
+    approved.update((name.removeprefix('validation/'), entry) for name, entry in others.items() if entry.get('license'))
+    return approved
 
 
 def verify_topic_coverage(names, count=CURRENT_TOPIC_COUNT):

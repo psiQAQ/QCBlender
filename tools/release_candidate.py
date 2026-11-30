@@ -336,7 +336,8 @@ def verify_preview_materials(manifest, root, source):
     require(sums == expected_sums, 'Public checksums must cover exactly the public assets')
     _, _, _, selected = tutorial_source(source)
     require(selected is not None, 'Preview requires the current tutorial dataset')
-    names = {'shared/data/public/' + name for name in included_files(selected, root)}
+    approved_inputs = {'shared/data/public/' + name: row for name, row in included_files(selected, root).items()}
+    names = set(approved_inputs)
     names |= {'shared/data/public/' + name for name in ('LICENSE', 'NOTICE.md', 'README.md',
                selected['dataset_id'] + '/tutorial-samples.json')}
     names |= {name.removeprefix('validation/') for name in source if name.startswith('validation/human/')
@@ -357,18 +358,21 @@ def verify_preview_materials(manifest, root, source):
             require(entry['path'].startswith('validation/shared/data/public/scientific-displays/') and entry.get('license'),
                     'Unexpected supplemental tutorial path or license')
             names.add(entry['path'].removeprefix('validation/'))
+            approved_inputs[entry['path'].removeprefix('validation/')] = entry
     if not historical:
         supplemental = candidate_tutorial_entries(source.__getitem__)
         if SERIES_MANIFEST in source:
             supplemental.update(series_tutorial_entries(source.__getitem__))
-        for name in supplemental:
+        for name, entry in supplemental.items():
             names.add(name.removeprefix('validation/'))
+            if entry.get('license'):
+                approved_inputs[name.removeprefix('validation/')] = entry
     members = {}
     for name in names:
         raw = source['validation/' + name]
         members[name] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
     if not historical and MEDIA_MANIFEST in source:
-        media = public_media_members(source[MEDIA_MANIFEST], manifest['version'])
+        media = public_media_members(source[MEDIA_MANIFEST], manifest['version'], public_sources=lambda: approved_inputs)
         page = render_course(source.__getitem__, media, members, manifest['version'])
         members[COURSE_ENTRY] = dict(bytes=len(page), sha256=hashlib.sha256(page).hexdigest())
         members.update(media)
