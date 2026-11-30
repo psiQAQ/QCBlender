@@ -42,12 +42,6 @@
       "license": "CC-BY-4.0",
       "derivation": "scientific output with local execution details removed"
     },
-    "p-nitroaniline/analysis/frontier-composition/run.json": {
-      "bytes": 145,
-      "sha256": "0884f26f6a2bb4e599cbd1053e638c0cd520fda8432b7f69f329bfb01ef064de",
-      "license": "CC-BY-4.0",
-      "derivation": "analysis settings"
-    },
     "p-nitroaniline/analysis/frontier-composition/stdout.log": {
       "bytes": 12302,
       "sha256": "890bc916a7bf00336ee3a8991a377ccce9ab434cbe3b0c41e05bb641587bd8da",
@@ -155,6 +149,12 @@
       "sha256": "c3f072b507c573abeb88482ff5979208f749539e195012fa9e26bb4a79291191",
       "license": "CC-BY-4.0",
       "derivation": "scientific output with local execution details removed"
+    },
+    "p-nitroaniline/analysis/frontier-composition/run.json": {
+      "bytes": 849,
+      "sha256": "3aaef8c2b86143624344d11d1c17ba762beb70f2beb55e8e5b74cfdf5023cbf0",
+      "license": "CC-BY-4.0",
+      "derivation": "verified native orbital populations with identities of public input and output"
     },
     "phenol-dimer-hbond/manifest.json": {
       "bytes": 2699,
@@ -889,8 +889,8 @@
       "derivation": "original numerical data"
     },
     "README.md": {
-      "bytes": 2766,
-      "sha256": "03a20d7208e22e11170b637eeee8f399af1bb29a4dd2fb0818dcdbb46c6681de",
+      "bytes": 3248,
+      "sha256": "9352bc97523e9e3998b147d69097c65f9de0f4e479e20f8a01914bf0b2fe4661",
       "license": "CC-BY-4.0",
       "derivation": "public teaching material"
     },

@@ -4,7 +4,8 @@
 
 | 影片 | 从这里开始 | 跟影片核对 |
 | --- | --- | --- |
-| A01、A02、A03、A07、B03 | [对硝基苯胺 FCHK](p-nitroaniline/p-nitroaniline.fchk)、[频率计算输出](p-nitroaniline/p-nitroaniline.log)、[科学参数](p-nitroaniline/manifest.json) | 16 个原子、72 个电子。A01 使用闭壳层 Alpha HOMO 36 与 LUMO 37。电荷、键级和轨道组成在 `analysis/`，两份 ESP 网格在 `esp/grids/`。 |
+| A01、A03、A07、B03 | [对硝基苯胺 FCHK](p-nitroaniline/p-nitroaniline.fchk)、[频率计算输出](p-nitroaniline/p-nitroaniline.log)、[科学参数](p-nitroaniline/manifest.json) | 16 个原子、72 个电子。A01 使用闭壳层 Alpha HOMO 36 与 LUMO 37。两份 ESP 网格位于 `esp/grids/`。 |
+| A02 | [规范单点 FCHK](p-nitroaniline/canonical/p-nitroaniline-sp.fchk)、[配套 SCF 输出](p-nitroaniline/canonical/p-nitroaniline-sp.log)、[轨道组成](p-nitroaniline/analysis/frontier-composition/stdout.log)、[对应的运行记录](p-nitroaniline/analysis/frontier-composition/run.json) | 导入四份配套文件后，冻结前线轨道分析会给出 7 个全局指标和 16 行原子结果。双描述符 Δf 在氨基 N7 为 −0.22327，在硝基 N8 为 +0.20691。电荷和键级的源文件在 `analysis/`。 |
 | A04、A05 | [氢键构型](phenol-dimer-hbond/optimized.xyz)、[第二个独立优化构型](phenol-dimer-stacked/optimized.xyz)、[氢键构型的 NBO 输出](phenol-dimer-hbond/output.log) | H8···O14 距离约 1.842 Å，O1–H8···O14 夹角约 166.509°。两种取向的 IGMH 和 IRI 文件各在对应的 `-analysis/` 目录。 |
 | A06、B03 | [反应路径表](da-endo-irc/steps.csv)、[逐步 Mayer 键级表](da-endo-irc/mayer.csv) | 同一条 Diels–Alder 内型路径有 42 个源步，过渡态位于第 23 步。两张表旁的 42 对源文件都要保留。 |
 | A08 | [萘的参考 FCHK](naphthalene-aicd/all/naphthalene.fchk)、[全电子响应](naphthalene-aicd/all/source.json)、[π 响应](naphthalene-aicd/pi/source.json) | 分别从两套 `source.json` 导入，保持各自的张量、Gaussian 输出和输入文件相邻。 |

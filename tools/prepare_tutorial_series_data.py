@@ -84,6 +84,28 @@ def convert(case, name, raw):
     return raw, 'original numerical data'
 
 
+def public_composition_receipt(raw, source, files):
+    record = json.loads(raw)
+    wave = Path('canonical/p-nitroaniline-sp.fchk')
+    output = Path('analysis/frontier-composition/stdout.log')
+    native_stdout = (source / output).read_bytes()
+    native_stdout_sha = hashlib.sha256(native_stdout).hexdigest()
+    if (record['returncode'] != 0 or record.get('timed_out') or record['input_filename'] != wave.name
+            or hashlib.sha256((source / wave).read_bytes()).hexdigest() != record['input_sha256']
+            or record['outputs'][output.name]['sha256'] != native_stdout_sha
+            or record['outputs'][output.name]['bytes'] != len(native_stdout)):
+        raise ValueError('The native frontier-composition receipt does not match the supplied calculation')
+    public_output = files[f'p-nitroaniline/{output.as_posix()}']
+    receipt = {key: record[key] for key in ('input_filename', 'commands', 'returncode')}
+    receipt['input_sha256'] = files[f'p-nitroaniline/{wave.as_posix()}']['sha256']
+    receipt['outputs'] = {output.name: {key: public_output[key] for key in ('sha256', 'bytes')}}
+    receipt['public_derivation'] = {
+        'description': 'The recorded calculation supplied the orbital populations. File identities above refer to the public copies.',
+        'native_receipt_sha256': hashlib.sha256(raw).hexdigest(),
+        'native_input_sha256': record['input_sha256'], 'native_stdout_sha256': native_stdout_sha}
+    return json_bytes(receipt), 'verified native orbital populations with identities of public input and output'
+
+
 def write_data(target, raw, previous_digest=None):
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.is_file():
@@ -114,12 +136,14 @@ def prepare(source_root):
         entries = names.split()
         if case == 'da-endo-irc':
             entries.extend(f'step-{step:03}{suffix}' for step in range(1, 43) for suffix in ('.fchk', '-mayer.txt'))
-        for name in sorted(entries, key=lambda value: (value.endswith('/source.json'), value)):
+        for name in sorted(entries, key=lambda value: (value.endswith(('/source.json', '/frontier-composition/run.json')), value)):
             path = (source / name).resolve(strict=True)
             if not path.is_relative_to(source):
                 raise ValueError(f'Input outside the declared case: {case}/{name}')
             raw = path.read_bytes()
-            if name.endswith('/source.json'):
+            if case == 'p-nitroaniline' and name == 'analysis/frontier-composition/run.json':
+                public, derivation = public_composition_receipt(raw, source, files)
+            elif name.endswith('/source.json'):
                 declaration = json.loads(raw)
                 if declaration['format'] != 'qcblender.aicd.source.v1':
                     raise ValueError(f'Unexpected source declaration in {case}/{name}')

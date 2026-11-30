@@ -14,8 +14,11 @@ import numpy as np
 
 from qcblender.aicd import import_aicd
 from qcblender.data import orbital_selection
+from qcblender.fmo_candidates import discover_fmo_inputs
 from qcblender.irc import import_irc, import_irc_mayer
 from qcblender.nbo import parse_nbo
+from qcblender.quantitative_analysis import parse_multiwfn
+from qcblender.reactivity import canonical_fchk_evidence, composition_run_evidence, fmo_analysis
 from qcblender.readers import read_fchk, read_source
 from qcblender.surface_projection import DEPTH_TOLERANCE, import_projection
 from qcblender.xyz import read_xyz
@@ -44,6 +47,39 @@ def nbo_tables(logs):
     return nbo_public
 
 
+def frozen_frontier_rows(root, data):
+    wave = root / 'canonical/p-nitroaniline-sp.fchk'
+    composition = root / 'analysis/frontier-composition'
+    paths = dict(wavefunction_path=str(wave), log_path=str(wave.with_suffix('.log')),
+                 composition_path=str(composition / 'stdout.log'), receipt_path=str(composition / 'run.json'))
+    matched = discover_fmo_inputs(data.metadata, root, paths)['status']
+    require(set(matched) == set(paths) and all(s.startswith('Provided:') and 'unmatched' not in s for s in matched.values()),
+            f'A02 reference files do not match in the frozen-frontier dialog: {matched}')
+    result = fmo_analysis(data, canonical_evidence=canonical_fchk_evidence(wave, wave.with_suffix('.log')),
+                          composition_sets=parse_multiwfn(composition / 'stdout.log', 'orbital_composition', data),
+                          composition_receipt=composition_run_evidence(composition / 'run.json'))
+    local = result.metadata['analysis']['local_status']
+    require(local['status'] == 'available', f"Missing local frozen-frontier results: {local['reasons']}")
+    return {table['kind']: table['rows'] for table in result.metadata['result_sets']}
+
+
+def compare_charge_and_bond_tables(roots, molecules):
+    results = {}
+    for folder, method, kind in [('mulliken', 'Mulliken', 'atomic_property'), ('hirshfeld', 'Hirshfeld', 'atomic_property'),
+                                 ('adch', 'ADCH', 'atomic_property'), ('mayer', 'Mayer', 'bond_order'),
+                                 ('wiberg', 'Wiberg-Lowdin', 'bond_order'), ('fuzzy', 'Fuzzy', 'bond_order')]:
+        charge = kind == 'atomic_property'
+        name = 'stdout.log' if charge else 'bndmat.txt'
+        rows = [parse_multiwfn(root / 'analysis' / folder / name, kind, data, method=method)[0]['rows']
+                for root, data in zip(roots, molecules, strict=True)]
+        require(rows[0] == rows[1] and len(rows[0]) == (16 if charge else 120), f'A02 {method} results differ')
+        if charge:
+            results[method] = {f'N{row["atom"]}': row['value'] for row in rows[1] if row['atom'] in (7, 8)}
+        else:
+            results[method] = {'C1-C2': next(row['value'] for row in rows[1] if row['target']['atoms'] == [0, 1])}
+    return results
+
+
 def pna(roots):
     roots = [root / "p-nitroaniline" for root in roots]
     frontier = []
@@ -54,6 +90,12 @@ def pna(roots):
             require(original.metadata[key] == public.metadata[key], f"{name}: {key}")
         frontier = [orbital_selection(public, "alpha", label)["source_number"] for label in ("HOMO", "LUMO")]
         require(frontier == [36, 37], f"{name}: frontier source numbers")
+    native_rows, public_rows = [frozen_frontier_rows(root, data) for root, data in zip(roots, (original, public), strict=True)]
+    require(public_rows == native_rows and len(public_rows['fmo_global']) == 7 and len(public_rows['fmo_local']) == 16,
+            'A02 global or atom-specific frozen-frontier results differ')
+    dual = {row['atom']: row['dual'] for row in public_rows['fmo_local']}
+    np.testing.assert_allclose([dual[7], dual[8]], [-0.22327, 0.20691], rtol=0, atol=1e-10)
+    atomic = compare_charge_and_bond_tables(roots, (original, public))
     logs = [root / "p-nitroaniline.log" for root in roots]
     original, public = [read_source(log, job_index=1) for log in logs]
     equal_arrays(original, public)
@@ -64,7 +106,9 @@ def pna(roots):
     nbo = nbo_tables(logs)
     totals = {key: len(nbo[key]) for key in ("orbitals", "interactions")}
     return {"atoms": len(public.arrays["atomic_numbers"]), "alpha_HOMO_LUMO": frontier,
-            "positive_modes": len(frequencies), "mode30_cm-1": float(frequencies[29]), "NBO": totals}
+            "positive_modes": len(frequencies), "mode30_cm-1": float(frequencies[29]), "NBO": totals,
+            "FMO": {"global_metrics": 7, "local_atoms": 16, "N7_dual": dual[7], "N8_dual": dual[8]},
+            "A02_charge_and_bond": atomic}
 
 
 def phenol(roots):

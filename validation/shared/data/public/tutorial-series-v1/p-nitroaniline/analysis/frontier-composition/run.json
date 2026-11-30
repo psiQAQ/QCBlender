@@ -9,5 +9,19 @@
     "0",
     "-10",
     "q"
-  ]
+  ],
+  "returncode": 0,
+  "input_sha256": "8db23d19b62a8ec63edc69c5021d0bcba0681ce598bf5899668bda621076d322",
+  "outputs": {
+    "stdout.log": {
+      "sha256": "890bc916a7bf00336ee3a8991a377ccce9ab434cbe3b0c41e05bb641587bd8da",
+      "bytes": 12302
+    }
+  },
+  "public_derivation": {
+    "description": "The recorded calculation supplied the orbital populations. File identities above refer to the public copies.",
+    "native_receipt_sha256": "ccf6843c1daaea0b7d237d9dcb84e13a83a848ad7c7ab5e358298724970fdae6",
+    "native_input_sha256": "8db23d19b62a8ec63edc69c5021d0bcba0681ce598bf5899668bda621076d322",
+    "native_stdout_sha256": "81df6a6240331cc30cb5beea494476b31b24691df3f0259d30d45b14f271e91e"
+  }
 }
