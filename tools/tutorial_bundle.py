@@ -138,6 +138,8 @@ def public_media_members(raw, version, *, public_sources=None):
                 pass
             elif folder == 'stills' and '/' not in filename and filename.endswith('.png'):
                 stills += 1
+            elif folder == 'figures' and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*\.png', filename):
+                pass
             elif relative in font_notices:
                 license_id = 'OFL-1.1'
             elif folder == 'projects':

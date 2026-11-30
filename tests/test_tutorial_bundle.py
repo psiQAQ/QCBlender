@@ -11,7 +11,7 @@ import zipfile
 from tools.tutorial_bundle import (MEDIA_EPISODES, MEDIA_MANIFEST, MEDIA_PREFIX, SERIES_GPL_FILES, SERIES_MANIFEST,
                                    SERIES_PREFIX, SERIES_REQUIRED, build, candidate_tutorial_files,
                                    expected_tutorial_members, public_media_members, verify_archive)
-from tools.tutorial_course import COURSE_CATALOG, COURSE_ENTRY, COURSE_TEMPLATE
+from tools.tutorial_course import COURSE_CATALOG, COURSE_ENTRY, COURSE_TEMPLATE, render_course
 from tools.workspace_paths import temporary_tests_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,6 +230,18 @@ class ReviewedTutorialMedia(unittest.TestCase):
         files[font_file]['license'] = 'OFL-1.1'
         files['projects/show.qcdata/raw.fchk'] = dict(files['stills/result.png'])
         with self.assertRaisesRegex(ValueError, 'matching .qcdata file'):
+            self.members()
+
+    def test_reviewed_scientific_figure_and_video_illustration_are_both_available(self):
+        files = self.manifest['episodes']['A01']['files']
+        original = files['stills/result.png']
+        files['figures/frontier-orbitals.png'] = dict(original)
+        member = MEDIA_PREFIX + 'A01/figures/frontier-orbitals.png'
+        self.assertIn(member, self.members())
+        page = render_course(course_fixture().__getitem__, self.members(), {'human/SOP.md'}, '0.1.1')
+        self.assertTrue(any(link.get('href') == member for link in CoursePage(page).links))
+        del files['stills/result.png']
+        with self.assertRaisesRegex(ValueError, 'lacks a reviewed still'):
             self.members()
 
     def test_project_can_retain_a_byte_identical_licensed_scientific_source(self):

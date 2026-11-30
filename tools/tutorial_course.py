@@ -57,6 +57,8 @@ def render_course(read, media, materials, version):
                 relative = name.removeprefix(folder)
                 if relative.startswith('stills/'):
                     follow_along.append(link(name, relative.removeprefix('stills/')))
+                if relative.startswith('figures/'):
+                    follow_along.append(link(name, '科研原图 · ' + relative.removeprefix('figures/')))
                 if relative.startswith('projects/') and relative.endswith('.blend'):
                     follow_along.append(link(name, relative.removeprefix('projects/')))
                     if name.removesuffix('.blend') + '.qcdata/manifest.json' in media:
