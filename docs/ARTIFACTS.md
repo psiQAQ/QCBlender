@@ -4,11 +4,15 @@
 
 ## 当前交付
 
+### B、A、S 教程制作（2026-12-01）
+
+18 集从本机 `.local/tutorial-video/series.md` 进入。已审阅的 A01 原版在 `.local/tutorial-video/A01/exports/original/`，独立跟做和剪辑说明见本集 `PRODUCTION.md`。安装、诊断和点击标记的修订版与新增各集按实录和验证进度更新。制作文本由 `.local/tutorial-video/.git` 单独管理。0.1.1 本地候选为 `outputs/candidates/tutorial-rewrite/series/qcblender-0.1.1.zip`，整包构建和隔离安装收据见 `.tmp/runs/tutorial-rewrite/series-011/`。
+
 ### A01 第一幅前线轨道图（2026-11-28）
 
 整套科研预览已获认可。A01 的本机播放入口是 `.local/tutorial-video/00-SOP/exports/A01/a01.mp4`，配套的无字幕版、SRT、章节时间、从无字幕版抽取的教程插图、实际渲染 PNG 和工程由同专题的 `A01.md` 统一定位。跟做步骤见[人工 SOP](../validation/human/SOP.md)。轨道工程须和同名 `.qcdata` 一起保留，双图排版工程已打包两张实录渲染的 PNG。
 
-最终时间线位于专题 `records/a01-timeline.json`。重建时用专题 `scripts/a01_export.py` 读取该时间线，指定 `--require-chapters --out-dir <空候选目录>`。帧、字幕、语音对齐和抽图验证见输出目录的 `a01-verification.json`。A04 和 A06 等待 A01 成片审阅意见。
+原版时间线位于专题 `records/a01-timeline.json`。重建时用专题 `scripts/a01_export.py` 读取该时间线，指定 `--require-chapters --out-dir <空候选目录>`。帧、字幕、语音对齐和抽图验证见输出目录的 `a01-verification.json`。用户于 2026-12-01 认可原版成片风格并批准全套续制。
 
 ### 全套教程重组候选（2026-11-12）
 
