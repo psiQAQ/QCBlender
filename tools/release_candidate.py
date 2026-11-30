@@ -32,6 +32,9 @@ PREVIEW_FILES = REQUIRED_FILES | {'tutorial', 'repository_index', 'public_manife
 PREVIEW_CHECKS = frozenset({'zip_install', 'remote_repository_install', 'mcp', 'computer_use',
                           'p01', 'cold_reopen', 'scientific_displays', 'tutorial_portability'})
 GATES = ('license_review', 'independent_alpha_installation', 'public_release_approval')
+# Published identity in validation/agent/acceptance/releases/v0.1.0/publication.json.
+HISTORICAL_PREVIEW = ('bec0877d025d95a291e99efdbc09fdad9c423be6', 40341330234, 12659470998,
+                      '020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642')
 SHA256 = re.compile(r'[0-9a-f]{64}')
 GIT_SHA = re.compile(r'[0-9a-f]{40}')
 VERSION = re.compile(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)')
@@ -293,9 +296,26 @@ def verify_release_gates(record, manifest, artifact_id, evidence_root):
     return {key: record[key] for key in keys}
 
 
+def preview_publication_blocker(manifest, artifact_id, gates):
+    version = manifest['version']
+    if (manifest['schema'] != 'qcblender.release-candidate.v2'
+            or not re.fullmatch(r'0\.1\.(?:0|[1-9][0-9]*)', version)):
+        return 'Preview publication requires a v2 Alpha candidate in the 0.1.x series'
+    historical = version == '0.1.0'
+    if historical and (manifest['source_commit'], manifest['candidate_run_id'], artifact_id,
+                       manifest['files']['extension']['sha256']) != HISTORICAL_PREVIEW:
+        return 'v0.1.0 is reserved for its original published candidate'
+    for key in (*GATES, 'agent_preview_installation'):
+        status = gates.get(key, {}).get('status')
+        if status == 'Passed' or (historical and key == 'independent_alpha_installation' and status == 'Not Run'):
+            continue
+        return 'Preview publication requires Passed ' + key
+    return None
+
+
 def verify_preview_materials(manifest, root, source):
     from tools.repository_index import verify_index
-    from tools.tutorial_bundle import EXTRAS, verify_archive
+    from tools.tutorial_bundle import CURRENT_TOPIC_COUNT, EXTRAS, candidate_tutorial_entries, verify_archive, verify_topic_coverage
     tracked = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))
     verify_index(json.loads((root / 'index.json').read_text(encoding='utf-8')), tracked, manifest['files']['extension'])
     public = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
@@ -316,8 +336,8 @@ def verify_preview_materials(manifest, root, source):
                selected['dataset_id'] + '/tutorial-samples.json')}
     names |= {name.removeprefix('validation/') for name in source if name.startswith('validation/human/')
               and not name.endswith('/.gitkeep')}
-    require('human/SOP.md' in names and len([name for name in names if name.startswith('human/topics/')]) == 12,
-            'Public tutorial must retain the SOP and all twelve topics')
+    historical = manifest['version'] == '0.1.0'
+    verify_topic_coverage(names, 12 if historical else CURRENT_TOPIC_COUNT)
     extras = json.loads(source[EXTRAS])
     require(extras.get('schema') == 'qcblender.tutorial-extras.v1' and
             set(extras.get('groups', {})) == {'surface-projection', 'aicd'}, 'Missing tutorial extras')
@@ -332,6 +352,9 @@ def verify_preview_materials(manifest, root, source):
             require(entry['path'].startswith('validation/shared/data/public/scientific-displays/') and entry.get('license'),
                     'Unexpected supplemental tutorial path or license')
             names.add(entry['path'].removeprefix('validation/'))
+    if not historical:
+        for name in candidate_tutorial_entries(source.__getitem__):
+            names.add(name.removeprefix('validation/'))
     members = {}
     for name in names:
         raw = source['validation/' + name]
@@ -446,6 +469,8 @@ class GitSource:
                 if path not in recorded:
                     original = migrated[path]
             source[path] = self.read(commit, original)
+        version = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))['version']
+        require(tag == 'v' + version, 'Release tag does not match manifest version')
         delivery = json.loads(source[DELIVERY])
         if delivery.get('schema', 1) == 2:
             manifest_path = safe_name(delivery['manifest']['path'])
@@ -454,7 +479,7 @@ class GitSource:
                     'Current tutorial manifest is outside its versioned public directory')
             source[manifest_path] = self.read(commit, manifest_path)
         tutorial_source(source)
-        from tools.tutorial_bundle import EXTRAS
+        from tools.tutorial_bundle import EXTRAS, candidate_tutorial_entries
         extra_names = self.git('ls-tree', '-r', '--name-only', '-z', commit, '--',
                               'validation/human', EXTRAS).split(b'\0')
         extra_names = {name.decode('utf-8') for name in extra_names if name}
@@ -468,8 +493,14 @@ class GitSource:
                 extra_names.update(safe_name(entry['path']) for entry in group['files'] + group['license_evidence'])
             for name in sorted(extra_names):
                 source[name] = self.read(commit, name)
-        version = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))['version']
-        require(tag == 'v' + version, 'Release tag does not match manifest version')
+            if version != '0.1.0':
+                def read_owned(name):
+                    name = safe_name(name)
+                    if name not in source:
+                        source[name] = self.read(commit, name)
+                    return source[name]
+
+                candidate_tutorial_entries(read_owned)
         return version, commit, product_tree, source
 
 
@@ -656,8 +687,9 @@ def main():
         record = json.loads(args.gates_record.read_text(encoding='utf-8'))
         gates = verify_release_gates(record, manifest, artifact['id'], args.gates_record.parent)
     draft_ready = args.gates_record is not None and gates['license_review']['status'] == 'Passed'
-    preview_ready = preview and version == '0.1.0' and draft_ready and all(
-        gates.get(key, {}).get('status') == 'Passed' for key in ('agent_preview_installation', 'public_release_approval'))
+    preview_blocker = (preview_publication_blocker(manifest, artifact['id'], gates)
+                       if args.gates_record is not None else 'Verified release gate record is required')
+    preview_ready = preview_blocker is None
     roles = ('extension', 'tutorial', 'repository_index') if preview else sorted(REQUIRED_FILES)
     assets = [unpacked / manifest['files'][role]['path'] for role in roles]
     assets += [unpacked / 'release-manifest.json', unpacked / 'SHA256SUMS.txt']
@@ -670,13 +702,14 @@ def main():
               'dry_run': not (args.create_draft or args.publish_preview), 'draft_readiness': 'Passed' if draft_ready else 'Failed',
               'preview_readiness': 'Passed' if preview_ready else 'Failed',
               'draft_blocker': None if draft_ready else 'Verified license review record is required',
+              'preview_blocker': preview_blocker,
               'gates': gates, 'release': {'status': 'Not Run'}}
     (args.output_dir / 'verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
     if args.require_draft_ready or args.create_draft:
         require(draft_ready, report['draft_blocker'])
     if args.require_preview_ready or args.publish_preview:
-        require(preview_ready, 'Preview requires v2 assets, license review, actual Agent installation checks and public approval')
+        require(preview_ready, preview_blocker)
     if args.create_draft or args.publish_preview:
         try:
             require(git.git('rev-list', '-n', '1', 'refs/tags/' + args.tag).decode('ascii') == commit,

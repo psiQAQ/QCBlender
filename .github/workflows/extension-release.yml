@@ -17,7 +17,7 @@ on:
         required: true
         type: boolean
       publish_preview:
-        description: Publish v0.1.0 prerelease after exact Agent installation and license gates pass
+        description: Publish an eligible 0.1.x prerelease after its required release gates pass
         default: false
         required: true
         type: boolean
@@ -117,7 +117,7 @@ jobs:
           args=(--repository "$REPOSITORY" --tag "$RELEASE_TAG"
                 --candidate-run-id "$CANDIDATE_RUN_ID"
                 --default-branch "$DEFAULT_BRANCH" --workflow-ref "$WORKFLOW_REF"
-                --notes-file docs/releases/v0.1.0.md)
+                --notes-file "docs/releases/${RELEASE_TAG}.md")
           if [[ "$PUBLISH_PREVIEW" == "true" ]]; then
             args+=(--publish-preview)
           else

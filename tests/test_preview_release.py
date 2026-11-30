@@ -3,6 +3,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -18,8 +19,8 @@ from test_release_candidate import fixture, versioned_fixture, sha, zipped, COMM
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def preview_fixture():
-    manifest, data, source = versioned_fixture()
+def preview_fixture(version='0.1.0'):
+    manifest, data, source = versioned_fixture(version)
     manifest['schema'] = 'qcblender.release-candidate.v2'
     source['qcblender/blender_manifest.toml'] += b'type="add-on"\nblender_version_min="5.1.1"\nblender_version_max="5.2.0"\n'
     with zipfile.ZipFile(io.BytesIO(data[manifest['files']['samples']['path']])) as archive:
@@ -28,8 +29,26 @@ def preview_fixture():
                 source['validation/shared/data/public/' + name] = archive.read(name)
     source['validation/shared/data/public/README.md'] = b'Public fixture inputs'
     source['validation/human/SOP.md'] = b'All topic links belong to document validation'
-    for number in range(1, 13):
+    historical = version == '0.1.0'
+    for number in range(1, 13 if historical else 19):
         source[f'validation/human/topics/{number:02}.md'] = f'Topic {number}'.encode()
+    if not historical:
+        prefix = 'validation/shared/data/public/'
+        analysis = prefix + 'analysis-v1/'
+        orca = prefix + 'orca-v1/'
+        raw = b'Owned native analysis result'
+        source[analysis + 'mo/stdout.log'] = raw
+        source[analysis + 'README.md'] = b'Analysis conditions'
+        source[analysis + 'LICENSE'] = b'CC-BY-4.0 with attribution'
+        input_name = 'gaussian-v1/P01/fixture.fchk'
+        source[analysis + 'manifest.json'] = json.dumps(dict(schema=1, dataset='analysis-v1', license='CC-BY-4.0',
+            input=dict(path='../' + input_name, sha256=sha(source[prefix + input_name])),
+            files={'mo/stdout.log': dict(bytes=len(raw), sha256=sha(raw))})).encode()
+        orca_rows = []
+        for name, raw in {'native.out': b'Licensed native output', 'LICENSE-cclib': b'BSD-3-Clause'}.items():
+            source[orca + name] = raw
+            orca_rows.append(dict(filename=name, bytes=len(raw), sha256=sha(raw), license='BSD-3-Clause'))
+        source[orca + 'sources.json'] = json.dumps(orca_rows).encode()
     groups = {}
     for group in ('surface-projection', 'aicd'):
         name = f'validation/shared/data/public/scientific-displays/{group}/NOTICE.md'
@@ -41,11 +60,11 @@ def preview_fixture():
     tutorial = zipped({name.removeprefix('validation/'): raw for name, raw in source.items()
                        if name.startswith(('validation/human/', 'validation/shared/data/public/'))})
     extension = manifest['files']['extension']
-    index = json.dumps(dict(version='v1', blocklist=[], data=[dict(id='qcblender', version='0.1.0',
+    index = json.dumps(dict(version='v1', blocklist=[], data=[dict(id='qcblender', version=version,
         type='add-on', platforms=['windows-x64'], blender_version_min='5.1.1', blender_version_max='5.2.0',
-        archive_url=asset_url('0.1.0', extension['path']), archive_size=extension['bytes'],
+        archive_url=asset_url(version, extension['path']), archive_size=extension['bytes'],
         archive_hash='sha256:' + extension['sha256'])])).encode()
-    for role, name, raw in [('tutorial', 'qcblender-tutorial-0.1.0.zip', tutorial), ('repository_index', 'index.json', index)]:
+    for role, name, raw in [('tutorial', f'qcblender-tutorial-{version}.zip', tutorial), ('repository_index', 'index.json', index)]:
         data[name] = raw
         manifest['files'][role] = dict(path=name, bytes=len(raw), sha256=sha(raw))
     public = {key: manifest[key] for key in ('version', 'channel', 'source_commit', 'product_tree',
@@ -160,6 +179,81 @@ class PreviewBoundaries(unittest.TestCase):
         source['validation/human/topics/10.md'] += b'Changed after candidate'
         with self.assertRaisesRegex(ValueError, 'Tutorial ZIP content differs'):
             release.verify_preview_materials(checked, target, source)
+
+    def test_patch_candidate_binds_18_topics_and_licensed_materials_to_tag(self):
+        manifest, data, source = preview_fixture('0.1.1')
+        data['candidate-manifest.json'] = json.dumps(manifest).encode()
+        data['CANDIDATE-SHA256SUMS.txt'] = ''.join(f'{sha(raw)}  {name}\n' for name, raw in data.items()).encode()
+        bundle = self.root / 'bundle.zip'
+        bundle.write_bytes(zipped(data))
+        target = self.root / 'candidate'
+        with self.assertRaisesRegex(ValueError, 'Candidate version does not match'):
+            release.unpack_candidate(bundle, target, version='0.1.2', commit=COMMIT, product_tree=TREE, run_id=42)
+        checked = release.unpack_candidate(bundle, target, version='0.1.1',
+                                            commit=COMMIT, product_tree=TREE, run_id=42)
+        release.verify_public_materials(checked, target, source)
+        release.verify_preview_materials(checked, target, source)
+        for name in ('human/topics/18.md', 'shared/data/public/analysis-v1/LICENSE',
+                     'shared/data/public/orca-v1/LICENSE-cclib'):
+            with self.subTest(missing=name):
+                tutorial = target / checked['files']['tutorial']['path']
+                with zipfile.ZipFile(io.BytesIO(data[tutorial.name])) as archive:
+                    available = {member: archive.read(member) for member in archive.namelist() if member != name}
+                tutorial.write_bytes(zipped(available))
+                with self.assertRaisesRegex(ValueError, 'Tutorial ZIP membership'):
+                    release.verify_preview_materials(checked, target, source)
+
+    def test_patch_snapshot_reads_candidate_science_from_the_annotated_tag(self):
+        _, _, source = preview_fixture('0.1.1')
+        def git(*args):
+            return subprocess.check_output(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
+                                            *args], cwd=self.root, stderr=subprocess.STDOUT)
+
+        git('init', '-b', 'main')
+        for name, raw in source.items():
+            file = self.root / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(raw)
+        git('add', '.')
+        git('commit', '-m', 'Synthetic source snapshot')
+        git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+        git('tag', '-a', 'v0.1.1', '-m', 'Synthetic patch tag')
+        for name in ('analysis-v1/manifest.json', 'orca-v1/sources.json'):
+            (self.root / 'validation/shared/data/public' / name).write_bytes(b'Changed working checkout')
+        version, _, _, captured = release.GitSource(self.root).snapshot('v0.1.1', 'main')
+        self.assertEqual(version, '0.1.1')
+        for name, raw in source.items():
+            if 'analysis-v1/' in name or 'orca-v1/' in name:
+                self.assertEqual(captured[name], raw, name)
+
+    def test_patch_publication_requires_each_verified_gate(self):
+        manifest, _, _ = preview_fixture('0.1.1')
+        passed = {key: {'status': 'Passed'} for key in (*release.GATES, 'agent_preview_installation')}
+        self.assertIsNone(release.preview_publication_blocker(manifest, 7, passed))
+        for key in passed:
+            with self.subTest(gate=key):
+                gated = {**passed, key: {'status': 'Not Run'}}
+                self.assertIn(key, release.preview_publication_blocker(manifest, 7, gated))
+        for version in ('0.2.0', '1.0.0', '0.1.01'):
+            with self.subTest(version=version):
+                self.assertIn('0.1.x', release.preview_publication_blocker(dict(manifest, version=version), 7, passed))
+
+    def test_original_preview_exception_is_exact_and_does_not_waive_failed_trial(self):
+        manifest, _, _ = preview_fixture()
+        commit, run, artifact, digest = release.HISTORICAL_PREVIEW
+        manifest.update(source_commit=commit, candidate_run_id=run)
+        manifest['files']['extension']['sha256'] = digest
+        passed = {key: {'status': 'Passed'} for key in (*release.GATES, 'agent_preview_installation')}
+        gates = {**passed, 'independent_alpha_installation': {'status': 'Not Run'}}
+        self.assertIsNone(release.preview_publication_blocker(manifest, artifact, gates))
+        different_zip = copy.deepcopy(manifest)
+        different_zip['files']['extension']['sha256'] = 'a' * 64
+        for candidate, artifact_id in [(manifest, 7), (dict(manifest, source_commit=COMMIT), artifact),
+                                      (dict(manifest, candidate_run_id=42), artifact), (different_zip, artifact)]:
+            self.assertIn('original published candidate', release.preview_publication_blocker(candidate, artifact_id, gates))
+        with_failed_trial = {**gates, 'independent_alpha_installation': {'status': 'Failed'}}
+        self.assertIn('independent_alpha_installation',
+                      release.preview_publication_blocker(manifest, artifact, with_failed_trial))
 
     def test_publication_downloads_remote_bytes_before_patching_release(self):
         path = self.root / 'original.zip'

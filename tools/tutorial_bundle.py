@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import posixpath
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +18,7 @@ from tools.tutorial_dataset import included_files, load_dataset, verify_csv_inpu
 from validation.agent.tools.verify_workspace import check_documents, human_resources
 
 EXTRAS = 'validation/agent/acceptance/tutorial-public-extras.json'
+CURRENT_TOPIC_COUNT = 18
 
 
 def supplemental_files(root, *, require_complete=True):
@@ -41,33 +44,40 @@ def supplemental_files(root, *, require_complete=True):
     return files
 
 
-def candidate_tutorial_files(root):
-    """Add reviewed analysis/ORCA originals to the local current-candidate bundle.
+def candidate_tutorial_entries(read):
+    """Verify the candidate-only analysis and ORCA inventory using source bytes."""
+    def record(path, expected=None):
+        raw = read(path)
+        actual = dict(path=path, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+        if expected is not None:
+            if 'bytes' in expected and actual['bytes'] != expected['bytes']:
+                raise ValueError('Validation input size mismatch: ' + path)
+            if actual['sha256'] != expected['sha256']:
+                raise ValueError('Validation input checksum mismatch: ' + path)
+        return actual
 
-    Kept separate from supplemental_files: the old website/public-samples
-    allowlist and public download package do not acquire these new inputs.
-    """
-    root = Path(root).resolve()
     prefix = 'validation/shared/data/public/'
     analysis = prefix + 'analysis-v1/'
-    manifest = json.loads(checked_path(root, analysis + 'manifest.json').read_text(encoding='utf-8'))
+    manifest = json.loads(read(analysis + 'manifest.json'))
     if (manifest.get('schema') != 1 or manifest.get('dataset') != 'analysis-v1'
             or manifest.get('license') != 'CC-BY-4.0' or not manifest.get('files')):
         raise ValueError('Candidate analysis manifest or license is incomplete')
-    source = (root / analysis / manifest['input']['path']).resolve()
-    source.relative_to(root / prefix)
-    verify_file(checked_path(root, source.relative_to(root).as_posix()), manifest['input'])
+    input_path = manifest['input']['path']
+    source = posixpath.normpath(analysis + input_path)
+    if input_path.startswith('/') or '\\' in input_path or ':' in input_path or not source.startswith(prefix):
+        raise ValueError('Candidate analysis input is outside public data')
+    record(source, manifest['input'])
     files = {}
     for name, entry in manifest['files'].items():
         path = analysis + name
-        verify_file(checked_path(root, path), entry)
+        record(path, entry)
         files[path] = dict(entry, license=manifest['license'])
     for name in ('manifest.json', 'README.md', 'LICENSE'):
         path = analysis + name
-        files[path] = file_record(checked_path(root, path), root)
+        files[path] = record(path)
 
     orca = prefix + 'orca-v1/'
-    sources = json.loads(checked_path(root, orca + 'sources.json').read_text(encoding='utf-8'))
+    sources = json.loads(read(orca + 'sources.json'))
     license_files = {'BSD-3-Clause': 'LICENSE-cclib', 'MIT': 'LICENSE-RMG-Py'}
     if not isinstance(sources, list) or not sources:
         raise ValueError('Candidate ORCA source records are missing')
@@ -79,11 +89,24 @@ def candidate_tutorial_files(root):
         if not license_name or license_name not in names:
             raise ValueError('Candidate ORCA source license is incomplete')
         path = orca + entry['filename']
-        verify_file(checked_path(root, path), entry)
+        record(path, entry)
         files[path] = entry
     path = orca + 'sources.json'
-    files[path] = file_record(checked_path(root, path), root)
+    files[path] = record(path)
     return files
+
+
+def candidate_tutorial_files(root):
+    return candidate_tutorial_entries(lambda name: checked_path(root, name).read_bytes())
+
+
+def verify_topic_coverage(names, count=CURRENT_TOPIC_COUNT):
+    topics = [name for name in names if name.startswith('human/topics/')]
+    numbering = [re.fullmatch(r'human/topics/([0-9]{2})(?:-[\w-]+)?\.md', name) for name in topics]
+    if ('human/SOP.md' not in names or len(topics) != count
+            or any(match is None for match in numbering)
+            or {int(match[1]) for match in numbering} != set(range(1, count + 1))):
+        raise ValueError(f'Tutorial must include the SOP and topics 01 through {count:02}')
 
 
 def inventory(root=ROOT):
@@ -94,9 +117,7 @@ def inventory(root=ROOT):
     human_resources(root / 'validation/human')
     tracked = subprocess.check_output(['git', 'ls-files', '-z', '--', 'validation/human'], cwd=root).decode('utf-8').split('\0')
     files = {path.removeprefix('validation/'): root / path for path in tracked if path and not path.endswith('/.gitkeep')}
-    topics = {path for path in files if path.startswith('human/topics/')}
-    if len(topics) != 16 or 'human/SOP.md' not in files:
-        raise ValueError('Tutorial must include the SOP and all sixteen topics')
+    verify_topic_coverage(files)
     for name, entry in included_files(dataset, root).items():
         path = checked_path(public, name)
         verify_file(path, entry)

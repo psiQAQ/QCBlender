@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto';
 export const releaseTag = 'v0.1.0';
 export const indexUrl = 'https://notes.psiqaq.cn/QCBlender/index.json';
 const repository = 'https://github.com/psiQAQ/QCBlender';
+const previewTag = /^v0\.1\.(?:0|[1-9][0-9]*)$/;
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const require = (condition, message) => { if (!condition) throw new Error(message); };
 
 export function validatePublishedRelease(release, manifestBytes, indexBytes, sumsBytes, tag = releaseTag) {
+  require(previewTag.test(tag), 'Unexpected requested release tag');
   require(release.tag_name === tag && release.draft === false && release.prerelease === true, 'Release is not the requested public preview');
   const manifest = JSON.parse(manifestBytes);
   const index = JSON.parse(indexBytes);
@@ -56,7 +58,8 @@ export function validatePublishedRelease(release, manifestBytes, indexBytes, sum
 }
 
 export async function loadPublishedRelease({ fetcher = fetch, requiredTag = process.env.QCB_RELEASE_TAG, offline = process.env.QCB_RELEASE_OFFLINE === '1' } = {}) {
-  require(!requiredTag || requiredTag === releaseTag, 'Unexpected requested release tag');
+  const tag = requiredTag || releaseTag;
+  require(previewTag.test(tag), 'Unexpected requested release tag');
   // Offline mode is only for local source checks, never for a Pages deployment.
   if (offline) {
     require(!process.env.CI, 'CI must resolve the actual public release');
@@ -64,7 +67,7 @@ export async function loadPublishedRelease({ fetcher = fetch, requiredTag = proc
   }
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'QCBlender-website' };
   if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
-  const response = await fetcher(`https://api.github.com/repos/psiQAQ/QCBlender/releases/tags/${releaseTag}`, { headers });
+  const response = await fetcher(`https://api.github.com/repos/psiQAQ/QCBlender/releases/tags/${tag}`, { headers });
   if (response.status === 404 && !requiredTag) {
     const deployed = await fetcher(indexUrl);
     require(deployed.status === 404, 'Public release is unavailable but an index may already be deployed; refusing to erase it');
@@ -73,11 +76,12 @@ export async function loadPublishedRelease({ fetcher = fetch, requiredTag = proc
   require(response.ok, `Cannot resolve published release: HTTP ${response.status}`);
   const release = await response.json();
   require(release.draft === false, 'Draft releases must not become website downloads');
+  require(release.tag_name === tag && release.prerelease === true, 'Release is not the requested public preview');
   const contents = [];
   for (const name of ['release-manifest.json', 'index.json', 'SHA256SUMS.txt']) {
-    const result = await fetcher(`${repository}/releases/download/${releaseTag}/${name}`);
+    const result = await fetcher(`${repository}/releases/download/${tag}/${name}`);
     require(result.ok, `Cannot download public metadata ${name}: HTTP ${result.status}`);
     contents.push(Buffer.from(await result.arrayBuffer()));
   }
-  return validatePublishedRelease(release, ...contents);
+  return validatePublishedRelease(release, ...contents, tag);
 }

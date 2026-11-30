@@ -32,13 +32,13 @@ def zipped(entries):
     return stream.getvalue()
 
 
-def fixture():
+def fixture(version='0.1.0'):
     backend_bytes = zipped({'gbasis/__init__.py': b'', 'gbasis/QCBLENDER_BUILD.md': b'Build notice'})
     dependency = {'name': 'locked', 'version': '1.0.0', 'filename': 'locked-py3-none-any.whl',
                   'sha256': sha(b'locked dependency')}
     backend = {'name': 'qc-gbasis', 'version': '0.1.0', 'filename': 'qc_gbasis-fixture.whl', 'sha256': sha(backend_bytes),
                'source_lock': 'science-sources.lock.json'}
-    source_manifest = b'id="qcblender"\nversion="0.1.0"\nplatforms=["windows-x64"]\nwheels=[]\n'
+    source_manifest = f'id="qcblender"\nversion="{version}"\nplatforms=["windows-x64"]\nwheels=[]\n'.encode()
     source = {'qcblender/__init__.py': b'VALUE = 1\n', 'qcblender/blender_manifest.toml': source_manifest,
               'dependencies.lock.json': json.dumps({'packages': [dependency],
                                                     'host_provided': {'numpy': '2.3.4', 'openvdb': '13.0.0'}}).encode(),
@@ -73,20 +73,21 @@ def fixture():
                                      'format': 'qcblender.scene', 'schema': '0.1', 'datasets': [dataset_dir]}).encode(),
                                  'example.qcdata/' + dataset_dir + '/manifest.json': dataset,
                                  'example.qcdata/' + dataset_dir + '/arrays/' + sha(array) + '.npy': array})
-    data = {'qcblender-0.1.0.zip': zipped(extension_entries),
+    extension_name = f'qcblender-{version}.zip'
+    data = {extension_name: zipped(extension_entries),
             'samples-v2.zip': samples_bytes, 'reproduction.zip': reproduction_bytes}
     source['validation/agent/v1-acceptance/tutorial-samples.json'] = json.dumps(samples).encode()
     source['validation/agent/acceptance/tutorial-sample-delivery.json'] = json.dumps({
         'schema': 1, 'package': {'bytes': len(samples_bytes), 'sha256': sha(samples_bytes)}}).encode()
-    manifest = {'schema': 'qcblender.release-candidate.v1', 'version': '0.1.0', 'channel': 'alpha',
+    manifest = {'schema': 'qcblender.release-candidate.v1', 'version': version, 'channel': 'alpha',
                 'source_commit': COMMIT, 'product_tree': TREE, 'candidate_run_id': 42,
                 'workflow': 'extension-package.yml',
                 'platform': {'os': 'windows', 'architecture': 'x64', 'blender': '5.1.1',
                              'python': '3.13', 'numpy': '2.3.4'},
-                'artifact_name': f'qcblender-candidate-0.1.0-{COMMIT}', 'files': {}, 'reports': {}}
+                'artifact_name': f'qcblender-candidate-{version}-{COMMIT}', 'files': {}, 'reports': {}}
     manifest['dependencies'] = release.dependency_identity(source['dependencies.lock.json'],
                                                           source['science-sources.lock.json'], backend)
-    for role, name in {'extension': 'qcblender-0.1.0.zip', 'samples': 'samples-v2.zip',
+    for role, name in {'extension': extension_name, 'samples': 'samples-v2.zip',
                        'reproduction': 'reproduction.zip'}.items():
         manifest['files'][role] = {'path': name, 'bytes': len(data[name]), 'sha256': sha(data[name])}
     for name in release.REQUIRED_REPORTS:
@@ -97,10 +98,10 @@ def fixture():
         if name in ('cold-original', 'cold-moved'):
             report['cold_open'] = 'Passed'
         if name == 'qualification':
-            report['sha256'] = sha(data['qcblender-0.1.0.zip'])
+            report['sha256'] = sha(data[extension_name])
             report['backend'] = backend
         if name in ('extension-install', 'node-assets', 'cold-original', 'cold-moved', 'reproduction'):
-            report['candidate_sha256'] = sha(data['qcblender-0.1.0.zip'])
+            report['candidate_sha256'] = sha(data[extension_name])
         if name == 'reproduction':
             report.update(cold_open='Passed', portable_saved=True, source_sha256=sha(public_input))
         path = f'reports/{name}.json'
@@ -112,8 +113,8 @@ def fixture():
     return manifest, data, source
 
 
-def versioned_fixture():
-    manifest, data, source = fixture()
+def versioned_fixture(version='0.1.0'):
+    manifest, data, source = fixture(version)
     historical = json.loads(source[release.FROZEN_MANIFEST])
     historical['files']['restricted'] = dict(distribution='external-acquisition', license='unverified',
                                              sha256=sha(b'Private historical NBO data'))
