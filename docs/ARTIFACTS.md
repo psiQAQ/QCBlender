@@ -10,6 +10,8 @@
 
 制作文本由教程目录中的独立 Git 管理。0.1.1 本地候选为 `outputs/candidates/tutorial-rewrite/series/qcblender-0.1.1.zip`，整包构建和隔离安装收据见 `.tmp/runs/tutorial-rewrite/series-011/`。A05 所用 Gaussian NBO 解析的实际结果在教程目录的 `_shared/records/series-candidate.json`。公开更新待 18 部完整成片验收。
 
+旧版 17 部教程及字幕从本机教程目录的 `archive/legacy/README.md` 进入。归档后的目录测量为 `_shared/records/series-storage.json`，逐文件清理及不可变媒体的硬链接收据在 `archive/maintenance/course-renewal/`。
+
 ### A01 第一幅前线轨道图（2026-11-28）
 
 整套科研预览已获认可。A01 的本机播放入口是 `.local/tutorial-video/00-SOP/exports/A01/a01.mp4`，配套的无字幕版、SRT、章节时间、从无字幕版抽取的教程插图、实际渲染 PNG 和工程由同专题的 `A01.md` 统一定位。跟做步骤见[人工 SOP](../validation/human/SOP.md)。轨道工程须和同名 `.qcdata` 一起保留，双图排版工程已打包两张实录渲染的 PNG。
