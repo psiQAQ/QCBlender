@@ -901,14 +901,14 @@
       "derivation": "public teaching material"
     },
     "ru-vdw/README.md": {
-      "bytes": 1669,
-      "sha256": "44fefb82abdec75e092d66fa69f4f52eb81f31e0aa62ed3a1d56eb78cb95e9f1",
+      "bytes": 1915,
+      "sha256": "d8a4ab8fa40757662f7641fb41f924c82eedf6257104b712d9cd3600eb5bb354",
       "license": "CC-BY-4.0",
       "derivation": "public teaching material"
     },
     "ru-vdw/make_reference_xyz.py": {
-      "bytes": 1861,
-      "sha256": "d6f9bb3a153de07047acbd6070078f4a6a695304ac700967a1d240bf39205a91",
+      "bytes": 1879,
+      "sha256": "4b6c0df53eda721840dfa474ff5bf02fd44a623f4afe4735537849cd6ce39f50",
       "license": "GPL-3.0-or-later",
       "derivation": "public teaching material"
     },

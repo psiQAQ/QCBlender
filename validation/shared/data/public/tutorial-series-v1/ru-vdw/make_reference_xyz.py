@@ -1,4 +1,4 @@
-"""Convert the official Multiwfn 2026.9.20 Ru example into the S05 reference frame."""
+"""Convert the verified Multiwfn Ru example into the original S05 reference frame."""
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import argparse
@@ -13,7 +13,7 @@ OUTPUT_SHA256 = "5e1db3d93b708c6ce2678692e0f927f05f59ae71a61f08dbed00d8756923beb
 def reference_bytes(source):
     raw = source.read_bytes()
     if hashlib.sha256(raw).hexdigest() != INPUT_SHA256:
-        raise ValueError("Use the unchanged Ru(bpy3)2+.gjf from the Multiwfn 2026.9.20 Windows archive.")
+        raise ValueError("Use the unchanged examples/excit/Ru(bpy3)2+.gjf from a verified Multiwfn package. See README.md.")
     lines = raw.decode("ascii").splitlines()
     start = lines.index("2 1") + 1
     atoms = lines[start:lines.index("", start)]

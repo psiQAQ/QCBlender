@@ -2,7 +2,7 @@
 
 在本目录生成 `reference.xyz`，即可将 61 个原子与投影网格按计算时的朝向叠合。
 
-1. 从 Multiwfn 作者的下载页取得 **2026.9.20 Windows 版**，解压后找到 `examples/excit/Ru(bpy3)2+.gjf`。保留原文件和换行。几何来源为 Multiwfn 随附示例，遵循上游使用条件。[Multiwfn 下载页](https://www.umsyar.com/multiwfn/download.html)
+1. 从 Multiwfn 作者的下载页选择含示例的二进制包，解压其中的 `examples/excit/Ru(bpy3)2+.gjf`。Windows 也可以直接解压 Linux ZIP 中的这个文件。**2026.11.29 Linux ZIP** 中的示例与录制时使用的 **2026.9.20 Windows 版** 逐字节相同。保留文件原有的换行，坐标按 Multiwfn 上游使用条件取得。[作者下载页](http://sobereva.com/multiwfn/download.html) · [已核对示例的 2026.11.29 ZIP](http://sobereva.com/multiwfn/misc/Multiwfn_2026.11.29_bin_Linux.zip)
 2. 在本目录打开终端，使用 Python 3 运行以下命令，把引号内的路径替换为实际文件路径。转换器只用标准库，保留原子顺序、坐标轴和 Å 单位。
 
    ```powershell
