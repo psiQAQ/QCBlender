@@ -91,7 +91,7 @@
 
 论文图、深底封面和振动动画在制作工程中分别使用三个场景。论文图和封面统一取向、显示比例和振幅；箭头画在平衡构型上，正负极值用于对照同一模式的两个位移方向。动画设置为 48 帧、24 fps，一个显示周期为 2 秒。**设置单个振动周期**会把前面的预览速度更新为每秒 0.5 个显示周期。
 
-保存带频率来源的工程、原始 IR 表和动画输出的 `metadata.json`。按[共同保存方法](../SOP.md#save)退出重开，选择原来的源模式，复查频率、位移矢量、显示振幅和单周期帧范围。仓库本机制作工程为 `.local/tutorial-video/18-vibration/projects/pna-mode-30/pna-mode-30.blend`，须与同名 `.qcdata/` 一起打开。本机工程用于查阅三个场景，教程材料包可按本节步骤自行重做。
+保存带频率来源的工程、原始 IR 表和动画输出的 `metadata.json`。按[共同保存方法](../SOP.md#save)退出重开，选择原来的源模式，复查频率、位移矢量、显示振幅和单周期帧范围。仓库本机制作工程为 `.local/tutorial-video/archive/legacy/18-vibration/projects/pna-mode-30/pna-mode-30.blend`，须与同名 `.qcdata/` 一起打开。本机工程用于查阅三个场景，教程材料包可按本节步骤自行重做。
 
 <a id="migrate-frequency-input"></a>
 ## 用另一份频率结果重做三联图
