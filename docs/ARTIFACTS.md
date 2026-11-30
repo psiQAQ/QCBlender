@@ -6,7 +6,7 @@
 
 ### B、A、S 教程制作（2026-12-01）
 
-本机打开 `.local/tutorial-video/series.html`，第一集是 B01。B01 安装与诊断的双版实操选段在 `B01/exports/review/`。A01 的双版重剪审阅片、字幕和插图在 `A01/exports/review/`，获认可的原版在 `A01/exports/original/`。以上路径相对于本机教程目录 `.local/tutorial-video/`。A01 跟做与重剪见本集 `PRODUCTION.md`，搬移后读回轨道及逐像素重渲的证据在 `A01/records/relocated-project.json`。其余各集可从课程页面取得已审讲稿和跟做输入。
+本机打开 `.local/tutorial-video/series.html`，第一集是 B01。B01 安装与诊断的双版实操选段在 `B01/exports/review/`。A01 当前重剪成片位于 `A01/exports/current/a01.mp4`，其无字幕版、独立 SRT、章节和 21 张插图在同一目录。该版有 10 章、12,532 帧，已从搬移后的时间线重导出字节一致的两份 MP4 和 SRT。以上路径相对于本机教程目录 `.local/tutorial-video/`。A01 的 FCHK、两场工程 `pNA-lesson-clean.blend`、配套数据和重剪说明可从 `A01/PRODUCTION.md` 打开。获认可的原版在 `A01/exports/original/`。其余各集可从课程页面取得已审讲稿和跟做输入。
 
 制作文本由教程目录中的独立 Git 管理。0.1.1 本地候选为 `outputs/candidates/tutorial-rewrite/series/qcblender-0.1.1.zip`，整包构建和隔离安装收据见 `.tmp/runs/tutorial-rewrite/series-011/`。A05 所用 Gaussian NBO 解析的实际结果在教程目录的 `_shared/records/series-candidate.json`。公开更新待 18 部完整成片验收。
 
