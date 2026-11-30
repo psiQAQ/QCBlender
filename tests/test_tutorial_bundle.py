@@ -214,6 +214,20 @@ class ReviewedTutorialMedia(unittest.TestCase):
             reviewer='Fixture reviewer', reviewed_at='2026-12-01T12:00:00+00:00')
         files['projects/show.qcdata/manifest.json'] = dict(files['stills/result.png'])
         self.assertIn(MEDIA_PREFIX + 'S06/projects/show.qcdata/manifest.json', self.members())
+        font_file = 'projects/licenses/OFL-1.1.txt'
+        credits = 'projects/licenses/font-notices.md'
+        files['projects/show.blend']['project_review']['embedded_fonts'] = {'Noto': {'license': 'OFL-1.1'}}
+        with self.assertRaisesRegex(ValueError, 'complete font notices'):
+            self.members()
+        files[credits] = dict(files['stills/result.png'], license='OFL-1.1')
+        with self.assertRaisesRegex(ValueError, 'full OFL'):
+            self.members()
+        files[font_file] = dict(files[credits])
+        self.assertIn(MEDIA_PREFIX + 'S06/' + credits, self.members())
+        files[font_file]['license'] = 'CC-BY-4.0'
+        with self.assertRaisesRegex(ValueError, 'approved license'):
+            self.members()
+        files[font_file]['license'] = 'OFL-1.1'
         files['projects/show.qcdata/raw.fchk'] = dict(files['stills/result.png'])
         with self.assertRaisesRegex(ValueError, 'matching .qcdata file'):
             self.members()

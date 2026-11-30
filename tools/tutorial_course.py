@@ -61,6 +61,8 @@ def render_course(read, media, materials, version):
                     follow_along.append(link(name, relative.removeprefix('projects/')))
                     if name.removesuffix('.blend') + '.qcdata/manifest.json' in media:
                         follow_along.append('打开工程时保留相邻的同名 <code>.qcdata</code> 目录。')
+                if relative == 'projects/licenses/font-notices.md':
+                    follow_along.append(link(name, '工程内嵌字体的作者与许可'))
             rows.append(
                 f'<li id="{episode}"><h3>{escape(label)}</h3>'
                 f'<nav aria-label="{episode} 视频与字幕">{" ".join(playback)}</nav>'

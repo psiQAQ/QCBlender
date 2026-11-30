@@ -46,6 +46,7 @@ SERIES_REQUIRED = SERIES_GPL_FILES | {
 MEDIA_MANIFEST = 'validation/agent/acceptance/tutorial-public-media.json'
 QC_DATA_MEMBER = re.compile(r'manifest\.json|datasets/[0-9a-f]{64}/(?:manifest\.json|arrays/[0-9a-f]{64}\.npy|[^/]+\.vdb)')
 QC_EVIDENCE_MEMBER = re.compile(r'datasets/[0-9a-f]{64}/evidence/([0-9a-f]{64})(\.[a-z0-9]+)')
+PROJECT_FONT_NOTICES = {'projects/licenses/font-notices.md', 'projects/licenses/OFL-1.1.txt'}
 RELEASE_ASSET_LIMIT = 2 * 1024 ** 3
 
 
@@ -119,6 +120,10 @@ def public_media_members(raw, version, *, public_sources=None):
         playback = {stem + '.mp4', stem + '-clean.mp4', stem + '.srt'}
         if not isinstance(files, dict) or not playback.issubset(files):
             raise ValueError('Tutorial episode lacks both reviewed videos or its subtitles: ' + episode)
+        font_notices = PROJECT_FONT_NOTICES.intersection(files)
+        if font_notices and (font_notices != PROJECT_FONT_NOTICES or not any(
+                name.startswith('projects/') and name.endswith('.blend') for name in files)):
+            raise ValueError('A project font notice needs the font credits, the full OFL and its editable project: ' + episode)
         stills = 0
         for relative, record in files.items():
             path = MEDIA_PREFIX + episode + '/' + portable_member_name(relative)
@@ -127,11 +132,14 @@ def public_media_members(raw, version, *, public_sources=None):
             seen.add(path.casefold())
             folder, _, filename = relative.partition('/')
             evidence = None
+            project = False
             license_id = 'CC-BY-4.0'
             if relative in playback:
                 pass
             elif folder == 'stills' and '/' not in filename and filename.endswith('.png'):
                 stills += 1
+            elif relative in font_notices:
+                license_id = 'OFL-1.1'
             elif folder == 'projects':
                 parts = filename.split('/')
                 sidecar = parts[0].removesuffix('.qcdata')
@@ -158,7 +166,7 @@ def public_media_members(raw, version, *, public_sources=None):
                     or type(record.get('bytes')) is not int or record['bytes'] <= 0
                     or not isinstance(record.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', record['sha256'])):
                 raise ValueError('Tutorial media member lacks identity or its approved license: ' + path)
-            if folder == 'projects' and project:
+            if project:
                 approval = record.get('project_review')
                 if (not isinstance(approval, dict)
                         or any(approval.get(key) != 'Passed' for key in ('sanitization', 'dependencies', 'cold_reopen'))
@@ -166,6 +174,8 @@ def public_media_members(raw, version, *, public_sources=None):
                         or not isinstance(approval.get('reviewed_at'), str)):
                     raise ValueError('Editable project lacks its public sanitization, dependency or cold-reopen review: ' + path)
                 datetime.fromisoformat(approval['reviewed_at'])
+                if approval.get('embedded_fonts') and font_notices != PROJECT_FONT_NOTICES:
+                    raise ValueError('Editable project with embedded fonts lacks its complete font notices: ' + path)
             members[path] = dict(path=path, bytes=record['bytes'], sha256=record['sha256'])
         if not stills:
             raise ValueError('Tutorial episode lacks a reviewed still: ' + episode)
