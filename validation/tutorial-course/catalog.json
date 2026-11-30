@@ -13,7 +13,10 @@
       ["Cube 场导入", "human/topics/02-cube.md"],
       ["水二聚体 XYZ", "shared/data/public/gaussian-v2/P06/water-dimer.xyz"],
       ["对硝基苯胺波函数", "shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk"],
-      ["对硝基苯胺电子密度 Cube", "shared/data/public/tutorial-series-v1/p-nitroaniline/esp/grids/density.cub"]
+      ["对硝基苯胺电子密度 Cube", "shared/data/public/tutorial-series-v1/p-nitroaniline/esp/grids/density.cub"],
+      ["戊烷振动 HESS", "shared/data/public/orca-v1/orca6.1-pentane.hess"],
+      ["与 HESS 配对的 ORCA 输出", "shared/data/public/orca-v1/orca6.1-pentane.out"],
+      ["IRC 路径清单（同目录含 42 份 FCHK）", "shared/data/public/tutorial-series-v1/da-endo-irc/steps.csv"]
     ]],
     "B04": ["导出结果，带走并重开工程", [
       ["导出、保存和重开步骤", "human/SOP.md"],

@@ -6,9 +6,19 @@
 
 ### B、A、S 教程制作（2026-12-01）
 
-本机打开 `.local/tutorial-video/series.html`，第一集是 B01。B01 安装与诊断的双版实操选段在 `B01/exports/review/`。A01 当前重剪成片位于 `A01/exports/current/a01.mp4`，其无字幕版、独立 SRT、章节和 21 张插图在同一目录。该版有 10 章、12,532 帧，已从搬移后的时间线重导出字节一致的两份 MP4 和 SRT。以上路径相对于本机教程目录 `.local/tutorial-video/`。A01 的 FCHK、两场工程 `pNA-lesson-clean.blend`、配套数据和重剪说明可从 `A01/PRODUCTION.md` 打开。获认可的原版在 `A01/exports/original/`。A04 完整双版、SRT 与 21 张插图在 `A04/exports/current/`，四份已搬移并冷重开的工程从 `A04/ASSETS.md` 查找。其余各集可从课程页面取得已审讲稿和跟做输入。10 集的同案例公开跟做副本、逐项许可及 S05 坐标取得方法见[公开科学数据](../validation/shared/data/public/tutorial-series-v1/README.md)。
+本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图，`ASSETS.md` 列出跟做输入与工程。B01 已录好的安装与科学诊断选段在 `B01/exports/review/`。其余路径均相对于 `.local/tutorial-video/`。
 
-制作文本由教程目录中的独立 Git 管理。0.1.1 本地候选为 `outputs/candidates/tutorial-rewrite/series/qcblender-0.1.1.zip`，整包构建和隔离安装收据见 `.tmp/runs/tutorial-rewrite/series-011/`。A05 所用 Gaussian NBO 解析的实际结果在教程目录的 `_shared/records/series-candidate.json`。公开更新待 18 部完整成片验收。
+| 已完成的本地视频 | 跟做资料和已核对的结果 |
+| --- | --- |
+| B02 在界面中找到分子和数据 | `B02/ASSETS.md` 提供起始与结束状态。三次 F12 分别展示双轨道、右侧分子骨架及恢复后的双轨道。 |
+| A01 第一幅前线轨道图 | `A01/PRODUCTION.md` 提供 FCHK、两场工程和配套数据。10 章共 12,532 帧，搬移重导的两版视频、字幕和 21 张插图逐字节一致。认可的原版在 `A01/exports/original/`。 |
+| A04 两种构型的相互作用 | `A04/ASSETS.md` 提供氢键测量和 IGMH、IRI 比较工程。IRI 单位订正后，冷开渲染与认可原图逐像素一致。 |
+| A06 一条反应路径如何变化 | `A06/ASSETS.md` 提供 42 步路径、实际导出的两条 Mayer 曲线和两个工程。工程已搬移冷开，30 张插图可追溯至无字幕成片。 |
+| S03 多帧结构 | `S03/ASSETS.md` 提供三帧过氧化氢结构，按 H3–O1–O2–H4 测得 −124.948°、180.000°、+124.948°。 |
+
+B03 的单集材料和公开跟做包均包含完整的 42 步 IRC 清单及其相邻 FCHK。10 集涉及的脱敏副本、逐项许可及 S05 第三方坐标的取得方法见[公开科学数据](../validation/shared/data/public/tutorial-series-v1/README.md)。
+
+制作文本由教程目录中的独立 Git 管理。0.1.1 本地候选含 A05 的多分子单元 NBO 解析修复，0.1.2 支持 A06 按源原子对导出 Mayer 曲线。候选 ZIP 在 `outputs/candidates/tutorial-rewrite/series/`，两次安装收据在 `.tmp/runs/tutorial-rewrite/series-011/` 与 `series-012/`。逐集实录版本见本集的 `records/recording.json`，候选身份见 `_shared/records/series-candidate.json`。18 部完整成片验收后统一更新公开版本。
 
 旧专题 00–18 的完整归档从本机教程目录的 `archive/legacy/README.md` 进入。00–16 有正式成片及字幕，17 保存原有制作资料，18 保存 5 分 17 秒候选片及配套资料。原目录的逐文件身份和清理结果见 `archive/maintenance/course-renewal/original-topics.json`，归档播放核对见同目录 `archived-playback.json`。先前清理的存储测量在 `_shared/records/series-storage.json`。
 
