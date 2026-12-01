@@ -41,7 +41,7 @@
 | `shared/data/public/` | 当前 `gaussian-v2/` 的 P01–P06 公开案例、`analysis-v1/` 原生分析及 `orca-v1/` 来源与许可；根目录旧输入保留历史身份 |
 | `shared/data/local/` | 本机科学输入及原始计算材料，公开教程包排除 |
 | `shared/data/regression/` | 自动回归使用的小样本 |
-| `shared/install/` | 已发布旧版安装包；本轮本地候选以交付说明为准 |
+| `shared/install/` | 当前公开版的扩展安装 ZIP 和安装说明 |
 | `agent/` | 技术流程、检查覆盖、冻结材料及技术报告 |
 | `work/human/gaussian-v2/` | 当前原生53帧 P04 与 P06 新工程、侧车、导出和归档，Git 忽略 |
 | `work/human/gaussian-v1/` | 未变化工程继续复用；旧69帧 P04/P06 保留历史身份 |
@@ -54,7 +54,11 @@
 
 教程中的图片只引用 `human/` 内的图片文件。当前新 P04/P06 的 `.blend`、`.qcdata/`、CSV 导出和工程 ZIP 放在 `work/human/gaussian-v2/`，其他未变化工程沿用 `work/human/gaussian-v1/`；保留需要继续使用的工程及配套数据。Agent 临时工作放 `.tmp/runs/`，长期报告放 `validation/agent/reports/<date>/<task>/`；既有批次当前位置由 [ARTIFACTS](../docs/ARTIFACTS.md) 定位。
 
-## 人工完成后的打包
+## 获取完整课程或单独整理图文材料
+
+18 部视频、对应的图文和跟做文件已收录在 `qcblender-tutorial-0.1.4.zip`。完整解压后，用浏览器打开顶层的 `index.html`。安装插件另取同页的 `qcblender-0.1.4.zip`。[课程与插件下载](https://notes.psiqaq.cn/QCBlender/downloads/)
+
+如果只想分享自己完成的图文专题，可以按以下步骤整理。
 
 1. 按教程步骤保存截图和渲染图，路径与步骤下的图片引用一致。只完成部分专题时，可在发给用户的说明中写明范围。
 2. 新建一个用于分发的空文件夹，例如 `QCBlender-tutorial/`。按下表复制内容，保留目录层级。
@@ -66,9 +70,8 @@
    | `human/screenshots/` | `QCBlender-tutorial/human/screenshots/` |
    | `human/renders/` | `QCBlender-tutorial/human/renders/` |
    | `shared/data/public/` | `QCBlender-tutorial/shared/data/public/` |
-   | `shared/install/` | `QCBlender-tutorial/shared/install/` |
 
-3. 用文件管理器将 `QCBlender-tutorial/` 压缩为 ZIP。用户解压后打开 `human/SOP.md`；图片、输入和安装包保持相对位置即可。P04 的整个目录随包复制，其 CSV 会读取同目录的 FCHK 和分析表。
+3. 用文件管理器将 `QCBlender-tutorial/` 压缩为 ZIP。用户解压后打开 `human/SOP.md`。图片和输入保留表中的相对位置。P04 的整个目录随包复制，其 CSV 会读取同目录的 FCHK 和分析表。
 
 公开样本附带的 `LICENSE`、`NOTICE.md` 和来源说明一起保留。公开入门包不包含 `local/`、`regression/`、`agent/` 和 `work/`。当前公开 P02 使用自有 Gaussian 日志，许可随公开材料保留；历史本机 P02 日志与专题 10/11 的本机限定材料不进入公开教程包。
 

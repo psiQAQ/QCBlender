@@ -1,0 +1,156 @@
+{
+  "schema": "qcblender.preview-publication.v1",
+  "status": "Passed",
+  "checked_at": "2026-12-01T13:03:35.770809+00:00",
+  "release_url": "https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4",
+  "release_id": 464687793,
+  "published_at": "2026-12-01T12:49:16Z",
+  "prerelease": true,
+  "source_commit": "d28f1a7098521116e5376bb881122a0596529819",
+  "candidate_run_id": 46639178290,
+  "artifact_id": 15484297837,
+  "latest": false,
+  "release_workflow": "https://github.com/psiQAQ/QCBlender/actions/runs/46649446597",
+  "assets": {
+    "qcblender-0.1.4.zip": {
+      "bytes": 51145187,
+      "sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0"
+    },
+    "qcblender-tutorial-0.1.4.zip": {
+      "bytes": 1126213124,
+      "sha256": "e4e28b35ee6bc476b3111db6bc9d819156480aa4076eeb89e8f35f629554e416"
+    },
+    "index.json": {
+      "bytes": 972,
+      "sha256": "3d0cdabc3c248236fa2e07666ba91fb77e65c1542bbb5945976eef31754fae03"
+    },
+    "release-manifest.json": {
+      "bytes": 4376,
+      "sha256": "f4d843c49bbe1e2b75fb1c451e4a1a9804ebcca15954cab992a4fbb02ac65e7e"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 350,
+      "sha256": "6b2b9c697b326540429836a06cff6d70515b748fffbcd9cf691bbe94290723e3"
+    }
+  },
+  "remote_asset_bytes": "Passed",
+  "pages": {
+    "run_id": 46650473252,
+    "source_commit": "fe3f5cba5e1eaca8bf1aa4f9c6169c7da27f50b7",
+    "url": "https://github.com/psiQAQ/QCBlender/actions/runs/46650473252",
+    "status": "Passed"
+  },
+  "download_pages": [
+    "https://notes.psiqaq.cn/QCBlender/downloads/",
+    "https://notes.psiqaq.cn/QCBlender/en/downloads/"
+  ],
+  "deployed_index": {
+    "url": "https://notes.psiqaq.cn/QCBlender/index.json",
+    "sha256": "3d0cdabc3c248236fa2e07666ba91fb77e65c1542bbb5945976eef31754fae03",
+    "version": "0.1.4"
+  },
+  "public_download": {
+    "status": "Passed",
+    "browser": "Microsoft Edge",
+    "entry": "https://notes.psiqaq.cn/QCBlender/downloads/",
+    "asset_url": "https://github.com/psiQAQ/QCBlender/releases/download/v0.1.4/qcblender-0.1.4.zip",
+    "bytes": 51145187,
+    "sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0"
+  },
+  "public_installations": {
+    "zip": {
+      "status": "Passed",
+      "blender": "5.1.1",
+      "extension_version": "0.1.4",
+      "fresh_profile": true,
+      "enabled": true,
+      "repository_url": "",
+      "matching_archive_members": 171,
+      "scientific_runtime": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ]
+    },
+    "remote": {
+      "status": "Passed",
+      "blender": "5.1.1",
+      "extension_version": "0.1.4",
+      "fresh_profile": true,
+      "enabled": true,
+      "repository_url": "https://notes.psiqaq.cn/QCBlender/index.json",
+      "matching_archive_members": 171,
+      "scientific_runtime": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ]
+    }
+  },
+  "independent_human_installation": "Not Run",
+  "authorization": "publication-authorization.json"
+}

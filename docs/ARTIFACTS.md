@@ -1,8 +1,12 @@
 # 产物查找入口
 
-更新：2026-11-16。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-12-01。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
+
+### Windows 0.1.4 Alpha Preview（2026-12-01）
+
+`validation/shared/install/qcblender-0.1.4.zip` 是 Windows x64 / Blender 5.1.1 的当前本地安装包。公开下载已按大小和 SHA-256 核对，原始下载字节保存在 `outputs/candidates/windows-preview-20261201/published/qcblender-0.1.4.zip`。完整课程作为同一 Release 的 `qcblender-tutorial-0.1.4.zip` 提供，解压后打开根目录的 `index.html`。[当前安装身份](../validation/agent/current-install.json) · [v0.1.4 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4)
 
 ### B、A、S 教程制作（2026-12-01）
 
@@ -112,9 +116,9 @@ Ester 批次未执行独立人工/科研验收、现代 ORCA HESS、日常安装
 正式版前证据核对（2026-10-27）：[本轮记录](../validation/agent/reports/2026-10-27/stable-evidence/README.md)保存当前 Alpha、输入、工程资源与操作证据的适用性核对，以及同一 CH4 MO8 Cube 的 VESTA/QCBlender 两方向实际对照；[任务 02](../.scratch/v1-acceptance/issues/02-human-acceptance.md)维护人工待办。对照输入、VESTA 配置、Blender 辅助工程及配套 `.qcdata` 成组保留于 `outputs/comparisons/stable-20261027/`，摘要和复现脚本见报告；辅助工程未冷重开，不替代教程工程。已有有效结果复用，独立人工与科研接受仍 Not Run。
 
 <a id="windows-preview-20261026"></a>
-Windows 0.1.0 Alpha Preview 已公开：[Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0)、[网站](https://notes.psiqaq.cn/QCBlender/)、[远程索引](https://notes.psiqaq.cn/QCBlender/index.json)。源码标签 `v0.1.0` 固定于 `bec0877d025d95a291e99efdbc09fdad9c423be6`，候选 run `40341330234` / artifact `12659470998`；[发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json)记录发布、部署、附件字节、正式索引安装及内置浏览器双语验收 Passed。[发布任务](../.scratch/alpha-readiness/issues/14-windows-preview.md)已完成，独立人工/科研与新包日常安装仍 Not Run。
+Windows 0.1.0 Alpha Preview 于 2026-10-26 公开。源码标签 `v0.1.0` 固定于 `bec0877d025d95a291e99efdbc09fdad9c423be6`，候选 run `40341330234` / artifact `12659470998`。当次发布、部署、附件字节、正式索引安装及内置浏览器双语验收均 Passed，独立人工、科研与日常安装验收均为 Not Run。[历史 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0) · [当批发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json) · [发布任务](../.scratch/alpha-readiness/issues/14-windows-preview.md)
 
-- 当前安装包：`validation/shared/install/qcblender-0.1.0.zip`；身份与既有日常安装分别记录在 [current-install.json](../validation/agent/current-install.json)。完整 CI 候选和实际公开下载在 `outputs/candidates/windows-preview-20261026/`，`published/` 保存五个公开附件及核验结果。
+- 当时公开的安装包保存在 `outputs/candidates/windows-preview-20261026/published/qcblender-0.1.0.zip`。完整 CI 候选及五个公开附件的核验结果也在该历史批次目录。
 - 新公开输入：`validation/shared/data/public/scientific-displays/{water-dimer-vdw-v1,benzene-aicd-v1}/`；许可与摘要由 `validation/agent/acceptance/tutorial-public-extras.json` 核对。原始计算、日志和独立参照在 `validation/shared/data/local/windows-preview-20261026/`，由 `local-inputs.json` 登记；重建使用原计算脚本、输入和日志。
 - 五组完整 `.blend + .qcdata` 工程：`outputs/projects/windows-preview-20261026/{projection-gui,aicd-gui,p06-gui,final-zip,r2zip}/`；最终验收工程为 `r2zip/preview-acceptance.blend`。既有冷读证据保持原身份；本次迁移逐文件核对字节及组内相对引用。
 - 原始报告、脚本、MCP 收据、界面截图、80 张图审阅及原图在 `validation/agent/reports/2026-10-26/windows-preview/`，运行记录按原目录关系保存在 `runs/`；旧案例截图在同级 `windows-preview-prior-screenshots/`。`preservation/mapping.jsonl.gz` 是迁移映射，`preservation/cleanup.json` 与 `removed.jsonl.gz` 为清理结果；`finish/` 为正常归档收据。
@@ -130,13 +134,13 @@ AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-202
 
 | 内容 | 当前入口 |
 | --- | --- |
-| 宣传与教程网站 | [线上网站](https://notes.psiqaq.cn/QCBlender/)、[维护与重建](../website/README.md)；v0.1.0 及固定索引已部署，中英文首页、下载页、语言切换和安装说明内置浏览器验收 Passed；[证据](../validation/agent/acceptance/releases/v0.1.0/publication.json) |
-| 当前完整教程材料 | `validation/`；[工程索引](../validation/工程索引.md)、[迁移与清理](#delivery-consolidation-20261022)；需要分发时按下行打包 |
-| 教程与打包 | `validation/human/`；[材料打包](../validation/README.md#人工完成后的打包) |
+| 宣传与教程网站 | v0.1.4 和安装索引已部署。[线上网站](https://notes.psiqaq.cn/QCBlender/) · [安装索引](https://notes.psiqaq.cn/QCBlender/index.json) · [维护与重建](../website/README.md) |
+| 当前公开课程 | 解压 `qcblender-tutorial-0.1.4.zip` 后打开 `index.html`；图文和源材料位于 `validation/`。[v0.1.4 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) · [工程索引](../validation/工程索引.md) |
+| 历史人工教程与打包 | `validation/human/` 中的 SOP 及 P 系列专题。[材料打包](../validation/README.md#人工完成后的打包) |
 | 教程图片和人工工程 | `validation/human/screenshots/`、`validation/human/renders/` 随文档入库；当前工程在 `validation/work/human/`；[当前截图与工程](../validation/工程索引.md) |
 | 公开、本地及回归输入 | [shared/data](../validation/shared/data/README.md)；当前位置与旧路径由 `migration-map.json` 定位 |
-| 已公开安装包 | `validation/shared/install/qcblender-0.1.0.zip`；50,999,095 字节，SHA-256 `020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642` |
-| 已公开候选及验证 | `outputs/candidates/windows-preview-20261026/`；源码 `bec0877d`，完整 CI、ZIP/正式仓库安装、MCP/GUI、工程冷读及公开字节核验 Passed；[身份](../validation/agent/current-install.json)、[发布验收](../validation/agent/acceptance/releases/v0.1.0/publication.json)。日常 Blender 保持 2026-10-24 已验证安装 |
+| 已公开安装包 | `validation/shared/install/qcblender-0.1.4.zip`；51,145,187 字节，SHA-256 `9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0` |
+| 已公开候选及验证 | 源码 `d28f1a7`，CI run `46639178290` / artifact `15484297837`。公开 ZIP 字节、隔离安装、GUI 和工程冷重开均 Passed。日常 Blender 的上一次验证仍为 2026-10-24。[当前安装身份](../validation/agent/current-install.json) · [发布验收](../validation/agent/acceptance/releases/v0.1.4/publication.json) |
 | 当前公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v4.zip`；270 个 Gaussian-v2 输入，含自有 P02、原生53帧路径（TS27）和同源P06；旧69帧/v3保留；[交付索引](../validation/agent/acceptance/tutorial-sample-delivery.json) |
 | 历史冻结公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v2.zip`；冻结清单 `validation/agent/v1-acceptance/tutorial-samples.json` 保持原身份，显式 `--dataset legacy-v2` 恢复 |
 | 校验流程与结果 | [Agent 流程](../validation/agent/README.md)、[当前与历史验证](../validation/agent/VALIDATION.md)；主干维护及历史结果见下文 |

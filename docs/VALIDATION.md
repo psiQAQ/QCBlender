@@ -1,6 +1,8 @@
 # 支持范围与验证入口
 
-更新：2026-11-07。本页描述当前仓库支持范围，并分别保留各候选的实际验证身份。公开 **0.1.0 Alpha Preview** 包与后续本地候选不能仅凭相同版本号视为相同产物；公开下载入口不变，见 [README](../README_zh.md)。教程材料从 [validation](../validation/README.md) 进入，安装记录由 [current-install.json](../validation/agent/current-install.json) 定位；保留候选及工程以 [ARTIFACTS](ARTIFACTS.md) 为准。
+当前公开版本为 **0.1.4 Alpha Preview**，支持 Windows x64 上的 Blender 5.1.1。公开安装包来自正式候选运行 46639178290。按版本分别保存安装包身份和验收范围，下文各历史批次保留其当时的结果。[公开发行](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) · [本版核验](../validation/agent/acceptance/releases/v0.1.4/gates.json)
+
+课程与跟做材料从 [validation](../validation/README.md) 进入。安装记录见 [current-install.json](../validation/agent/current-install.json)，保留的候选与工程见 [ARTIFACTS](ARTIFACTS.md)。
 
 技术环境为 Windows x64、Blender 5.1.1、CPython 3.13.9、NumPy 2.3.4、OpenVDB 13。其他版本和平台没有由本页取得验证资格。技术流程见 [Agent 校验](../validation/agent/README.md)，独立使用者与科研接受另行记录。
 
