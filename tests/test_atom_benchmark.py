@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+import tomllib
 import unittest
 from tools.workspace_paths import temporary_tests_root
 
@@ -144,7 +145,12 @@ class InstalledPackageIdentity(unittest.TestCase):
 
     def test_unrelated_manifest_change_is_rejected(self):
         path = self.installed / 'blender_manifest.toml'
-        path.write_text(self.built_manifest.replace('version = "0.1.0"', 'version = "0.1.1"'), encoding='utf-8')
+        version = tomllib.loads(self.built_manifest)['version']
+        major, remainder = version.split('.', 1)
+        other_version = f'{int(major) + 1}.{remainder}'
+        changed = self.built_manifest.replace(f'version = "{version}"', f'version = "{other_version}"', 1)
+        self.assertEqual(tomllib.loads(changed)['version'], other_version)
+        path.write_text(changed, encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'manifest'):
             atoms.verify_installed_manifest(self.installed, self.root)
 

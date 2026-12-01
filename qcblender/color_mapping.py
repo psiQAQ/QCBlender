@@ -1,10 +1,10 @@
 """Display-only scalar range rules shared by materials and physical legends."""
-import numpy as np
+import math
 
 
 def validate_range(minimum, center, maximum, mode='FREE'):
-    values = np.asarray([minimum, center, maximum], dtype=float)
-    if not np.isfinite(values).all() or minimum >= maximum:
+    values = tuple(float(value) if value is not None else math.nan for value in (minimum, center, maximum))
+    if not all(map(math.isfinite, values)) or minimum >= maximum:
         raise ValueError('Color minimum and maximum must be finite and increasing')
     if mode == 'FREE':
         if not minimum < center < maximum:
@@ -14,7 +14,7 @@ def validate_range(minimum, center, maximum, mode='FREE'):
             raise ValueError('Zero-anchored color range requires center = 0')
     else:
         raise ValueError('Unknown color range mode: ' + str(mode))
-    return tuple(float(v) for v in values)
+    return values
 
 
 def color_fraction(values, minimum, center, maximum, mode='FREE'):
@@ -23,6 +23,8 @@ def color_fraction(values, minimum, center, maximum, mode='FREE'):
     A wholly positive range uses only [.5, 1]; a wholly negative one uses [0,.5].
     Values outside the actual interval clip to its endpoint colors.
     """
+    import numpy as np
+
     minimum, center, maximum = validate_range(minimum, center, maximum, mode)
     values = np.asarray(values, dtype=float)
     if not np.isfinite(values).all():
@@ -34,6 +36,8 @@ def color_fraction(values, minimum, center, maximum, mode='FREE'):
 
 
 def legend_samples(minimum, center, maximum, mode='FREE', count=65):
+    import numpy as np
+
     validate_range(minimum, center, maximum, mode)
     if type(count) is not int or count < 2:
         raise ValueError('Legend needs at least two samples')

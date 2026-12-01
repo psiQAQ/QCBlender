@@ -2,20 +2,27 @@
 import ast
 from contextlib import contextmanager
 import importlib.util
+import json
 from pathlib import Path
 import sys
 from types import ModuleType, SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Object(dict):
+    # Blender object identity is independent of its custom properties.
+    __eq__ = object.__eq__
+    __ne__ = object.__ne__
+    __hash__ = object.__hash__
+
     def __init__(self, name, **values):
         super().__init__(values)
         self.name = name
+        self.children_recursive = []
         self.modifiers = []
         self.matrix_world = ((1., 0.), (0., 1.))
         self.hidden = False
@@ -54,6 +61,11 @@ class Area:
         self.redraws += 1
 
 
+class CameraRotation:
+    def __matmul__(self, vector):
+        return vector
+
+
 def load_helper(bpy):
     name = 'qcblender.blender._property_viewport_test'
     spec = importlib.util.spec_from_file_location(name, ROOT / 'qcblender/blender/viewport_context.py')
@@ -63,10 +75,15 @@ def load_helper(bpy):
     return module
 
 
-def operator_class(filename, name, namespace):
+def load_definitions(filename, names, namespace):
     tree = ast.parse((ROOT / 'qcblender/blender' / filename).read_text(encoding='utf-8'))
-    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == name)
-    exec(compile(ast.Module(body=[cls], type_ignores=[]), filename, 'exec'), namespace)
+    definitions = [node for node in tree.body if isinstance(node, (ast.ClassDef, ast.FunctionDef))
+                   and node.name in names]
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), filename, 'exec'), namespace)
+
+
+def operator_class(filename, name, namespace):
+    load_definitions(filename, (name,), namespace)
     return namespace[name]
 
 
@@ -161,21 +178,44 @@ class PropertyViewportContext(unittest.TestCase):
 
     def camera(self):
         fitted, linked = [], []
-        def fit(points, basis, aspect, margin):
-            fitted.append(points)
-            return SimpleNamespace(tolist=lambda: [0, 0, 10]), 3., 100.
-        self.context.scene = SimpleNamespace(render=SimpleNamespace(
-            resolution_x=100, resolution_y=100, pixel_aspect_x=1, pixel_aspect_y=1),
+        for area in (self.small, self.large):
+            area.view.view_rotation = CameraRotation()
+        state = SimpleNamespace(active=False, objects=MagicMock(), cameras=MagicMock())
+        self.context.scene = SimpleNamespace(camera=None, qc_camera_layout=state,
             collection=SimpleNamespace(objects=SimpleNamespace(link=linked.append)))
-        self.context.view_layer = SimpleNamespace(objects=SimpleNamespace(active=self.active))
-        self.bpy.data.cameras = SimpleNamespace(new=lambda name: SimpleNamespace())
-        self.bpy.data.objects = SimpleNamespace(new=lambda name, data: Object(name))
-        self.namespace.update(np=SimpleNamespace(array=lambda values: values), fit_orthographic=fit,
-            _view_points=lambda obj, depsgraph: [obj.name], _renderable=lambda obj, context: True,
-            _DISPLAY_KINDS={'atoms', 'field', 'slice', 'fog'})
-        cls = operator_class('camera.py', 'QCBLENDER_OT_create_framed_camera', self.namespace)
+        self.context.view_layer = SimpleNamespace(objects=SimpleNamespace(active=self.active), update=Mock())
+        self.bpy.data.cameras = SimpleNamespace(new=lambda name: SimpleNamespace(users=0), remove=Mock())
+
+        def new_camera(name, data):
+            camera = Object(name)
+            camera.data = data
+            return camera
+
+        self.bpy.data.objects = SimpleNamespace(new=new_camera,
+            remove=lambda camera, **kwargs: linked.remove(camera))
+        camera = ModuleType('qcblender.blender.camera')
+        camera.__dict__.update(self.namespace, _renderable=lambda obj, context: True,
+            _DISPLAY_KINDS={'atoms', 'field', 'slice', 'fog'}, subject_points=Mock())
+        load_definitions('camera.py', ('selected_views', 'QCBLENDER_OT_create_framed_camera'), camera.__dict__)
+
+        layout = ModuleType('qcblender.blender.camera_layout')
+        layout.__dict__.update(bpy=self.bpy, json=json, Vector=tuple, snapshot=lambda obj: {},
+            geometry_points=lambda context, objects, **kwargs: ([obj.name for obj in objects], [], []),
+            fit_camera=lambda scene, camera, points, margin, reserved: fitted.append(points),
+            arrange_legends=Mock(), arrange_text=Mock(return_value=[]),
+            check_layout=Mock(return_value={'fits': True}), layout_signature=Mock(return_value='signature'),
+            restore_snapshot=Mock())
+        load_definitions('camera_layout.py', ('display_objects', 'arrange_camera'), layout.__dict__)
+        media = ModuleType('qcblender.blender.media_export')
+        media._camera_record = Mock(return_value={})
+        self.enterContext(patch.dict(sys.modules, {
+            camera.__name__: camera, layout.__name__: layout, media.__name__: media,
+            'qcblender.blender.viewport_context': self.helper,
+        }))
+        cls = camera.QCBLENDER_OT_create_framed_camera
         operator = cls()
         operator.margin = .05
+        operator.direction = 'CURRENT'
         return cls, operator, fitted, linked
 
     def test_properties_camera_frames_only_pinned_target(self):
@@ -223,7 +263,9 @@ class PropertyViewportContext(unittest.TestCase):
         self.assertFalse(cls.poll(self.context))
         self.assertIn('same window', cls.messages[-1])
         self.assertEqual(operator.execute(self.context), {'CANCELLED'})
+        self.assertIn('same window', cls.messages[-1])
         self.assertEqual(fitted, [])
+        self.assertEqual(linked, [])
 
     def probe(self):
         field = {'array': 'values', 'valid_mask': 'valid', 'unit': 'e', 'quantity': 'test'}
