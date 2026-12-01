@@ -299,6 +299,30 @@ class PreviewBoundaries(unittest.TestCase):
             with self.subTest(version=version):
                 self.assertIn('0.1.x', release.preview_publication_blocker(dict(manifest, version=version), 7, passed))
 
+    def test_maintainer_accepted_two_installations_only_for_exact_tutorial_release(self):
+        version, commit, run, artifact, extension, tutorial = release.DUAL_INSTALL_PREVIEW
+        manifest, _, _ = preview_fixture(version)
+        manifest.update(source_commit=commit, candidate_run_id=run)
+        manifest['files']['extension']['sha256'] = extension
+        manifest['files']['tutorial']['sha256'] = tutorial
+        gates = {key: {'status': 'Passed'} for key in (*release.GATES, 'agent_preview_installation')}
+        independent = 'independent_alpha_installation'
+        gates[independent] = {'status': 'Not Run'}
+        self.assertIsNone(release.preview_publication_blocker(manifest, artifact, gates))
+        for field, other in [('version', '0.1.5'), ('source_commit', COMMIT), ('candidate_run_id', 42)]:
+            candidate = {**manifest, field: other}
+            self.assertIn(independent, release.preview_publication_blocker(candidate, artifact, gates))
+        self.assertIn(independent, release.preview_publication_blocker(manifest, 7, gates))
+        for name in ('extension', 'tutorial'):
+            candidate = copy.deepcopy(manifest)
+            candidate['files'][name]['sha256'] = 'a' * 64
+            self.assertIn(independent, release.preview_publication_blocker(candidate, artifact, gates))
+        for key in gates:
+            failed = {**gates, key: {'status': 'Failed'}}
+            self.assertIn(key, release.preview_publication_blocker(manifest, artifact, failed))
+        self.assertIn('18 tutorial episodes',
+                      release.preview_publication_blocker(manifest, artifact, gates, tutorial_media_ready=False))
+
     def test_original_preview_exception_is_exact_and_does_not_waive_failed_trial(self):
         manifest, _, _ = preview_fixture()
         commit, run, artifact, digest = release.HISTORICAL_PREVIEW

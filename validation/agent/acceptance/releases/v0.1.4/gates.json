@@ -22,17 +22,17 @@
   },
   "independent_alpha_installation": {
     "status": "Not Run",
-    "notes": "Awaiting the independent operator's report for this CI ZIP."
+    "notes": "No independent human installation was performed. The maintainer accepted both recorded local installations for this exact v0.1.4 candidate."
   },
   "public_release_approval": {
     "status": "Passed",
     "reviewer": "Codex",
-    "reviewed_at": "2026-12-01T11:55:45+00:00",
-    "notes": "The project maintainer selected v0.1.4 for the Windows Alpha Preview after qualification.",
+    "reviewed_at": "2026-12-01T12:41:36.115095+00:00",
+    "notes": "The project maintainer explicitly approved publishing this exact v0.1.4 candidate on the strength of its two recorded local installations, followed by an installation from the public entry.",
     "evidence": [
       {
         "path": "publication-authorization.json",
-        "sha256": "9bd283c1f727aead1f427dafbdfb10af685566369388c23c59a773b077e6c959"
+        "sha256": "61521949c676bf18df3ca78d73bcd4c0a0a2aac0ccb3b9249e9420897eb69706"
       }
     ]
   },

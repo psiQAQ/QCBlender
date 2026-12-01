@@ -36,6 +36,10 @@ GATES = ('license_review', 'independent_alpha_installation', 'public_release_app
 # Published identity in validation/agent/acceptance/releases/v0.1.0/publication.json.
 HISTORICAL_PREVIEW = ('bec0877d025d95a291e99efdbc09fdad9c423be6', 40341330234, 12659470998,
                       '020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642')
+# The maintainer accepted the two observed installations only for this CI artifact.
+DUAL_INSTALL_PREVIEW = ('0.1.4', 'd28f1a7098521116e5376bb881122a0596529819', 46639178290,
+                        15484297837, '9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0',
+                        'e4e28b35ee6bc476b3111db6bc9d819156480aa4076eeb89e8f35f629554e416')
 SHA256 = re.compile(r'[0-9a-f]{64}')
 GIT_SHA = re.compile(r'[0-9a-f]{40}')
 VERSION = re.compile(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)')
@@ -303,12 +307,16 @@ def preview_publication_blocker(manifest, artifact_id, gates, *, tutorial_media_
             or not re.fullmatch(r'0\.1\.(?:0|[1-9][0-9]*)', version)):
         return 'Preview publication requires a v2 Alpha candidate in the 0.1.x series'
     historical = version == '0.1.0'
-    if historical and (manifest['source_commit'], manifest['candidate_run_id'], artifact_id,
-                       manifest['files']['extension']['sha256']) != HISTORICAL_PREVIEW:
+    identity = (manifest['source_commit'], manifest['candidate_run_id'], artifact_id,
+                manifest['files']['extension']['sha256'])
+    if historical and identity != HISTORICAL_PREVIEW:
         return 'v0.1.0 is reserved for its original published candidate'
+    dual_install = (version, *identity, manifest['files']['tutorial']['sha256']) == DUAL_INSTALL_PREVIEW
     for key in (*GATES, 'agent_preview_installation'):
         status = gates.get(key, {}).get('status')
-        if status == 'Passed' or (historical and key == 'independent_alpha_installation' and status == 'Not Run'):
+        if status == 'Passed':
+            continue
+        if key == 'independent_alpha_installation' and status == 'Not Run' and (historical or dual_install):
             continue
         return 'Preview publication requires Passed ' + key
     if not historical and not tutorial_media_ready:
