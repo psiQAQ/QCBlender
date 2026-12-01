@@ -1,12 +1,12 @@
 {
   "schema": "qcblender.tutorial-public-media.v1",
-  "tag": "v0.1.3",
+  "tag": "v0.1.4",
   "episodes": {
     "A01": {
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:52+08:00"
+        "reviewed_at": "2026-12-01T19:10:31+08:00"
       },
       "files": {
         "a01-clean.mp4": {
@@ -965,7 +965,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:52+08:00"
+        "reviewed_at": "2026-12-01T19:10:31+08:00"
       },
       "files": {
         "a02-clean.mp4": {
@@ -1292,7 +1292,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:52+08:00"
+        "reviewed_at": "2026-12-01T19:10:32+08:00"
       },
       "files": {
         "a03-clean.mp4": {
@@ -1811,7 +1811,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:52+08:00"
+        "reviewed_at": "2026-12-01T19:10:32+08:00"
       },
       "files": {
         "a04-clean.mp4": {
@@ -2829,7 +2829,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "a05-clean.mp4": {
@@ -3553,7 +3553,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "a06-clean.mp4": {
@@ -3730,7 +3730,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "a07-clean.mp4": {
@@ -4017,7 +4017,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "a08-clean.mp4": {
@@ -4658,23 +4658,23 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（成片抽帧及公开入口独立核对）",
-        "reviewed_at": "2026-12-01T16:40:42+08:00"
+        "reviewed_at": "2026-12-01T19:30:09+08:00"
       },
       "files": {
         "b01-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6688854,
-          "sha256": "c26fc4f796317f57617f11b66bf1a59e8334800336f1878366371dfa07152896"
+          "bytes": 6701339,
+          "sha256": "df2fefd43496d6495c512ecf4a0e4aa63bb34c33bfb1c3bba4629e3627dab3b2"
         },
         "b01.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 7084366,
-          "sha256": "5923911ef50bb6febdb3d8292c8331031a8dbf27cd09de03c35ed1ef5ec5868a"
+          "bytes": 7124410,
+          "sha256": "64e6c77d0d01489553cdf3478dd9f127047039a6aa28bed73e54769b68b5ce7a"
         },
         "b01.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3331,
-          "sha256": "76ac776f9a80a3a2d38d9dc6a06c971fd05eb76cfc90363bcab6fe2890f91637"
+          "bytes": 3375,
+          "sha256": "d61f55d7443c123ab29bfb71a4576237ab5ab69a2e703c78a162d7a333d44856"
         },
         "stills/official-install-and-download-navigation.png": {
           "license": "CC-BY-4.0",
@@ -4698,23 +4698,23 @@
         },
         "stills/choose-install-from-disk.png": {
           "license": "CC-BY-4.0",
-          "bytes": 228409,
-          "sha256": "f9f352a0fa5d326ab2910a248a188470d483bd460398a11e369b5453be55b5ad"
+          "bytes": 226066,
+          "sha256": "b7f3e640bf7dc353e4d5426aae61d7b553f8f95ad540e8a2bfe7fe31c9493a92"
         },
-        "stills/open-addon-version-and-read-013.png": {
+        "stills/open-addon-version-and-read-014.png": {
           "license": "CC-BY-4.0",
-          "bytes": 148434,
-          "sha256": "8e21e7488fd412cb5adc8e259c3800080f3638f704a232e2a9cbc750d98962f4"
+          "bytes": 146627,
+          "sha256": "100e7cdb16acb1ed5624a766c40003282406a16c910e8b16ba4bbcd7fcee72de"
         },
         "stills/read-scientific-runtime-check-passed.png": {
           "license": "CC-BY-4.0",
-          "bytes": 63568,
-          "sha256": "922d5c4d7ffdeb1ecf14fb487755d1053f084908ea34bdfbb4057ae4d84f9771"
+          "bytes": 63977,
+          "sha256": "5992d833719636a3c9dbfd6a48f502821e6a0c11772b42909fa52e4f28aa136d"
         },
         "stills/read-seven-passed-modules-and-extension-version.png": {
           "license": "CC-BY-4.0",
-          "bytes": 172268,
-          "sha256": "40a866cc200e442ae0c9ed498a2019eb4eaec53ee687bacf48ebe531c95944a8"
+          "bytes": 187708,
+          "sha256": "e98a62fed5ba542f0425e9f8b11a9075cc1c5811e2e09a7ee8701f4a08638418"
         },
         "stills/select-the-complete-public-index-url.png": {
           "license": "CC-BY-4.0",
@@ -4727,7 +4727,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "b02-clean.mp4": {
@@ -6143,7 +6143,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:53+08:00"
+        "reviewed_at": "2026-12-01T19:10:33+08:00"
       },
       "files": {
         "b03-clean.mp4": {
@@ -6621,7 +6621,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "b04-clean.mp4": {
@@ -7399,7 +7399,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s01-clean.mp4": {
@@ -7982,7 +7982,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s02-clean.mp4": {
@@ -8456,7 +8456,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s03-clean.mp4": {
@@ -8574,7 +8574,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s04-clean.mp4": {
@@ -8741,7 +8741,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s05-clean.mp4": {
@@ -8795,7 +8795,7 @@
       "review": {
         "status": "Passed",
         "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T16:07:54+08:00"
+        "reviewed_at": "2026-12-01T19:10:34+08:00"
       },
       "files": {
         "s06-clean.mp4": {
