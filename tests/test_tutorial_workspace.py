@@ -158,6 +158,35 @@ class TutorialWorkspace(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'technical result workflow'):
                     workspace.check_documents(self.materials)
 
+    def test_all_episode_guides_can_link_to_course_screenshots(self):
+        self.supply_images()
+        episodes = 'B01 B02 B03 B04 A01 A02 A03 A04 A05 A06 A07 A08 S01 S02 S03 S04 S05 S06'.split()
+        for episode in episodes:
+            self.write(f'human/lessons/{episode}.md', f'# {episode}\n\n![View](../screenshots/view.png)\n')
+        report = workspace.check_documents(self.materials, require_images=True)
+        self.assertEqual(report['markdown_files'], 2 + len(episodes))
+        self.assertEqual(report['images_supplied'], 2)
+        self.assertEqual(report['links'], 4 + len(episodes))
+
+    def test_b01_can_quote_the_addon_diagnostic_status(self):
+        diagnostic = '运行科学环境检查，七项模块均显示 `Passed` 后即可继续。\n'
+        screenshot = '../screenshots/course-B01-runtime-check-passed.png'
+        self.write('human/screenshots/course-B01-runtime-check-passed.png', 'image fixture')
+        diagnostic += f'![诊断通过]({screenshot})\n'
+        self.write('human/lessons/B01.md', diagnostic)
+        workspace.check_documents(self.materials)
+        for workflow in ('验收结果：`Passed`', '| 复核 | 七项模块均显示 `Passed` |',
+                         '填写验收结果并签署。', 'RECORD-TEMPLATE', 'Not Run',
+                         f'![验收：Passed]({screenshot})'):
+            with self.subTest(workflow=workflow):
+                self.write('human/lessons/B01.md', diagnostic + workflow)
+                with self.assertRaisesRegex(ValueError, 'technical result workflow'):
+                    workspace.check_documents(self.materials)
+        self.write('human/lessons/B01.md', diagnostic)
+        self.write('human/lessons/B02.md', diagnostic)
+        with self.assertRaisesRegex(ValueError, 'technical result workflow'):
+            workspace.check_documents(self.materials)
+
     def test_missing_images_are_preparation_placeholders_but_fail_strict_gate(self):
         report = workspace.check_documents(self.materials)
         self.assertEqual(report['images_supplied'], 0)
@@ -173,11 +202,11 @@ class TutorialWorkspace(unittest.TestCase):
     def test_native_spectrum_svg_is_a_portable_tutorial_image(self):
         sop = self.materials / 'human/SOP.md'
         self.write('human/SOP.md', sop.read_text(encoding='utf-8')
-                   + '\n![Spectrum](renders/spectrum.svg)\n')
-        self.write('human/renders/spectrum.svg',
+                   + '\n![Spectrum](renders/spectrum-passed.svg)\n')
+        self.write('human/renders/spectrum-passed.svg',
                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>')
         report = workspace.check_documents(self.materials)
-        self.assertIn({'path': 'human/renders/spectrum.svg', 'present': True},
+        self.assertIn({'path': 'human/renders/spectrum-passed.svg', 'present': True},
                       report['image_slots'])
 
     def test_work_reference_is_rejected_even_when_image_exists(self):
@@ -197,7 +226,9 @@ class TutorialWorkspace(unittest.TestCase):
         for relative in ('human/user.blend', 'human/user.blend1', 'human/metadata.json',
                          'human/results.csv', 'human/source.cube', 'human/notes.txt',
                          'human/extra.md', 'human/screenshots/export.csv',
-                         'human/renders/project.blend'):
+                         'human/renders/project.blend', 'human/lessons/A09.md', 'human/lessons/B05.md',
+                         'human/lessons/S07.md', 'human/lessons/b01.md', 'human/lessons/S01.MD',
+                         'human/lessons/README.md', 'human/lessons/.gitkeep'):
             with self.subTest(relative=relative):
                 path = self.write(relative, 'user-owned bytes')
                 try:
@@ -209,7 +240,7 @@ class TutorialWorkspace(unittest.TestCase):
 
     def test_extra_directories_are_rejected_including_empty_project_data(self):
         for relative in ('human/project.qcdata', 'human/exports', 'human/P01',
-                         'human/screenshots/project.qcdata', 'human/renders/extra'):
+                         'human/screenshots/project.qcdata', 'human/renders/extra', 'human/lessons/old'):
             with self.subTest(relative=relative):
                 path = self.materials / relative
                 path.mkdir(parents=True)

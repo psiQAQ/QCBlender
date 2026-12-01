@@ -2,7 +2,7 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
@@ -13,10 +13,13 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.local_inputs import checked_path, verify_file
+from tools.tutorial_course import MEDIA_EPISODES
 from tools.tutorial_dataset import included_files, load_dataset, verify_csv_inputs
 PUBLIC_PARTS = ('human', 'shared/data/public', 'shared/install')
 IMAGE_SUFFIXES = ('.png', '.jpg', '.jpeg', '.webp', '.svg')
-HUMAN_DIRECTORIES = ('topics', 'screenshots', 'renders')
+HUMAN_DIRECTORIES = ('topics', 'screenshots', 'renders', 'lessons')
+HUMAN_LESSONS = {f'lessons/{episode}.md' for episode in MEDIA_EPISODES}
+B01_DIAGNOSTIC_LABEL = '七项模块均显示 `Passed`'
 LINK = re.compile(r'(!?)\[[^\]]*\]\((<[^>]*>|[^)\s]+)(?:\s+"[^"]*")?\)')
 # Hash fields and commands can be required scientific inputs, not acceptance work.
 FORBIDDEN = re.compile(r'RECORD-TEMPLATE|\bPassed\b|\bFailed\b|\bNot Run\b|填写[^\n。]*结果|签署', re.I)
@@ -158,6 +161,22 @@ def copy_public_materials(materials, detached, install, dataset):
     shutil.copyfile(materials / 'shared/install' / target.name, target)
 
 
+def human_file_kind(relative):
+    """Classify a file name relative to the public human directory."""
+    if relative == 'SOP.md' or relative in HUMAN_LESSONS:
+        return 'document'
+    if relative in ('screenshots/.gitkeep', 'renders/.gitkeep'):
+        return 'placeholder'
+    directory, _, filename = relative.partition('/')
+    if filename and '/' not in filename:
+        suffix = PurePosixPath(filename).suffix
+        if directory == 'topics' and suffix == '.md':
+            return 'document'
+        if directory in ('screenshots', 'renders') and suffix.lower() in IMAGE_SUFFIXES:
+            return 'image'
+    raise ValueError(f'Unexpected human resource: {relative}')
+
+
 def human_resources(human):
     """Reject work files before the complete human tree can be copied publicly."""
     files = list(safe_files(human))
@@ -165,18 +184,15 @@ def human_resources(human):
         relative = path.relative_to(human)
         if path.is_dir() and relative.as_posix() not in HUMAN_DIRECTORIES:
             raise ValueError(f'Unexpected human directory: {relative.as_posix()}')
-    images = set()
-    for path in files:
-        relative = path.relative_to(human)
-        if relative.as_posix() in ('SOP.md', 'screenshots/.gitkeep', 'renders/.gitkeep') or (
-                len(relative.parts) == 2 and relative.parts[0] == 'topics' and path.suffix == '.md'):
-            continue
-        elif (len(relative.parts) == 2 and relative.parts[0] in ('screenshots', 'renders')
-              and path.suffix.lower() in IMAGE_SUFFIXES):
-            images.add(path)
-        else:
-            raise ValueError(f'Unexpected human resource: {relative.as_posix()}')
-    return images
+    return {path for path in files if human_file_kind(path.relative_to(human).as_posix()) == 'image'}
+
+
+def without_image_destination(match):
+    if not match[1]:
+        return match[0]
+    start = match.start(2) - match.start()
+    end = match.end(2) - match.start()
+    return match[0][:start] + match[0][end:]
 
 
 def check_documents(materials, require_images=False, dataset=None):
@@ -202,7 +218,13 @@ def check_documents(materials, require_images=False, dataset=None):
     for path in files:
         text = path.read_text(encoding='utf-8')
         if path.is_relative_to(human):
-            if FORBIDDEN.search(text):
+            # Image destinations are checked as paths below. Keep captions and link titles here.
+            workflow_text = LINK.sub(without_image_destination, text)
+            if path.relative_to(human).as_posix() == 'lessons/B01.md':
+                # The UI label is permitted in prose, while review tables remain subject to the gate.
+                workflow_text = '\n'.join(line if '|' in line else line.replace(B01_DIAGNOSTIC_LABEL, '')
+                                          for line in workflow_text.splitlines())
+            if FORBIDDEN.search(workflow_text):
                 raise ValueError(f'Human document contains a technical result workflow: {path}')
             if re.search(r'\b[A-Za-z]:[\\/]|tests/data/|outputs/', text):
                 raise ValueError(f'Human document depends on a repository or absolute path: {path}')

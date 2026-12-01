@@ -155,9 +155,14 @@ def media_fixture():
     return dict(schema='qcblender.tutorial-public-media.v1', tag='v0.1.1', episodes=episodes), payload
 
 
-def course_fixture():
+def episode_guide_fixture():
+    return {f'human/lessons/{episode}.md': f'# Lesson {episode}\n'.encode() for episode in MEDIA_EPISODES}
+
+
+def course_fixture(*, episode_guides=False):
     catalog = dict(schema='qcblender.tutorial-course.v1',
-                   lessons={episode: [f'Lesson {episode}', [['Follow along', 'human/SOP.md']]]
+                   lessons={episode: [f'Lesson {episode}', [['Follow along',
+                             f'human/lessons/{episode}.md' if episode_guides else 'human/SOP.md']]]
                             for episode in sorted(MEDIA_EPISODES, reverse=True)})
     return {COURSE_CATALOG: json.dumps(catalog).encode(), COURSE_TEMPLATE: (ROOT / COURSE_TEMPLATE).read_bytes()}
 
@@ -284,11 +289,16 @@ class ReviewedTutorialMedia(unittest.TestCase):
         extension.write_text('version = "0.1.1"\n', encoding='utf-8')
         doc = self.root / 'SOP.md'
         doc.write_text('# Fixture', encoding='utf-8')
-        for name, raw in course_fixture().items():
+        for name, raw in course_fixture(episode_guides=True).items():
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
         files = {'human/SOP.md': doc, 'shared/data/public/README.md': doc}
+        for name, raw in episode_guide_fixture().items():
+            path = self.root / 'validation' / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            files[name] = path
         name = 'qcblender-tutorial-0.1.1.zip'
         local = self.root / 'dist' / name
         ci = self.root / 'ci' / name
@@ -308,6 +318,8 @@ class ReviewedTutorialMedia(unittest.TestCase):
             self.assertEqual(page.videos, [MEDIA_PREFIX + 'B01/b01.mp4'])
             self.assertEqual(sum('download' in attrs for attrs in page.links), 18)
             self.assertTrue(all(attrs['href'] in archive.namelist() for attrs in page.links))
+            self.assertEqual({attrs['href'] for attrs in page.links if attrs['href'].startswith('human/lessons/')},
+                             set(episode_guide_fixture()))
             self.assertNotIn('shared/install/', archive.namelist())
 
 

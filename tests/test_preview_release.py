@@ -16,7 +16,7 @@ from tools.tutorial_bundle import MEDIA_MANIFEST, MEDIA_PREFIX, supplemental_fil
 from tools.tutorial_course import COURSE_ENTRY, COURSE_TEMPLATE
 from tools.workspace_paths import temporary_tests_root
 from test_release_candidate import fixture, versioned_fixture, sha, zipped, COMMIT, TREE
-from test_tutorial_bundle import course_fixture, media_fixture
+from test_tutorial_bundle import course_fixture, episode_guide_fixture, media_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -211,10 +211,13 @@ class PreviewBoundaries(unittest.TestCase):
         manifest, data, source = preview_fixture('0.1.1')
         media_manifest, payload = media_fixture()
         source[MEDIA_MANIFEST] = json.dumps(media_manifest).encode()
-        source.update(course_fixture())
+        source.update(course_fixture(episode_guides=True))
+        lessons = episode_guide_fixture()
+        source.update({'validation/' + member: raw for member, raw in lessons.items()})
         name = manifest['files']['tutorial']['path']
         with zipfile.ZipFile(io.BytesIO(data[name])) as initial:
             materials = {member: initial.read(member) for member in initial.namelist()}
+        materials.update(lessons)
         media = {MEDIA_PREFIX + name: raw for name, raw in payload.items()}
         media[MEDIA_PREFIX + 'manifest.json'] = source[MEDIA_MANIFEST]
         source[COURSE_TEMPLATE] = source[COURSE_TEMPLATE].replace(b'\r\n', b'\n')
@@ -231,6 +234,18 @@ class PreviewBoundaries(unittest.TestCase):
         sums = data['SHA256SUMS.txt'].replace(sha(data['release-manifest.json']).encode(), sha(raw).encode())
         (self.root / 'SHA256SUMS.txt').write_bytes(sums)
         release.verify_preview_materials(manifest, self.root, source)
+
+        lesson = 'human/lessons/A08.md'
+        with self.assertRaisesRegex(ValueError, 'Course resource is missing from the public ZIP: A08'):
+            release.verify_preview_materials(manifest, self.root,
+                                             {key: value for key, value in source.items() if key != 'validation/' + lesson})
+        for extra in ('human/lessons/S07.md', 'human/lessons/nested/B01.md', 'human/private/user.blend'):
+            with self.subTest(extra=extra):
+                with self.assertRaisesRegex(ValueError, 'Unexpected human resource'):
+                    release.verify_preview_materials(manifest, self.root, {**source, 'validation/' + extra: b'Private'})
+        changed = {**source, 'validation/' + lesson: b'Changed guide'}
+        with self.assertRaisesRegex(ValueError, 'Tutorial ZIP content differs: human/lessons/A08.md'):
+            release.verify_preview_materials(manifest, self.root, changed)
 
         source[COURSE_TEMPLATE] += b'\n<!-- Different tag template -->'
         with self.assertRaisesRegex(ValueError, 'Tutorial ZIP content differs: index.html'):

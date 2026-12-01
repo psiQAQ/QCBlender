@@ -321,6 +321,7 @@ def verify_preview_materials(manifest, root, source):
                                        candidate_tutorial_entries, public_media_members, series_tutorial_entries,
                                        verify_archive, verify_topic_coverage)
     from tools.tutorial_course import COURSE_ENTRY, render_course
+    from validation.agent.tools.verify_workspace import human_file_kind
     tracked = tomllib.loads(source['qcblender/blender_manifest.toml'].decode('utf-8'))
     verify_index(json.loads((root / 'index.json').read_text(encoding='utf-8')), tracked, manifest['files']['extension'])
     public = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
@@ -340,8 +341,11 @@ def verify_preview_materials(manifest, root, source):
     names = set(approved_inputs)
     names |= {'shared/data/public/' + name for name in ('LICENSE', 'NOTICE.md', 'README.md',
                selected['dataset_id'] + '/tutorial-samples.json')}
-    names |= {name.removeprefix('validation/') for name in source if name.startswith('validation/human/')
-              and not name.endswith('/.gitkeep')}
+    for name in source:
+        if name.startswith('validation/human/'):
+            relative = name.removeprefix('validation/human/')
+            if human_file_kind(relative) != 'placeholder':
+                names.add('human/' + relative)
     historical = manifest['version'] == '0.1.0'
     verify_topic_coverage(names, 12 if historical else CURRENT_TOPIC_COUNT)
     extras = json.loads(source[EXTRAS])
