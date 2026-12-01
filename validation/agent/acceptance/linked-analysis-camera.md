@@ -2,7 +2,7 @@
 
 日期：2026-11-07。任务见[规格](../../../.scratch/linked-analysis-camera/spec.md)。本批使用 Windows x64、Blender 5.1.1 和现有依赖，按功能实施、实际界面及教程更新分阶段验证。
 
-## 当前交付身份
+## 2026-11-07 验收时的候选身份
 
 产品源码为 `e2629497d1ebe8712a4a725b56c66159aabfa3a6`，包含功能提交 `87dbf96` 和图表切换清除旧读数的修复。完整候选为 `outputs/candidates/linked-analysis-camera/qcblender-0.1.0.zip`，51,141,466 bytes，SHA-256 `281ca6c00d669944c7838c05ca9cce88e22c9e38f732bc91279f5b4f9067f2c6`。147 个打包源码文件与当前源码逐字节一致；构建时工作树仍有未提交教程文档，因此构建记录的 `source_dirty` 保持真实值。
 
@@ -43,8 +43,8 @@ ASR 对照发现两处实际旁白冲突：专题 13 现改为核对并沿用已
 
 ## 本地保留
 
-自包含测试工程为 `outputs/projects/linked-analysis-camera/linked-analysis.blend` 与同名 `.qcdata/`；教程 IRC 工程在本机 `.local/tutorial-video/07-irc-mayer/projects/linked-irc.blend` 与 `projects/linked-irc.qcdata/`。完整工程及配套数据成套保留。本批 Blender 已正常关闭；由本批启动的 TTS 实例已按 PID 与启动标识核对后停止，模型与共享缓存保留。
+自包含测试工程现位于主仓库 `outputs/projects/linked-analysis-camera/linked-analysis.blend`，配套数据位于同名 `.qcdata/`。教程 IRC 工程位于本机 `.local/tutorial-video/archive/legacy/07-irc-mayer/projects/linked-irc.blend`，配套目录为同级的 `linked-irc.qcdata/`。
 
-工作树仍承载待合并源码、候选与必要证据，不执行未合并分支的归档清理。缓存及其保留理由见本批 `storage.json`；没有仓库外自行创建的临时素材或备份。
+2026-12-01，确认分支尖端 `f2f941f` 已进入 `main`，随后移除工作树和本地任务分支。旧候选安装包与运行缓存已清理。保留的工程在新 Blender 5.1.1 进程中使用 QCBlender 0.1.4 冷重开，联动对象为 `orca6.1-pentane`。全部 5 个数据集均从迁移后的侧车读取，共 55 个数组。迁移核对见本机同批报告目录的 `worktree-cleanup.json`，原始执行记录保留历史路径。
 
 本次 ASR 派生 PCM 切片已按精确清单清理，释放 90,392,312 bytes；两处原冲突音频窗口共 1,472,424 bytes 单独保留为证据。收据为本机 `_shared/records/asr-temp-cleanup.json`。ASR 与 TTS 顺序运行，本次三次启动的服务实例均已按 PID 与实例身份停止。

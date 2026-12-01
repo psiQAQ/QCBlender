@@ -51,7 +51,9 @@ U13 的[振动三联图](../validation/human/renders/U13-pna-mode-paper.png)、[
 
 ### 数据联动、相机排版与 IRC 媒体（2026-11-07）
 
-本地候选为 `outputs/candidates/linked-analysis-camera/qcblender-0.1.0.zip`，产品源码 `e262949`；候选身份、原生测试、实际 GUI、渲染、完整构建/隔离安装及冷读范围见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。自包含工程在 `outputs/projects/linked-analysis-camera/`，代表性图像和 IRC 输出在 `outputs/renders/linked-analysis-camera/`。原始收据从 `validation/agent/reports/2026-11-07/linked-analysis-camera/preservation.json` 查找；重建使用[开发流程](agents/development-workflow.md)。本批分支 `feat/linked-analysis-camera` 保留待合并，日常安装及公开入口保持原身份。
+在主仓库打开 `outputs/projects/linked-analysis-camera/linked-analysis.blend`，同名 `.qcdata/` 与工程放在一起。代表性图像和 IRC 输出在 `outputs/renders/linked-analysis-camera/`，原始验收记录在 `validation/agent/reports/2026-11-07/linked-analysis-camera/`。工程迁回后已用公开版 0.1.4 冷重开，5 个数据集和 55 个数组均读取成功。旧候选 ZIP 已清理，源码提交 `e262949` 和包摘要见[本批验收](../validation/agent/acceptance/linked-analysis-camera.md)。
+
+Gaussian 多分子单元 NBO 的修复前后及 Python 3.13 测试记录在 `validation/agent/reports/2026-11-12/tutorial-nbo/`。
 
 主仓库 `.local/tutorial-video/archive/legacy/` 中的 **00-SOP、07-irc-mayer、12-gaussian-log、13-spectra、14-atomic-results、16-orca-results** 已更新固定 MP4/SRT。统一入口仍为 `delivery.json`，本次实际检查及替换收据为 `_shared/records/linked-update.json`；120 个新增编码画面状态、完整解码、字幕绑定和音轨位置检查 Passed。连续观看、实际试听、物理 Shift+点击及独立科研验收 Not Run，原因和影响见本批验收。其他专题沿用既有成片；没有推广 SOP 的字幕试改。
 
