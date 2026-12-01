@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-export const releaseTag = 'v0.1.0';
+export const releaseTag = 'v0.1.4';
 export const indexUrl = 'https://notes.psiqaq.cn/QCBlender/index.json';
 const repository = 'https://github.com/psiQAQ/QCBlender';
 const previewTag = /^v0\.1\.(?:0|[1-9][0-9]*)$/;

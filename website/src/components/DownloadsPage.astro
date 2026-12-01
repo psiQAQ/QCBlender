@@ -15,7 +15,7 @@ const t = copy[locale];
       <p class="release-status"><span aria-hidden="true" />{t.unavailable}</p>
       <p class="material-body">{t.packageBody}</p>
       {product.install_download && <div class="button-row"><a class="button button-primary" href={product.install_download}>{locale === 'zh' ? '下载扩展 ZIP' : 'Download extension ZIP'}<Arrow /></a><a href={product.checksums_download!}>SHA256SUMS.txt</a></div>}
-      <div class="button-row"><a class="button button-outline" href={releases}>{t.releasesLink}<Arrow external /></a><a class="text-link" href={`${repository}/blob/main/docs/DEVELOPMENT.md`}>{t.buildLink}<Arrow external /></a></div>
+      <div class="button-row"><a class="button button-outline" href={product.release_url ?? releases}>{t.releasesLink}<Arrow external /></a><a class="text-link" href={`${repository}/blob/main/docs/DEVELOPMENT.md`}>{t.buildLink}<Arrow external /></a></div>
       <p class="material-note">{t.packageNote}</p>
     </article>
     <article class="samples-material" id="tutorial-materials">

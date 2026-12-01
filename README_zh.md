@@ -4,7 +4,7 @@
 
 QCBlender 让你能在 Blender 中直接加载并可视化量子化学计算结果。它支持由 HF/DFT 波函数即时生成分子轨道、电子密度和静电势空间网格；分子结构、等值面、材质以及分子振动均可通过 Blender 原生几何节点（Geometry Nodes）交互调节，完整保留物理量单位与数据溯源。
 
-**QCBlender 0.1.0 Alpha Preview** 支持 Windows x64 与 Blender 5.1.1。发布包与校验状态详见 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0)。下表描述当前仓库及本地验证候选；后续新增功能不保证已包含在公开 Alpha ZIP 或教程包中，具体见[候选身份与验证范围](docs/VALIDATION.md)。
+**QCBlender 0.1.4 Alpha Preview** 支持 Windows x64 与 Blender 5.1.1。发布包与校验状态详见 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4)。下表描述当前仓库及本地验证候选；后续新增功能不保证已包含在公开 Alpha ZIP 或教程包中，具体见[候选身份与验证范围](docs/VALIDATION.md)。
 
 ---
 
@@ -94,7 +94,7 @@ P1/P2/P3 是本次调研的建议优先级，不是已接受的里程碑或发�
 
 ### 方式一：从 ZIP 安装（推荐）
 
-1. 从 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.0) 下载扩展包 `qcblender-0.1.0.zip`，并与同页的 `SHA256SUMS.txt` 核对校验和（切勿直接安装 GitHub 源码归档 ZIP）。
+1. 从 [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) 下载扩展包 `qcblender-0.1.4.zip`，并与同页的 `SHA256SUMS.txt` 核对校验和（切勿直接安装 GitHub 源码归档 ZIP）。
 2. 打开 Blender，点击 **编辑（Edit） → 偏好设置（Preferences） → 获取扩展（Get Extensions） → 右上角菜单 → 从磁盘安装（Install from Disk）**，选中下载的 ZIP 文件。
 3. 在偏好设置左侧切换至 **插件（Add-ons）**，搜索 **QCBlender** 并勾选启用。展开插件面板，点击 **检查科学运行环境（Check Scientific Runtime）**。各模块均通过后即可开始使用。
 
@@ -104,7 +104,7 @@ P1/P2/P3 是本次调研的建议优先级，不是已接受的里程碑或发�
 2. 进入 **获取扩展（Get Extensions） → 仓库（Repositories） → ＋ → 添加远程仓库（Add Remote Repository）**，填入仓库地址 `https://notes.psiqaq.cn/QCBlender/index.json` 并添加。
 3. 同步扩展列表后搜索 **QCBlender** 安装并启用，随后按上述步骤执行 **检查科学运行环境**。
 
-同一 Release 页面还提供配套教程包 `qcblender-tutorial-0.1.0.zip`，内含完整中文 SOP、各专题文档、截图和参考输入文件。解压后请保留原始目录层级。
+同一 Release 页面还提供配套教程包 `qcblender-tutorial-0.1.4.zip`，内含 18 集视频、图文步骤和参考输入文件。解压时保留原始目录层级，在解压目录打开 `index.html`，即可从 B01 开始跟做。
 
 ---
 
