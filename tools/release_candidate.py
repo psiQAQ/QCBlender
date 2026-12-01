@@ -5,6 +5,7 @@ from datetime import datetime
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -739,7 +740,6 @@ def promote_draft(client, tag, version, assets, notes):
 
 
 def main():
-    import os
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', required=True)
     parser.add_argument('--tag', required=True)

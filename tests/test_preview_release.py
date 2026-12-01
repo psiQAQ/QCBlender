@@ -2,8 +2,10 @@
 import copy
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -85,6 +87,15 @@ def preview_fixture(version='0.1.0'):
 
 
 class PreviewBoundaries(unittest.TestCase):
+    def test_draft_tutorial_cli_checks_the_workflow_event_before_access(self):
+        result = subprocess.run(
+            [sys.executable, str(release.ROOT / 'tools/release_candidate.py'),
+             'fetch-draft-tutorial', '--output-dir', 'unused'],
+            env={**os.environ, 'GITHUB_EVENT_NAME': 'push'}, capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Draft tutorial access requires an explicit candidate dispatch', result.stderr)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=temporary_tests_root(ROOT))
         self.addCleanup(self.temp.cleanup)
