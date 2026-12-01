@@ -1,0 +1,43 @@
+{
+  "schema": "qcblender.release-gates.v1",
+  "candidate_run_id": 46639178290,
+  "artifact_id": 15484297837,
+  "source_commit": "d28f1a7098521116e5376bb881122a0596529819",
+  "extension_sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0",
+  "license_review": {
+    "status": "Passed",
+    "reviewer": "Codex",
+    "reviewed_at": "2026-12-01T11:55:45+00:00",
+    "notes": "Verified the component and tutorial redistribution notices for the exact CI artifact.",
+    "evidence": [
+      {
+        "path": "license-audit.json",
+        "sha256": "e2fb449d1c5d530cfb3475eae69efc7e28f8abc5fb2e0e6004560859a353144c"
+      },
+      {
+        "path": "candidate-verification.json",
+        "sha256": "db3b1c645afc967500624f7d07f13d7b82fd101366f0e1156383f9ede5091baf"
+      }
+    ]
+  },
+  "independent_alpha_installation": {
+    "status": "Not Run",
+    "notes": "Awaiting the independent operator's report for this CI ZIP."
+  },
+  "public_release_approval": {
+    "status": "Passed",
+    "reviewer": "Codex",
+    "reviewed_at": "2026-12-01T11:55:45+00:00",
+    "notes": "The project maintainer selected v0.1.4 for the Windows Alpha Preview after qualification.",
+    "evidence": [
+      {
+        "path": "publication-authorization.json",
+        "sha256": "9bd283c1f727aead1f427dafbdfb10af685566369388c23c59a773b077e6c959"
+      }
+    ]
+  },
+  "agent_preview_installation": {
+    "status": "Not Run",
+    "notes": "The two installation routes and scientific checks are recorded after execution."
+  }
+}

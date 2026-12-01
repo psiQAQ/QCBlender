@@ -1,0 +1,55 @@
+{
+  "status": "Passed",
+  "candidate_run_id": 46639178290,
+  "artifact_id": 15484297837,
+  "source_commit": "d28f1a7098521116e5376bb881122a0596529819",
+  "extension_sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0",
+  "product_tree": "75c4b7e577fe319cb7c740974573c54ae37d09cc",
+  "actions_artifact": {
+    "name": "qcblender-candidate-0.1.4-d28f1a7098521116e5376bb881122a0596529819",
+    "github_digest": "sha256:dda9a1d67719972aecd61f3a3a3e2b54eea102d52516247d0a1dbbdf93ecc441",
+    "bytes": 1192957268
+  },
+  "technical_reports": [
+    "cold-moved",
+    "cold-original",
+    "extension-install",
+    "node-assets",
+    "node-helpers",
+    "public-science",
+    "qualification",
+    "reproduction",
+    "sample-package",
+    "stdlib",
+    "tutorial"
+  ],
+  "extension": {
+    "path": "qcblender-0.1.4.zip",
+    "bytes": 51145187,
+    "sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0"
+  },
+  "tutorial": {
+    "path": "qcblender-tutorial-0.1.4.zip",
+    "bytes": 1126213124,
+    "sha256": "e4e28b35ee6bc476b3111db6bc9d819156480aa4076eeb89e8f35f629554e416"
+  },
+  "files_in_relocated_course": 2474,
+  "decoded_videos": 36,
+  "paired_audio_and_duration": "Passed",
+  "extension_source_and_wheels": "Passed",
+  "recorded_to_ci_comparison": {
+    "recorded_extension_sha256": "5bc1a869e765988aae0f5f8c3c580bbec26c4eb0fcc9fdedf7cb6b626225b900",
+    "identical_members": 166,
+    "changed_members": [
+      "assets/en_US/nodes.blend",
+      "assets/nodes.blend",
+      "assets/zh_HANS/nodes.blend",
+      "backend-wheel.json",
+      "wheels/qc_gbasis-0.1.0+qcblender.071969c.pure1-py3-none-any.whl"
+    ],
+    "identical_unpacked_backend_wheel_members": 42,
+    "changed_backend_descriptor_fields": [
+      "sha256"
+    ]
+  }
+}

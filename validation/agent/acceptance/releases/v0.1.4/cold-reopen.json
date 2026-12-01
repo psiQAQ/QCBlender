@@ -1,0 +1,91 @@
+{
+  "status": "Passed",
+  "source_commit": "d28f1a7098521116e5376bb881122a0596529819",
+  "artifact_id": 15484297837,
+  "candidate_run_id": 46639178290,
+  "extension_sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0",
+  "blender": "5.1.1",
+  "p01_moved_cold_reopen": "Passed",
+  "projection_cold_reopen": "Passed",
+  "aicd": {
+    "status": "Passed",
+    "first_result": "Failed",
+    "first_error": "The fixture asserted 240570 rows for a different tensor source.",
+    "corrected_verifier_commit": "b5d25d0",
+    "public_dataset": "benzene-aicd-v1",
+    "field_direction": [
+      0,
+      0,
+      -1
+    ],
+    "csv_rows_per_contribution": 240630,
+    "source_coordinates_and_indices": "Passed",
+    "relative_bindings_after_cold_reopen": true
+  },
+  "relocated_course_projects": {
+    "media/tutorial-series-v1/A01/projects/pNA-lesson-clean.blend": {
+      "status": "Passed",
+      "qc_objects": 6,
+      "datasets": 4,
+      "volumes": 3,
+      "result_sha256": "1b580faa9ecef9388252c9bb0523fbe002b9f2298197cccac355c457ed01f18c"
+    },
+    "media/tutorial-series-v1/A06/projects/A06-path-lesson.blend": {
+      "status": "Passed",
+      "qc_objects": 5,
+      "datasets": 3,
+      "volumes": 0,
+      "result_sha256": "0488e723192e034deddc75d23a9f5d4a09e77a02defbe7ca2d5162fdf1161d3a"
+    },
+    "media/tutorial-series-v1/A08/projects/A08-aicd-lesson.blend": {
+      "status": "Passed",
+      "qc_objects": 9,
+      "datasets": 3,
+      "volumes": 2,
+      "result_sha256": "fda5191f7583cba8d037d645c0f28cd9eea2d39bcb79021907d7e0b2c477848e"
+    }
+  },
+  "node_libraries": [
+    "assets/en_US/nodes.blend",
+    "assets/nodes.blend",
+    "assets/zh_HANS/nodes.blend"
+  ],
+  "a05_nbo": {
+    "orbitals": {
+      "count": 256,
+      "scientific_rows_sha256": "cb551e200238724755cdac0ee2152947c9da64a0e73c7bfc8ba30d5ccc34f913"
+    },
+    "interactions": {
+      "count": 395,
+      "scientific_rows_sha256": "bf410173257d5b2d769d28feb7738203a2171d17bbccb970ac9e9a8ecdd1dbe6"
+    }
+  },
+  "a06_mayer": {
+    "source_steps": 42,
+    "source_pairs": 190,
+    "selected_pairs": [
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        11
+      ]
+    ],
+    "exported_rows": 84,
+    "matches_recorded_curve_csv": true
+  },
+  "local_receipt_sha256": {
+    "ci-inspection.json": "c751b3e8a71f0a36ac7b711371d87943418726a7f5727188f36214fd7c305052",
+    "nci/summary.json": "8414079d87d77653b0f672f4d30de5ad07423b779e8c12fd1357d380d2d94d4a",
+    "nci/p01/p01.json": "b24b5e6c810c9765e73c666f2c64b3a15c819a6927b1add6d5ba087ded4ec834",
+    "nci/projection/reopen.json": "4ba21afbcfa56de71ecc2ba8d841ff9b57329cc58a1b477a29e8be650f21f1c4",
+    "nci/aicd/failure.txt": "c20b44462cde3a46632361bf366befa8a893486d4855896530b7eb6c81c0c2db",
+    "aicd-r2/run.json": "2ad3535295dec9c34c4c46b82c7f6c6c22869de9131b9e1b35a5ae56aa482aaa",
+    "aicd-r2/native.json": "4dac416a10f0684541acec97a4ac332da0c8e1359d1ea23c3f6a8f85bf43049b",
+    "aicd-r2/reopen.json": "8a7a338cbf00f1d537c4ef3d702a2f1329e3ecd34126801914dccb21593c0504",
+    "node-ci-r2/comparison.json": "a1b11fb84c057081506de889c6e00907b45cdb75cda43413fe8198c3722e640b",
+    "cold3/course-project-cold-opens.json": "15206fc83bcbc7e3cdc1fdd6c0e63c44320bac5f16e79cf52e3686e0580a0f99"
+  }
+}

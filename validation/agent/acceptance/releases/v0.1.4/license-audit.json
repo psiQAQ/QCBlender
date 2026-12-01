@@ -1,0 +1,188 @@
+{
+  "status": "Passed",
+  "candidate_run_id": 46639178290,
+  "artifact_id": 15484297837,
+  "source_commit": "d28f1a7098521116e5376bb881122a0596529819",
+  "extension_sha256": "9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0",
+  "components": [
+    {
+      "name": "attrs",
+      "version": "25.3.0",
+      "wheel_sha256": "427318ce031701fea540783410126f03899a97ffc6f61596ad581ac2e40e3bc3",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "attrs-25.3.0.dist-info/licenses/LICENSE",
+          "bytes": 1109,
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ]
+    },
+    {
+      "name": "cclib",
+      "version": "1.8.1",
+      "wheel_sha256": "ac86cc5f013b7173c5bc62bfae0637ac83ad34de1ed57a1c7c7fb7b3e512c92f",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "cclib-1.8.1.dist-info/LICENSE",
+          "bytes": 1526,
+          "sha256": "a9ed52f8c54cfefc4c9a02681e074eb7082fb29137db0b7977f40ca6ebf667a4"
+        }
+      ]
+    },
+    {
+      "name": "importlib-resources",
+      "version": "6.5.2",
+      "wheel_sha256": "789cfdc3ed28c78b67a06acb8126751ced69a3d5f79c095a98298cd8a760ccec",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "importlib_resources-6.5.2.dist-info/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "wheel_sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "mpmath-1.3.0.dist-info/LICENSE",
+          "bytes": 1537,
+          "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+        }
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "25.0",
+      "wheel_sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ]
+    },
+    {
+      "name": "periodictable",
+      "version": "2.0.2",
+      "wheel_sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "periodictable-2.0.2.dist-info/LICENSE.txt",
+          "bytes": 1797,
+          "sha256": "ac5877c9def6dcd20019f23cd6963bd06829cdbc5c72213d7750978cdb030676"
+        }
+      ]
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.2.3",
+      "wheel_sha256": "a749938e02d6fd0b59b356ca504a24982314bb090c383e3cf201c95ef7e2bfcf",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "pyparsing-3.2.3.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "10d5120a16805804ffda8b688c220bfb4e8f39741b57320604d455a309e01972"
+        }
+      ]
+    },
+    {
+      "name": "qc-gbasis",
+      "version": "0.1.0+qcblender.071969c.pure1",
+      "wheel_sha256": "9899d3f32306ab09b766b1fafaeecf57f836751cc0eb7b63749cc630bbe23724",
+      "original_wheel_bytes_equal": false,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "qc_gbasis-0.1.0+qcblender.071969c.pure1.dist-info/licenses/LICENSE",
+          "bytes": 7652,
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "path": "gbasis/QCBLENDER_BUILD.md",
+          "sha256": "77b86ca6ae982abbf20bd7a9b5aea4b7a316b34248b7ba8934500c3837f573fd"
+        }
+      ]
+    },
+    {
+      "name": "qc-iodata",
+      "version": "1.0.1",
+      "wheel_sha256": "082f6648663b600ddf7d28106521c72c167ef071d63259dfb7153d1c3bd03fbb",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "qc_iodata-1.0.1.dist-info/licenses/LICENSE.txt",
+          "bytes": 7651,
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+        }
+      ]
+    },
+    {
+      "name": "scipy",
+      "version": "1.16.3",
+      "wheel_sha256": "062246acacbe9f8210de8e751b16fc37458213f124bef161a5a02c7a39284304",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "scipy-1.16.3.dist-info/LICENSE.txt",
+          "bytes": 46756,
+          "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+        }
+      ]
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "wheel_sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "original_wheel_bytes_equal": true,
+      "original_license_metadata_matched": true,
+      "notices": [
+        {
+          "path": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d"
+        },
+        {
+          "path": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+        }
+      ]
+    }
+  ],
+  "project_notices": [
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "original_notice_inventory_sha256": "4a48f7838e12f8af6f2848427e013019405ba01ef0be431932e9a5513fc5b2ba",
+  "scope": "Compared the exact CI wheel license metadata, upstream license texts and applicable build notices. Checked public course materials against the tagged inventories and the per-file project and font licenses. The upstream S05 coordinates remain outside the course archive."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "qcblender.preview-authorization.v1",
+  "version": "0.1.4",
+  "date": "2026-12-01",
+  "authority": "Project maintainer in the tutorial production task",
+  "scope": "Publish a Windows x64 Alpha Preview after qualification; synchronize the public extension index, course website and tutorial archive, then verify installation from the public download.",
+  "version_decision": "The maintainer selected option 1 to continue with v0.1.4 from the locally qualified fixes, refresh B01 footage and the illustrated guide, qualify the official CI artifact and perform the independent installation. Preserve the v0.1.2 and v0.1.3 tags and drafts, and the public v0.1.0.",
+  "materials": "Use anonymized copies of project-owned data with QCBlender contributors attribution and CC BY 4.0. Respect third-party materials' own terms.",
+  "installation_checks": "The independent reviewer must supply their own observations for the exact CI package. The version decision authorizes the work and does not report an installation result."
+}
