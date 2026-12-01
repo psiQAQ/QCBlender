@@ -1,6 +1,6 @@
 # QCBlender 校验与教程
 
-人工操作从 [SOP](human/SOP.md) 开始，适用 Windows x64、Blender 5.1.1。当前图文包含主线及 16 个专题；新增分析、CSV/SVG、显示比较与动画输出使用本次本地候选，安装范围见 [版本说明](human/SOP.md#version-scope)。候选未发布、未替换日常安装，公开旧包和远程安装入口保持原身份。
+初次使用从 [B01 从公开入口安装 QCBlender](human/lessons/B01.md) 开始，实录环境为 Windows x64、Blender 5.1.1。四集入门课涵盖安装、界面、导入和工程搬移。科研作图从 [A01 第一幅前线轨道图](human/lessons/A01.md) 开始，专题从 [S01 开壳层与自旋密度](human/lessons/S01.md) 开始。18 集图文按视频操作顺序编排，每幅插图附有对应成片时间。要按功能查询，可翻阅[操作参考与专题目录](human/SOP.md#topics)。
 
 本轮候选身份和验证范围见[交付记录](agent/acceptance/ester-adoption.md)；当前完整本地教程材料共 **112 个编号步骤、97 个展示图片引用**。
 

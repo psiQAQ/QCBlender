@@ -1,5 +1,7 @@
 # QCBlender 安装与实操教程 (SOP)
 
+第一次使用 QCBlender，可以从 [B01 从公开入口安装 QCBlender](lessons/B01.md) 开始，再跟 [A01 第一幅前线轨道图](lessons/A01.md) 完成下面的并排图。两节课的操作配图均附有视频时间码。
+
 先做一组同尺度的对硝基苯胺 HOMO / LUMO 对照图。在相同取向、等值阈值和相位色约定下，观察两个轨道主要分布在哪些部位。图注保留方法、轨道身份和等值条件。出图后保存工程与科学数据，退出 Blender 再重开核对。
 
 ![对硝基苯胺 HOMO/LUMO 同尺度科研图](renders/U00-pna-paper.png)

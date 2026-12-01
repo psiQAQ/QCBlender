@@ -2,13 +2,16 @@
   "schema": "qcblender.tutorial-course.v1",
   "lessons": {
     "B01": ["从公开入口安装 QCBlender", [
+      ["本集图文与视频时间码", "human/lessons/B01.md"],
       ["安装与科学运行环境检查", "human/SOP.md"]
     ]],
     "B02": ["在界面中找到分子和数据", [
+      ["本集图文与视频时间码", "human/lessons/B02.md"],
       ["入门路线与轨道操作", "human/SOP.md"],
       ["对硝基苯胺波函数", "shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk"]
     ]],
     "B03": ["手头的计算文件怎么导入", [
+      ["本集图文与视频时间码", "human/lessons/B03.md"],
       ["XYZ 导入", "human/topics/01-molecule-xyz.md"],
       ["Cube 场导入", "human/topics/02-cube.md"],
       ["水二聚体 XYZ", "shared/data/public/gaussian-v2/P06/water-dimer.xyz"],
@@ -19,51 +22,62 @@
       ["IRC 路径清单（同目录含 42 份 FCHK）", "shared/data/public/tutorial-series-v1/da-endo-irc/steps.csv"]
     ]],
     "B04": ["导出结果，带走并重开工程", [
+      ["本集图文与视频时间码", "human/lessons/B04.md"],
       ["导出、保存和重开步骤", "human/SOP.md"],
       ["可用于练习重开的水二聚体 XYZ", "shared/data/public/gaussian-v2/P06/water-dimer.xyz"]
     ]],
     "A01": ["第一幅前线轨道图", [
+      ["本集图文与视频时间码", "human/lessons/A01.md"],
       ["轨道成图步骤", "human/SOP.md"],
       ["对硝基苯胺波函数", "shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.fchk"]
     ]],
     "A02": ["反应位点的电子结构线索", [
+      ["本集图文与视频时间码", "human/lessons/A02.md"],
       ["前线轨道近似下的反应性指标", "human/topics/15-fmo-reactivity.md"],
       ["对硝基苯胺单点波函数", "shared/data/public/tutorial-series-v1/p-nitroaniline/canonical/p-nitroaniline-sp.fchk"]
     ]],
     "A03": ["从分子表面看到内部", [
+      ["本集图文与视频时间码", "human/lessons/A03.md"],
       ["电子密度与 ESP", "human/topics/03-density-esp.md"],
       ["对硝基苯胺密度与 ESP 网格索引", "shared/data/public/tutorial-series-v1/p-nitroaniline/esp/manifest.json"]
     ]],
     "A04": ["两种构型的相互作用", [
+      ["本集图文与视频时间码", "human/lessons/A04.md"],
       ["IGMH 与 IRI", "human/topics/05-igmh-iri.md"],
       ["氢键构型 XYZ", "shared/data/public/tutorial-series-v1/phenol-dimer-hbond/optimized.xyz"],
       ["堆叠构型 XYZ", "shared/data/public/tutorial-series-v1/phenol-dimer-stacked/optimized.xyz"],
       ["两种构型的分析数据索引", "shared/data/public/tutorial-series-v1/manifest.json"]
     ]],
     "A05": ["成键与电子重排证据", [
+      ["本集图文与视频时间码", "human/lessons/A05.md"],
       ["Gaussian 日志与 NBO", "human/topics/12-gaussian-log.md"],
       ["ETS-NOCV", "human/topics/08-ets-nocv.md"],
       ["氢键构型计算输出", "shared/data/public/tutorial-series-v1/phenol-dimer-hbond/output.log"],
       ["NOCV 分析通道", "shared/data/public/tutorial-series-v1/phenol-dimer-hbond-analysis/nocv/ets-nocv.txt"]
     ]],
     "A06": ["一条反应路径如何变化", [
+      ["本集图文与视频时间码", "human/lessons/A06.md"],
       ["IRC 与 Mayer", "human/topics/07-irc-mayer.md"],
       ["IRC 有序波函数清单", "shared/data/public/tutorial-series-v1/da-endo-irc/steps.csv"]
     ]],
     "A07": ["一个谱峰对应怎样的振动", [
+      ["本集图文与视频时间码", "human/lessons/A07.md"],
       ["IR 与 Raman 光谱", "human/topics/13-spectra.md"],
       ["振动模式", "human/topics/18-vibration.md"],
       ["对硝基苯胺原生振动日志", "shared/data/public/tutorial-series-v1/p-nitroaniline/p-nitroaniline.log"]
     ]],
     "A08": ["磁场方向下的电子响应", [
+      ["本集图文与视频时间码", "human/lessons/A08.md"],
       ["AICD 张量与电流响应", "human/topics/11-aicd.md"],
       ["萘 AICD 导入声明", "shared/data/public/tutorial-series-v1/naphthalene-aicd/all/source.json"]
     ]],
     "S01": ["开壳层与自旋密度", [
+      ["本集图文与视频时间码", "human/lessons/S01.md"],
       ["自旋密度步骤", "human/topics/03-density-esp.md"],
       ["O₂ UHF 波函数", "shared/data/public/gaussian-v2/P01/o2-uhf.fchk"]
     ]],
     "S02": ["ALIE、RDG 与有效域", [
+      ["本集图文与视频时间码", "human/lessons/S02.md"],
       ["Cube 场操作", "human/topics/02-cube.md"],
       ["分析数据说明", "shared/data/public/analysis-v1/README.md"],
       ["ALIE 密度几何", "shared/data/public/analysis-v1/alie/surf.cub"],
@@ -72,19 +86,23 @@
       ["RDG 着色场", "shared/data/public/analysis-v1/rdg/func1.cub"]
     ]],
     "S03": ["多帧结构", [
+      ["本集图文与视频时间码", "human/lessons/S03.md"],
       ["多帧 XYZ 导入", "human/topics/01-molecule-xyz.md"],
       ["三个构型 XYZ", "shared/data/public/gaussian-v2/P06/p04-three-frames.xyz"],
       ["源帧映射", "shared/data/public/gaussian-v2/P06/source.json"]
     ]],
     "S04": ["节点中的结构样式", [
+      ["本集图文与视频时间码", "human/lessons/S04.md"],
       ["几何节点", "human/topics/09-nodes.md"],
       ["水二聚体 XYZ", "shared/data/public/gaussian-v2/P06/water-dimer.xyz"]
     ]],
     "S05": ["表面距离投影", [
+      ["本集图文与视频时间码", "human/lessons/S05.md"],
       ["表面距离投影步骤", "human/topics/10-surface-projection.md"],
       ["公开的 Ru 配合物参考生成与距离图", "shared/data/public/tutorial-series-v1/ru-vdw/README.md"]
     ]],
     "S06": ["ORCA 来源兼容", [
+      ["本集图文与视频时间码", "human/lessons/S06.md"],
       ["ORCA OUT 与 HESS 结果", "human/topics/16-orca-results.md"],
       ["戊烷振动 HESS", "shared/data/public/orca-v1/orca6.1-pentane.hess"],
       ["戊烷 IR 输出", "shared/data/public/orca-v1/orca6.1-pentane.out"]
