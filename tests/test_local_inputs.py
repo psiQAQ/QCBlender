@@ -47,7 +47,7 @@ class LocalInputs(unittest.TestCase):
                     path=path.relative_to(root).as_posix(), bytes=path.stat().st_size,
                     sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             (root / CATALOG).write_text(json.dumps(dict(files=files)), encoding='utf-8')
-            with patch.dict(os.environ, {'QCBLENDER_REFERENCE_ROOT': str(root)}):
+            with patch.object(os, 'environ', {**os.environ, 'QCBLENDER_REFERENCE_ROOT': str(root)}):
                 self.assertEqual(input_path('public-tutorial/P03/igmh'), public)
                 self.assertEqual(input_path('public-tutorial/P03/igmh/color.cub'), public / 'color.cub')
             self.assertFalse((root / DATA / 'local/public-tutorial').exists())
