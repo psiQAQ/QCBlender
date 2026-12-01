@@ -4,6 +4,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from tools import ci_scope
@@ -90,7 +91,9 @@ class CandidateScopeTests(unittest.TestCase):
                 output = self.root / '.git' / f'output-{whitespace_error}'
                 env = {'GITHUB_EVENT_NAME': 'push', 'GITHUB_EVENT_PATH': str(event),
                        'GITHUB_OUTPUT': str(output), 'GITHUB_STEP_SUMMARY': str(self.root / '.git/summary')}
-                with patch.object(ci_scope, '__file__', str(self.root / 'tools/ci_scope.py')), patch.dict('os.environ', env):
+                # Keep the Git subprocess environment intact, including empty Windows values.
+                with patch.object(ci_scope, '__file__', str(self.root / 'tools/ci_scope.py')), \
+                        patch.object(ci_scope, 'os', SimpleNamespace(environ=env)):
                     if whitespace_error:
                         with self.assertRaises(subprocess.CalledProcessError):
                             ci_scope.main()
