@@ -37,7 +37,33 @@
     ]
   },
   "agent_preview_installation": {
-    "status": "Not Run",
-    "notes": "The two installation routes and scientific checks are recorded after execution."
+    "status": "Passed",
+    "reviewer": "Codex",
+    "reviewed_at": "2026-12-01T12:18:58.656499+00:00",
+    "notes": "Two real GUI installations, seven runtime modules in each profile, HTTP MCP readback, P01, scientific displays, cold-opened projects and relocated tutorials passed on the recorded CI bytes.",
+    "checks": {
+      "cold_reopen": "Passed",
+      "computer_use": "Passed",
+      "mcp": "Passed",
+      "p01": "Passed",
+      "remote_repository_install": "Passed",
+      "scientific_displays": "Passed",
+      "tutorial_portability": "Passed",
+      "zip_install": "Passed"
+    },
+    "evidence": [
+      {
+        "path": "agent-installation.json",
+        "sha256": "4722a163dd2e1ac9336a59be478fa32ba17c59777fe50d50699dd0d8c96bdb60"
+      },
+      {
+        "path": "candidate-verification.json",
+        "sha256": "db3b1c645afc967500624f7d07f13d7b82fd101366f0e1156383f9ede5091baf"
+      },
+      {
+        "path": "cold-reopen.json",
+        "sha256": "c5fa9efc4c91ad4304a706da86022f68ff47bc7414cffff93f6be0fbf02a3615"
+      }
+    ]
   }
 }
