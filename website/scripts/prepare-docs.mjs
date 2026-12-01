@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { parse } from 'smol-toml';
-import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, routeFor, siteUrl, trackedFiles, tutorialImageSource, tutorialSourceRecords, walk, websiteRoot } from './tutorial-links.mjs';
+import { courseGroups, coursePages, generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, routeFor, siteUrl, trackedFiles, tutorialImageSource, tutorialSourceRecords, walk, websiteRoot } from './tutorial-links.mjs';
 import { loadPublicSamples } from './public-samples.mjs';
 import { loadPublishedRelease } from './published-release.mjs';
 
@@ -33,14 +33,31 @@ async function pruneGeneratedImages(allowed) {
   }
 }
 
+export function tutorialBody(text, source) {
+  const title = /^((?:<a id="[^"]+"\s*><\/a>[ \t]*\r?\n)*)# [^\r\n]+(?:\r?\n|$)/.exec(text);
+  if (!title) throw new Error('Expected leading H1 or historical anchors before H1: ' + source);
+  return title[1] + text.slice(title[0].length);
+}
+
 export function sourceMetrics(text) {
   return {
     steps: (text.match(/^### \d+\. /gm) ?? []).length,
     details: (text.match(/<details>/g) ?? []).length,
     appendices: (text.match(/^### A\d+\. /gm) ?? []).length,
-    images: (text.match(/^!\[/gm) ?? []).length,
+    images: (text.match(/^[ \t]*!\[/gm) ?? []).length,
     explicitAnchors: [...text.matchAll(/<a id="([^"]+)"\s*><\/a>/g)].map((match) => match[1]),
   };
+}
+
+function courseDownload(published, episode) {
+  if (published?.tutorial_entry) {
+    const target = published.tutorial_entry + (episode ? '#' + episode : '');
+    return `[下载课程 ZIP](${published.tutorial_download})。完整解压后，在浏览器打开包根目录的 \`${target}\`，可播放中文字幕版和无字幕版，也可下载 SRT。`;
+  }
+  if (published) {
+    return `[查看安装包与课程材料](${siteUrl('downloads/#tutorial-materials')})。${published.manifest.version} 的公开附件提供该版本的图文教程和输入，18 集视频仍等待新版课程包发布。`;
+  }
+  return `[查看安装包与课程材料](${siteUrl('downloads/#tutorial-materials')})。此构建未连接公开发布渠道，可在线阅读图文教程。`;
 }
 
 export async function prepareDocs() {
@@ -80,11 +97,9 @@ export async function prepareDocs() {
   for (const page of mapping.pages.filter((entry) => entry.source)) {
     const bytes = await readFile(path.join(repositoryRoot, page.source));
     const text = bytes.toString('utf8');
-    let firstHeading;
+    const body = tutorialBody(text, page.source);
     const imageSources = [];
     const inspect = () => (tree) => {
-      firstHeading = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
-      if (!firstHeading || firstHeading.position.start.offset !== 0) throw new Error(`Expected leading H1: ${page.source}`);
       walk(tree, (node) => {
         if (['link', 'image', 'definition'].includes(node.type)) {
           rewriteTutorialUrl(node.url, page.source, { tracked, members });
@@ -97,9 +112,16 @@ export async function prepareDocs() {
     const result = await renderer.render(text, { fileURL: pathToFileURL(path.join(repositoryRoot, page.source)) });
     const originalTitleAnchor = result.metadata.headings.find((heading) => heading.depth === 1)?.slug;
     if (!originalTitleAnchor) throw new Error(`Missing source H1 anchor: ${page.source}`);
-    const body = text.slice(firstHeading.position.end.offset).replace(/^\r?\n/, '');
     const frontmatter = `---\ntitle: ${JSON.stringify(page.title)}\nsidebar:\n  order: ${page.order}\neditUrl: ${JSON.stringify(`${mapping.repository}/edit/main/${page.source}`)}\n---\n`;
-    await writeGenerated(generatedPath(page), `${frontmatter}\n<a id="${originalTitleAnchor}"></a>\n${body}`);
+    const related = page.lessons?.map((id) => {
+      const lesson = coursePages.find((entry) => entry.id === id);
+      if (!lesson) throw new Error('Unknown related course lesson: ' + id);
+      return `[${lesson.title}](${siteUrl(routeFor(lesson))})`;
+    });
+    const guidance = page.id
+      ? courseDownload(published, page.id)
+      : related && `新版课程的相关内容：${related.join('、')}。`;
+    await writeGenerated(generatedPath(page), `${frontmatter}\n<a id="${originalTitleAnchor}"></a>\n\n${guidance ? guidance + '\n\n' : ''}${body}`);
     for (const source of imageSources) {
       if (copiedImages.has(source)) continue;
       const target = path.join(websiteRoot, 'public/tutorial-assets', source.slice('validation/'.length));
@@ -113,12 +135,32 @@ export async function prepareDocs() {
   }
   await pruneGeneratedImages(new Set(manifest.images.map((entry) => entry.path)));
   const navigation = mapping.pages.find((page) => page.slug === 'docs');
-  const links = mapping.pages.filter((page) => page.source).map((page) => `- [${page.title}](${siteUrl(routeFor(page))})`).join('\n');
-  const index = `---\ntitle: ${JSON.stringify(navigation.title)}\nsidebar:\n  order: ${navigation.order}\n---\n\n从安装与第一张轨道图开始，再按当前任务选择专题。网页正文直接来自仓库中文教程；菜单路径、数值、单位、代码与操作顺序沿用原文。\n\n${links}\n\n## 准备教程材料\n\n[下载公开教程样本 ZIP](${siteUrl(`downloads/${publicSamples.download}`)})，解压后保留版本目录及 P01–P06 各组内部的相对路径。原教程中的数据路径相对材料根目录；在本机将样本放到 \`shared/data/public/\` 下。包内 NOTICE.md、LICENSE 和 tutorial-samples.json 说明计算条件、许可和文件身份。网页中的文件链接也可单独下载；含多个配套文件的案例建议下载整包。\n\n[查看插件版本与安装材料状态](${siteUrl('downloads/')})。插件安装包尚未公开发布，网站不提供本地候选 ZIP。\n\n<a id="local-data"></a>\n## 本机限定数据\n\n当前包按逐文件许可清单包含自有 P02 优化、频率与 NBO 日志，对应 Gaussian 日志专题。历史受限 P02 与其他本机限定输入仍不在网站或公开包中；Blender 工程也不部署。案例编号本身不授予再分发许可。[仓库中的本机限定案例说明](${mapping.repository}/blob/main/validation/agent/LOCAL-CASES.md)记录了范围与前提。\n`;
-  const publishedIndex = published ? index.replace(
-    /\[下载公开教程样本 ZIP\][\s\S]*?插件安装包尚未公开发布，网站不提供本地候选 ZIP。/,
-    `[下载完整教程 ZIP](${published.tutorial_download})，解压后保留 human/ 与 shared/ 的相对位置；完整包包括入门 SOP、全部专题、图片和必需输入，包含表面距离投影与 AICD 案例。各组 NOTICE.md 与 LICENSE 保留计算条件和许可。网页中的文件也可单独下载。\n\n当前公开版本为 ${published.manifest.version} Alpha Preview。[安装 ZIP 与远程仓库两种方法](${siteUrl('downloads/')})见下载页。`) : index;
-  await writeGenerated(generatedPath(navigation), publishedIndex);
+  const courseDirectory = courseGroups.map(({ label, pages }) => {
+    const links = pages.map((page) => `- [${page.title}](${siteUrl(routeFor(page))})`).join('\n');
+    return `## ${label}\n\n${links}`;
+  }).join('\n\n');
+  const index = `---
+title: ${JSON.stringify(navigation.title)}
+sidebar:
+  order: ${navigation.order}
+---
+
+第一次使用 QCBlender，请从 [B01](${siteUrl(routeFor(coursePages[0]))}) 开始，依次完成安装、使用界面、导入数据、导出成果和重开工程。随后可以按科研作图任务或专题选择案例。
+
+${courseDirectory}
+
+## 跟做材料与视频
+
+${courseDownload(published)}
+
+每课列出对应的公开输入。案例需要多个配套文件时，完整课程 ZIP 保留组内的文件路径。[公开样本 ZIP](${siteUrl('downloads/' + publicSamples.download)})包含 P01–P06 的数据与许可，可用于旧版案例。
+
+<a id="local-data"></a>
+## 本机限定数据
+
+公开案例按逐文件许可清单提供输入。[本机限定案例说明](${mapping.repository}/blob/main/validation/agent/LOCAL-CASES.md)列出了其他数据的获取前提。
+`;
+  await writeGenerated(generatedPath(navigation), index);
   await writeGenerated(path.join(websiteRoot, 'src/content/docs/404.md'), `---
 title: 页面未找到
 template: splash

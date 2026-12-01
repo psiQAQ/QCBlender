@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPOSITORY))
 from tools.candidate_artifacts import verify_samples
 from tools.local_inputs import checked_path
 from tools.tutorial_dataset import DELIVERY, load_dataset
-from tools.tutorial_bundle import EXTRAS, supplemental_files
+from tools.tutorial_bundle import EXTRAS, candidate_tutorial_files, supplemental_files
 
 
 def public_samples(root, destination=None):
@@ -49,17 +49,36 @@ def public_samples(root, destination=None):
                 selected['manifest_record']['path'].split('/public/', 1)[1])
 
 
+def course_inputs(root):
+    prefix = 'validation/shared/data/public/'
+    files = []
+    for name, entry in candidate_tutorial_files(root).items():
+        if not name.startswith(prefix):
+            raise ValueError('Course input is outside public data: ' + name)
+        source = checked_path(root, name)
+        # Older ORCA and analysis records can omit byte counts despite a verified SHA-256.
+        files.append(dict(path=name.removeprefix(prefix), bytes=source.stat().st_size,
+                          sha256=entry['sha256']))
+    return files
+
+
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--root', type=Path, default=REPOSITORY)
     parser.add_argument('--destination', type=Path)
     parser.add_argument('--inspect', action='store_true')
+    parser.add_argument('--course-inputs', action='store_true')
     args = parser.parse_args()
     if not args.inspect and args.destination is None:
         parser.error('Choose --inspect or --destination')
     if args.inspect and args.destination is not None:
         parser.error('--inspect does not write a destination')
-    print(json.dumps(public_samples(args.root, args.destination)))
+    if args.course_inputs and not args.inspect:
+        parser.error('--course-inputs requires --inspect and never copies course inputs')
+    report = public_samples(args.root, args.destination)
+    if args.course_inputs:
+        report['courseInputs'] = course_inputs(args.root)
+    print(json.dumps(report))
 
 
 if __name__ == '__main__':

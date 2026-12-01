@@ -9,7 +9,7 @@ const cache = new Map();
 export function loadPublicSamples(root = repository) {
   root = path.resolve(root);
   if (!cache.has(root)) {
-    const result = execFileSync(process.env.PYTHON ?? 'python', [extractor, '--root', root, '--inspect'], { encoding: 'utf8' });
+    const result = execFileSync(process.env.PYTHON ?? 'python', [extractor, '--root', root, '--inspect', '--course-inputs'], { encoding: 'utf8' });
     cache.set(root, JSON.parse(result));
   }
   return cache.get(root);

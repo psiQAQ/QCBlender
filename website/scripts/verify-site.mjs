@@ -2,8 +2,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
-import { generatedPath, mapping, repositoryRoot, websiteRoot } from './tutorial-links.mjs';
-import { sha256, sourceMetrics } from './prepare-docs.mjs';
+import { coursePages, generatedPath, mapping, repositoryRoot, routeFor, siteUrl, websiteRoot } from './tutorial-links.mjs';
+import { sha256, sourceMetrics, tutorialBody } from './prepare-docs.mjs';
 import { deploymentViolations, loadPublicSamples } from './public-samples.mjs';
 export { deploymentViolations } from './public-samples.mjs';
 
@@ -139,7 +139,7 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
     const expected = sourceMetrics(source.toString('utf8'));
     const pageMapping = mapping.pages.find((entry) => entry.source === page.source);
     const generated = await readFile(generatedPath(pageMapping), 'utf8');
-    const originalBody = source.toString('utf8').replace(/^#[^\r\n]*(?:\r?\n)?/, '');
+    const originalBody = tutorialBody(source.toString('utf8'), page.source);
     require(generated.endsWith(originalBody), `Generated tutorial body differs from canonical source: ${page.source}`);
     const document = html.get(`${page.slug}/index.html`);
     require(document, `Missing tutorial page ${page.slug}`);
@@ -184,6 +184,37 @@ export async function verifySite(dist = path.join(websiteRoot, 'dist')) {
     if (fileSet.has('index.json')) require(sha256(await readFile(path.join(dist, 'index.json'))) === product.index_sha256, 'Deployed repository index differs from public release');
   } else {
     require(product.install_download === null && product.tutorial_download === null && !fileSet.has('index.json'), 'Unpublished candidate must not become a public download');
+  }
+  const firstLesson = siteUrl(routeFor(coursePages[0]));
+  for (const route of ['index.html', 'en/index.html', 'downloads/index.html', 'en/downloads/index.html']) {
+    const document = html.get(route);
+    require(document?.references.includes(firstLesson), 'Missing B01 entry point: ' + route);
+  }
+  const lessonRoutes = coursePages.map((page) => siteUrl(routeFor(page)));
+  const directory = html.get('docs/index.html');
+  const directoryLessons = [];
+  if (directory?.article) visit(directory.article, (node) => {
+    const href = attributes(node).href;
+    if (lessonRoutes.includes(href) && !directoryLessons.includes(href)) directoryLessons.push(href);
+  });
+  require(JSON.stringify(directoryLessons) === JSON.stringify(lessonRoutes), 'Course directory is missing lessons or starts out of order');
+  const download = product.tutorial_entry ? product.tutorial_download : siteUrl('downloads/#tutorial-materials');
+  for (const page of coursePages) {
+    const document = html.get(page.slug + '/index.html');
+    require(document?.references.includes(download), 'Missing course download or status entry: ' + page.slug);
+    if (product.tutorial_entry) {
+      require(document?.content.includes(product.tutorial_entry + '#' + page.id),
+        'Missing offline playback location: ' + page.slug);
+    }
+  }
+  for (const page of mapping.pages.filter((entry) => entry.lessons)) {
+    const document = html.get(page.slug + '/index.html');
+    const links = new Set();
+    if (document?.article) visit(document.article, (node) => links.add(attributes(node).href));
+    for (const id of page.lessons) {
+      require(links.has(siteUrl(routeFor(coursePages.find((lesson) => lesson.id === id)))),
+        'Missing related course link in legacy tutorial: ' + page.slug + ' → ' + id);
+    }
   }
   require(product.samples_sha256 === publicSamples.sha256 && product.samples_name === publicSamples.download
     && product.samples_bytes === publicSamples.bytes && product.samples_dataset_id === publicSamples.dataset_id, 'Public samples identity drift');

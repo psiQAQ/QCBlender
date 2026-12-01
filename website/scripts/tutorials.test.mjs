@@ -5,14 +5,19 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, remarkTutorialLinks, tutorialImageSource } from './tutorial-links.mjs';
+import { courseGroups, coursePages, generatedPath, mapping, repositoryRoot, rewriteTutorialUrl, remarkTutorialLinks, tutorialImageSource } from './tutorial-links.mjs';
 import { deploymentViolations, internalTarget } from './verify-site.mjs';
-import { sha256, sourceMetrics } from './prepare-docs.mjs';
+import { sha256, sourceMetrics, tutorialBody } from './prepare-docs.mjs';
 import { loadPublicSamples } from './public-samples.mjs';
 
 test('tutorial steps and appendix explanations have separate inventories', () => {
   const metrics = sourceMetrics('### 1. Import\n### A1. Units\n### A2. Provenance\n<details>More</details>\n![figure](image.png)');
   assert.deepEqual(metrics, { steps: 1, details: 1, appendices: 2, images: 1, explicitAnchors: [] });
+});
+
+test('legacy anchors before the source title survive in the tutorial body', () => {
+  const input = '<a id="old-esp"></a>\n# New title\n\nBody\n';
+  assert.equal(tutorialBody(input, 'example.md'), '<a id="old-esp"></a>\n\nBody\n');
 });
 
 test('every current topic has a local tutorial route', async () => {
@@ -21,9 +26,23 @@ test('every current topic has a local tutorial route', async () => {
   assert.deepEqual(mapping.pages.filter((page) => page.source?.startsWith('validation/human/topics/'))
     .map((page) => page.source).sort(), sources);
   for (const source of sources) {
+    const page = mapping.pages.find((entry) => entry.source === source);
+    assert.ok(page.lessons?.length && page.lessons.every((id) => coursePages.some((entry) => entry.id === id)), source);
     const name = path.basename(source, '.md');
     assert.equal(rewriteTutorialUrl(`topics/${name}.md`, 'validation/human/SOP.md'),
       `/QCBlender/docs/topics/${name}/`);
+  }
+});
+
+test('course directory starts with B01 and has one route per canonical lesson', async () => {
+  assert.deepEqual(courseGroups.map((group) => group.pages.length), [4, 8, 6]);
+  assert.equal(coursePages[0].id, 'B01');
+  const filenames = (await readdir(path.join(repositoryRoot, 'validation/human/lessons')))
+    .filter((name) => name.endsWith('.md')).sort();
+  assert.deepEqual(coursePages.map((page) => path.basename(page.source)).sort(), filenames);
+  for (const page of coursePages) {
+    assert.equal(rewriteTutorialUrl(page.id + '.md#example', 'validation/human/lessons/B01.md'),
+      '/QCBlender/' + page.slug + '/#example');
   }
 });
 
@@ -52,7 +71,7 @@ test('AST rewrite changes links and definitions while preserving inline and fenc
   assert.match(result.code, /\[代码\]\(topics\/02-cube\.md#overlay\)/);
 });
 
-test('candidate source records use local assets without publishing new raw inputs', () => {
+test('reviewed source records are copied and arbitrary raw inputs stay blocked', () => {
   for (const [group, name] of [['analysis-v1', 'README.md'], ['orca-v1', 'sources.json']]) {
     const asset = `validation/shared/data/public/${group}/${name}`;
     assert.equal(rewriteTutorialUrl(`../../shared/data/public/${group}/${name}`,
@@ -60,6 +79,25 @@ test('candidate source records use local assets without publishing new raw input
       `/QCBlender/tutorial-assets/shared/data/public/${group}/${name}`);
     assert.throws(() => rewriteTutorialUrl(`../../shared/data/public/${group}/raw.out`,
       'validation/human/topics/16-orca-results.md', { tracked: new Set() }), /absent from licensed ZIP allowlist/);
+  }
+});
+
+test('follow-along links use reviewed ORCA, analysis and course files without serving duplicates', () => {
+  const selected = loadPublicSamples();
+  const files = [
+    'orca-v1/orca6.1-pentane.hess',
+    'analysis-v1/rdg/func1.cub',
+    'tutorial-series-v1/da-endo-irc/steps.csv',
+  ];
+  for (const file of files) {
+    const entry = selected.courseInputs.find((row) => row.path === file);
+    assert.ok(entry?.bytes > 0 && /^[a-f0-9]{64}$/.test(entry.sha256), file);
+    const tracked = new Set(['validation/shared/data/public/' + file]);
+    const url = '../../shared/data/public/' + file;
+    assert.equal(rewriteTutorialUrl(url, 'validation/human/lessons/B03.md', { tracked }),
+      'https://raw.githubusercontent.com/psiQAQ/QCBlender/main/validation/shared/data/public/' + file);
+    assert.throws(() => rewriteTutorialUrl(url, 'validation/human/lessons/B03.md', { tracked: new Set() }),
+      /Untracked reviewed course input/);
   }
 });
 

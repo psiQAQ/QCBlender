@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
-import { remarkTutorialLinks } from './scripts/tutorial-links.mjs';
+import { courseGroups, remarkTutorialLinks } from './scripts/tutorial-links.mjs';
 
 export default defineConfig({
   site: 'https://notes.psiqaq.cn',
@@ -23,8 +23,14 @@ export default defineConfig({
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/psiQAQ/QCBlender' }],
     sidebar: [
       { label: '教程导航', slug: 'docs' },
-      { label: '安装与第一张轨道图', slug: 'docs/getting-started' },
-      { label: '功能专题', items: [{ autogenerate: { directory: 'docs/topics' } }] },
+      ...courseGroups.map(({ label, pages }) => ({
+        label,
+        items: pages.map(({ slug, title }) => ({ label: title, slug })),
+      })),
+      { label: '旧版图文教程', collapsed: true, items: [
+        { label: '安装与第一张轨道图', slug: 'docs/getting-started' },
+        { autogenerate: { directory: 'docs/topics' } },
+      ] },
       { label: '操作入口索引', slug: 'docs/reference' },
       { label: '文件格式与科学数据', link: '/formats/' },
       { label: '版本与安装材料', link: '/downloads/' },

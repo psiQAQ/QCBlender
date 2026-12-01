@@ -1,7 +1,7 @@
 ---
 import Brand from './Brand.astro';
 import ThemeSelect from './ThemeSelect.astro';
-import { copy, repository, sitePath, type Locale } from '../data/copy';
+import { copy, lessonPath, repository, sitePath, type Locale } from '../data/copy';
 interface Props { locale: Locale; page?: 'home' | 'downloads'; }
 const { locale, page = 'home' } = Astro.props;
 const t = copy[locale];
@@ -10,7 +10,7 @@ const downloads = sitePath(locale === 'en' ? 'en/downloads/' : 'downloads/');
 const alternate = sitePath(locale === 'en' ? (page === 'downloads' ? 'downloads/' : '') : (page === 'downloads' ? 'en/downloads/' : 'en/'));
 const links = [
   { label: t.examples, href: `${home}#explore` },
-  { label: t.tutorial, href: sitePath('docs/getting-started/') },
+  { label: t.tutorial, href: lessonPath() },
   { label: t.formats, href: sitePath(locale === 'en' ? 'en/formats/' : 'formats/') },
   { label: t.downloads, href: downloads, active: page === 'downloads' },
 ];
