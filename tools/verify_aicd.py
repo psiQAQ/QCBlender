@@ -42,6 +42,29 @@ def activate(obj):
     bpy.context.view_layer.objects.active = obj
 
 
+def source_grid_points(manifest_path):
+    """Read point identifiers and coordinates directly from the named tensor dump."""
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    tensor = manifest_path.parent / manifest['files']['tensor']['path']
+    block = 0
+    in_points = False
+    with tensor.open(encoding='ascii') as stream:
+        for line in stream:
+            value = line.strip()
+            if value == 'Gitterpunkte:':
+                block += 1
+                in_points = True
+            elif value == 'Gewichtungsfaktoren:':
+                in_points = False
+            elif in_points and value:
+                fields = value.split()
+                if fields == ['1', '2', '3']:
+                    continue
+                local_id, x, y, z = fields
+                coords = tuple(float(v.upper().replace('D', 'E')) for v in (x, y, z))
+                yield block, int(local_id), coords
+
+
 def inspect(obj):
     data = api('data').load_dataset(bpy.path.abspath(obj['qc_dataset']))
     parts = {c.get('qc_aicd_part'):c for c in obj.children}
@@ -86,8 +109,10 @@ def main():
     api('data').save_dataset(reference, reference_dir)
     parent = api('blender.views').atom_view(reference_dir)
     objects = []
+    csv_counts = {}
     for role in ['all','pi']:
-        data = api('aicd').import_aicd(reference, args.source_dir/role/'source.json')
+        manifest_path = args.source_dir/role/'source.json'
+        data = api('aicd').import_aicd(reference, manifest_path)
         directory = OUT/role
         directory.mkdir(exist_ok=True)
         field = data.metadata['fields'][0]
@@ -119,10 +144,15 @@ def main():
         exported = api('data_export').export_dataset(directory,OUT/'export','AICD',filters={'field':[0,0,-1]})
         with (Path(exported['directory'])/'aicd_samples.csv').open(newline='') as stream:
             rows = csv.DictReader(stream)
-            for count,row in enumerate(rows,1):
-                if count-1==12345:
+            count = 0
+            for row, (block, local_id, coords) in zip(rows, source_grid_points(manifest_path), strict=True):
+                assert (int(row['index_0based']), int(row['block_1based']), int(row['local_index_1based'])) == (count, block, local_id)
+                assert tuple(float(row[key]) for key in ('x_bohr', 'y_bohr', 'z_bohr')) == coords
+                if count == 12345:
                     np.testing.assert_allclose([float(row[k]) for k in ['Jx','Jy','Jz']],expected['current'])
-            assert count==240570
+                count += 1
+            assert count == data.metadata['analysis']['sample_count']
+            csv_counts[role] = count
         assert bpy.ops.qcblender.aicd_settings(**{**config,'field':(0,0,1),'arrow_limit':600}) == {'FINISHED'}
     parent.hide_render = True
     parent.hide_set(True)
@@ -152,8 +182,9 @@ def main():
         bpy.ops.render.render(write_still=True)
     activate(objects[0])
     project=api('blender.project').save_project(OUT/'aicd.blend')
+    assert csv_counts['all'] == csv_counts['pi']
     return {'status':'Passed','project':str(project),'objects':{obj.name:inspect(obj) for obj in objects},
-            'csv_rows_per_contribution':240570,'independent_human_scientific_acceptance':'Not Run'}
+            'csv_rows_per_contribution':csv_counts['all'],'independent_human_scientific_acceptance':'Not Run'}
 
 
 try:
