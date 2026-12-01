@@ -157,10 +157,15 @@ try:
         unsupported = deepcopy(storage.load_dataset(directory))
         unsupported.metadata['method'] = 'unqualified'
         unsupported_dir = OUT / 'unsupported-input'
+        module('evidence').preserve_evidence(unsupported, (), unsupported_dir, inherited_directory=directory)
         unsupported_manifest = storage.save_dataset(unsupported, unsupported_dir)
         refusal_job = jobs.Job('qualify_science', dataset=str(unsupported_dir), dataset_sha256=digest(unsupported_manifest))
-        assert not run(refusal_job)['eligible']
+        unsupported_result = run(refusal_job)
+        assert not unsupported_result['eligible']
+        reason = unsupported_result['reason']
+        assert reason == 'Wavefunction evaluation is not qualified for method unqualified', unsupported_result
         assert not (refusal_job.directory / 'dataset').exists()
+        report['unsupported_science_refusal'] = reason
         for obj in bpy.context.scene.objects:
             obj.hide_render = True
         atoms = views.atom_view(directory)
