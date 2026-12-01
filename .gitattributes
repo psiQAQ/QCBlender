@@ -6,6 +6,8 @@
 *.json text eol=lf
 *.toml text eol=lf
 *.txt text eol=lf
+# Keep illustrated tutorial SVG bytes identical in Windows and Linux release checks.
+validation/human/renders/*.svg text eol=lf
 # Preserve fixed upstream scientific fixtures and their checksum identities byte for byte.
 tests/data/** -text -diff
 tests/data/distribution/*.md text eol=lf diff

@@ -6,11 +6,11 @@
 
 ### B、A、S 教程制作（2026-12-01）
 
-本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。18 集共 100,422 帧，时长 55 分 47.4 秒。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图；`ASSETS.md` 或 `PRODUCTION.md` 列出跟做输入与工程。课程图文从 [B01 从公开入口安装 QCBlender](../validation/human/lessons/B01.md) 开始，97 幅操作图可通过各集的 `records/written-stills.json` 对照无字幕视频的展示帧。下表路径相对于 `.local/tutorial-video/`。
+本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。18 集共 100,309 帧，时长 55 分 43.63 秒。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图；`ASSETS.md` 或 `PRODUCTION.md` 列出跟做输入与工程。课程图文从 [B01 从公开入口安装 QCBlender](../validation/human/lessons/B01.md) 开始，97 幅操作图可通过各集的 `records/written-stills.json` 对照无字幕视频的展示帧。下表路径相对于 `.local/tutorial-video/`。
 
 | 已完成的本地视频 | 跟做资料和已核对的结果 |
 | --- | --- |
-| B01 从公开入口安装 QCBlender | `B01/exports/current/b01.mp4` 展示官网、GitHub 安装附件、Blender 安装启用、七项科学诊断和远程仓库地址。公开 0.1.0 网页与本地 0.1.2 安装画面分别说明。 |
+| B01 从公开入口安装 QCBlender | `B01/exports/current/b01.mp4` 展示官网、GitHub 安装附件、Blender 安装启用、七项科学诊断和远程仓库地址。Edge 镜头展示录制时的公开 0.1.0，Blender 中安装并检查的是 0.1.3。 |
 | B02 在界面中找到分子和数据 | `B02/ASSETS.md` 提供起始与结束状态。三次 F12 分别展示双轨道、右侧分子骨架及恢复后的双轨道。 |
 | A01 第一幅前线轨道图 | `A01/PRODUCTION.md` 提供 FCHK、两场工程和配套数据。10 章共 12,532 帧，搬移重导的两版视频、字幕和 21 张插图逐字节一致。认可的原版在 `A01/exports/original/`。 |
 | A04 两种构型的相互作用 | `A04/ASSETS.md` 提供氢键测量和 IGMH、IRI 比较工程。IRI 单位订正后，冷开渲染与认可原图逐像素一致。 |
@@ -19,7 +19,7 @@
 
 B03 的单集材料和公开跟做包均包含完整的 42 步 IRC 清单及其相邻 FCHK。10 集涉及的脱敏副本、逐项许可及 S05 第三方坐标的取得方法见[公开科学数据](../validation/shared/data/public/tutorial-series-v1/README.md)。
 
-制作文本由教程目录中的独立 Git 管理。0.1.1 本地候选含 A05 的多分子单元 NBO 解析修复，0.1.2 支持 A06 按源原子对导出 Mayer 曲线。候选 ZIP 在 `outputs/candidates/tutorial-rewrite/series/`，两次安装收据在 `.tmp/runs/tutorial-rewrite/series-011/` 与 `series-012/`。逐集实录版本见本集的 `records/recording.json`，候选身份见 `_shared/records/series-candidate.json`。18 部完整成片验收后统一更新公开版本。
+制作文本由教程目录中的独立 Git 管理。0.1.1 修复了 A05 的多分子单元 NBO 解析，0.1.2 为 A06 增加按源原子对导出 Mayer 曲线。0.1.3 保留这两项改动并修复发布脚本读取草稿附件的入口。候选 ZIP 在 `outputs/candidates/tutorial-rewrite/series/`，0.1.3 的隔离安装与科学复验在 `.tmp/runs/tutorial-rewrite/series-013/`。B01 的实录版本见 `B01/records/recording-013.json`，其他集见本集的 `records/recording.json`。各次候选的身份保存在 `_shared/records/series-candidate.json`。
 
 旧专题 00–18 的完整归档从本机教程目录的 `archive/legacy/README.md` 进入。00–16 有正式成片及字幕，17 保存原有制作资料，18 保存 5 分 17 秒候选片及配套资料。原目录的逐文件身份和清理结果见 `archive/maintenance/course-renewal/original-topics.json`，归档播放核对见同目录 `archived-playback.json`。先前清理的存储测量在 `_shared/records/series-storage.json`。
 
