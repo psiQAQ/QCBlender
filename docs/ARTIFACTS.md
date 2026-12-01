@@ -6,10 +6,11 @@
 
 ### B、A、S 教程制作（2026-12-01）
 
-本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图，`ASSETS.md` 列出跟做输入与工程。B01 已录好的安装与科学诊断选段在 `B01/exports/review/`。其余路径均相对于 `.local/tutorial-video/`。
+本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。18 集共 100,422 帧，时长 55 分 47.4 秒。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图；`ASSETS.md` 或 `PRODUCTION.md` 列出跟做输入与工程。课程图文从 [B01 从公开入口安装 QCBlender](../validation/human/lessons/B01.md) 开始，97 幅操作图可通过各集的 `records/written-stills.json` 对照无字幕视频的展示帧。下表路径相对于 `.local/tutorial-video/`。
 
 | 已完成的本地视频 | 跟做资料和已核对的结果 |
 | --- | --- |
+| B01 从公开入口安装 QCBlender | `B01/exports/current/b01.mp4` 展示官网、GitHub 安装附件、Blender 安装启用、七项科学诊断和远程仓库地址。公开 0.1.0 网页与本地 0.1.2 安装画面分别说明。 |
 | B02 在界面中找到分子和数据 | `B02/ASSETS.md` 提供起始与结束状态。三次 F12 分别展示双轨道、右侧分子骨架及恢复后的双轨道。 |
 | A01 第一幅前线轨道图 | `A01/PRODUCTION.md` 提供 FCHK、两场工程和配套数据。10 章共 12,532 帧，搬移重导的两版视频、字幕和 21 张插图逐字节一致。认可的原版在 `A01/exports/original/`。 |
 | A04 两种构型的相互作用 | `A04/ASSETS.md` 提供氢键测量和 IGMH、IRI 比较工程。IRI 单位订正后，冷开渲染与认可原图逐像素一致。 |
