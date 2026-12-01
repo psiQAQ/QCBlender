@@ -128,6 +128,20 @@ class OperatorTooltips(unittest.TestCase):
                     result = cls.description(None, SimpleNamespace())
                     self.assertIn(result, self.messages.values())
 
+    def test_camera_tooltip_localizes_viewport_and_properties_contexts(self):
+        operator = description_class('qcblender.create_framed_camera')
+        contexts = {'VIEW_3D': 'independent render camera', 'PROPERTIES': 'largest 3D View'}
+        for area_type, expected in contexts.items():
+            with self.subTest(area_type=area_type):
+                context = SimpleNamespace(area=SimpleNamespace(type=area_type))
+                self.view.use_translate_interface = True
+                self.view.use_translate_tooltips = False
+                english = operator.description(context, SimpleNamespace())
+                self.assertIn(expected, english)
+                self.view.use_translate_interface = False
+                self.view.use_translate_tooltips = True
+                self.assertEqual(operator.description(context, SimpleNamespace()), self.messages[english])
+
     def test_charge_method_cache_keeps_identifiers_and_source_labels_when_tooltip_language_changes(self):
         path = ROOT / 'qcblender/blender/atomic_properties.py'
         function = next(node for node in ast.parse(path.read_text(encoding='utf-8')).body

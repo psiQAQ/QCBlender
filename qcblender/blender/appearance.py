@@ -133,6 +133,7 @@ def vdw_shell(obj, opacity=.18, visible=True, quality=2):
 class QCBLENDER_OT_appearance_preset(bpy.types.Operator):
     bl_idname = 'qcblender.appearance_preset'
     bl_label = 'Apply Appearance Preset'
+    bl_description = 'Adjust roughness, specular and coat settings for the current view materials. Views that share those materials update together'
     bl_options = {'REGISTER', 'UNDO'}
     preset: EnumProperty(name='Appearance', items=[('SOFT', 'Soft', ''), ('GLOSS', 'Gloss', ''),
                                                    ('ILLUSTRATION', 'Illustration', '')], default='SOFT')
@@ -157,6 +158,7 @@ class QCBLENDER_OT_appearance_preset(bpy.types.Operator):
 class QCBLENDER_OT_vdw_shell(bpy.types.Operator):
     bl_idname = 'qcblender.vdw_shell'
     bl_label = 'Create or Update vdW Shell'
+    bl_description = 'Create or update the van der Waals shell for the QC atom view, with controls for opacity, visibility and sphere detail'
     bl_options = {'REGISTER', 'UNDO'}
     opacity: FloatProperty(name='Opacity', default=.18, min=0, max=1)
     visible: BoolProperty(name='Visible', default=True)

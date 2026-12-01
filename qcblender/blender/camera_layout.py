@@ -677,6 +677,7 @@ def restore_layout(scene):
 class QCBLENDER_OT_camera_layout(bpy.types.Operator):
     bl_idname = 'qcblender.camera_layout'
     bl_label = 'Arrange for Render Camera'
+    bl_description = 'Arrange the selected QC views, labels and legends for a fixed render camera, or restore the original layout'
     bl_options = {'REGISTER', 'UNDO'}
     motion: EnumProperty(name='Framing range', items=[('CURRENT', 'Current geometry', ''),
         ('VIBRATION', 'Complete vibration cycle', ''), ('PATH', 'Source path range', '')])

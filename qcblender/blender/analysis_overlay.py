@@ -165,6 +165,7 @@ def prepare_model(scene):
 class QCBLENDER_OT_analysis_select(bpy.types.Operator):
     bl_idname = 'qcblender.analysis_select'
     bl_label = 'Select Linked Source Record'
+    bl_description = 'Select an original record for the bound QC object and update the linked view, extending the current selection when requested'
     bl_options = {'REGISTER', 'UNDO'}
     object_name: StringProperty()
     table: StringProperty()
@@ -186,6 +187,7 @@ class QCBLENDER_OT_analysis_select(bpy.types.Operator):
 class QCBLENDER_OT_analysis_candidates(bpy.types.Operator):
     bl_idname = 'qcblender.analysis_candidates'
     bl_label = 'Choose Source Record'
+    bl_description = 'List the source records at an overlapping plot location so you can choose the intended record for the linked view'
     rows: StringProperty(options={'SKIP_SAVE'})
     object_name: StringProperty()
     extend: BoolProperty()
@@ -226,6 +228,7 @@ def _choose_records(context, rows, extend):
 class QCBLENDER_OT_bind_analysis(bpy.types.Operator):
     bl_idname = 'qcblender.bind_analysis'
     bl_label = 'Bind Current Object'
+    bl_description = 'Bind the current QC view to the analysis plots and refresh the results available for that view'
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):

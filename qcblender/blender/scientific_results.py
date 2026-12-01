@@ -110,6 +110,7 @@ def refresh(obj):
 class QCBLENDER_OT_refresh_results(bpy.types.Operator):
     bl_idname = 'qcblender.refresh_results'
     bl_label = 'Refresh Scientific Results'
+    bl_description = 'Read the bound dataset again and refresh the scientific tables shown for the current QC view'
     def execute(self, context):
         try:
             refresh(owner(context))
@@ -182,6 +183,7 @@ def locate_result(context, obj, table, row, pin=False):
 class QCBLENDER_OT_result_row(bpy.types.Operator):
     bl_idname = 'qcblender.result_row'
     bl_label = 'Select Result Row'
+    bl_description = 'Select a source table row. Depending on its target, locate or pin the result in 3D or open its orbital setup'
     bl_options = {'REGISTER', 'UNDO'}
     row_id: StringProperty()
     action: EnumProperty(items=[('SELECT', 'Select', ''), ('LOCATE', 'Locate', ''), ('PIN', 'Pin in 3D', ''), ('ORBITAL', 'Choose orbital', '')])
@@ -215,6 +217,7 @@ class QCBLENDER_OT_result_row(bpy.types.Operator):
 class QCBLENDER_OT_color_result(bpy.types.Operator):
     bl_idname = 'qcblender.color_result'
     bl_label = 'Color Atoms from Filtered Column'
+    bl_description = 'Map the selected numeric column from filtered results to atom colors using the chosen range, or restore the original element colors'
     bl_options = {'REGISTER', 'UNDO'}
     restore: BoolProperty(default=False, options={'SKIP_SAVE'})
     color_mode: EnumProperty(name='Color range mode', items=[('ZERO', 'Zero anchored', ''), ('FREE', 'Free center', '')],
@@ -303,6 +306,7 @@ class QCBLENDER_OT_color_result(bpy.types.Operator):
 class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
     bl_idname = 'qcblender.import_results'
     bl_label = 'Import External Analysis'
+    bl_description = 'Import external analysis for the selected static QC view, matching the source calculation and atom order'
     bl_options = {'REGISTER', 'UNDO'}
     kind: EnumProperty(name='Analysis', items=[(k, label, '') for k, label in (
         ('atomic_property', 'Atomic charge'), ('bond_order', 'Static bond order'), ('orbital_composition', 'Hirshfeld MO composition'),
@@ -396,6 +400,7 @@ class QCBLENDER_OT_import_results(AsyncOperation, bpy.types.Operator):
 class QCBLENDER_OT_export_results(AsyncOperation, bpy.types.Operator):
     bl_idname = 'qcblender.export_results'
     bl_label = 'Export Scientific CSV / SVG'
+    bl_description = 'Export the selected scientific result to CSV, SVG or citation files as supported by the chosen export type'
     kind: EnumProperty(name='Export', items=[(s, label, '') for s, label in (
         ('table', 'Filtered table'), ('ir', 'IR spectrum'), ('raman', 'Raman spectrum'),
         ('orbitals', 'Orbital energy levels'), ('irc', 'IRC energy'), ('mayer', 'Mayer path'), ('profile', 'Spatial profile'),
@@ -519,6 +524,7 @@ def fmo_inputs_changed(self, context):
 class QCBLENDER_OT_fmo_results(AsyncOperation, bpy.types.Operator):
     bl_idname = 'qcblender.fmo_results'
     bl_label = 'Frozen-Frontier Reactivity'
+    bl_description = 'Estimate frontier-orbital reactivity from the matching closed-shell calculation using the frozen-orbital approximation'
     bl_options = {'REGISTER', 'UNDO'}
     wavefunction_path: StringProperty(name='Original FCHK (saved source used if empty)', subtype='FILE_PATH')
     log_path: StringProperty(name='Matching Gaussian SCF log', subtype='FILE_PATH')
