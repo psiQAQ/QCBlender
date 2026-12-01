@@ -121,7 +121,8 @@ def main():
     native('node-helpers', ['verify_node_helpers.py'], ['--report', helper_report])
     fresh_report(helper_report, 'node-helpers')
     assets_report = reports / 'node-assets.json'
-    qa = work / 'installed-qualification'
+    # Moved projects contain two 64-character hashes in a single Windows path.
+    qa = work / 'qa'
     native('extension-install', ['verify_extension.py'],
            ['--candidate', candidate, '--output-dir', qa])
     initial = fresh_report(qa / 'extension.json', 'extension-install', candidate_sha)
