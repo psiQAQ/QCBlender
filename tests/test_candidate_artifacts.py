@@ -250,6 +250,60 @@ class CandidateBoundaries(unittest.TestCase):
         with zipfile.ZipFile(target) as archive:
             self.assertEqual(set(archive.namelist()), self.public_members)
 
+    def reproduction_evidence(self):
+        record = load_dataset(self.root)['manifest']['files']['P01-o2-uhf']
+        filename = Path(record['archive_path']).name
+        with zipfile.ZipFile(self.samples) as archive:
+            raw = archive.read(record['archive_path'])
+        path = f"evidence/{record['sha256']}{Path(filename).suffix}"
+        return dict(filename=filename, path=path, sha256=record['sha256'], size_bytes=record['bytes']), raw
+
+    def attach_reproduction_evidence(self, source, records, path, content):
+        manifest = self.dataset / 'manifest.json'
+        data = json.loads(manifest.read_bytes())
+        data['metadata']['source']['filename'] = source
+        data['metadata']['evidence_assets'] = records
+        manifest_bytes = json.dumps(data).encode()
+        manifest.write_bytes(manifest_bytes)
+        relative = 'datasets/' + hashlib.sha256(manifest_bytes).hexdigest()
+        target = self.reproduction / 'example.qcdata' / relative
+        if target != self.dataset:
+            self.dataset = self.dataset.rename(target)
+        evidence = self.dataset / path
+        evidence.parent.mkdir(exist_ok=True)
+        evidence.write_bytes(content)
+        (self.reproduction / 'example.qcdata/manifest.json').write_text(json.dumps({
+            'format': 'qcblender.scene', 'schema': '0.1', 'datasets': [relative]}), encoding='utf-8')
+        return evidence.relative_to(self.reproduction).as_posix()
+
+    def test_reproduction_preserves_exact_public_source_evidence(self):
+        record, public_source = self.reproduction_evidence()
+        member = self.attach_reproduction_evidence(record['filename'], [record], record['path'], public_source)
+        target = self.root / 'reproduction.zip'
+        artifacts.reproduction_zip(self.reproduction, target, self.root)
+        with zipfile.ZipFile(target) as archive:
+            self.assertEqual(len(archive.namelist()), len(self.public_members) + 1)
+            self.assertEqual(archive.read(member), public_source)
+
+    def test_reproduction_refuses_changed_or_extra_evidence(self):
+        record, public_source = self.reproduction_evidence()
+        filename, path = record['filename'], record['path']
+        for label, source, records, content in (
+            ('changed bytes', filename, [record], b'X' + public_source[1:]),
+            ('changed length', filename, [record], public_source + b'X'),
+            ('unverified basename', 'private.fchk', [dict(record, filename='private.fchk')], public_source),
+            ('foreign digest', filename, [dict(record, sha256='0' * 64)], public_source),
+            ('unsafe path', filename, [dict(record, path='../' + path)], public_source),
+            ('unexpected metadata', filename, [dict(record, origin='private')], public_source),
+            ('extra evidence', filename, [record, record], public_source),
+        ):
+            with self.subTest(label=label):
+                self.attach_reproduction_evidence(source, records, path, content)
+                target = self.root / 'reproduction.zip'
+                with self.assertRaisesRegex(ValueError, 'evidence|contained relative path'):
+                    artifacts.reproduction_zip(self.reproduction, target, self.root)
+                self.assertFalse(target.exists())
+
     def test_reproduction_rejects_unknown_license_sidecar_file(self):
         (self.reproduction / 'example.qcdata/P02-unknown-license.fchk').write_bytes(b'Unknown license fixture')
         target = self.root / 'reproduction.zip'

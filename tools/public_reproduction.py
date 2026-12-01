@@ -1,4 +1,4 @@
-"""Verify the exact scene, Dataset, array and cache members of public reproduction data."""
+"""Verify the exact scene, Dataset, array, cache and source evidence members."""
 
 import hashlib
 import json
@@ -13,13 +13,46 @@ def contained_path(value):
     return value
 
 
-def reproduction_members(open_file, names, allowed_sources):
+def source_evidence_member(open_file, names, prefix, records, source, public_inputs):
+    # A reproduction may retain its own input, once per Dataset. Legacy projects omit it.
+    if not isinstance(records, list) or len(records) > 1:
+        raise ValueError('Public Dataset has unexpected source evidence records')
+    if not records:
+        return None
+    record = records[0]
+    if not isinstance(record, dict) or set(record) != {'filename', 'path', 'sha256', 'size_bytes'}:
+        raise ValueError('Public source evidence metadata differs from the expected fields')
+    filename, digest = record['filename'], source['sha256']
+    if not isinstance(filename, str) or filename != source.get('filename') or record['sha256'] != digest:
+        raise ValueError('Public source evidence must match its Dataset source')
+    size = public_inputs.get((digest, filename))
+    if size is None or type(record['size_bytes']) is not int or record['size_bytes'] != size:
+        raise ValueError('Public source evidence filename or size differs from the licensed sample record')
+    path = contained_path(record['path'])
+    if path != 'evidence/' + digest + PurePosixPath(filename).suffix.lower():
+        raise ValueError('Public source evidence identity path mismatch')
+    member = prefix + path
+    if member not in names:
+        raise ValueError('Public source evidence file is missing')
+    with open_file(member) as stream:
+        raw = stream.read(size + 1)
+    if len(raw) != size or hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError('Public source evidence content differs from the licensed sample record')
+    return member
+
+
+def reproduction_members(open_file, names, input_records):
     def read_bytes(name):
         with open_file(name) as stream:
             return stream.read()
 
+    public_inputs = {(record['sha256'], PurePosixPath(record['archive_path']).name): record['bytes']
+                     for record in input_records
+                     if record['distribution'] == 'included' and record['license'] == 'CC-BY-4.0'}
+    allowed_sources = {digest for digest, _ in public_inputs}
+    names = set(names)
     expected = {'example.blend', 'example.png', 'README.md', 'example.qcdata/manifest.json'}
-    if not expected <= set(names):
+    if not expected <= names:
         raise ValueError('Public reproduction is incomplete')
     scene = json.loads(read_bytes('example.qcdata/manifest.json'))
     if scene.get('format') != 'qcblender.scene' or scene.get('schema') != '0.1':
@@ -38,9 +71,15 @@ def reproduction_members(open_file, names, allowed_sources):
         dataset = json.loads(raw)
         if dataset.get('format') != 'qcblender.project' or dataset.get('schema') != '0.1':
             raise ValueError('Unsupported public Dataset manifest')
-        if dataset.get('metadata', {}).get('source', {}).get('sha256') not in allowed_sources:
+        metadata = dataset.get('metadata', {})
+        source = metadata.get('source', {})
+        if source.get('sha256') not in allowed_sources:
             raise ValueError('Public reproduction contains an unverified scientific input')
         expected.add(name)
+        evidence = source_evidence_member(open_file, names, prefix, metadata.get('evidence_assets', []),
+                                          source, public_inputs)
+        if evidence is not None:
+            expected.add(evidence)
         if not isinstance(dataset.get('arrays'), dict) or not dataset['arrays']:
             raise ValueError('Public Dataset has no arrays')
         for entry in dataset['arrays'].values():
@@ -52,7 +91,7 @@ def reproduction_members(open_file, names, allowed_sources):
                 if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
                     raise ValueError('Public array content digest mismatch')
             expected.add(prefix + path)
-        for field in dataset['metadata'].get('fields', []):
+        for field in metadata.get('fields', []):
             path = contained_path(field.get('vdb', 'field.vdb'))
             if not path.endswith('.vdb'):
                 raise ValueError('Unexpected public field cache path')
@@ -61,6 +100,6 @@ def reproduction_members(open_file, names, allowed_sources):
                     if hashlib.file_digest(stream, 'sha256').hexdigest() != field['vdb_sha256']:
                         raise ValueError('Public field cache content digest mismatch')
             expected.add(prefix + path)
-    if set(names) != expected:
+    if names != expected:
         raise ValueError('Public reproduction contains missing or unlisted material')
     return expected

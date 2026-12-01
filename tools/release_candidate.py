@@ -445,10 +445,9 @@ def verify_public_materials(manifest, root, source):
     require(reproduction.get('cold_open') == 'Passed' and reproduction.get('portable_saved') is True and
             reproduction.get('source_sha256') in p01_sources,
             'Public reproduction lacks its P01 identity or portable cold-open check')
-    allowed_sources = {entry['sha256'] for entry in included.values()}
     with zipfile.ZipFile(root / manifest['files']['reproduction']['path']) as archive:
         members = zip_members(archive)
-        reproduction_members(archive.open, members, allowed_sources)
+        reproduction_members(archive.open, members, included.values())
 
 
 class GitSource:

@@ -84,7 +84,6 @@ def validate_reports(directory, commit, candidate_sha256):
 def reproduction_zip(directory, destination, root=ROOT):
     directory, destination, root = Path(directory), Path(destination), Path(root)
     inputs = load_dataset(root)['manifest']['files']
-    owned = {item['sha256'] for item in inputs.values() if item['distribution'] == 'included'}
     for name in ('example.blend', 'example.png', 'README.md'):
         if not (directory / name).is_file():
             raise FileNotFoundError('Public reproduction material missing: ' + name)
@@ -96,7 +95,7 @@ def reproduction_zip(directory, destination, root=ROOT):
         if not path.resolve().is_relative_to(directory.resolve()):
             raise ValueError('Reproduction material escapes the selected directory')
     files = {path.relative_to(directory).as_posix(): path for path in paths if path.is_file()}
-    expected = reproduction_members(lambda name: files[name].open('rb'), files, owned)
+    expected = reproduction_members(lambda name: files[name].open('rb'), files, inputs.values())
     with zipfile.ZipFile(destination, 'x', zipfile.ZIP_DEFLATED) as archive:
         for name in sorted(expected):
             archive.write(files[name], name)
