@@ -918,6 +918,18 @@
       "license": "GPL-3.0-or-later",
       "derivation": "public teaching material"
     },
+    "da-endo-irc/da-endo-irc-42.xyz": {
+      "bytes": 43881,
+      "sha256": "b548d57cf3294aae7e552393291b3b85c9a74c266edc5f46d0d5d59e92da8cb0",
+      "license": "CC-BY-4.0",
+      "derivation": "Atomic numbers and Cartesian coordinates from the 42 public FCHK files in steps.csv order, converted from bohr to angstrom"
+    },
+    "da-endo-irc/rebuild_irc_xyz.py": {
+      "bytes": 2999,
+      "sha256": "8153dcf106b6cdd4357d439b45f19e12306f771665ac0a3350ff3f9f8d5922cb",
+      "license": "GPL-3.0-or-later",
+      "derivation": "public teaching material"
+    },
     "COPYING-GPL": {
       "bytes": 35142,
       "sha256": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",

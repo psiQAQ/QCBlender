@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 
@@ -164,14 +165,20 @@ def prepare(source_root):
                           'license': 'CC-BY-4.0', 'derivation': derivation}
         print(f'{case}: {len(entries)} public inputs', flush=True)
     write_data(PUBLIC / 'COPYING-GPL', (ROOT / 'LICENSE').read_bytes(), previous_files.get('COPYING-GPL', {}).get('sha256'))
+    trajectory_dir = PUBLIC / 'da-endo-irc'
+    trajectory_script = trajectory_dir / 'rebuild_irc_xyz.py'
+    subprocess.run([sys.executable, str(trajectory_script), '--source', str(trajectory_dir)], check=True)
     for name, terms in [('README.md', 'CC-BY-4.0'), ('LICENSE', 'CC-BY-4.0'),
                         ('ru-vdw/README.md', 'CC-BY-4.0'), ('ru-vdw/make_reference_xyz.py', 'GPL-3.0-or-later'),
+                        ('da-endo-irc/da-endo-irc-42.xyz', 'CC-BY-4.0'),
+                        ('da-endo-irc/rebuild_irc_xyz.py', 'GPL-3.0-or-later'),
                         ('COPYING-GPL', 'GPL-3.0-or-later')]:
         path = PUBLIC / name
         if not path.is_file():
             raise FileNotFoundError(f'Missing public companion file: {name}')
         files[name] = {'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                        'license': terms, 'derivation': 'public teaching material' if name != 'COPYING-GPL' else 'verbatim project license'}
+    files['da-endo-irc/da-endo-irc-42.xyz']['derivation'] = 'Atomic numbers and Cartesian coordinates from the 42 public FCHK files in steps.csv order, converted from bohr to angstrom'
     manifest = {'schema': 'qcblender.tutorial-series-inputs.v1', 'license': 'CC-BY-4.0',
                 'attribution': 'QCBlender contributors',
                 'lessons': {key: ids.split() for key, (ids, _) in CASES.items()}, 'files': files}

@@ -38,9 +38,9 @@ EXTRAS = 'validation/agent/acceptance/tutorial-public-extras.json'
 CURRENT_TOPIC_COUNT = 18
 SERIES_PREFIX = 'validation/shared/data/public/tutorial-series-v1/'
 SERIES_MANIFEST = SERIES_PREFIX + 'manifest.json'
-SERIES_GPL_FILES = {'ru-vdw/make_reference_xyz.py', 'COPYING-GPL'}
+SERIES_GPL_FILES = {'ru-vdw/make_reference_xyz.py', 'da-endo-irc/rebuild_irc_xyz.py', 'COPYING-GPL'}
 SERIES_REQUIRED = SERIES_GPL_FILES | {
-    'README.md', 'LICENSE', 'ru-vdw/README.md',
+    'README.md', 'LICENSE', 'ru-vdw/README.md', 'da-endo-irc/da-endo-irc-42.xyz',
     'p-nitroaniline/manifest.json', 'p-nitroaniline/p-nitroaniline.fchk', 'p-nitroaniline/p-nitroaniline.log',
 }
 MEDIA_MANIFEST = 'validation/agent/acceptance/tutorial-public-media.json'
