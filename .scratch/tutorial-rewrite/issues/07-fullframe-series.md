@@ -1,4 +1,4 @@
-Triage: ready-for-agent
+Triage: ready-for-human
 Status: claimed
 Blocked by: none
 
@@ -13,6 +13,8 @@ Blocked by: none
 - 截至启动时，本轮完整成片验收为 0/18。验收后在此记录各批交付，既有 18 集公开版的结论见[上轮媒体验收](05-media.md)。
 
 ## Comments
+
+- 当前需课程负责人决定是否允许把剩余 78 句拟公开的定稿旁白发给微软 Edge TTS 合成云扬男声。确认后可继续九集的正式配音和导出。B01 另待 Edge 的官网录制连接恢复。
 
 - B01 完整旁白 35 句已与两版共用的剪辑清单逐句核对。安装、启用、版本号与七项诊断已有整屏实录。0.1.4 公开下载与扩展仓库入口仍待合适的真实整屏原片。
 - A01 第三轮整集审稿通过，90 句配音已落实到剪辑清单。FCHK 导入与 HOMO 设置两卷原片已完整解码，导入段十次保留的鼠标点击已按实录画面定位。排版所用起始工程已处理私有路径，待在实际排版镜头中验证刚导出的两张 PNG。
@@ -46,3 +48,5 @@ Blocked by: none
 - 九集可复用的 378 句云扬旁白已按本集定稿放进对应版本目录，逐句与原录音为同一物理文件，另有 78 句仍待合成。每集的配音收据列出具体编号。[B03 收据示例](../../../.local/tutorial-video/B03/records/fullframe-voice-06.json) · [离线复用与续作说明](../../../.local/tutorial-video/_shared/scripts/fullframe-voice-versions.md)
 - 对照实录，将 B03 两次关闭来源弹窗和 A03 确认电势色域时的字幕上移，保留按钮、红圈和正负端点。九集 456 条字幕按成片字体均能显示为单行。A07、S01、S03 的验收副本中有 1,054 个文件与正式目录相同，已逐项清理。清理前后 D 盘可用空间净增 427,044,864 字节，三份内容不同的旧重建说明保留原位。[逐文件清理回执](../../../.local/tutorial-video/_shared/records/fullframe-moved-cleanup-a07-s01-s03.jsonl)
 - A05 用同源苯酚二聚体重录了原片里曾被提示框遮住的两次导入确认。新卷可读出 NOCV 表 35 条、Pair 1 为 −5.37 kcal/mol，以及 Bader 表 27/27 条。整卷 3 分 35.47 秒、6,123 个源帧已完整解码。九集按已就绪的真实 WAV 做剪辑预检，211 个旁白全部就位的段落时长足够，375 句可确定时刻的字幕中有 234 次与红圈同屏，均已避开点击点和圈线。缺句取得后的正式编译和双版成片验收仍待完成。[A05 补录原片](../../../.local/tutorial-video/A05/video/fullframe-preview/04-nocv-bader-confirm.mp4) · [两个按钮与可见结果](../../../.local/tutorial-video/A05/records/fullframe-preview/04-editor-events.json)
+- B01 的定稿开篇先展示插件版本与七项诊断，随后用原片完整主窗口右下角的 5.1.1 交代跟做环境。开场 3 镜、623 帧已经编码，搬移后均能复用。整集仍有 6 处等待网页或课程目录实录。[B01 剪辑表](../../../.local/tutorial-video/B01/copywriting/shot-cuts-fullframe-complete.json)
+- 其余九集的 211 个录音齐备段落均已编码成无字幕与带中文字幕的单镜头画面，共 570 镜、73,487 帧（40 分 49.57 秒）。搬移复验命中 570 镜。A03 的实际双版导出试验复用一镜并重编一镜，两版 712 帧的解码、逐帧时码、AAC 和字幕均一致。主剪在 A03、A05、A08 中后段各取三个实际编码帧，确认两版都显示红圈，字幕版显示字形。待补齐 78 句口播和 B01 的真实下载镜头后再做整集成片与图文更新。[九集逐集帧数与复用核验](../../../.tmp/runs/tutorial-ready-prefixes/ready-cache-summary.json) · [制作与续作说明](../../../.local/tutorial-video/_shared/scripts/fullframe-voice-versions.md)
