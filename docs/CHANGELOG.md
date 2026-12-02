@@ -1,5 +1,7 @@
 # 开发演进
 
+- 2026-12-02，将扩展清单版本升至 0.1.5，准备下一次 Alpha Preview。B01 将用这一版候选包实录磁盘安装、启用和科学环境诊断；教程包与插件一同发布。
+
 - 2026-12-01，四个已合入 `main` 的教程与科学作图工作树及分支已清理。联动相机工程、配套科学数据、代表性渲染和 NBO 测试记录已迁回主仓库。[材料位置和工程验证](ARTIFACTS.md)
 
 - 2026-12-01，公开发布 **0.1.4 Alpha Preview**，中英文下载页和 Blender 扩展索引已同步。维护者接受本机两次试装作为这份正式 CI 附件的发布依据。发布后从官网下载 ZIP，在全新的 Windows x64 / Blender 5.1.1 配置中安装，七项科学环境诊断通过，171 个安装文件与正式 ZIP 一致。[公开发行](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) · [安装和下载核验](../validation/agent/acceptance/releases/v0.1.4/publication.json)
