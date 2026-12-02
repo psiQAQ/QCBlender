@@ -1,0 +1,59 @@
+{
+  "status": "Passed",
+  "version": "0.1.5",
+  "tag": "v0.1.5",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "product_tree": "026e91f5b03ed723fc34c9c0fc97222a9e24382f",
+  "actions_artifact": {
+    "name": "qcblender-candidate-0.1.5-975c94714a7e878eff841477005c41403baf4bcf",
+    "github_digest": "sha256:d65504431e0dffaf89071cfa22cbae7ab11d53e66aee7838691cef518ebb959f",
+    "bytes": 2024712630
+  },
+  "technical_reports": [
+    "cold-moved",
+    "cold-original",
+    "extension-install",
+    "node-assets",
+    "node-helpers",
+    "public-science",
+    "qualification",
+    "reproduction",
+    "sample-package",
+    "stdlib",
+    "tutorial"
+  ],
+  "candidate_manifest_sha256": "2666c8f93352a9b70a4f1e61155c6d6396bad10f6e08e20978d9a344f12bc141",
+  "extension": {
+    "path": "qcblender-0.1.5.zip",
+    "bytes": 51145135,
+    "sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1"
+  },
+  "tutorial": {
+    "path": "qcblender-tutorial-0.1.5.zip",
+    "bytes": 1957930610,
+    "sha256": "40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a"
+  },
+  "files_in_relocated_course": 2570,
+  "decoded_videos": 36,
+  "paired_audio_and_duration": "Passed",
+  "technical_verification_sha256": "36982cd8afbe0bd10e4b69babd892df5b9bf0e898e72f04834dd45f4c1127a0d",
+  "course_readback_sha256": "9a13cdac5247feeab59ad03c10f7be107aaad968781b1df62129380287401a25",
+  "recording_package_comparison": {
+    "source": "Maintainer inspection of both ZIP member sets",
+    "recording_sha256": "44d6da62f7faed4d48bbad8ec404147a7dd54e2e5ca56fd2f47b8becb1fdd2df",
+    "total_members_per_package": 171,
+    "byte_identical_members": 164,
+    "python_and_install_manifest_byte_identical": true,
+    "differences": [
+      "Three generated nodes.blend resources",
+      "Two JSON lock files with matching decoded content",
+      "backend-wheel.json digest field",
+      "qc_gbasis wheel container"
+    ],
+    "qc_gbasis_byte_identical_inner_members": 42,
+    "ci_node_assets": "Passed"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "qcblender.agent-preview-evidence.v1",
+  "status": "Passed",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "environment": {
+    "os": "Windows x64",
+    "blender": "5.1.1"
+  },
+  "checks": {
+    "cold_reopen": "Passed",
+    "computer_use": "Passed",
+    "mcp": "Passed",
+    "p01": "Passed",
+    "remote_repository_install": "Passed",
+    "scientific_displays": "Passed",
+    "tutorial_portability": "Passed",
+    "zip_install": "Passed"
+  },
+  "installations": {
+    "zip": {
+      "preinstalled": false,
+      "blender": "5.1.1",
+      "enabled": true,
+      "version": "0.1.5",
+      "compared_zip_members": 171,
+      "modules": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ],
+      "mcp_pre_sha256": "e08ee121ef5b2021b270d7eb46e05cc9de3b8abc89c036f092c3b5f9bd817730",
+      "mcp_installed_sha256": "85f38f16e73a43d2b9e1482b39d5be341f32aebf36eeb3a45fbce426a22a88b3"
+    },
+    "remote": {
+      "preinstalled": false,
+      "blender": "5.1.1",
+      "enabled": true,
+      "version": "0.1.5",
+      "compared_zip_members": 171,
+      "modules": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ],
+      "mcp_pre_sha256": "f28bc396c2e911ba7784f60874a5d665a3e939cbc351d62a54a426619c3c9c41",
+      "mcp_installed_sha256": "fb9943dbd4dbe437093ddfd5baee87e1dec0b267036784b3aeed93980f881eba"
+    }
+  },
+  "gui_observations_sha256": "0d1a120e42f6a2362a4eb2c58c6469defe6e10f5baf0c8008a7d2d2cfd542974",
+  "native_acceptance_sha256": "ce1b7ea3109acc374ab0ef120eeb760d8b4db00c4a7e5b954a3f51ea5df203d5",
+  "course": {
+    "members": 2570,
+    "fully_decoded": 36,
+    "paired_audio_and_duration": "Passed",
+    "offline_links": {
+      "html_links": 312,
+      "videos": 36,
+      "downloads": 18,
+      "markdown": 45,
+      "markdown_links": 1172,
+      "markdown_images": 278
+    },
+    "local_edge_entry": "Not Run",
+    "receipt_sha256": "9a13cdac5247feeab59ad03c10f7be107aaad968781b1df62129380287401a25"
+  },
+  "scope": "The two Agent-observed fresh Blender profiles used the exact CI package, one from disk and one from a loopback index. The moved course passed local link and paired-media validation. Independent installation and post-publication access are recorded separately."
+}

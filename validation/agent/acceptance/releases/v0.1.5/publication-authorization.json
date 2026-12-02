@@ -1,0 +1,10 @@
+{
+  "schema": "qcblender.preview-authorization.v1",
+  "version": "0.1.5",
+  "date": "2026-12-02",
+  "authority": "QCBlender maintainer in the tutorial production task",
+  "decision": "插件和教程一起发下一个 Alpha Preview，并补录新版本的安装与验收画面",
+  "scope": "Publish the Windows x64 Alpha Preview with the reviewed course after all 18 films pass. Update the illustrated tutorials, website and extension index together. Download from the public entry and verify installation after publication.",
+  "materials": "Release anonymized copies of original project data with QCBlender contributors attribution and CC BY 4.0. Third-party materials retain their applicable terms.",
+  "installation_evidence": "This authorization identifies the release scope. The independent installation gate and the exact CI artifact must be recorded separately for 0.1.5."
+}

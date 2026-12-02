@@ -1,0 +1,69 @@
+{
+  "schema": "qcblender.release-gates.v1",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "license_review": {
+    "status": "Passed",
+    "reviewer": "Codex",
+    "reviewed_at": "2026-12-02T19:46:17+00:00",
+    "notes": "Verified the exact CI extension and course redistribution notices.",
+    "evidence": [
+      {
+        "path": "license-audit.json",
+        "sha256": "4802b02e7c3d4f2c150827231b2418397ff5a7d4042643189c9deac3e9bbfa3f"
+      },
+      {
+        "path": "candidate-verification.json",
+        "sha256": "84aba40d55364ebc07ac9dd175c121c0909d84a23482e6634323ed6d69f58f12"
+      }
+    ]
+  },
+  "public_release_approval": {
+    "status": "Passed",
+    "reviewer": "QCBlender maintainer in the tutorial production task",
+    "reviewed_at": "2026-12-02",
+    "notes": "Maintainer authorized the Windows Alpha Preview and reviewed course within the recorded release scope.",
+    "evidence": [
+      {
+        "path": "publication-authorization.json",
+        "sha256": "55bc624ed67a666b97ebfc5a236ce59f02d9329846a7b517783f7ef3fe569215"
+      }
+    ]
+  },
+  "agent_preview_installation": {
+    "status": "Passed",
+    "reviewer": "Codex",
+    "reviewed_at": "2026-12-02T19:58:50.791836+00:00",
+    "notes": "Both GUI routes, the HTTP MCP readbacks, P01, both scientific displays, new-process engineering checks and the moved course passed for this exact CI candidate.",
+    "evidence": [
+      {
+        "path": "agent-installation.json",
+        "sha256": "a4a360b08a8bde9ef0d7aa4185b7ae50edf067efc1c2ccd5c4a3ab2018db64ce"
+      },
+      {
+        "path": "candidate-verification.json",
+        "sha256": "84aba40d55364ebc07ac9dd175c121c0909d84a23482e6634323ed6d69f58f12"
+      },
+      {
+        "path": "cold-reopen.json",
+        "sha256": "0c497c3fa42776eb138415a78a96450728b9cb1a134b2a4a71ab958f95a579d0"
+      }
+    ],
+    "checks": {
+      "cold_reopen": "Passed",
+      "computer_use": "Passed",
+      "mcp": "Passed",
+      "p01": "Passed",
+      "remote_repository_install": "Passed",
+      "scientific_displays": "Passed",
+      "tutorial_portability": "Passed",
+      "zip_install": "Passed"
+    }
+  },
+  "independent_alpha_installation": {
+    "status": "Not Run",
+    "notes": "Awaiting the independent operator’s report for this exact CI ZIP."
+  }
+}

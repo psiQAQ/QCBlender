@@ -1,0 +1,296 @@
+{
+  "status": "Passed",
+  "version": "0.1.5",
+  "tag": "v0.1.5",
+  "reviewer": "Codex",
+  "reviewed_at": "2026-12-02T19:46:17+00:00",
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "tutorial_sha256": "40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a",
+  "technical_verification": {
+    "path": "verification.json",
+    "bytes": 2634,
+    "sha256": "36982cd8afbe0bd10e4b69babd892df5b9bf0e898e72f04834dd45f4c1127a0d"
+  },
+  "moved_course_verification": {
+    "path": "local-verification.json",
+    "bytes": 19737,
+    "sha256": "9a13cdac5247feeab59ad03c10f7be107aaad968781b1df62129380287401a25"
+  },
+  "historical_notice_inventory_sha256": "4a48f7838e12f8af6f2848427e013019405ba01ef0be431932e9a5513fc5b2ba",
+  "components": [
+    {
+      "name": "attrs",
+      "version": "25.3.0",
+      "filename": "attrs-25.3.0-py3-none-any.whl",
+      "sha256": "427318ce031701fea540783410126f03899a97ffc6f61596ad581ac2e40e3bc3",
+      "notices": [
+        {
+          "path": "attrs-25.3.0.dist-info/licenses/LICENSE",
+          "bytes": 1109,
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "cclib",
+      "version": "1.8.1",
+      "filename": "cclib-1.8.1-py3-none-any.whl",
+      "sha256": "ac86cc5f013b7173c5bc62bfae0637ac83ad34de1ed57a1c7c7fb7b3e512c92f",
+      "notices": [
+        {
+          "path": "cclib-1.8.1.dist-info/LICENSE",
+          "bytes": 1526,
+          "sha256": "a9ed52f8c54cfefc4c9a02681e074eb7082fb29137db0b7977f40ca6ebf667a4"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "importlib-resources",
+      "version": "6.5.2",
+      "filename": "importlib_resources-6.5.2-py3-none-any.whl",
+      "sha256": "789cfdc3ed28c78b67a06acb8126751ced69a3d5f79c095a98298cd8a760ccec",
+      "notices": [
+        {
+          "path": "importlib_resources-6.5.2.dist-info/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "filename": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "notices": [
+        {
+          "path": "mpmath-1.3.0.dist-info/LICENSE",
+          "bytes": 1537,
+          "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "packaging",
+      "version": "25.0",
+      "filename": "packaging-25.0-py3-none-any.whl",
+      "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+      "notices": [
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "packaging-25.0.dist-info/licenses/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "periodictable",
+      "version": "2.0.2",
+      "filename": "periodictable-2.0.2-py3-none-any.whl",
+      "sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86",
+      "notices": [
+        {
+          "path": "periodictable-2.0.2.dist-info/LICENSE.txt",
+          "bytes": 1797,
+          "sha256": "ac5877c9def6dcd20019f23cd6963bd06829cdbc5c72213d7750978cdb030676"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.2.3",
+      "filename": "pyparsing-3.2.3-py3-none-any.whl",
+      "sha256": "a749938e02d6fd0b59b356ca504a24982314bb090c383e3cf201c95ef7e2bfcf",
+      "notices": [
+        {
+          "path": "pyparsing-3.2.3.dist-info/LICENSE",
+          "bytes": 1023,
+          "sha256": "10d5120a16805804ffda8b688c220bfb4e8f39741b57320604d455a309e01972"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "qc-gbasis",
+      "version": "0.1.0+qcblender.071969c.pure1",
+      "filename": "qc_gbasis-0.1.0+qcblender.071969c.pure1-py3-none-any.whl",
+      "sha256": "12c1e496726d41f5fab9bf23b98d88e9822a759078fcf1b5123d13451b655725",
+      "notices": [
+        {
+          "path": "qc_gbasis-0.1.0+qcblender.071969c.pure1.dist-info/licenses/LICENSE",
+          "bytes": 7652,
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "path": "gbasis/QCBLENDER_BUILD.md",
+          "sha256": "77b86ca6ae982abbf20bd7a9b5aea4b7a316b34248b7ba8934500c3837f573fd"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": false
+    },
+    {
+      "name": "qc-iodata",
+      "version": "1.0.1",
+      "filename": "qc_iodata-1.0.1-py3-none-any.whl",
+      "sha256": "082f6648663b600ddf7d28106521c72c167ef071d63259dfb7153d1c3bd03fbb",
+      "notices": [
+        {
+          "path": "qc_iodata-1.0.1.dist-info/licenses/LICENSE.txt",
+          "bytes": 7651,
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "scipy",
+      "version": "1.16.3",
+      "filename": "scipy-1.16.3-cp313-cp313-win_amd64.whl",
+      "sha256": "062246acacbe9f8210de8e751b16fc37458213f124bef161a5a02c7a39284304",
+      "notices": [
+        {
+          "path": "scipy-1.16.3.dist-info/LICENSE.txt",
+          "bytes": 46756,
+          "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "filename": "sympy-1.14.0-py3-none-any.whl",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "notices": [
+        {
+          "path": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d"
+        },
+        {
+          "path": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+        }
+      ],
+      "metadata_license_matched": true,
+      "original_wheel_bytes_equal": true
+    }
+  ],
+  "project_notices": {
+    "LICENSE": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+    "THIRD_PARTY.md": "25cb21d74f0d5176dcc5b86dbbdce6d2e7942ca3a5b8b494064d19fe76109238"
+  },
+  "tutorial": {
+    "data_notices": {
+      "shared/data/public/LICENSE": "cfbef46219852bb762d6944f80fd4558001910fca55a3072a166f7d74ac438f4",
+      "shared/data/public/NOTICE.md": "9a1b44c12faed245178dfcc9af142afcd53ce0c700f1969c9ecc2a507269b903",
+      "shared/data/public/analysis-v1/LICENSE": "7f6509253712e729cda9127fcd0ffe3542e23d95e2589c24c030829b15e64917",
+      "shared/data/public/orca-v1/LICENSE-Kinisot": "a04bbe1ba2db797e363000faeae1ff5255c19b260a9a9014ceb7092bebc88c52",
+      "shared/data/public/orca-v1/LICENSE-RMG-Py": "d219b1951d488d1f19a4b3c0895c4e8b8e93bd86189e82f008c3eca6c5192718",
+      "shared/data/public/orca-v1/LICENSE-cclib": "a9ed52f8c54cfefc4c9a02681e074eb7082fb29137db0b7977f40ca6ebf667a4",
+      "shared/data/public/orca-v1/sources.json": "ce1d368507267b825e7fd7ed5dde0ec4feae3c6c93e992ea52099c09f5110a06",
+      "shared/data/public/scientific-displays/benzene-aicd-v1/LICENSE": "1012b2e51efe008c30d385f0f8c406298add41b5ffc38a9520df1c3a2af37029",
+      "shared/data/public/scientific-displays/benzene-aicd-v1/NOTICE.md": "48e9dbf46190d51f6ce2348c32839d3c9a7fba0e358626adbfce82673435174c",
+      "shared/data/public/scientific-displays/water-dimer-vdw-v1/LICENSE": "c4818b27800c204f2bfba3b31647faf4b9d46101ff4a83657abcf0ac6b76d6c7",
+      "shared/data/public/scientific-displays/water-dimer-vdw-v1/NOTICE.md": "e104310a97a64d313a2eec53e731b1d7df1e7fe953dd1fe08e7808e16846eb8c",
+      "shared/data/public/tutorial-series-v1/COPYING-GPL": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+      "shared/data/public/tutorial-series-v1/LICENSE": "fc610c1c024dca118adbe3e2387b74910691d0af40162ebb8ffa0102325722fe",
+      "shared/data/public/tutorial-series-v1/ru-vdw/README.md": "d8a4ab8fa40757662f7641fb41f924c82eedf6257104b712d9cd3600eb5bb354"
+    },
+    "project_font_notices": {
+      "media/tutorial-series-v1/A03/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A03/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/A04/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A04/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/A05/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A05/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/A06/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A06/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/A07/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A07/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/A08/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/A08/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/B02/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/B02/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/B04/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/B04/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/S01/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/S01/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/S02/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/S02/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/S03/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/S03/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/S04/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/S04/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e",
+      "media/tutorial-series-v1/S06/projects/licenses/OFL-1.1.txt": "0d4fe5bc00f05cd54c6f4cab983e1d4f412f000e4cb80fb58b913a5c1fb50cb2",
+      "media/tutorial-series-v1/S06/projects/licenses/font-notices.md": "a8bef0708eaaf6a7e7d0426ea9b316d344775ef345aabf1434203e8f831a904e"
+    },
+    "episodes": 18,
+    "archive": {
+      "path": "qcblender-tutorial-0.1.5.zip",
+      "bytes": 1957930610,
+      "sha256": "40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a"
+    },
+    "no_standalone_audio": true,
+    "s05_upstream_coordinates": "Excluded; original Multiwfn use terms are retained in the acquisition instructions.",
+    "third_party_voice": {
+      "synthesis": "Microsoft Edge 在线朗读 zh-CN-YunyangNeural，朗读经批准的项目自编文本。",
+      "license_scope": "CC BY 4.0 授权涵盖贡献者有权许可的原创文稿、录制、剪辑、字幕和图像，包括成片中的项目自有表达。跟做资源保留文件级许可与第三方署名。Edge 预制语音仅用于成片内的旁白，项目不就该第三方语音单独承诺转授权。包内不含单独的音轨、音源、语音模型或服务。",
+      "finding": "微软说明在线语音把文本发送给微软，并借助 Azure 技术处理。已查 Edge 功能说明和微软服务协议，未发现明确适用于本批 Edge 朗读成品音轨或视频的再分发限制，也未找到微软单独将 Edge 音频授权为 CC BY 的条款。Azure 的付费 TTS 客户专用输出条款不能用来证明 Edge 朗读的独立授权。",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-edge/privacy-whitepaper/",
+        "https://support.microsoft.com/en-us/edge/manage-connected-experiences-in-microsoft-edge",
+        "https://www.microsoft.com/en-us/servicesagreement",
+        "https://www.microsoft.com/licensing/terms/en-US/productoffering/MicrosoftAzure/allprograms"
+      ]
+    }
+  },
+  "authorization": {
+    "receipt": {
+      "path": "publication-authorization.json",
+      "bytes": 883,
+      "sha256": "55bc624ed67a666b97ebfc5a236ce59f02d9329846a7b517783f7ef3fe569215"
+    },
+    "terms": {
+      "schema": "qcblender.preview-authorization.v1",
+      "version": "0.1.5",
+      "date": "2026-12-02",
+      "authority": "QCBlender maintainer in the tutorial production task",
+      "decision": "插件和教程一起发下一个 Alpha Preview，并补录新版本的安装与验收画面",
+      "scope": "Publish the Windows x64 Alpha Preview with the reviewed course after all 18 films pass. Update the illustrated tutorials, website and extension index together. Download from the public entry and verify installation after publication.",
+      "materials": "Release anonymized copies of original project data with QCBlender contributors attribution and CC BY 4.0. Third-party materials retain their applicable terms.",
+      "installation_evidence": "This authorization identifies the release scope. The independent installation gate and the exact CI artifact must be recorded separately for 0.1.5."
+    }
+  },
+  "scope": "License notices and authorized distribution scope for the exact CI extension and tutorial. Independent Alpha installation, Agent installation and publication decisions are recorded separately."
+}

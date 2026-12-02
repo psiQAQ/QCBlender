@@ -1,0 +1,46 @@
+{
+  "status": "Passed",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "blender": "5.1.1",
+  "p01_moved_cold_reopen": "Passed",
+  "projection_cold_reopen": "Passed",
+  "aicd": {
+    "status": "Passed",
+    "public_dataset": "benzene-aicd-v1",
+    "csv_rows_per_contribution": 240630,
+    "relative_bindings_after_cold_reopen": true
+  },
+  "relocated_course_projects": {
+    "media/tutorial-series-v1/A01/projects/pNA-lesson-clean.blend": {
+      "status": "Passed",
+      "qc_objects": 6,
+      "datasets": 4,
+      "volumes": 3,
+      "sidecar_members": 174,
+      "result_sha256": "3ecfa7523fa470554dc7aef04f22a653cb393fa5dfc8938380585851f29b701b"
+    },
+    "media/tutorial-series-v1/A06/projects/A06-path-lesson.blend": {
+      "status": "Passed",
+      "qc_objects": 5,
+      "datasets": 3,
+      "volumes": 0,
+      "sidecar_members": 18,
+      "result_sha256": "ff4c2653e354a8654136f889fe7a908370e0020cf516835f5e56ffbf42a67ca2"
+    },
+    "media/tutorial-series-v1/A08/projects/A08-aicd-lesson.blend": {
+      "status": "Passed",
+      "qc_objects": 9,
+      "datasets": 3,
+      "volumes": 2,
+      "sidecar_members": 52,
+      "result_sha256": "4aac8d7358f717ef431debaef6fd03748c96a534fcf7ee980622dd789f2e3287"
+    }
+  },
+  "local_receipt_sha256": {
+    "ci-native/summary.json": "ce1b7ea3109acc374ab0ef120eeb760d8b4db00c4a7e5b954a3f51ea5df203d5",
+    "course-cold/course-project-cold-opens.json": "32cfa3e12ebee420d3559ed40d3906759cda85049c9be4dc0c40a0520464439f"
+  }
+}
