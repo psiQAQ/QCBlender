@@ -17,6 +17,7 @@ Blocked by: none
 ## Comments
 
 - B01 的新版整稿已通过 Neon high 审阅。课程负责人另行授权把改动的 5 句发给微软 Edge TTS，35 句定稿中其余 30 句复用原录音。5 句的源 WAV 已用本机 ASR 核对。Edge 现可录制教学窗口，已录到公开下载页、两个 ZIP 的用途和在线索引地址复制。[审稿](../../../.local/tutorial-video/B01/review/neon-fullframe-03.json) · [旁白收据](../../../.local/tutorial-video/B01/records/fullframe-voice-03.json)
+- B01 已在隔离 Blender 5.1.1 里实录从磁盘选择 0.1.5、安装和启用、通过 N 侧栏检查科学运行环境、重开偏好设置读取版本及七项 Passed。已从有效源片绑定 36 镜。官网 0.1.4 下载完成和打开离线课程 `index.html` 仍缺实录。Windows 上的 Computer Use 在进入 Edge 来宾窗口时无法核实当前 URL，按工具要求结束当轮交互。[安装与两次诊断](../../../.local/tutorial-video/B01/records/recording-015.json) · [待补镜头](../../../.local/tutorial-video/B01/copywriting/shot-cuts-fullframe-015.json)
 - 其余 17 集的公开媒体审查已绑定各自的整屏成片，打包程序逐文件核对了 1,702 项。17 篇待上线图文中的 147 张图均已核实时间码和清版帧。B01 完整成片与 18 集统一上线仍待验收。[逐集媒体审查](../../../.tmp/runs/q15/media-review/summary.json) · [图文预检](../../../.tmp/runs/q15/site-verification/preflight-staged.json)
 
 - 12 月 2 日课程负责人已授权将余下 78 句定稿旁白交给微软 Edge TTS 合成云扬男声。九集各自的配音收据均已通过，共 456 句，含原样复用的 378 句。B01 官网实录按约定等待 Edge 录制连接恢复。
