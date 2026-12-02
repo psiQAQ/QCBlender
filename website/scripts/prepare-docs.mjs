@@ -52,7 +52,7 @@ export function sourceMetrics(text) {
 function courseDownload(published, episode) {
   if (published?.tutorial_entry) {
     const target = published.tutorial_entry + (episode ? '#' + episode : '');
-    return `[下载课程 ZIP](${published.tutorial_download})。完整解压后，在浏览器打开包根目录的 \`${target}\`，可播放中文字幕版和无字幕版，也可下载 SRT。`;
+    return `[下载 ${published.manifest.version} 版课程 ZIP](${published.tutorial_download})。完整解压后，在浏览器打开包根目录的 \`${target}\`，可播放中文字幕版和无字幕版，也可下载 SRT。请用同一课包里的图文和视频核对时间码。`;
   }
   if (published) {
     return `[查看安装包与课程材料](${siteUrl('downloads/#tutorial-materials')})。${published.manifest.version} 的公开附件提供该版本的图文教程和输入，18 集视频仍等待新版课程包发布。`;
@@ -153,7 +153,7 @@ ${courseDirectory}
 
 ${courseDownload(published)}
 
-每课列出对应的公开输入。案例需要多个配套文件时，完整课程 ZIP 保留组内的文件路径。[公开样本 ZIP](${siteUrl('downloads/' + publicSamples.download)})包含 P01–P06 的数据与许可，可用于旧版案例。
+每课列出跟做所需的公开输入，图下注明了对应成片的时间码。案例需要多个配套文件时，完整课程 ZIP 保留组内的文件路径。[公开样本 ZIP](${siteUrl('downloads/' + publicSamples.download)})包含 P01–P06 的数据与许可，可用于旧版案例。
 
 <a id="local-data"></a>
 ## 本机限定数据

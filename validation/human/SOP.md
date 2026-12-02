@@ -56,7 +56,7 @@
 <a id="version-scope"></a>
 ### 说明与前置要求
 
-- **适用范围**：Windows x64、Blender 5.1.1、QCBlender 0.1.4 Alpha Preview。先按下文安装插件，再跟做科研图、联动分析和出图。
+- **适用范围**：Windows x64、Blender 5.1.1。先在下载页核对当前公开的 QCBlender Alpha Preview 版本，再按下文安装并跟做。
 - **图文与视频**：P03 专题沿用其对应教材和成片。遇到历史练习截图时，核对图注明确标注的样例，再按当前案例的输入和参数操作。
 - **界面双语标注**：文中以“中文名称（English name）”形式注明，便于对照中英文界面。内部科学字段（如 `coordinate_unit`、`electron/bohr^3`、`qc_*`）均保持原样，无需翻译。
 - **文件路径基准**：所有相对路径均相对于**教程根目录**（即同时包含 `human/` 和 `shared/` 的文件夹）。QCBlender 已内置计算库，无需配置外部 Python 环境或安装 Gaussian、Multiwfn。
@@ -75,9 +75,9 @@
 
 详细说明见[附录 A1：了解安装入口与界面语言](#appendix-step-01)。
 
-本教程使用 Windows x64 上的 Blender 5.1.1。打开官网下载页，选择扩展安装包 `qcblender-0.1.4.zip`，保留 ZIP 原样。需要跟做视频时，再下载同页的教程包，解压后打开顶层的 `index.html`，从 B01 开始。[QCBlender 下载页](https://notes.psiqaq.cn/QCBlender/downloads/)
+从官网下载适用于 Windows x64、Blender 5.1.1 的扩展 ZIP，安装时保留压缩状态。跟做视频时，再下载同一版本的教程 ZIP，完整解压后打开根目录的 `index.html`，从 B01 开始。[QCBlender 下载页](https://notes.psiqaq.cn/QCBlender/downloads/)
 
-你也可以在发布页的 `SHA256SUMS.txt` 中核对安装包摘要。以下两种方式任选一种。[0.1.4 Alpha Preview](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4)
+从下载页打开对应版本的 GitHub Release，可用 `SHA256SUMS.txt` 核对安装包摘要。以下两种安装方式任选一种。
 
 - **从 ZIP 安装（推荐）**：
   打开 Blender，进入 **编辑（Edit） → 偏好设置（Preferences） → 获取扩展（Get Extensions） → 右上角菜单 → 从磁盘安装（Install from Disk）**，选中下载的 ZIP 文件。

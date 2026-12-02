@@ -1,58 +1,68 @@
 {
   "schema": "qcblender.tutorial-public-media.v1",
-  "tag": "v0.1.4",
+  "tag": "v0.1.5",
   "episodes": {
     "A01": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:31+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a01-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 18348894,
-          "sha256": "66e6d21ab468baa8cb33b58e814770da37d57cdd6d7a18c7f6950d19882fa06c"
+          "bytes": 43657251,
+          "sha256": "0a9b8a20980e9bcd5d024a222579e27adb94a98792606375726c48172421854a"
         },
         "a01.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 19414482,
-          "sha256": "8b0e040dca76b92f27e821e069e3d43405506603fd2b34e3f13e472b8bbf02ae"
+          "bytes": 45127533,
+          "sha256": "d861002307b69ad577d1a874b488dde4df8b13df97088e6278f0950215d06a1a"
         },
         "a01.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 7678,
-          "sha256": "eb1665d842c7d820b7030e6dc1a85fbecd5b41454c8c3a543f401f5c69e16fd9"
+          "bytes": 8494,
+          "sha256": "dd3756f78e70a73ab627158b46e7c77667fb2f40e11d91a52595b7e256129f5a"
         },
-        "stills/opening.png": {
+        "stills/input-file-selected.png": {
           "license": "CC-BY-4.0",
-          "bytes": 306412,
-          "sha256": "4373d9ad6d8a18d4c2e8c60026672527b8546edf487f64aceaeaa1412fa179ab"
+          "bytes": 464177,
+          "sha256": "c12127b49a3625b9ab499c26c6c1175aa7aa0dde31865f29b93cab9061ab2559"
         },
-        "stills/unit.png": {
+        "stills/blend-and-qcdata.png": {
           "license": "CC-BY-4.0",
-          "bytes": 265619,
-          "sha256": "f70eca493df02f47162cecab1d17d94e99d9bf7d47d6ce6d277d1779660e16d5"
+          "bytes": 467813,
+          "sha256": "5e83c2d4e18b3aa4c1ad4de0b4ceab37a7f81b796aeb20c0070a4e3878fa9eae"
         },
-        "stills/homo-result.png": {
+        "stills/grid-settings.png": {
           "license": "CC-BY-4.0",
-          "bytes": 567399,
-          "sha256": "4a81d5d28d9122f4860ab491a5c153da540f7ff6ef0f890870884307feee9f49"
+          "bytes": 781928,
+          "sha256": "0c067a919dbce78ec47a08b6be0bb61c357d1a130b0f93ab7c8c682e95f7c3f7"
         },
-        "stills/lumo-result.png": {
+        "stills/lumo-source-37.png": {
           "license": "CC-BY-4.0",
-          "bytes": 805305,
-          "sha256": "9bdb49a24b826474c728951f07471b0275a3e0788e99461a0cb209c3a71a9251"
+          "bytes": 768659,
+          "sha256": "86f13b95d059813b39035671870be3e9244995cfda8af81dc454f74f0577c531"
         },
-        "stills/equal-threshold.png": {
+        "stills/checked-camera-framing.png": {
           "license": "CC-BY-4.0",
-          "bytes": 492090,
-          "sha256": "ff00b7aba0776a6568ab22baa75660c9f89ac1b3eca4fdc5903bf28ef8eeab09"
+          "bytes": 561269,
+          "sha256": "6f7ecbbeaf4a635a940d4b311e2c034dad272367b7600e14496aa8413cf41042"
         },
-        "stills/cold-camera.png": {
+        "stills/project-save-succeeded.png": {
           "license": "CC-BY-4.0",
-          "bytes": 414373,
-          "sha256": "ab3b206d3af5dd7e3b5eac0ad945c3518aa905555f05e8e8ced5156e9ba347a3"
+          "bytes": 660556,
+          "sha256": "b7ff04b9b6b26e76341f007eba348d4e82746f65f3ceeb8c470e3d58d55c33c5"
+        },
+        "stills/rendered-layout.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 212369,
+          "sha256": "7b7ede94695f43aa5fbb5bef85d3f7bdc5e5bb4e4cbe01a4e360e8121a5f7981"
+        },
+        "stills/reopened-threshold-and-phases.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 588366,
+          "sha256": "bc4e9d4f43cfbb7d0ed94378b7c86e5c4cf016c4437b5e17e3f8b797d7fb618d"
         },
         "figures/frontier-orbitals.png": {
           "license": "CC-BY-4.0",
@@ -964,49 +974,59 @@
     "A02": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:31+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a02-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 8942588,
-          "sha256": "78eb650ccb61ef950235e9a176e3e891294bda1561af37d7fb999f75eb104460"
+          "bytes": 37859221,
+          "sha256": "bf509f24b58c298dd0e4d23268bbaf357d101d91f212ce02919880b382c0a91b"
         },
         "a02.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 9439033,
-          "sha256": "8f05b478b305204d7624a75a2ad4ae125ae90e7aae21c790e295a463ccd72fd9"
+          "bytes": 38872722,
+          "sha256": "7fc1da9325a288d610c07b2e11d6691b25b1763d3a1bfec9112c6495eaf11872"
         },
         "a02.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3204,
-          "sha256": "a4672fba61610833b4ab372c09d59154c93057495a92a216344a50709985ac73"
+          "bytes": 5130,
+          "sha256": "f2953f3d0cef44974ec45e557eb02300424f1436be8685ed6d4d54614a7958af"
         },
-        "stills/verify-three-pna-charge-tables.png": {
+        "stills/a02-input-location.png": {
           "license": "CC-BY-4.0",
-          "bytes": 216818,
-          "sha256": "44ec498d1c98e737794c5cc29147ad2ad1abcd546024d9119c3920d7b55286ea"
+          "bytes": 234861,
+          "sha256": "9bb6df1590a921cd25ef241923ee834dd8cd316c667d73a60c0527cf03c1dc0e"
         },
-        "stills/adch-actual-fixed-range-and-preset.png": {
+        "stills/four-provided-inputs.png": {
           "license": "CC-BY-4.0",
-          "bytes": 228724,
-          "sha256": "7a666b511ed859d36e7bdb050cd348bab2c8554483669a3db4fdbe771771a663"
+          "bytes": 710216,
+          "sha256": "845fca716003627ba1313ef047a5ceee4ed2a68b1c140aed30f5ef5861f5a813"
         },
-        "stills/read-n7-frozen-frontier-difference.png": {
+        "stills/three-charge-methods.png": {
           "license": "CC-BY-4.0",
-          "bytes": 192057,
-          "sha256": "df3096e52e1f366a683443fe1d25bf4bd6a1747934a2e26de82e8202e7dc9b54"
+          "bytes": 519401,
+          "sha256": "da5b415eea97a8d03c2c5ca4012684448e7d05e836b231089eb57c3b45ac0d10"
         },
-        "stills/read-n8-frozen-frontier-difference.png": {
+        "stills/hirshfeld-composition.png": {
           "license": "CC-BY-4.0",
-          "bytes": 190271,
-          "sha256": "d7b12b7f4175e4cb84e9c6869104b2b677c1fec73b13a75dd685a986b62344fa"
+          "bytes": 704194,
+          "sha256": "505dc8b0ebc4cdc7df5409696b5157dbba8a4660911531ec7b5f0e1be1c2f5c3"
         },
-        "stills/select-source-pair-mayer-c1-c2.png": {
+        "stills/delta-f-column.png": {
           "license": "CC-BY-4.0",
-          "bytes": 181555,
-          "sha256": "500d26760aae617f5b9042fabd30e9872eaaa605aca7f56361e8d2a8c743f90f"
+          "bytes": 665470,
+          "sha256": "94c2e3abb5a3b3f9e57aec047acff27e37afcf462d4b441137ecba1ebc863d6e"
+        },
+        "stills/mayer-range.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 713420,
+          "sha256": "25e390b97970b35b464ce0fa89b02df9f6397218d3c063d66c0cc35d35d770a0"
+        },
+        "stills/reopened-result-tables.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 734410,
+          "sha256": "8ea58afc223b73a84ebc5b95579155abf42e62cd63e14fce852fae52f4658af1"
         },
         "figures/pna-native-results.png": {
           "license": "CC-BY-4.0",
@@ -1291,49 +1311,59 @@
     "A03": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:32+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a03-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10641906,
-          "sha256": "d3df04bef6514b9397dab52745c38498549613563ad7a880073732cd3d2c1425"
+          "bytes": 37600206,
+          "sha256": "36caada0e7b924da9a22ae5083c89dc293f3cbf63f162faed0ae1a6018bdd3fe"
         },
         "a03.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 11229843,
-          "sha256": "09c05dad15ebbfe425a745ef6fc2f5b0a812a394b0c5c3a70a4b28e5775be11a"
+          "bytes": 38498206,
+          "sha256": "bb05969bab7e932dded1ab5ad2c239a0b03326f0e9cd0a77d5f478eb8f861e8e"
         },
         "a03.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3432,
-          "sha256": "6b2583bd21ed215bdce2ca16172535df7160dc0a7dea3978de719e43299c759d"
+          "bytes": 4430,
+          "sha256": "fb173e8c55ccf65668d8f0ad083f23fcdf1ed3f57a9a55be26e44fc186e04d03"
         },
-        "stills/paired-cube-header-values.png": {
+        "stills/public-input-location.png": {
           "license": "CC-BY-4.0",
-          "bytes": 309327,
-          "sha256": "a5beed5c435110794363e0b091355a346bd60253726081d8d207b6ea2a74ec56"
+          "bytes": 288625,
+          "sha256": "0f10ded78238f7fcf5cd93eadad7114c02a7e9fd1d56ecba1af6604653395c24"
         },
-        "stills/choose-same-grid-esp-source.png": {
+        "stills/finished-composite.png": {
           "license": "CC-BY-4.0",
-          "bytes": 279400,
-          "sha256": "e1bfdbdcbced4d1a745f400c6efda0f200620935d4b3492f8ef5de816ade016c"
+          "bytes": 448803,
+          "sha256": "6de4709af28b89df8539301dc89142fd562fc5e325801ad440d3ca40aa1159c1"
         },
-        "stills/show-companion-plane-in-material-viewport.png": {
+        "stills/density-unit-and-grid.png": {
           "license": "CC-BY-4.0",
-          "bytes": 809443,
-          "sha256": "2cf248ca6e2ce639a2d739719d2d06b625901cb79434171112717157ffb8c984"
+          "bytes": 978277,
+          "sha256": "b21e511d2b88ce05d2ff24d4e91edec20a0218c2e1716acfa272be52a1654a65"
         },
-        "stills/enter-200-line-samples-in-dialog.png": {
+        "stills/density-head.png": {
           "license": "CC-BY-4.0",
-          "bytes": 163251,
-          "sha256": "c0f9b0474bf369d5334106e86ef2d60c06325177a08b972c141c527a92b617d0"
+          "bytes": 800761,
+          "sha256": "ea1457307a37ce658ea56a6a0dbb762be700f668f8d35583f552ba929e0988b1"
         },
-        "stills/native-surface-area-bins.png": {
+        "stills/esp-range.png": {
           "license": "CC-BY-4.0",
-          "bytes": 317801,
-          "sha256": "7f6fe65c915209552e0a429b5d07540be04849b69f7819085170623a71eb37e7"
+          "bytes": 943325,
+          "sha256": "ba9f08b662ac80dcfcd77cda1ad9841ec6d13251ae06cd2d2a5dea67f7afb31f"
+        },
+        "stills/saved-plane-dimensions.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 164815,
+          "sha256": "5ced8c4b868fe9778ec6dcb4077e67330033193489ec2b6449ed5919cd2846b4"
+        },
+        "stills/actual-profile-csv.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 1014956,
+          "sha256": "25e880323e728443018550b73349a27ea8c2c58fb566ad1c2321ecd440b17b4a"
         },
         "figures/pna-esp-composite.png": {
           "license": "CC-BY-4.0",
@@ -1810,49 +1840,64 @@
     "A04": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:32+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a04-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 12160677,
-          "sha256": "f2d5f91e25dc325cebd3f318cd15d64fce9cd7f6b1b8d973a19a8ea716099dcb"
+          "bytes": 41599631,
+          "sha256": "90fa2b6311fa0c46a553c3c8b85f01cd62d9ec261b0a5e036967fe31c13d4566"
         },
         "a04.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 12727718,
-          "sha256": "c259a8677260a34be5a6933287f39e3820537b1f3f72e3334d852aecf2a14074"
+          "bytes": 42989194,
+          "sha256": "6911a2fb826507df85e1ae55c817c47bd2b92a372ca3b722cdb843bf40d52a96"
         },
         "a04.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 4281,
-          "sha256": "aa32df1334386fe2372c008493479723114c66f6d6e51a6cab0ccfba80475639"
+          "bytes": 6558,
+          "sha256": "b6e9a283d39340bf23f97841b8319fa41443e95bc4ad29fbe3bd1194d0c0f0e3"
         },
-        "stills/phenol-both-measurements.png": {
+        "stills/paired-igmh-inputs.png": {
           "license": "CC-BY-4.0",
-          "bytes": 410641,
-          "sha256": "2486a4a08c2bfc2840211001e27ff08c39b82e3052a76147b643fd0af75107c7"
+          "bytes": 647085,
+          "sha256": "38fba8aee8240b67a239e89f4b8426cdb39067fc0891b5ba1abf67cc1ed23ee4"
         },
-        "stills/igmh-inter-fragments.png": {
+        "stills/hbond-import-26-atoms.png": {
           "license": "CC-BY-4.0",
-          "bytes": 294122,
-          "sha256": "0ab924c9f47e9f51a93552108e979f56c40df4c1a03fd2aa121bfcbf2b032dc5"
+          "bytes": 905022,
+          "sha256": "e98abb28b3fe4206d4be08987c4c62ab9edbefd525948d26ffb657c70bd7271f"
         },
-        "stills/igmh-contact-surface.png": {
+        "stills/angle-selection-o1-h8-o14.png": {
           "license": "CC-BY-4.0",
-          "bytes": 548622,
-          "sha256": "ebe12ce765b379228fa0177a2e6c562fd9a2f331501d5c6cd6ebf77d091a6a84"
+          "bytes": 942916,
+          "sha256": "ae0639396dfc042a20ba86753ca70bb173e1ec75265e5229dbb3e4e5b57f88cd"
         },
-        "stills/second-iri-result.png": {
+        "stills/distance-angle-readout.png": {
           "license": "CC-BY-4.0",
-          "bytes": 792049,
-          "sha256": "a968ddb48afea58a10f66b56052d3fb16fb0e04a14b5da2f1b18163ef65b227a"
+          "bytes": 616564,
+          "sha256": "c15484d0adce58729218f21004b94c644e29435d5638768416bb9890fc7c7a0e"
         },
-        "stills/phenol-distance-angle.png": {
+        "stills/igmh-fragment-definition.png": {
           "license": "CC-BY-4.0",
-          "bytes": 237958,
-          "sha256": "605a962b9337fa952b7296d56b7590efca270e7a707112029c49d0eb18a89553"
+          "bytes": 662644,
+          "sha256": "cbf2c4dc34b1194a26883a17bb4a10542ab6fdf04e0db571443e189aa57f955a"
+        },
+        "stills/igmh-contact-and-signed-density.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 701311,
+          "sha256": "489de7e5e16e615f9ad278ed9fb98a46428b85c2c8e8deda7966e51e4379c709"
+        },
+        "stills/both-surface-layers.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 811824,
+          "sha256": "a92c15c1e146e9b0c6c51f8bfca9f804adcef9207c3b7e5d6fab0743b43d9b5e"
+        },
+        "stills/save-hbond-fields.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 663409,
+          "sha256": "cc64b78658d1ebf3d269491b2970ae1c30486a7e508da7e4a0d74c9c7c12d331"
         },
         "figures/phenol-comparison.png": {
           "license": "CC-BY-4.0",
@@ -2828,49 +2873,44 @@
     "A05": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a05-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10451151,
-          "sha256": "ec310d82a53c006ed76a6ca745a5c2cddc33b3c1f48e2c8d4b0d05567aea1cad"
+          "bytes": 38580817,
+          "sha256": "a3f710ae52d6f61c27d31b82e1facf39d3a369761bb3926e6255e658dac892f8"
         },
         "a05.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 11042857,
-          "sha256": "879da937866e41245a7968c4041de9928e50e979cef1924dd0aa6b62fa493dd5"
+          "bytes": 39722966,
+          "sha256": "506b0d5e97dd0d2390730c0d7c8d569a80124588b2dbedd6182c6bdf41e25977"
         },
         "a05.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 4251,
-          "sha256": "e227dd95c4e447687b80f69fb6b6223e201f2b15ef0952edc355765d4cd1cf74"
+          "bytes": 5711,
+          "sha256": "73b23c517ea355303ab04ecc2bb669890b820c42d2bfb3ba9368ccadf38f793d"
         },
-        "stills/read-pair-one-energy-and-both-eigenvalues.png": {
+        "stills/phenol-inputs.png": {
           "license": "CC-BY-4.0",
-          "bytes": 175173,
-          "sha256": "d8b9093a3c4ec8f79cd253cb91c2cdf0ac5daa3618e779137f523a6ece953b3e"
+          "bytes": 233129,
+          "sha256": "285ce311c3176bfd2dea12097be22198f21168f35baf39fe906eee687ec6a8f1"
         },
-        "stills/read-live-signed-lobes-after-restoring.png": {
+        "stills/nocv-pair-cube.png": {
           "license": "CC-BY-4.0",
-          "bytes": 491742,
-          "sha256": "99a311621668b4be84f0ce8c6bdc4eef26bc6b357929eb0d09fb5c82c04f0eeb"
+          "bytes": 909231,
+          "sha256": "a880f59f5b6bf359b60f21d77320b4e9fbbfafb95bd882376f9944dd1f88fdcb"
         },
-        "stills/read-real-aim-path-total-58.png": {
+        "stills/aim-imported.png": {
           "license": "CC-BY-4.0",
-          "bytes": 344434,
-          "sha256": "22a6aeadd8c3140a3c142bb0cf429696a2ac21b17e9e0db1ea7f1f84fca414d9"
+          "bytes": 970023,
+          "sha256": "f853be340e63926ebc9a762d3fb21a3fff641ceb09d0c52916b76650b0da01c5"
         },
-        "stills/read-the-real-12-point-39-kcal-value.png": {
+        "stills/phenol-project-saved.png": {
           "license": "CC-BY-4.0",
-          "bytes": 171278,
-          "sha256": "8e07064e10aea7f218c61b8e5dfb171fe392fb056c5fe3e24fe9efcd6cebab26"
-        },
-        "stills/compare-recorded-two-bader-grids.png": {
-          "license": "CC-BY-4.0",
-          "bytes": 297981,
-          "sha256": "f25c8a3f1ef6a259c74ac619b35878a876d47d8ffb1d7d4ed7cc74f6f8ec5d70"
+          "bytes": 961871,
+          "sha256": "b83c8585bf3e0c857e81b1955266fa8df1b35c435f426faaa07abb829831c161"
         },
         "figures/phenol-bonding.png": {
           "license": "CC-BY-4.0",
@@ -3552,49 +3592,59 @@
     "A06": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a06-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 12841717,
-          "sha256": "c97e583929dfb29c3955ecb020bda04899dada48cb0b83c7c4ad32955a6c8345"
+          "bytes": 58059750,
+          "sha256": "0cffd6ab7798d77ed1be802b5ebaf01bfdbe95bac3800063997abaae4d3e3613"
         },
         "a06.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 13681988,
-          "sha256": "e9ec643de73c3c5b9fadd58fd1ec0ca59f0c6a2507dba436a9e691a869b0a2e3"
+          "bytes": 59539495,
+          "sha256": "b9b3b03327a1f4b567a464585aa859364940616d86cbedf9d15d57545b559d42"
         },
         "a06.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 5586,
-          "sha256": "b2cff3de24450907c9ad7d13c22b33cd6033ceeb24983b3b57c84b7c1bff3d7d"
+          "bytes": 7666,
+          "sha256": "bb2a9a3c79eae1cbe7ecf42329349ea740eea02850ae09ddbb7df3c9266e8c78"
         },
-        "stills/irc-first-step-and-energy.png": {
+        "stills/save-with-trajectory.png": {
           "license": "CC-BY-4.0",
-          "bytes": 227037,
-          "sha256": "261137f1fea33842d8ebe6c1d674f78ca4d9db23c889357074690c23ae2e33f7"
+          "bytes": 922983,
+          "sha256": "59a0885ffd61d5d190775ab1d0719257973325ca7d95bf3f09b57d1d853a0d4e"
         },
-        "stills/irc-step23-two-distances.png": {
+        "stills/mayer-curve-source-metadata.png": {
           "license": "CC-BY-4.0",
-          "bytes": 518204,
-          "sha256": "9450ae0ceb362f1ddcbe39f3e0536733390b52f8f555cdc457537f9b0df72df0"
+          "bytes": 402300,
+          "sha256": "82b585eec3f006ce537fb6f1eaca82f82722d6b7a7095302d3d9cda19157b9f5"
         },
-        "stills/irc-step42-product-geometry.png": {
+        "stills/irc-path-imported.png": {
           "license": "CC-BY-4.0",
-          "bytes": 484234,
-          "sha256": "96abda008c1393cb26f5193548c4c51303c0b445ab0f75676640fc713f942e95"
+          "bytes": 807746,
+          "sha256": "eaf1f3a43c5fa57fd1996718ee90724ecda9455b791b052cba4ba615c23eeb7b"
         },
-        "stills/irc-key-steps-input.png": {
+        "stills/two-forming-bond-distances.png": {
           "license": "CC-BY-4.0",
-          "bytes": 271068,
-          "sha256": "301c1e1da622ff52b9ef0dbe40b1803c3acbdea87c0f699301e7d7da3e90b095"
+          "bytes": 1018449,
+          "sha256": "18b4045fea7a5b69addc9c2fd21ad84c5d10dfd4e46381d08bc1fa7d5799827a"
         },
-        "stills/mayer-export-csv-42-step-values.png": {
+        "stills/three-native-key-steps.png": {
           "license": "CC-BY-4.0",
-          "bytes": 236515,
-          "sha256": "271755951a7e603d4e078704d3812e462990c5cf144b73867a790975e8913ccd"
+          "bytes": 855413,
+          "sha256": "e22d1f362c37560941afcc0d7ce52f7a77b89598a70471be5b6889713031ca62"
+        },
+        "stills/mayer-exported-curve.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 114736,
+          "sha256": "a017f055fde11257b0ed277365cc064e8ee9138f12da12cc56db0f051c8f1f5e"
+        },
+        "stills/irc-energy-metadata.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 461500,
+          "sha256": "20996b6ea99135f0aaeb1ccf375cf7560f29c71c615c8dd9dc584dc505878079"
         },
         "figures/da-native-preview.png": {
           "license": "CC-BY-4.0",
@@ -3729,54 +3779,59 @@
     "A07": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a07-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10651016,
-          "sha256": "12f883b96a435dfc02d843b583be5d157c78a5c9fe52293faeae6329bed5ef9d"
+          "bytes": 27761167,
+          "sha256": "1762d390f8b297b79f0e1391068d49fdc375479ae2cce1861f0ddc30656e6290"
         },
         "a07.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 11184616,
-          "sha256": "7da8407563befa8fe85bc228b7eef2acde6e50eb4c58d921dd3393d56ddd1a89"
+          "bytes": 28518990,
+          "sha256": "2f4efd2e9b53277e33f259ff2c40880178b6f183a06abc55e055c42eab8d8dd5"
         },
         "a07.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3772,
-          "sha256": "b077395df58201eff5ee11d19cb23542337881d26823ae1769ef6b93859f0fa9"
+          "bytes": 4619,
+          "sha256": "46869f973e4e4e50e2ca314b6be2daac55c55c1209b5c02cfc6616a82aab477b"
         },
-        "stills/select-job-two-freq-and-raman.png": {
+        "stills/a07-follow-files-1.png": {
           "license": "CC-BY-4.0",
-          "bytes": 259589,
-          "sha256": "eb0ce3e77e2936b5cb1425ae4d5498ba6a12da57b8197a6a7a1d87e8ce303d62"
+          "bytes": 206642,
+          "sha256": "be242fe5596e41315ec10ae038ab77c074ac52a84c5ac4948b247685f3d967e5"
         },
-        "stills/read-frequency-and-ir-intensity-for-mode-thirty.png": {
+        "stills/vibrational-modes.png": {
           "license": "CC-BY-4.0",
-          "bytes": 240093,
-          "sha256": "b8ae2b29e406c3f92a0d2e4647b7e5e13469f48c9827ffd61e4abd62df8ed77f"
+          "bytes": 859171,
+          "sha256": "f0f20720aadfaa86c4dc6f7053b21ce52a21e03c817dadf3f0b164b9c78832a1"
         },
-        "stills/enter-forty-eight-frames-at-twenty-four-fps.png": {
+        "stills/mode-atom-radius.png": {
           "license": "CC-BY-4.0",
-          "bytes": 238487,
-          "sha256": "817366c70cf4c0801765c97a935a04c751fc52b44f7790016e6526314aee6648"
+          "bytes": 852898,
+          "sha256": "295e8f5bd4779225634bc20e2625adf93884054c9f88ce1146f3843ee76331f4"
         },
-        "stills/compare-verified-mode-thirty-rows-in-two-exported-peak-tables.png": {
+        "stills/positive-vibration-extreme.png": {
           "license": "CC-BY-4.0",
-          "bytes": 247499,
-          "sha256": "3977a609ef99e43efc28c5a2f0cc1c8a3617a91cc0f654016a6dff65457f6fa2"
+          "bytes": 696225,
+          "sha256": "38e21d2143060c7d5f246bd2f983aa24e178beb0d0edba1932f4157bc9a9a4f9"
         },
-        "stills/select-source-mode-twenty-nine-from-ir-candidates.png": {
+        "stills/single-mode-cycle.png": {
           "license": "CC-BY-4.0",
-          "bytes": 484709,
-          "sha256": "27a58ab5abc9527744b8148269e2c96ab2a4774993080858fbe38e845023c3e1"
+          "bytes": 672407,
+          "sha256": "f352cbe75bddec3e601d13191337eb746a580ed443a59429ccf21503deea7a34"
         },
-        "stills/verify-the-restored-source-mode-in-object-properties.png": {
+        "stills/raman-exported-peak-table.png": {
           "license": "CC-BY-4.0",
-          "bytes": 168722,
-          "sha256": "0acad8569aee2844aee538bf05ed5f2404fc057b088ef410908356758d31dffe"
+          "bytes": 1908185,
+          "sha256": "cf3b3f35caed4347e6510aa0a3ac066bd96ab2b5bd69c87c9061a17a981b052f"
+        },
+        "stills/linked-mode-thirty.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 643994,
+          "sha256": "9367fe21c6a9c28891f5a01e75041eaa18a1ad9e65b0803b0f4912a2e55c8c27"
         },
         "figures/pna-spectrum-preview.png": {
           "license": "CC-BY-4.0",
@@ -4016,54 +4071,59 @@
     "A08": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "a08-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 11472096,
-          "sha256": "9d3bef4a76a26c5d1e4730824b21d8e95698472b2b6fb6a3f1fa9b4823220160"
+          "bytes": 25855606,
+          "sha256": "8f1835eeef939af40d96fd6980aa66ab439448552431d56a3e6e802efeafa4f8"
         },
         "a08.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 12048154,
-          "sha256": "1a98cb10f29a10786afeb3dbfe30c6b72e5b44440f03e54a444267c66348dd30"
+          "bytes": 26830166,
+          "sha256": "b9f9970dcb1932f60d2e550570c6b023aa612c6ceadeb76c1fdb3007539aae72"
         },
         "a08.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 4684,
-          "sha256": "4f40ff5651e5a282913d383b069f22b5395754863aa73fe887e175e5e3e5a430"
+          "bytes": 5472,
+          "sha256": "074b34af574168936d6c350e22eb4ff5fb81dabc3b5ec3d68068c7b0262025a9"
         },
-        "stills/choose-the-shared-naphthalene-fchk.png": {
+        "stills/a08-follow-files-1.png": {
           "license": "CC-BY-4.0",
-          "bytes": 79852,
-          "sha256": "7eb42bf51e2b56a97b1dae6476939b7389f18f2c84e5f0cccee161c199cfbc13"
+          "bytes": 174734,
+          "sha256": "2cb0fd25e439611f6b08b86b9c900736fac6f2b91f31c91d7eaa9efa37ab9592"
         },
-        "stills/read-the-all-sample-coordinate.png": {
+        "stills/a08-follow-files-2.png": {
           "license": "CC-BY-4.0",
-          "bytes": 264879,
-          "sha256": "4468e4554b99b1508905662dbe530a74fd1b4d2a75c784a975dfdda49ba1ac60"
+          "bytes": 235583,
+          "sha256": "f3ba5590c10abeff62b2d1739497b89add892e02a787f2c3ff6c20cd9ff1d11f"
         },
-        "stills/read-the-matching-pi-sample-coordinate.png": {
+        "stills/all-aniso-precision.png": {
           "license": "CC-BY-4.0",
-          "bytes": 285289,
-          "sha256": "9002355ef9bfaf55c52eae5c45d61b6b25a0417531b8701c8fdc99a934d2cffc"
+          "bytes": 828760,
+          "sha256": "ac8a447e461af1deae24b48734d31e664b5096a24d5a209f74b3b1f7e8445898"
         },
-        "stills/read-all-tensor-and-current-at-index-12345.png": {
+        "stills/all-arrow-scale.png": {
           "license": "CC-BY-4.0",
-          "bytes": 296881,
-          "sha256": "5368527c86953ff244ee08c0c6c48a15085f6214108d82a9b8534ceb8601c04c"
+          "bytes": 836302,
+          "sha256": "43d9f191cad3afe28848e868bfa7ca779c3e2cf027ff3cd22b6a3d3f7d0b62da"
         },
-        "stills/read-pi-tensor-and-current-at-index-12345.png": {
+        "stills/pi-generated.png": {
           "license": "CC-BY-4.0",
-          "bytes": 301503,
-          "sha256": "758d6ea7abf9614ed85a66d08dfec28b85c73294c859896c54263bd0f70cef78"
+          "bytes": 833352,
+          "sha256": "aec016ccd040ef8a838dffc56ac7b30e4547ecab8b3028df033cb8d2ef4f634b"
         },
-        "stills/compare-equal-framing.png": {
+        "stills/all-original-point.png": {
           "license": "CC-BY-4.0",
-          "bytes": 405369,
-          "sha256": "204c76efbb76a7af320340fe3b5dbcf2aa4ae71838f25eb69cad9e171d1fd419"
+          "bytes": 849310,
+          "sha256": "65db41d6abbd0b2037b4cc891ee644997fc8761d7386935d7b1b7572a3fc8df3"
+        },
+        "stills/only-pi-response.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 840118,
+          "sha256": "17a171065818f5cb3f1c7324ad88d44db655d35b0291a178c466865c3f7b41cf"
         },
         "figures/naphthalene-response.png": {
           "license": "CC-BY-4.0",
@@ -4657,118 +4717,148 @@
     "B01": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（成片抽帧及公开入口独立核对）",
-        "reviewed_at": "2026-12-01T19:30:09+08:00"
+        "reviewer": "Codex（B01 公开内容独立核对）",
+        "reviewed_at": "2026-12-02T16:26:29+00:00"
       },
       "files": {
         "b01-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6701339,
-          "sha256": "df2fefd43496d6495c512ecf4a0e4aa63bb34c33bfb1c3bba4629e3627dab3b2"
+          "bytes": 7922317,
+          "sha256": "595c5b4d17c17aa1dfed322cde560c1e1176578a3d681b1b26960ebca74e844c"
         },
         "b01.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 7124410,
-          "sha256": "64e6c77d0d01489553cdf3478dd9f127047039a6aa28bed73e54769b68b5ce7a"
+          "bytes": 8400517,
+          "sha256": "c072db26da07ffe648688fce7975576f1dcc416d5a0cdbf19def22eee7875bff"
         },
         "b01.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3375,
-          "sha256": "d61f55d7443c123ab29bfb71a4576237ab5ab69a2e703c78a162d7a333d44856"
+          "bytes": 3224,
+          "sha256": "c85bfbef220d7391fe473e15424e63642db73da5504fa06e3c7335895e42c029"
         },
-        "stills/official-install-and-download-navigation.png": {
+        "stills/public-site-navigation.png": {
           "license": "CC-BY-4.0",
-          "bytes": 130674,
-          "sha256": "e99b4b9b74f854f0c2e0580acb2eb652057f55b14f990840053bc01350e96079"
+          "bytes": 345122,
+          "sha256": "3df318b8d3d08de266dd81127276ad2aad44c0f2bd25df287cbe433cbb620a3c"
         },
-        "stills/official-downloads-release-entry.png": {
+        "stills/open-public-downloads-page.png": {
           "license": "CC-BY-4.0",
-          "bytes": 303255,
-          "sha256": "0fe454304505087cadfc33185794158e7a82be9f4a5086d7ad95afb63144ad9d"
+          "bytes": 194297,
+          "sha256": "e636c54ebb71713ff84bda2ece9b2a7f4055a27a2a8993adcd499554299351e8"
         },
-        "stills/identify-extension-zip-in-live-assets.png": {
+        "stills/public-extension-download-example.png": {
           "license": "CC-BY-4.0",
-          "bytes": 123286,
-          "sha256": "4ae8356d99131db7094563e15d09c56085cf4b0af0b7d329d0d4ecf03542a36c"
+          "bytes": 202477,
+          "sha256": "f85c56c7227ac21936862547a0332eb2137408548d57e498d8001322205a4128"
         },
-        "stills/extension-zip-downloaded-successfully.png": {
+        "stills/different-extension-and-tutorial-zips.png": {
           "license": "CC-BY-4.0",
-          "bytes": 178375,
-          "sha256": "1f967ee68e11e7902dda4cd13fc5bf6ac0127b2407fca3fe085fd36377190a2f"
+          "bytes": 209592,
+          "sha256": "a6a0fe738c92c12647316817548787e24dbd789a35817971d023e067fd30f9c9"
+        },
+        "stills/offline-course-index-selected.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 67251,
+          "sha256": "d1d38b4bb9341492b057c21e6bfbe21d43607100771203665e0b736d166ab1ad"
         },
         "stills/choose-install-from-disk.png": {
           "license": "CC-BY-4.0",
-          "bytes": 226066,
-          "sha256": "b7f3e640bf7dc353e4d5426aae61d7b553f8f95ad540e8a2bfe7fe31c9493a92"
+          "bytes": 79416,
+          "sha256": "f2a89ffc8a7db9246cd0ed45dd18f56d239c26dde991799ee37cdcff40a82146"
         },
-        "stills/open-addon-version-and-read-014.png": {
+        "stills/zip-selected.png": {
           "license": "CC-BY-4.0",
-          "bytes": 146627,
-          "sha256": "100e7cdb16acb1ed5624a766c40003282406a16c910e8b16ba4bbcd7fcee72de"
+          "bytes": 112795,
+          "sha256": "b0be9ae3a91a3d0386203d8b3c6e01f9e7273a4897d4d269580440e3fc260968"
         },
-        "stills/read-scientific-runtime-check-passed.png": {
+        "stills/install-status.png": {
           "license": "CC-BY-4.0",
-          "bytes": 63977,
-          "sha256": "5992d833719636a3c9dbfd6a48f502821e6a0c11772b42909fa52e4f28aa136d"
+          "bytes": 72832,
+          "sha256": "752aa0e2c863e61cf839b5bb9a28cfadd9daedc6fae81c39f033e12a059d4861"
         },
-        "stills/read-seven-passed-modules-and-extension-version.png": {
+        "stills/enabled-checkbox.png": {
           "license": "CC-BY-4.0",
-          "bytes": 187708,
-          "sha256": "e98a62fed5ba542f0425e9f8b11a9075cc1c5811e2e09a7ee8701f4a08638418"
+          "bytes": 107332,
+          "sha256": "cff72f48a3acc7f90e9e74520375de6a52b79afbe6d9c4cf515be7b825d37562"
         },
-        "stills/select-the-complete-public-index-url.png": {
+        "stills/installed-version.png": {
           "license": "CC-BY-4.0",
-          "bytes": 586656,
-          "sha256": "52771cd62740d79f2e019f9c3ef9418bde1f7662f82d0f523ac0b42dbae9ffc0"
+          "bytes": 143751,
+          "sha256": "c90cab7680ba8c8ec59adf1d56bd7607dc0afc516604407c1eb15a1f5dbcd7f9"
+        },
+        "stills/diagnostic-status.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 708816,
+          "sha256": "e9dc462e9549b07021ea3f285a8af1073b4bcf1f903150c42c493a7e737e4a44"
+        },
+        "stills/version-and-seven-passed.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 157461,
+          "sha256": "cae51d0d7d3978469475748013e292e1bb9b758d7fd8009987f725b0295a778b"
+        },
+        "stills/public-repository-index-address.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 365364,
+          "sha256": "d5beee6ccab61d68f7fdac15440106525c0571053ef6d19bba04d211f4c7cc68"
         }
       }
     },
     "B02": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "b02-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6635220,
-          "sha256": "83fd619041a4db9c35f1927037e49a4c99a637a08b4d74a327ecf7ca1130df62"
+          "bytes": 16713451,
+          "sha256": "1034fe1e3fcb6df436da33395c3b262b4dd3919997be86fc45a81aeafcd47693"
         },
         "b02.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6956190,
-          "sha256": "4e6433a9d2d8bf97b55e53b16da28c939c3a9a650abeda3f5bbc268b828e1839"
+          "bytes": 17340620,
+          "sha256": "788ebba01e676ead1c7307ada2c832356029cae5ce7f8e3a635fd9aefb728c42"
         },
         "b02.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2263,
-          "sha256": "813ba73b8927f63e8ceb09f36fe06f387d5a9e7e391161b89a8aa2b19de8fe31"
+          "bytes": 3388,
+          "sha256": "3159b85340777a14b28420561cdb8211cd37e29dae4a449d2a08ab1bd8f64455"
         },
-        "stills/choose-homo-atoms.png": {
+        "stills/project-and-qcdata.png": {
           "license": "CC-BY-4.0",
-          "bytes": 375557,
-          "sha256": "c5a2c978a176ba4d00ac863ffd10fe582a2c8e9d0b1f14519aac0fc2ce076219"
+          "bytes": 337055,
+          "sha256": "b9e4e04b9233db89da89875c496823a3c2f79ee139e98ac2669fa817109a9c1d"
         },
-        "stills/sixteen-source-atoms.png": {
+        "stills/alpha-homo-36.png": {
           "license": "CC-BY-4.0",
-          "bytes": 214289,
-          "sha256": "d3d67370337a4831e227cdd2c4f132de2be29d7c18ee1e2ba04f72344fa297e2"
+          "bytes": 514476,
+          "sha256": "b25874a2c18fbbebb19d668060cb88151e86b69c496a9554c57f13a7c90cda34"
         },
-        "stills/hide-lumo-eye-control.png": {
+        "stills/alpha-lumo-37.png": {
           "license": "CC-BY-4.0",
-          "bytes": 416562,
-          "sha256": "d1205a7ca0da0ea6a5e4381c77829bc479527be2eed09606c17a187b8c85645c"
+          "bytes": 513919,
+          "sha256": "4f9de3d05a6897c933bb367529f53f0c810458c76a022dd79460036e4c006c13"
         },
-        "stills/switch-lumo-render-camera-off.png": {
+        "stills/sixteen-atoms.png": {
           "license": "CC-BY-4.0",
-          "bytes": 486991,
-          "sha256": "2b83616a97b744a1ecbc25345e321197ee77d115306214c97c8f02d46ec15fc2"
+          "bytes": 580040,
+          "sha256": "aae272bc575f17c242a26c5a2bde022cd1c012047d62e0e2ff5433d521bd9182"
         },
-        "stills/render-without-right-orbital.png": {
+        "stills/eye-off-render.png": {
           "license": "CC-BY-4.0",
-          "bytes": 249113,
-          "sha256": "eac157a21cc8517a16e58150e76e01f1b609107ab70b10a8f9bd02dfd8f8e7ec"
+          "bytes": 393282,
+          "sha256": "7da2b0bfc21d15b661da42f23128b7916e0f0ac1b7ac511df0ecf29654220f83"
+        },
+        "stills/restored-render.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 421723,
+          "sha256": "3f0fd4b1ff0c88485dc9acc7afcfced3a719feefb93ae15a9576fe8e78830496"
+        },
+        "stills/restricted-37.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 610760,
+          "sha256": "629523715f55c62e69823306b9b85bc2281834b115a1cf542f409cd48e8f29c5"
         },
         "figures/frontier-orbitals.png": {
           "license": "CC-BY-4.0",
@@ -6142,49 +6232,59 @@
     "B03": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:33+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "b03-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 9763349,
-          "sha256": "28c997e67259f9f8a41b73761f17d2a8f329748d08922b742d773b5443573fd7"
+          "bytes": 32898227,
+          "sha256": "922492e626d268bec3b1dfd37754ec4d069dd8502e2df3efffe79d018eebfee4"
         },
         "b03.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10288249,
-          "sha256": "d4908d1d74fe79a17918b3586cb4551d2aa4e340a165bece00a11db337d60fed"
+          "bytes": 33643707,
+          "sha256": "868add2cfc5fe99258ad19e282295149b3a8ea955361c305a157bb62a6824bf5"
         },
         "b03.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3090,
-          "sha256": "788ebb2fcf06af6981e3bcf534b525d2bdda5b8b82e2027792e312c3192e20f8"
+          "bytes": 4175,
+          "sha256": "f2d95093cdb07ecafae19be0b0a761e629f1733170358cbee807a01e59f65e58"
         },
-        "stills/six-source-atoms-in-xyz.png": {
+        "stills/course-input-location.png": {
           "license": "CC-BY-4.0",
-          "bytes": 527868,
-          "sha256": "f10fca7aa5dd5537db699f00f3ca84f2fa5cf593f36c781433ed0f447c6936b9"
+          "bytes": 286295,
+          "sha256": "172b7e97e512aed04cb742771155dd89e08d70b6aba93647dd46c44144694450"
         },
-        "stills/read-fchk-homo-alpha-preflight.png": {
+        "stills/hess-and-out-input.png": {
           "license": "CC-BY-4.0",
-          "bytes": 232373,
-          "sha256": "474c395e0a6124948f0ac3d1da441c577e1df0bfc0a189ab05cbba9fda1cd925"
+          "bytes": 538700,
+          "sha256": "1e263d8b99e700feee6d1426ef339f844fe12d16aac4dfc56349bef65769c059"
         },
-        "stills/cube-already-has-sampled-grid.png": {
+        "stills/paired-out-path.png": {
           "license": "CC-BY-4.0",
-          "bytes": 581979,
-          "sha256": "5e2135639e91a987eb7a36c5ff6cd6a748ca704dfa92e5337fb82b620e5cc1c2"
+          "bytes": 545385,
+          "sha256": "4826614f2f63315a8676bfe43433f8bb46bb49bdfc52dc34d37025cf9acea11f"
         },
-        "stills/both-orca-inputs-are-visible.png": {
+        "stills/fchk-atom-source.png": {
           "license": "CC-BY-4.0",
-          "bytes": 115257,
-          "sha256": "002198bc2a6ffada834e79dafbff58adc3ac6a21eb434d20dcf073af74e216c9"
+          "bytes": 752856,
+          "sha256": "41d54414e868c2aa129dfee71e5d672c1538d1caf466583672c3312ed98cc010"
         },
-        "stills/read-irc-first-step-and-source.png": {
+        "stills/density-import-result.png": {
           "license": "CC-BY-4.0",
-          "bytes": 275710,
-          "sha256": "2142c1317c5042dff94ed9413d21b140d0add7a38a8b00806e386a740c33da9e"
+          "bytes": 877839,
+          "sha256": "c7afa2d2765eaa69491332c7a90263ea02c0997433f8c12c30081fede4f7b4fc"
+        },
+        "stills/irc-manifest-first-of-42.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 936672,
+          "sha256": "fd69d5213d641520893be74344ac9d237d25a6ba40b14ab146c707be508944af"
+        },
+        "stills/formats-xyz-fchk-cube.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 315443,
+          "sha256": "aa654218c391e9332ef00a920f946778f506d2a5fb2b80589a620b3a25a97a09"
         },
         "projects/B03-import-lesson.blend": {
           "license": "CC-BY-4.0",
@@ -6620,49 +6720,59 @@
     "B04": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "b04-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 9819990,
-          "sha256": "86e14edbe56542182ac0a5cffcb5db2700cf35fc1706e77d38d0fab06c4f988e"
+          "bytes": 37010826,
+          "sha256": "f46d83aabd10e4c42a018711d0ac151ca305778acb89420539ffdf1ce05978b2"
         },
         "b04.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10608186,
-          "sha256": "fb01772668758bbde9375a1d7ebfe639884440db763f04fd0d968e0306d436d2"
+          "bytes": 37985233,
+          "sha256": "63b43cca94c97d2152a37a57c29f3d41eb6628260b563a8cc117e90df4704bb5"
         },
         "b04.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3511,
-          "sha256": "688991a5d30a1a98c9220a6023a431d165feb03760a369be5239db5d881a074b"
+          "bytes": 4446,
+          "sha256": "3a438437a4c7a186ad0a4bc3a6a8d02f13e543120181327dd715997806b47c1b"
         },
-        "stills/summary-grid-step.png": {
+        "stills/three-passed-source-groups.png": {
           "license": "CC-BY-4.0",
-          "bytes": 204837,
-          "sha256": "5bfeb5ef6a37c4e489c808c396613ca98d512e6dd1782deab597d255a010d1a6"
+          "bytes": 586038,
+          "sha256": "b7efec73a5e483b48ff0e22d752fac9b2e5c881f43d84ec340f53021f565efac"
         },
-        "stills/table-csv-frontier-rows.png": {
+        "stills/final-paper-render.png": {
           "license": "CC-BY-4.0",
-          "bytes": 337679,
-          "sha256": "8fe2b069ee2244b63a5f4e7a66a5deccf5249c1f50a801d19f30e450af879573"
+          "bytes": 317226,
+          "sha256": "7728cf8f7e2daf6ab843f9eb1241f2d5f465d9d13be1ed01eba6e1807d825a92"
         },
-        "stills/orbital-levels-readout.png": {
+        "stills/paper-rendered.png": {
           "license": "CC-BY-4.0",
-          "bytes": 296198,
-          "sha256": "d6971d704d796d93d3d4c61aad6d081bcd58c85688358b52972f7b3ac1e9f29b"
+          "bytes": 317226,
+          "sha256": "7728cf8f7e2daf6ab843f9eb1241f2d5f465d9d13be1ed01eba6e1807d825a92"
         },
-        "stills/new-location-project-and-sidecar.png": {
+        "stills/reopened-png.png": {
           "license": "CC-BY-4.0",
-          "bytes": 63643,
-          "sha256": "a78ca9e0930901283222530b980b3ce58d8a4544e91352ea12dc78813fb1f557"
+          "bytes": 356544,
+          "sha256": "df07e3dbf4ad8faea65a577ba0e886f2937dd8d179bcca9678d73ba0ca9d7127"
         },
-        "stills/reopened-paper-scene.png": {
+        "stills/orbital-energy-svg.png": {
           "license": "CC-BY-4.0",
-          "bytes": 491603,
-          "sha256": "fb0288da3240b3b3fe406696056c9600ebed96aa2ae0a9e600731e8a32ecddd9"
+          "bytes": 106340,
+          "sha256": "59d548a6bb50aae91613340d9732f2550d6b8a265af92d2caecee2945b5f0c0a"
+        },
+        "stills/cold-open-project.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 961291,
+          "sha256": "253e36cdea097a039fe2f32925a72a29ca35d3de31c5529e65a2c751de653ae5"
+        },
+        "stills/archive-created.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 633231,
+          "sha256": "ddf75d30d5122f7022c7f1a91346ba799a1e54fedf6411e84a133b6754ceb833"
         },
         "figures/paper-frontier-orbitals.png": {
           "license": "CC-BY-4.0",
@@ -7398,44 +7508,54 @@
     "S01": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s01-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 5822641,
-          "sha256": "9b3c3f17debb9bee3dc66e547734fd99d718caad8366a91b472e92a2a4e0f02a"
+          "bytes": 16206683,
+          "sha256": "186530b9d1b4c1cfdab03860077137873e702f7b0dcb4d017bf8f22a49e95e67"
         },
         "s01.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6227664,
-          "sha256": "2a9346eb6346fd2b356066b9fa24d57b486bbdcd967183363e74c63ffcc16465"
+          "bytes": 16837582,
+          "sha256": "e4e3b57934f2cc39e6c8edcdd23bce5f42c08ac0d1a4622d11691a6072c6d031"
         },
         "s01.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2646,
-          "sha256": "56a5f884fe979a5faf217cc5f1bd0716a368a96890343904ed88066e479598f1"
+          "bytes": 3500,
+          "sha256": "96319681140a116262523f0bf06e67cb9a882653dfddfb3c62e4343174ff6d47"
         },
-        "stills/alpha-nine-beta-seven.png": {
+        "stills/s01-follow-files-1.png": {
           "license": "CC-BY-4.0",
-          "bytes": 274492,
-          "sha256": "e13aef6f3c4fdbbdecc61862ca453166fcadfe42194d7e5d4f0ec30b78b22a74"
+          "bytes": 219759,
+          "sha256": "70bafa885924568580d40bb458bdb39a100a763786f00fe00d96a5276b03872f"
         },
-        "stills/alpha-9-degenerate-with-8.png": {
+        "stills/oxygen-source-method.png": {
           "license": "CC-BY-4.0",
-          "bytes": 212216,
-          "sha256": "0549a08193b2480bca153fa4426ac81639494f29f5387c2b7440b7c113bc888f"
+          "bytes": 811342,
+          "sha256": "bec61ab2a5d2bcb4677d24d76c11a6cf79b6be25f44488aef1288eb8cde77bf4"
         },
-        "stills/positive-only-spin-density.png": {
+        "stills/oxygen-alpha-channel.png": {
           "license": "CC-BY-4.0",
-          "bytes": 292745,
-          "sha256": "f16dfe75a40e76db060918a003ff6a7ad9c67de642b92025448b8b397f7ccb84"
+          "bytes": 849611,
+          "sha256": "5ec2c64ce322c422642db39b1c80bbd6feafe9d63a14fbb289b75fcacbb4e631"
         },
-        "stills/read-threshold-and-units.png": {
+        "stills/alpha-nine.png": {
           "license": "CC-BY-4.0",
-          "bytes": 295088,
-          "sha256": "e16309d4441ee1a7e00cbf99d0d519ec7f6cf635a7c5215d68c20dce01f947f6"
+          "bytes": 841421,
+          "sha256": "b35c1ed2ee1c66b3999a7807022e9cdc808eafca16375fa58fa397e8df493843"
+        },
+        "stills/orbital-isovalue.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 756563,
+          "sha256": "e6c1425662d5b8afb41bd95218912af812417be6d80247e37b618768b32e14d3"
+        },
+        "stills/spin-isovalue.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 703063,
+          "sha256": "15ab465a6e59e6ac86c37faaab716fc753d3c15a6e442a254f51005f6c2929a0"
         },
         "figures/o2-open-shell.png": {
           "license": "CC-BY-4.0",
@@ -7981,49 +8101,54 @@
     "S02": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s02-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6656724,
-          "sha256": "c139072166171f9f6d4cc8f5f254b8c92ee57f9659e8b8564a694920e695f0e8"
+          "bytes": 20603478,
+          "sha256": "c39dbb70a3a805f5949dba8c2b911ca043a156ead4897820b425dafea34a05a1"
         },
         "s02.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 7118705,
-          "sha256": "f45bf69503cc0a8967ee6d8cdcfb6888f28611ccbebbb5840d61063ae8f20af7"
+          "bytes": 21292890,
+          "sha256": "50e229da5daaea6b4992b1637bbb2b1cb77a2eda341d8d995b5a6567926ff237"
         },
         "s02.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2821,
-          "sha256": "8d1688eb89c4872a1d6e908d153dbfb891f2bb6ab0ece65f87b52f3f9d2be6c2"
+          "bytes": 3702,
+          "sha256": "d80374e4f841fe5d760e20b4e24e1609e323208202a28387ac5a66e0c2e7e0fd"
         },
-        "stills/alie-two-confirmed-paths.png": {
+        "stills/rdg-file-pair.png": {
           "license": "CC-BY-4.0",
-          "bytes": 163375,
-          "sha256": "816d328a59975e4690b50d43f23d5ab17a749f81b7a9fc1140477cb5a4c68c19"
+          "bytes": 652737,
+          "sha256": "cce4582da087d748f5e2f6c21384a9b2e9fc63731cd3ee394406181360c81f34"
         },
-        "stills/alie-colors-048-065-082.png": {
+        "stills/paired-field-resources.png": {
           "license": "CC-BY-4.0",
-          "bytes": 243072,
-          "sha256": "feb4182bf212ae85cc9d8e736b24828dce05d08204ee7af25862d36e165680f9"
+          "bytes": 243887,
+          "sha256": "44c86cc0b799c2b77d3775ac1a48451da07d22721f5cca45604465507b743ff5"
         },
-        "stills/rdg-two-confirmed-paths-and-cutoff.png": {
+        "stills/paired-empty-parent.png": {
           "license": "CC-BY-4.0",
-          "bytes": 200213,
-          "sha256": "d1b1123d71a282e01dd356d54b48a18077570314beccad0c117b77e174e0e4e9"
+          "bytes": 534475,
+          "sha256": "c129b5e45877dc11063317b754e90c7d1ab999d145ff9534e84e868fcf05f617"
         },
-        "stills/rdg-dimensionless-isovalue-05.png": {
+        "stills/alie-colour-range.png": {
           "license": "CC-BY-4.0",
-          "bytes": 206057,
-          "sha256": "229950f0118ecb8bceda64f477a792346b185a75a1e8d1fb852817a37dfed51c"
+          "bytes": 930091,
+          "sha256": "b9c9fc353d54293e68b1bb29f46f31ccc64c6953985798f31ae35985810ba5ff"
+        },
+        "stills/rdg-isovalue.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 953298,
+          "sha256": "4bc7dfcb597026407148ce8d135ce9c65e6fddda6fbbe89072137daf7a52ef64"
         },
         "stills/rdg-valid-domain.png": {
           "license": "CC-BY-4.0",
-          "bytes": 245339,
-          "sha256": "3b8b063edd081f64fb96669a9178178a52aa8f04860ffcc647ba8a7d514d5cf4"
+          "bytes": 188482,
+          "sha256": "7f5541ff66922355b743e38e22cc5933eb6c84ba7f70f2d3a146a1b693a146fd"
         },
         "figures/water-alie-rdg.png": {
           "license": "CC-BY-4.0",
@@ -8455,44 +8580,54 @@
     "S03": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s03-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 5947917,
-          "sha256": "313ff3e10d3bb5a9083aa6059d3b0ab4e7cb876a48bfc9bbb4020c94f85f38e0"
+          "bytes": 13635362,
+          "sha256": "3939b0a0836c48f0bbcaf4f4e39e1dd2421c8c9e7e733788962aeaff525c5866"
         },
         "s03.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 6215221,
-          "sha256": "123c5166e5ed4a62c5772f00c9538ffa401af5fe2d9dc1adc7e93b8d6efc6760"
+          "bytes": 14187048,
+          "sha256": "6342768665606f2bd03ecbde36ba5e59e39584dada213d2c8f5d29985171cef7"
         },
         "s03.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2227,
-          "sha256": "b6d37e3963fb50ee09dc434a2622cf661bc0080d8700563070dcc2be1c630135"
+          "bytes": 3123,
+          "sha256": "a75838813c95cfa95a1068138dbd449a15b368ee062c859013f36f33ac300af1"
         },
-        "stills/source-atom-order.png": {
+        "stills/s03-follow-files-1.png": {
           "license": "CC-BY-4.0",
-          "bytes": 268618,
-          "sha256": "e8aba9743af7c2770ed29030ad3d19ffb3f6b19a01be8a4c0a9b4bf227e1e96f"
+          "bytes": 143986,
+          "sha256": "2ad89f00b6b1e497f020e978586e55176cd525d50da528036ac4f5765b73d016"
         },
-        "stills/frame-one-negative-dihedral.png": {
+        "stills/s03-follow-files-2.png": {
           "license": "CC-BY-4.0",
-          "bytes": 422862,
-          "sha256": "ef37c1ccfe16e1c444029fefcb3ae4205a8632d3f36b886e05a8dd53a893b7d3"
+          "bytes": 155046,
+          "sha256": "123a196158142c55cb4aa1fefa324f4c1603cc1c980310adbedfd4fa397fe30d"
         },
-        "stills/frame-two-flat-dihedral.png": {
+        "stills/named-trajectory-layer.png": {
           "license": "CC-BY-4.0",
-          "bytes": 422932,
-          "sha256": "6410aa7919ad81e09ef49ea0512d81b13ae1fa5416fbbefbacffd2fe0883f28d"
+          "bytes": 787441,
+          "sha256": "efd63ca200a2a98e3372ab0d578388069aa334f08a279a6cee7c0789a7e22ab8"
         },
-        "stills/frame-three-positive-dihedral.png": {
+        "stills/first-source-index-swap.png": {
           "license": "CC-BY-4.0",
-          "bytes": 416518,
-          "sha256": "5337c8abde70ee6181b1183f96b4c746eb9e0dc84568cfdf77097f458658aaf0"
+          "bytes": 607706,
+          "sha256": "16711b3d5ba7e817f710795c639535fa40c6befcfa5292bef84e6a3d51fa9f3b"
+        },
+        "stills/dihedral-measurement.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 866031,
+          "sha256": "64afbdcc6bcc7ed152fc3f013bf9b9a72bb2d74f62fc385b462f779105d6a7a5"
+        },
+        "stills/positive-dihedral.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 830611,
+          "sha256": "75e3c0b0d57b58915e65401013d8e4ef3632e3713ed06971c18be257c04863d9"
         },
         "figures/xyz-torsion-three-frames.png": {
           "license": "CC-BY-4.0",
@@ -8573,54 +8708,59 @@
     "S04": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s04-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 7884445,
-          "sha256": "616bea11db9d56fcda4d04e585b0b37e27f8001a2d99fb655f42fbe6e2aa0bfc"
+          "bytes": 21126032,
+          "sha256": "f36516314b180a12a8f43c7e4ead17c4d208255791184dac04a49a8cfd96bdba"
         },
         "s04.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 8163810,
-          "sha256": "e159fc586a4c79c3ac0d619ed1205557c1d8270fe2644e70e3acc4e9605ce941"
+          "bytes": 21714162,
+          "sha256": "3df5edb2dfdb3579ba8e84516dca87077cb2e56337ad1e38ce2649bb2d9fe04f"
         },
         "s04.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2259,
-          "sha256": "9e2e22ab548873762301f4328a47a35859600421b28fa5442667ce42006733ea"
+          "bytes": 3548,
+          "sha256": "75b227f74bd10bd18cfa5f6325165a7a5c863f1b74b1958a69dd80fa717427d1"
         },
-        "stills/exact-water-dimer-filename.png": {
+        "stills/water-input-source.png": {
           "license": "CC-BY-4.0",
-          "bytes": 75656,
-          "sha256": "3e07b58e76b9a5421967c3bedc509ca497491bd8532a423510cad9ea4be7162d"
+          "bytes": 695793,
+          "sha256": "c52743f6054ad5b6a179f02653e275d350218591438dc8a99431b1bc18ca1ee0"
         },
-        "stills/duplicate-display-button.png": {
+        "stills/water-resource-location.png": {
           "license": "CC-BY-4.0",
-          "bytes": 156692,
-          "sha256": "82f752c60dc7edc4d10feb61fa4e8f35f14ca3a6fa6be7bcd393c8203041768d"
+          "bytes": 302305,
+          "sha256": "527ac3a6633573bed605bfecab56af0b1914a8c29f4fd55bc22fd8861f683f19"
         },
-        "stills/selection-wire-after-release.png": {
+        "stills/display-layer-copy.png": {
           "license": "CC-BY-4.0",
-          "bytes": 337511,
-          "sha256": "bae9639777f91cb92703393206543b9b555e343b580bf17986aeea4b423fea75"
+          "bytes": 739756,
+          "sha256": "a6d96cc764be312b2eac357e1e0681633ff7d85220cc9b472ab4c8d0191a8ee0"
         },
-        "stills/direct-group-output-final-wire.png": {
+        "stills/four-socket-connections.png": {
           "license": "CC-BY-4.0",
-          "bytes": 270780,
-          "sha256": "ba32e65387cd052305a7edde6aed51edb5dde43fa5314344654193742da176eb"
+          "bytes": 420802,
+          "sha256": "82532bb9101165ec106864a9a480fc4fc934da8df5c72d954e2956ea41238ae5"
         },
-        "stills/vdw-scale-point-55.png": {
+        "stills/oxygen-space-filling.png": {
           "license": "CC-BY-4.0",
-          "bytes": 623193,
-          "sha256": "b66d943a53da20268140582e9773f7e0cea98d12f8c3c4a5b19854c6c75a8253"
+          "bytes": 770195,
+          "sha256": "a3109a5f09995a620e6f8bf454bf3bdc969429b8b2c1376f5d942f1f94e82a41"
         },
-        "stills/four-hydrogens-return.png": {
+        "stills/restored-comparison.png": {
           "license": "CC-BY-4.0",
-          "bytes": 649754,
-          "sha256": "90816321704ef0e08123f57a6d12313b879965d10086cf42310ddb2b04420342"
+          "bytes": 780202,
+          "sha256": "f2a56a58bb352a3bf8bf6a1f08b07b16cb3f3806f30a4922986681c9ae8484e5"
+        },
+        "stills/reopened-node-values.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 531799,
+          "sha256": "bcc42fb0b3032f7e687878f400f396d3c8b5809aaa773f6924a18bf87af72846"
         },
         "figures/water-node-styles.png": {
           "license": "CC-BY-4.0",
@@ -8740,49 +8880,69 @@
     "S05": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s05-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 8278699,
-          "sha256": "9af6257d4ff5a91ce2e41089caf08e22f6bbbb253505a5e231656da722a7312a"
+          "bytes": 20137644,
+          "sha256": "c33a445e9c41f6cf85ec09d3fb5282c52f8217d2ceb3ee890585026ee98e9300"
         },
         "s05.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 8691933,
-          "sha256": "8148d64b0be9e70c2369f957691483e7f93c99138931aa184e9f94f5ca411647"
+          "bytes": 20921550,
+          "sha256": "6161f82847eae13e94253f969057c69b121e68aa3fe13aeefa63a7af188b509d"
         },
         "s05.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 3290,
-          "sha256": "9797eb5566320758113fd40ad285a47c4541e477b5b4dbdde820c73d891a019d"
+          "bytes": 4100,
+          "sha256": "ca43fd451f1a87f2dcf407482e4a38b828cd660646882dc8a9059fe2f45525f2"
         },
-        "stills/reference-generated-61-atoms.png": {
+        "stills/s05-follow-files-1.png": {
           "license": "CC-BY-4.0",
-          "bytes": 121866,
-          "sha256": "d1895ae72aaf6309ebaaefb1233519a0c4e6e9a5e8ac437f93b44519f30af12a"
+          "bytes": 228834,
+          "sha256": "fa6cf12557a4412550682eb6d24964da9c73a98a3be995013aaf61e6aba40328"
         },
-        "stills/grid-hit-miss-counts.png": {
+        "stills/s05-follow-files-2.png": {
           "license": "CC-BY-4.0",
-          "bytes": 194533,
-          "sha256": "c419a8e4e9ef8187cc7ce79a6a590a7f4b488e0b265cdbe305b83828c93c8b31"
+          "bytes": 281601,
+          "sha256": "a75187431d7c99299ff824034f578b3f505b566ce73fed6479ca0fa7472a6ad5"
         },
-        "stills/actual-cividis-and-contours.png": {
+        "stills/all-projection-inputs.png": {
           "license": "CC-BY-4.0",
-          "bytes": 439898,
-          "sha256": "d2fa984dca2b23e7d6fbb055bd5c680360b69a4badd7ad091119a5214c5f5bed"
+          "bytes": 957924,
+          "sha256": "20e972f29fe739749c96a3c21d27e6f3e4bdd2d61a4c7c2206c178b6206e8c37"
         },
-        "stills/valid-grid-point-minus-4p1-angstrom.png": {
+        "stills/reference-created.png": {
           "license": "CC-BY-4.0",
-          "bytes": 184567,
-          "sha256": "aff03fea232549998b05e05701a45fad5ba852ee7cfe14968a8258251223835d"
+          "bytes": 301588,
+          "sha256": "e94e9420b87f01fecfd94198491b4caf257e8100b1b9911b814ace4fddb90b8d"
         },
-        "stills/missed-grid-point-0-0.png": {
+        "stills/projection-files-empty.png": {
           "license": "CC-BY-4.0",
-          "bytes": 270468,
-          "sha256": "e03d23b003da5c7f476ac9f0dfc6c539b4e619b7bc50b58a5cb26783bca8d49c"
+          "bytes": 937947,
+          "sha256": "aa647f005bcbba715bcfe645982881e19b9d7878b1d407d87c87ea6e776691ea"
+        },
+        "stills/projection-generated.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 870470,
+          "sha256": "59bea1e931161f1c9c4431b2216cdf321d95dc7c5c6e6b675926fb06f220d626"
+        },
+        "stills/cividis-contour-options.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 808742,
+          "sha256": "d3877757f38e409276ea9413ac5feea74867341dcf592493e953afab54200e85"
+        },
+        "stills/full-model-and-depth-map.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 755504,
+          "sha256": "097f864389ada753ecb7c26bd91cd3cb68ac6e31df6717d500f820c69da4dac7"
+        },
+        "stills/no-hit-sentinel.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 751887,
+          "sha256": "3129a846d4fcd2a76d903e2e08464f25d9bf7dce93cd6e8af1da9662a7fcd7e3"
         },
         "figures/ru-surface-depth.png": {
           "license": "CC-BY-4.0",
@@ -8794,54 +8954,49 @@
     "S06": {
       "review": {
         "status": "Passed",
-        "reviewer": "Codex（公开媒体文件与既有验收记录复核）",
-        "reviewed_at": "2026-12-01T19:10:34+08:00"
+        "reviewer": "Codex",
+        "reviewed_at": "2026-12-02T12:40:28+00:00"
       },
       "files": {
         "s06-clean.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 9676001,
-          "sha256": "870021dd15d5d5c1dfd938ad9767c934becdc6252c7cc4c2f7be083d8c44d2a2"
+          "bytes": 28794089,
+          "sha256": "af7505d6ff7753fdfa71a554c6f1eb458eee3f1c26e2ea799ea6870981a2d59f"
         },
         "s06.mp4": {
           "license": "CC-BY-4.0",
-          "bytes": 10054387,
-          "sha256": "ac6a96139775c24686cd3374fe1ebcac1907d76b1dc30d483e69ddea9957e700"
+          "bytes": 29684123,
+          "sha256": "aad63de47d80ff4a7432a7722034f954d634359ae3725fcd418be7b15be212b4"
         },
         "s06.srt": {
           "license": "CC-BY-4.0",
-          "bytes": 2989,
-          "sha256": "b09c36445573c2af789d18c22911eab4f6d47408c7d4bb4c611c2d7be2d1048d"
+          "bytes": 4099,
+          "sha256": "ca2a285e30bfc66b013775bbe684ed792c3b31d6d638be041f80c8b9112a2d59"
+        },
+        "stills/opening-mode-six-motion.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 872988,
+          "sha256": "dbd2b00b22c7fdce3f9b444943678b559400b37b897f0d32b5e4c5614604c1d8"
+        },
+        "stills/course-orca-inputs.png": {
+          "license": "CC-BY-4.0",
+          "bytes": 249031,
+          "sha256": "2a7cc25b37a390bb169f159f301dedf9df2fa3d8ea9a46d972c6576298f21536"
         },
         "stills/paired-hess-and-out.png": {
           "license": "CC-BY-4.0",
-          "bytes": 66409,
-          "sha256": "5debe9c12c89bee46bb167d3f36559fc07b08ef4b74a32de511f7aadecee5910"
+          "bytes": 544277,
+          "sha256": "a6be1fd27a0e8ba190c3b5d2a143403aca937beb5944a8b2fb9b33accee47cc2"
         },
-        "stills/hess-mode-six-int-nonzero.png": {
+        "stills/hess-source-filename.png": {
           "license": "CC-BY-4.0",
-          "bytes": 220946,
-          "sha256": "1d085772c5e7536ec5a767647103fc287837dc6c18d90f1351bb5e4772a2852f"
+          "bytes": 763948,
+          "sha256": "375de809879bdbf6f2b94536516e64b365fc24d4c31715eabf53b2c9aac07e6c"
         },
-        "stills/paired-out-original-t-squared-and-units.png": {
+        "stills/metadata-hess-and-out-unit-evidence.png": {
           "license": "CC-BY-4.0",
-          "bytes": 379382,
-          "sha256": "e0cccd5f1d3572e2692db4bcaca5b4dddf29d143b2fa6522da02cfee1d7db190"
-        },
-        "stills/out-printed-mode-six-zero-point-zero-zero.png": {
-          "license": "CC-BY-4.0",
-          "bytes": 314566,
-          "sha256": "a6cfa4e0425ca82946fad9fa440a3d0f22361f74cd197aaa1c2efbd06f399088"
-        },
-        "stills/exported-metadata-source-six-to-six.png": {
-          "license": "CC-BY-4.0",
-          "bytes": 315974,
-          "sha256": "42b5307e0b9e3f9c28c35af17c68d7aed5da119e3b5707b7789bf17568e0cedc"
-        },
-        "stills/cold-reopened-mode-six-intensity.png": {
-          "license": "CC-BY-4.0",
-          "bytes": 227799,
-          "sha256": "a7d9d678e391bc62194cfee3f45e09173c081ffe5466baad2d985a68d40f90d5"
+          "bytes": 626477,
+          "sha256": "1318baa46a15890ec8eccb17c444902ded6cf589c8004cff81d3252145a1c79b"
         },
         "figures/orca-native-mode-verified.png": {
           "license": "CC-BY-4.0",
