@@ -17,7 +17,8 @@ Blocked by: none
 ## Comments
 
 - B01 的新版整稿已通过 Neon high 审阅。课程负责人另行授权把改动的 5 句发给微软 Edge TTS，35 句定稿中其余 30 句复用原录音。5 句的源 WAV 已用本机 ASR 核对。Edge 现可录制教学窗口，已录到公开下载页、两个 ZIP 的用途和在线索引地址复制。[审稿](../../../.local/tutorial-video/B01/review/neon-fullframe-03.json) · [旁白收据](../../../.local/tutorial-video/B01/records/fullframe-voice-03.json)
-- B01 已在隔离 Blender 5.1.1 里实录从磁盘选择 0.1.5、安装和启用、通过 N 侧栏检查科学运行环境、重开偏好设置读取版本及七项 Passed。已从有效源片绑定 36 镜。官网 0.1.4 点击下载已录到，实际下载完成仍缺镜头；官网教学标签首次绑定返回 `Debugger unattached`，一小时后仅对原标签复查，约 53 秒后超时。离线段改拍解压目录中选中顶层 `index.html`，分镜已获 Neon 复审。Terra 按课程负责人指定用 `@oai/sky` 绑定了课程窗口，但截图和无障碍文本均未返回。[安装与两次诊断](../../../.local/tutorial-video/B01/records/recording-015.json) · [目录分镜](../../../.local/tutorial-video/B01/copywriting/shot-notes-fullframe-015-course-index.md) · [连接核验](../../../.local/tutorial-video/B01/records/fullframe-preview/edge-connection-status.md)
+- B01 已在隔离 Blender 5.1.1 里实录从磁盘选择 0.1.5、安装和启用、通过 N 侧栏检查科学运行环境、重开偏好设置读取版本及七项 Passed。已绑定 36 镜。官网 0.1.4 点击下载已录到，实际下载完成仍缺镜头。离线段按 Neon 复审通过的分镜，在解压目录中选中顶层 `index.html`。Windows 确认课程负责人已把课程窗口切到前台；Terra 使用 `@oai/sky` 等到原生读取完成，截图属于另一个应用，已排除。Edge 的官网下载标签仍未能读出完成状态。[安装与两次诊断](../../../.local/tutorial-video/B01/records/recording-015.json) · [目录分镜](../../../.local/tutorial-video/B01/copywriting/shot-notes-fullframe-015-course-index.md) · [连接核验](../../../.local/tutorial-video/B01/records/fullframe-preview/edge-connection-status.md)
+- B01 的 35 句旁白已按现行剪辑表排出 185.100 秒整轨及独立 SRT，逐句与冻结 WAV 核对了实际样本。缺少的两段实录共占 448 帧，整集导出后再比对正式 SRT 和 AAC。[配音和字幕](../../../.local/tutorial-video/B01/records/fullframe-preview/015-editorial-progress.json)
 - 其余 17 集的公开媒体审查已绑定各自的整屏成片，打包程序逐文件核对了 1,702 项。17 篇待上线图文中的 147 张图均已核实时间码和清版帧。B01 完整成片与 18 集统一上线仍待验收。[逐集媒体审查](../../../.tmp/runs/q15/media-review/summary.json) · [图文预检](../../../.tmp/runs/q15/site-verification/preflight-staged.json)
 
 - 12 月 2 日课程负责人已授权将余下 78 句定稿旁白交给微软 Edge TTS 合成云扬男声。九集各自的配音收据均已通过，共 456 句，含原样复用的 378 句。B01 官网实录按约定等待 Edge 录制连接恢复。
