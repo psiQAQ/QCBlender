@@ -2,7 +2,7 @@
 
 这里维护可重复执行的技术检查、文件身份和清理清单。[本轮整合检查](VALIDATION.md)记录主分支上的实际结果。人工学习从 [人工 SOP](../human/SOP.md) 开始；本地限定的优化、频率和 NBO 案例见 [LOCAL-CASES](LOCAL-CASES.md)。[COVERAGE](COVERAGE.md) 保留旧 A/C/N/X/P1 编号与当前入口的对应关系。
 
-当前安装包由 [current-install.json](current-install.json) 的 `path` 字段定位。公开输入在 `validation/shared/data/public/`，本机资料在 `validation/shared/data/local/`，回归输入在 `validation/shared/data/regression/`。冻结样本 ZIP 位于 `validation/agent/packages/qcblender-public-tutorial-samples-v2.zip`；其原始清单仍为 `validation/agent/v1-acceptance/tutorial-samples.json`。
+当前安装包由 [current-install.json](current-install.json) 的 `path` 字段定位。用同一记录里的 SHA-256 核对 ZIP，`validation_report` 指向发布后的核验与试装证据。公开输入在 `validation/shared/data/public/`，本机资料在 `validation/shared/data/local/`，回归输入在 `validation/shared/data/regression/`。冻结样本 ZIP 位于 `validation/agent/packages/qcblender-public-tutorial-samples-v2.zip`，其原始清单为 `validation/agent/v1-acceptance/tutorial-samples.json`。
 
 > 冻结样本包：已经固定内容和文件身份的样本 ZIP，整理目录时保留原始字节。
 

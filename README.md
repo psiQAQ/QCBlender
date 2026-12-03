@@ -4,7 +4,7 @@ English | [简体中文](README_zh.md)
 
 QCBlender brings quantum chemistry data directly into Blender. It calculates orbital, density, and electrostatic potential grids from supported HF/DFT wavefunctions, and lets you inspect and adjust structures, isosurfaces, materials, and vibrations with native Geometry Nodes while retaining scientific units and provenance.
 
-**QCBlender 0.1.4 Alpha Preview** targets Windows x64 and Blender 5.1.1. Release packages and status are listed on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4). The capability table describes the current repository and locally validated candidates. Later additions are not guaranteed to be in the published Alpha ZIP or tutorial package; check the [candidate identities and validation scope](docs/VALIDATION.md).
+**QCBlender 0.1.5 Alpha Preview** targets Windows x64 and Blender 5.1.1. Release packages and status are listed on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5). The capability table describes the current repository and locally validated candidates. Later additions are not guaranteed to be in the published Alpha ZIP or tutorial package; check the [candidate identities and validation scope](docs/VALIDATION.md).
 
 ---
 
@@ -94,7 +94,7 @@ P1/P2/P3 are recommendations from this audit, not accepted milestones or release
 
 ### Method 1: Install from ZIP (Recommended)
 
-1. Download `qcblender-0.1.4.zip` and verify its SHA-256 against `SHA256SUMS.txt` on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4). (Do not use GitHub's source code archive ZIP).
+1. Download `qcblender-0.1.5.zip` and verify its SHA-256 against `SHA256SUMS.txt` on [GitHub Releases](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5). (Do not use GitHub's source code archive ZIP).
 2. In Blender, go to **Edit → Preferences → Get Extensions**, click the top-right menu icon, choose **Install from Disk**, and select the ZIP file.
 3. Switch to **Add-ons** in the Preferences sidebar, find **QCBlender**, enable it, expand its card, and click **Check Scientific Runtime**. Continue after the module status text reports that all checks passed.
 
@@ -104,7 +104,7 @@ P1/P2/P3 are recommendations from this audit, not accepted milestones or release
 2. Go to **Get Extensions → Repositories → ＋ → Add Remote Repository**, enter `https://notes.psiqaq.cn/QCBlender/index.json`, and add it.
 3. Refresh the repository, locate **QCBlender**, and click install. Check the runtime in **Add-ons** as described above.
 
-The tutorial package (`qcblender-tutorial-0.1.4.zip`) contains all 18 video lessons, illustrated walkthroughs, and sample files. Extract it while preserving the directory structure, then open `index.html` in the extracted folder to start with B01.
+The tutorial package (`qcblender-tutorial-0.1.5.zip`) contains all 18 video lessons, illustrated walkthroughs, and sample files. Extract it while preserving the directory structure, then open `index.html` in the extracted folder to start with B01.
 
 ---
 

@@ -2,7 +2,7 @@
 
 初次使用从 [B01 从公开入口安装 QCBlender](human/lessons/B01.md) 开始，实录环境为 Windows x64、Blender 5.1.1。四集入门课涵盖安装、界面、导入和工程搬移。科研作图从 [A01 第一幅前线轨道图](human/lessons/A01.md) 开始，专题从 [S01 开壳层与自旋密度](human/lessons/S01.md) 开始。18 集图文按视频操作顺序编排，每幅插图附有对应成片时间。要按功能查询，可翻阅[操作参考与专题目录](human/SOP.md#topics)。
 
-本轮候选身份和验证范围见[交付记录](agent/acceptance/ester-adoption.md)；当前完整本地教程材料共 **112 个编号步骤、97 个展示图片引用**。
+当前 0.1.5 Alpha Preview 提供 18 集整屏视频及图文。160 幅操作插图带有无字幕成片的时间码。[课程包身份与公开安装复验](agent/acceptance/releases/v0.1.5/publication.json)
 
 2026-10-24 的旧 Gaussian 教程批次包含主线及 12 个专题，共 **98 个编号步骤、79 个展示图片引用**。按[工程索引](工程索引.md)查找步骤、图片与工程；该批 Gaussian 工程位于 `work/human/gaussian-v1/`，科学输入位于 `shared/data/public/gaussian-v2/`。21 份新工程均已保存并冷读通过，0 差异。首轮新增 44 张截图，原目标复查另补 4 张，并重拍 IRC 总览；当前共 48 张新增图及 27 张重拍图，均已转为 PNG。材料和独立公开副本检查通过，独立人工和科研验收 Not Run。详见[旧批次验收](agent/reports/2026-10-24/gaussian-sop/acceptance.md)。
 
@@ -56,7 +56,7 @@
 
 ## 获取完整课程或单独整理图文材料
 
-18 部视频、对应的图文和跟做文件已收录在 `qcblender-tutorial-0.1.4.zip`。完整解压后，用浏览器打开顶层的 `index.html`。安装插件另取同页的 `qcblender-0.1.4.zip`。[课程与插件下载](https://notes.psiqaq.cn/QCBlender/downloads/)
+18 部视频、对应的图文和跟做文件已收录在 `qcblender-tutorial-0.1.5.zip`。完整解压后，用浏览器打开顶层的 `index.html`。安装插件另取同页的 `qcblender-0.1.5.zip`。[课程与插件下载](https://notes.psiqaq.cn/QCBlender/downloads/)
 
 如果只想分享自己完成的图文专题，可以按以下步骤整理。
 

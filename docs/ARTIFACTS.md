@@ -1,29 +1,29 @@
 # 产物查找入口
 
-更新：2026-12-01。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
+更新：2026-12-03。本页路由现存产物、历史摘要、重建方法和剩余限制。任务状态在 `.scratch/`，开发步骤见 [DEVELOPMENT](DEVELOPMENT.md)，清理边界见[维护规则](agents/storage-maintenance.md)。
 
 ## 当前交付
 
-### Windows 0.1.4 Alpha Preview（2026-12-01）
+### Windows 0.1.5 Alpha Preview（2026-12-03）
 
-`validation/shared/install/qcblender-0.1.4.zip` 是 Windows x64 / Blender 5.1.1 的当前本地安装包。公开下载已按大小和 SHA-256 核对，原始下载字节保存在 `outputs/candidates/windows-preview-20261201/published/qcblender-0.1.4.zip`。完整课程作为同一 Release 的 `qcblender-tutorial-0.1.4.zip` 提供，解压后打开根目录的 `index.html`。[当前安装身份](../validation/agent/current-install.json) · [v0.1.4 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4)
+`validation/shared/install/qcblender-0.1.5.zip` 是 Windows x64 / Blender 5.1.1 的当前本地安装包。经官网链接所指的公开 HTTPS 地址取得的原始字节保存在 `outputs/candidates/windows-preview-20261203/published/qcblender-0.1.5.zip`。同一 Release 的 `qcblender-tutorial-0.1.5.zip` 是完整课程，解压后打开根目录的 `index.html`。0.1.4 公开原件保存在 `outputs/candidates/windows-preview-20261201/published/qcblender-0.1.4.zip`。[当前安装身份](../validation/agent/current-install.json) · [v0.1.5 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5)
 
-### B、A、S 教程制作（2026-12-01）
+### B、A、S 整屏教程（2026-12-03）
 
-本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。18 集共 100,365 帧，时长 55 分 45.5 秒。各集的 `exports/current/` 提供中文字幕版、无字幕版、SRT 和带帧号的插图；`ASSETS.md` 或 `PRODUCTION.md` 列出跟做输入与工程。课程图文从 [B01 从公开入口安装 QCBlender](../validation/human/lessons/B01.md) 开始，97 幅操作图可通过各集的 `records/written-stills.json` 对照无字幕视频的展示帧。下表路径相对于 `.local/tutorial-video/`。
+本机教程入口为 `.local/tutorial-video/series.html`，首项是 B01。18 集共 205,350 帧，时长 1 小时 54 分 5 秒。课程目录直达中文字幕版、无字幕版、SRT 和各集的 `ASSETS.md` 或 `PRODUCTION.md`，后两者列出跟做输入与工程。课程图文从 [B01 从公开入口安装 QCBlender](../validation/human/lessons/B01.md) 开始，160 幅操作图带有无字幕成片的时间码。下表路径相对于 `.local/tutorial-video/`。
 
 | 已完成的本地视频 | 跟做资料和已核对的结果 |
 | --- | --- |
-| B01 从公开入口安装 QCBlender | `B01/exports/current/b01.mp4` 展示官网、GitHub 安装附件、Blender 安装启用、七项科学诊断和远程仓库地址。Edge 镜头展示录制时的公开版本 0.1.0。Blender 中安装和检查的本地预览包为 0.1.4。 |
+| B01 从公开入口安装 QCBlender | `B01/exports/fullframe-complete-03/b01.mp4` 展示官网、GitHub 安装附件、Blender 安装启用、七项科学诊断和远程仓库地址。官网镜头保留拍摄时的公开版本 0.1.4，Blender 安装实录使用 0.1.5 候选包。 |
 | B02 在界面中找到分子和数据 | `B02/ASSETS.md` 提供起始与结束状态。三次 F12 分别展示双轨道、右侧分子骨架及恢复后的双轨道。 |
-| A01 第一幅前线轨道图 | `A01/PRODUCTION.md` 提供 FCHK、两场工程和配套数据。10 章共 12,532 帧，搬移重导的两版视频、字幕和 21 张插图逐字节一致。认可的原版在 `A01/exports/original/`。 |
+| A01 第一幅前线轨道图 | `A01/PRODUCTION.md` 提供 FCHK、两场工程和配套数据。新版 10 章共 18,690 帧，发布版轨道工程和相邻数据已搬移并在新进程重开。认可的原版在 `A01/exports/original/`。 |
 | A04 两种构型的相互作用 | `A04/ASSETS.md` 提供氢键测量和 IGMH、IRI 比较工程。IRI 单位订正后，冷开渲染与认可原图逐像素一致。 |
-| A06 一条反应路径如何变化 | `A06/ASSETS.md` 提供 42 步路径、实际导出的两条 Mayer 曲线和两个工程。工程已搬移冷开，30 张插图可追溯至无字幕成片。 |
+| A06 一条反应路径如何变化 | `A06/ASSETS.md` 提供 42 步路径、实际导出的两条 Mayer 曲线和两个工程。发布版路径工程已搬移冷开，课程图文中的 7 张插图可追溯至新版无字幕成片。 |
 | S03 多帧结构 | `S03/ASSETS.md` 提供三帧过氧化氢结构，按 H3–O1–O2–H4 测得 −124.948°、180.000°、+124.948°。 |
 
 B03 的单集材料和公开跟做包均包含完整的 42 步 IRC 清单及其相邻 FCHK。10 集涉及的脱敏副本、逐项许可及 S05 第三方坐标的取得方法见[公开科学数据](../validation/shared/data/public/tutorial-series-v1/README.md)。
 
-制作文本由教程目录中的独立 Git 管理。0.1.1 修复了 A05 的多分子单元 NBO 解析，0.1.2 为 A06 增加按源原子对导出 Mayer 曲线。0.1.3 修复了发布脚本读取草稿附件的入口。0.1.4 补齐了中文工具提示，并修复 Windows 候选检查和公开案例的复现资料。各版录制包在 `outputs/candidates/tutorial-rewrite/series/`。0.1.4 的隔离安装记录在 `.tmp/runs/tutorial-rewrite/series-014/`，节点、A05 与 A06 的复验在 `.tmp/runs/q14/recording-native/node-science-comparison.json`。B01 的实录版本见 `B01/records/recording-014.json`，其他集见本集的 `records/recording.json`。各次候选的身份保存在 `_shared/records/series-candidate.json`。
+制作文本由教程目录中的独立 Git 管理。0.1.1 修复了 A05 的多分子单元 NBO 解析，0.1.2 为 A06 增加按源原子对导出 Mayer 曲线。0.1.3 修复了发布脚本读取草稿附件的入口。0.1.4 补齐了中文工具提示，并修复 Windows 候选检查和公开案例的复现资料。各版录制包在 `outputs/candidates/tutorial-rewrite/series/`。0.1.4 的隔离安装记录在 `.tmp/runs/tutorial-rewrite/series-014/`，节点、A05 与 A06 的复验在 `.tmp/runs/q14/recording-native/node-science-comparison.json`。B01 新版实录见 `B01/records/recording-015.json`，其他集见本集的 `records/recording.json`。各次候选的身份保存在 `_shared/records/series-candidate.json`。
 
 旧专题 00–18 的完整归档从本机教程目录的 `archive/legacy/README.md` 进入。00–16 有正式成片及字幕，17 保存原有制作资料，18 保存 5 分 17 秒候选片及配套资料。原目录的逐文件身份和清理结果见 `archive/maintenance/course-renewal/original-topics.json`，归档播放核对见同目录 `archived-playback.json`。先前清理的存储测量在 `_shared/records/series-storage.json`。
 
@@ -136,13 +136,13 @@ AICD 公开资料（2026-10-23）保存在 `submodules/AICD/reference-public-202
 
 | 内容 | 当前入口 |
 | --- | --- |
-| 宣传与教程网站 | v0.1.4 和安装索引已部署。[线上网站](https://notes.psiqaq.cn/QCBlender/) · [安装索引](https://notes.psiqaq.cn/QCBlender/index.json) · [维护与重建](../website/README.md) |
-| 当前公开课程 | 解压 `qcblender-tutorial-0.1.4.zip` 后打开 `index.html`；图文和源材料位于 `validation/`。[v0.1.4 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) · [工程索引](../validation/工程索引.md) |
+| 宣传与教程网站 | v0.1.5 和安装索引已部署。[线上网站](https://notes.psiqaq.cn/QCBlender/) · [安装索引](https://notes.psiqaq.cn/QCBlender/index.json) · [维护与重建](../website/README.md) |
+| 当前公开课程 | 解压 `qcblender-tutorial-0.1.5.zip` 后打开 `index.html`。图文和源材料位于 `validation/`。[v0.1.5 Release](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5) · [工程索引](../validation/工程索引.md) |
 | 历史人工教程与打包 | `validation/human/` 中的 SOP 及 P 系列专题。[材料打包](../validation/README.md#人工完成后的打包) |
 | 教程图片和人工工程 | `validation/human/screenshots/`、`validation/human/renders/` 随文档入库；当前工程在 `validation/work/human/`；[当前截图与工程](../validation/工程索引.md) |
 | 公开、本地及回归输入 | [shared/data](../validation/shared/data/README.md)；当前位置与旧路径由 `migration-map.json` 定位 |
-| 已公开安装包 | `validation/shared/install/qcblender-0.1.4.zip`；51,145,187 字节，SHA-256 `9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0` |
-| 已公开候选及验证 | 源码 `d28f1a7`，CI run `46639178290` / artifact `15484297837`。公开 ZIP 字节、隔离安装、GUI 和工程冷重开均 Passed。日常 Blender 的上一次验证仍为 2026-10-24。[当前安装身份](../validation/agent/current-install.json) · [发布验收](../validation/agent/acceptance/releases/v0.1.4/publication.json) |
+| 已公开安装包 | `validation/shared/install/qcblender-0.1.5.zip`，51,145,135 字节，SHA-256 `b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1` |
+| 已公开候选及验证 | 源码 `975c947`，CI run `46953197460` / artifact `15646440478`。公开 ZIP 和索引字节、两路隔离安装及候选工程冷重开均 Passed。日常 Blender 的上一次验证为 2026-10-24。[当前安装身份](../validation/agent/current-install.json) · [发布验收](../validation/agent/acceptance/releases/v0.1.5/publication.json) |
 | 当前公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v4.zip`；270 个 Gaussian-v2 输入，含自有 P02、原生53帧路径（TS27）和同源P06；旧69帧/v3保留；[交付索引](../validation/agent/acceptance/tutorial-sample-delivery.json) |
 | 历史冻结公开样本 | `validation/agent/packages/qcblender-public-tutorial-samples-v2.zip`；冻结清单 `validation/agent/v1-acceptance/tutorial-samples.json` 保持原身份，显式 `--dataset legacy-v2` 恢复 |
 | 校验流程与结果 | [Agent 流程](../validation/agent/README.md)、[当前与历史验证](../validation/agent/VALIDATION.md)；主干维护及历史结果见下文 |

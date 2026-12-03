@@ -1,6 +1,6 @@
 # 支持范围与验证入口
 
-当前公开版本为 **0.1.4 Alpha Preview**，支持 Windows x64 上的 Blender 5.1.1。公开安装包来自正式候选运行 46639178290。按版本分别保存安装包身份和验收范围，下文各历史批次保留其当时的结果。[公开发行](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.4) · [本版核验](../validation/agent/acceptance/releases/v0.1.4/gates.json)
+当前公开版本为 **0.1.5 Alpha Preview**，支持 Windows x64 上的 Blender 5.1.1。公开安装包来自候选运行 `46953197460`。从公开 ZIP 及官网 HTTPS 索引分别在全新配置中安装，两路都显示 0.1.5 已启用，七项诊断通过，171 个安装成员与 CI ZIP 一致。[公开发行](https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5) · [本版核验](../validation/agent/acceptance/releases/v0.1.5/gates.json) · [发布后复验](../validation/agent/acceptance/releases/v0.1.5/publication.json)
 
 课程与跟做材料从 [validation](../validation/README.md) 进入。安装记录见 [current-install.json](../validation/agent/current-install.json)，保留的候选与工程见 [ARTIFACTS](ARTIFACTS.md)。
 

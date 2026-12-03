@@ -1,5 +1,5 @@
 Triage: ready-for-agent
-Status: claimed
+Status: resolved
 Blocked by: none
 
 # 18 集教程整屏重剪与续录
@@ -10,7 +10,9 @@ Blocked by: none
 
 12 月 3 日，18 集整屏新版均通过本地验收。B01 时长 3 分 05.1 秒，独立搬移后重建了同一条 5,553 帧时间线。两版完整解码，17 个点击圈通过检查，35 句最终音轨与冻结旁白对时一致。B01 片中网页版本为 0.1.4，下载点击后展示标为「此前下载的同版文件」的核验示例；在 Blender 中安装的候选为 0.1.5。连续观看和人工试听按维护者接受的替代验收记为 `Not Run`。[本地课程入口](../../../.local/tutorial-video/series.html) · [B01 成片验收](../../../.local/tutorial-video/B01/exports/fullframe-complete-03/b01-output-qa.json)
 
-新版 18 篇图文已使用各集最终无字幕版的 160 张插图。逐图核对了时间码和实际像素，网站本地构建生成 46 个页面。发布准备期间，已部署网站继续提供原版课程；只有部署的扩展索引版本与新课程包匹配时才会切换。正式 CI 和发布后的公开入口试装另行记录。
+新版 18 篇图文使用各集最终无字幕版的 160 张插图，逐图核对了时间码和实际像素。12 月 3 日课程随 0.1.5 Alpha Preview 公开，网站和扩展索引已部署复核。CI 课程包移到含中文和空格的路径后，2,570 个成员、36 部 MP4 和 18 份 SRT 通过程序检查，A01、A06、A08 工程通过新进程冷开。[候选身份](../../../validation/agent/acceptance/releases/v0.1.5/candidate-verification.json) · [工程冷开](../../../validation/agent/acceptance/releases/v0.1.5/cold-reopen.json)
+
+公开复装用实际官网下载目标的 HTTPS 字节和已部署的 Blender 索引，两路全新配置均显示 0.1.5 已启用、七项诊断通过，171 个成员与 CI ZIP 一致。Edge 点击官网下载后返回 `ERR_BLOCKED_BY_CLIENT`，实际文件由程序从同一公开链接取得。独立人工试装按发布决定记为 `Not Run`。[发布后复验](../../../validation/agent/acceptance/releases/v0.1.5/publication.json)
 
 ## 交付依据
 

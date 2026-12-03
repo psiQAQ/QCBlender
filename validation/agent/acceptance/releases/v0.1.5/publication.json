@@ -1,0 +1,184 @@
+{
+  "schema": "qcblender.preview-publication.v1",
+  "status": "Passed",
+  "checked_at": "2026-12-03T00:28:45.643924+00:00",
+  "release_url": "https://github.com/psiQAQ/QCBlender/releases/tag/v0.1.5",
+  "release_id": 466633328,
+  "published_at": "2026-12-03T00:13:29Z",
+  "prerelease": true,
+  "latest": false,
+  "latest_stable_http_status": 404,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "release_workflow": "https://github.com/psiQAQ/QCBlender/actions/runs/47001143509",
+  "assets": {
+    "qcblender-0.1.5.zip": {
+      "bytes": 51145135,
+      "sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1"
+    },
+    "qcblender-tutorial-0.1.5.zip": {
+      "bytes": 1957930610,
+      "sha256": "40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a"
+    },
+    "index.json": {
+      "bytes": 972,
+      "sha256": "bbc2728b093535898f6cbbb9cc6219338ab38bc3ebf35e526bacd61cdb22c2de"
+    },
+    "release-manifest.json": {
+      "bytes": 4376,
+      "sha256": "7f6c3f3319e99f26f0d056ce7282b08185946a9b17b39c2b18589d5c2b19a81c"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 350,
+      "sha256": "1c587bc9e13f0c5951c3068f2f543c0d744891d58b8902bb4bb8c92e1766bc18"
+    }
+  },
+  "remote_asset_bytes": "Passed",
+  "pages": {
+    "run_id": 47001495092,
+    "source_commit": "20e8a78b42539f1405670b549104aeb670b1d120",
+    "url": "https://github.com/psiQAQ/QCBlender/actions/runs/47001495092",
+    "status": "Passed"
+  },
+  "download_pages": [
+    "https://notes.psiqaq.cn/QCBlender/downloads/",
+    "https://notes.psiqaq.cn/QCBlender/en/downloads/"
+  ],
+  "deployed_index": {
+    "url": "https://notes.psiqaq.cn/QCBlender/index.json",
+    "sha256": "bbc2728b093535898f6cbbb9cc6219338ab38bc3ebf35e526bacd61cdb22c2de",
+    "version": "0.1.5"
+  },
+  "published_lessons": 18,
+  "published_lesson_images": 160,
+  "public_download": {
+    "status": "Passed",
+    "asset_url": "https://github.com/psiQAQ/QCBlender/releases/download/v0.1.5/qcblender-0.1.5.zip",
+    "bytes": 51145135,
+    "sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+    "source_sha256": "7f7c6bc56d3fa727dba602c8bb5c999753d56c41fd73be46d764b3dd41146013",
+    "transfer": "programmatic_https",
+    "entry": "https://notes.psiqaq.cn/QCBlender/downloads/",
+    "response_host": "release-assets.githubusercontent.com",
+    "observed_at": "2026-12-03T00:23:04.448622+00:00",
+    "public_browser_download": "Failed",
+    "browser_attempt": {
+      "status": "Failed",
+      "browser": "Microsoft Edge",
+      "error": "ERR_BLOCKED_BY_CLIENT"
+    }
+  },
+  "public_installations": {
+    "zip": {
+      "status": "Passed",
+      "blender": "5.1.1",
+      "extension_version": "0.1.5",
+      "fresh_profile": true,
+      "enabled": true,
+      "repository_url": "",
+      "matching_archive_members": 171,
+      "scientific_runtime": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ],
+      "mcp_pre_sha256": "ac12e1b975b758f17c0db7d6a6870a6c4c95734c5fe6a4f1b4331cc2695498b4",
+      "mcp_installed_sha256": "589c8400d1535e819c3e95dfdc77b05a47b078062e307480a15a3693e82bdb5d"
+    },
+    "remote": {
+      "status": "Passed",
+      "blender": "5.1.1",
+      "extension_version": "0.1.5",
+      "fresh_profile": true,
+      "enabled": true,
+      "repository_url": "https://notes.psiqaq.cn/QCBlender/index.json",
+      "matching_archive_members": 171,
+      "scientific_runtime": [
+        {
+          "module": "numpy",
+          "status": "Passed",
+          "version": "2.3.4"
+        },
+        {
+          "module": "openvdb",
+          "status": "Passed",
+          "version": null
+        },
+        {
+          "module": "scipy",
+          "status": "Passed",
+          "version": "1.16.3"
+        },
+        {
+          "module": "cclib",
+          "status": "Passed",
+          "version": "1.8.1"
+        },
+        {
+          "module": "iodata",
+          "status": "Passed",
+          "version": "1.0.1"
+        },
+        {
+          "module": "gbasis",
+          "status": "Passed",
+          "version": "0.1.0+qcblender.071969c.pure1"
+        },
+        {
+          "module": "gbasis.evals.electrostatic_potential",
+          "status": "Passed",
+          "version": null
+        }
+      ],
+      "mcp_pre_sha256": "a298f0334b8c39bff6ce694c15023d687ef8c0ebb7d66a997086e5dfb13be429",
+      "mcp_installed_sha256": "7c0f03a2aacfde1c00658af095968ad65481316398a757d4a3b704aa1be1d7f0"
+    }
+  },
+  "independent_human_installation": "Not Run",
+  "authorization": "publication-authorization.json",
+  "independent_installation_decision": {
+    "path": "independent-installation-decision.json",
+    "sha256": "0e817a7864e00bc310a7b9b43246959d3a521555a2de6d201b39e19d37ecfd0c"
+  },
+  "evidence_sha256": {
+    "release_workflow": "02b884409333617dfedb1cde90c290b9958af8ac11eeb65e4dbca269d67b6265",
+    "promotion": "79784eb93384bb85386e6d53def746b70f0c2e16fe85794abd611d5b23df6b79",
+    "release_metadata": "629236304adf7e6713b3f31c6da45e2a1fa87b655fbdf399e3d26d570534b295",
+    "latest_stable": "a378aa84bb3d71e8443dedbfba5c3d37dc95c945387df151d91809e1068d4b3c",
+    "live_website": "dee039c2064e2409a83e47c18e6a0a18c7ca4c8b3ec00af14073e525fc3598ce",
+    "public_gui": "6dc1bb61e5e4dd743671596b4fd2cfd3161b604561e444d927105f216ed0317a"
+  }
+}
