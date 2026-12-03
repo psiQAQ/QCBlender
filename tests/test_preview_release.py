@@ -300,7 +300,12 @@ class PreviewBoundaries(unittest.TestCase):
                 self.assertIn('0.1.x', release.preview_publication_blocker(dict(manifest, version=version), 7, passed))
 
     def test_maintainer_accepted_two_installations_only_for_exact_tutorial_release(self):
-        version, commit, run, artifact, extension, tutorial = release.DUAL_INSTALL_PREVIEW
+        self.assertEqual({entry[0] for entry in release.DUAL_INSTALL_PREVIEWS}, {'0.1.4', '0.1.5'})
+        for entry in release.DUAL_INSTALL_PREVIEWS:
+            with self.subTest(version=entry[0]):
+                self.check_dual_install_candidate(*entry)
+
+    def check_dual_install_candidate(self, version, commit, run, artifact, extension, tutorial):
         manifest, _, _ = preview_fixture(version)
         manifest.update(source_commit=commit, candidate_run_id=run)
         manifest['files']['extension']['sha256'] = extension
@@ -309,7 +314,8 @@ class PreviewBoundaries(unittest.TestCase):
         independent = 'independent_alpha_installation'
         gates[independent] = {'status': 'Not Run'}
         self.assertIsNone(release.preview_publication_blocker(manifest, artifact, gates))
-        for field, other in [('version', '0.1.5'), ('source_commit', COMMIT), ('candidate_run_id', 42)]:
+        other_version = '0.1.5' if version == '0.1.4' else '0.1.4'
+        for field, other in [('version', other_version), ('source_commit', COMMIT), ('candidate_run_id', 42)]:
             candidate = {**manifest, field: other}
             self.assertIn(independent, release.preview_publication_blocker(candidate, artifact, gates))
         self.assertIn(independent, release.preview_publication_blocker(manifest, 7, gates))

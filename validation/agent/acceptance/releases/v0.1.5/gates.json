@@ -29,6 +29,10 @@
       {
         "path": "publication-authorization.json",
         "sha256": "55bc624ed67a666b97ebfc5a236ce59f02d9329846a7b517783f7ef3fe569215"
+      },
+      {
+        "path": "independent-installation-decision.json",
+        "sha256": "0e817a7864e00bc310a7b9b43246959d3a521555a2de6d201b39e19d37ecfd0c"
       }
     ]
   },
@@ -64,6 +68,6 @@
   },
   "independent_alpha_installation": {
     "status": "Not Run",
-    "notes": "Awaiting the independent operator’s report for this exact CI ZIP."
+    "notes": "An independent operator did not install this candidate. The maintainer accepted the two successful Agent installations for this release; see independent-installation-decision.json."
   }
 }

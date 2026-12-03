@@ -36,10 +36,15 @@ GATES = ('license_review', 'independent_alpha_installation', 'public_release_app
 # Published identity in validation/agent/acceptance/releases/v0.1.0/publication.json.
 HISTORICAL_PREVIEW = ('bec0877d025d95a291e99efdbc09fdad9c423be6', 40341330234, 12659470998,
                       '020efb1652c7f1ed9309d032bfd454898db95a61ec099c5109f43ad037006642')
-# The maintainer accepted the two observed installations only for this CI artifact.
-DUAL_INSTALL_PREVIEW = ('0.1.4', 'd28f1a7098521116e5376bb881122a0596529819', 46639178290,
-                        15484297837, '9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0',
-                        'e4e28b35ee6bc476b3111db6bc9d819156480aa4076eeb89e8f35f629554e416')
+# Each entry has a separate maintainer decision for its two observed installations.
+DUAL_INSTALL_PREVIEWS = (
+    ('0.1.4', 'd28f1a7098521116e5376bb881122a0596529819', 46639178290, 15484297837,
+     '9c2d8bd134824e57b960608b4db58b4eed3ec3267450d68df524ca6751af07b0',
+     'e4e28b35ee6bc476b3111db6bc9d819156480aa4076eeb89e8f35f629554e416'),
+    ('0.1.5', '975c94714a7e878eff841477005c41403baf4bcf', 46953197460, 15646440478,
+     'b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1',
+     '40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a'),
+)
 SHA256 = re.compile(r'[0-9a-f]{64}')
 GIT_SHA = re.compile(r'[0-9a-f]{40}')
 VERSION = re.compile(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)')
@@ -311,7 +316,7 @@ def preview_publication_blocker(manifest, artifact_id, gates, *, tutorial_media_
                 manifest['files']['extension']['sha256'])
     if historical and identity != HISTORICAL_PREVIEW:
         return 'v0.1.0 is reserved for its original published candidate'
-    dual_install = (version, *identity, manifest['files']['tutorial']['sha256']) == DUAL_INSTALL_PREVIEW
+    dual_install = (version, *identity, manifest['files']['tutorial']['sha256']) in DUAL_INSTALL_PREVIEWS
     for key in (*GATES, 'agent_preview_installation'):
         status = gates.get(key, {}).get('status')
         if status == 'Passed':

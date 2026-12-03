@@ -1,0 +1,21 @@
+{
+  "schema": "qcblender.preview-installation-decision.v1",
+  "version": "0.1.5",
+  "candidate_run_id": 46953197460,
+  "artifact_id": 15646440478,
+  "source_commit": "975c94714a7e878eff841477005c41403baf4bcf",
+  "extension_sha256": "b4975cae2a28722acb608df7e8f1bb0f5b41e54a47b386a967456e8e2c25e3e1",
+  "tutorial_sha256": "40af98fc490357a3aa067c49d8702c04aac162e6356aefa6be9c001c3e3ab35a",
+  "method": "maintainer_accepts_agent_dual_install",
+  "status": "Approved",
+  "performed_installation": false,
+  "reviewer": "QCBlender maintainer in the tutorial production task",
+  "reviewed_at": "2026-12-03T00:08:39+00:00",
+  "decision": "1",
+  "notes": "For this v0.1.5 Windows x64 Alpha Preview, the maintainer accepted two Agent-operated GUI installations of the exact CI package on the maintainer's computer. The disk ZIP and prepublication loopback repository tests both passed with HTTP MCP readback. Independent installation remains Not Run. Reinstall from the public website after publication.",
+  "agent_installation": {
+    "path": "agent-installation.json",
+    "sha256": "a4a360b08a8bde9ef0d7aa4185b7ae50edf067efc1c2ccd5c4a3ab2018db64ce"
+  },
+  "postpublication_website_reinstallation": "Not Run"
+}
